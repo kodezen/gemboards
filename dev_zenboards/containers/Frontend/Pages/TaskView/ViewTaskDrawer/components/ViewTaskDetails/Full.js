@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, Editable, } from '@chakra-ui/react';
 import Select from 'react-select';
@@ -8,7 +8,6 @@ import { RiCloseLargeLine } from 'react-icons/ri';
 import { GoPlus } from 'react-icons/go';
 import { IoIosCheckboxOutline } from 'react-icons/io';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import Checklist from '../../Checklist';
 import CardDate from '../cardDate';
@@ -18,14 +17,13 @@ import CommentsAndActivity from '../../CommentsAndActivity';
 import CardStage from '../cardStage';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
-import { add, editPen, flag, label, user } from '../../../../../../../../assets/staticIcons';
+import { add, editPen, flag, user } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
+import PostTextWithMention from '@ZBComponents/PostTextWithMention';
 
 const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, handleResize }) => {
     const { values, setFieldValue } = useFormikContext();
     const dispatch = useDispatch();
-    const [isOpenAddDate, setOpenAddDate] = useState(false);
-    const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
 
     return (
         <Drawer.Body
@@ -34,7 +32,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
             className="zenboards-view-card__body"
             p="0"
         >
-            <Flex alignItems="flex-start" justifyContent="space-between" width="100%" height="calc(100vh - 55px)" bg="#fff" p="0 0px 24px 24px">
+            <Flex alignItems="flex-start" justifyContent="space-between" width="100%" height="calc(100vh - 79px)" bg="#fff" p="0 0px 24px 24px">
                 <Box width="calc(65% - 0px)"
                     css={{
                         '&::-webkit-scrollbar': {
@@ -51,6 +49,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                     overflowY="auto"
                     height="calc(100vh - 55px)"
                     bg="#FFF"
+                    p="0 24px 0 0"
                 >
                     <Editable.Root
                         fontSize="24px"
@@ -165,8 +164,6 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                     projectID={currentBoard.project_id}
                                 />
                             </Flex>
-
-                            <CardDate cardData={cardData} />
                         </Flex>
 
                         <Flex direction="column" gap="8px" width="calc(50% - 12px)">
@@ -206,13 +203,15 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                 />
                             </Flex>
 
-                            {/* LABELS */}
-                            <Labels cardData={cardData} top='224px' right='calc(35% + 16px)' />
+                            <CardDate cardData={cardData} />
                         </Flex>
                     </Flex>
 
+                    {/* LABELS */}
+                    <Labels cardData={cardData} top='248px' left='166px' mt="4px" />
+
                     {/* DESCRIPTION */}
-                    <Flex alignItems={"flex-start"} m="16px 0">
+                    <Flex alignItems={"flex-start"} direction={isEditingDesc || values?.description ? "column" : "row"} gap={isEditingDesc || values?.description ? "16px" : "0"} p="6px 0" mt="4px">
                         <Flex gap={2} alignItems="center" minWidth="140px">
                             <Icon boxSize="16px">{editPen}</Icon>
                             <Text {...fontBold}>
@@ -221,30 +220,32 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                         </Flex>
 
                         {isEditingDesc ? (
-                            <ResizeAbleTextArea
-                                name="description"
-                                placeholder={__('Add a description...', 'zenboards')}
-                                size="xs"
-                                autoFocus
-                                maxHeight="200px"
-                                border="none"
-                                padding="8px"
-                                fontSize="14px"
-                                fontWeight="400"
-                                lineHeight="20px"
-                                style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                            <PostTextWithMention
+                                showToolbar={true}
                                 value={formatForEdit(values?.description)}
-                                onChange={(e) => {
-                                    const val = e.target.value;
+                                onChangeHandler={(value) => {
+                                    const val = value;
                                     const htmlValue = val.replace(/\n/g, "<br>");
                                     setFieldValue('description', htmlValue);
                                 }}
                                 onBlur={() => {
                                     setIsEditingDesc(false);
                                 }}
+                                placeholder={__('Add a description...', 'zenboards')}
+                                maxHeight="240px"
+                                minHeight="160px"
+                                size="xs"
+                                autoFocus
+                                border="none"
+                                padding="8px"
+                                fontSize="14px"
+                                fontWeight="400"
+                                lineHeight="20px"
+                                style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent', width: '100%', }}
+                                marginBottom='0'
                             />
                         ) : (
-                            <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
+                            <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1" width="100%">
                                 {values?.description ? (
                                     <MentionParser
                                         htmlString={values?.description}
@@ -256,9 +257,10 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                         bg="var(--zenboards-secondary-color)"
                                         wordBreak="break-all"
                                         isShowMoreOption={false}
+                                        width="100%"
                                     />
                                 ) : (
-                                    <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p={1}>Add description...</Text>
+                                    <Text onClick={() => setIsEditingDesc(true)} color="#586774" {...fontBold} cursor="pointer">Add description...</Text>
                                 )}
                             </Box>
                         )}

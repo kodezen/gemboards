@@ -8,7 +8,6 @@ import { RiCloseLargeLine } from 'react-icons/ri';
 import { GoPlus } from 'react-icons/go';
 import { IoIosCheckboxOutline } from 'react-icons/io';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import AttachmentViewer from '@ZBComponents/AttachmentViewer';
@@ -24,6 +23,7 @@ import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProS
 import Pro2 from '@ZBComponents/ZBProTags/Pro2';
 import { add, editPen, flag, label, user } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
+import PostTextWithMention from '@ZBComponents/PostTextWithMention';
 
 const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
     const { values, setFieldValue } = useFormikContext();
@@ -182,8 +182,8 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                     <Labels cardData={cardData} top='25%' />
 
                     {/* DESCRIPTION */}
-                    <Flex alignItems={"flex-start"} >
-                        <Flex gap={2} alignItems="center" minWidth="140px" mt={"6px"}>
+                    <Flex alignItems={"flex-start"} direction={isEditingDesc || values?.description ? "column" : "row"} gap={isEditingDesc || values?.description ? "16px" : "0"}>
+                        <Flex gap={2} alignItems="center" minWidth="140px">
                             <Icon boxSize="16px">{editPen}</Icon>
                             <Text {...fontBold}>
                                 {__("Description", "zenboards")}
@@ -191,30 +191,32 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                         </Flex>
 
                         {isEditingDesc ? (
-                            <ResizeAbleTextArea
-                                name="description"
-                                placeholder={__('Add a description...', 'zenboards')}
-                                size="xs"
-                                autoFocus
-                                maxHeight="200px"
-                                border="none"
-                                padding="8px"
-                                fontSize="14px"
-                                fontWeight="400"
-                                lineHeight="20px"
-                                style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                            <PostTextWithMention
+                                showToolbar={true}
                                 value={formatForEdit(values?.description)}
-                                onChange={(e) => {
-                                    const val = e.target.value;
+                                onChangeHandler={(value) => {
+                                    const val = value;
                                     const htmlValue = val.replace(/\n/g, "<br>");
                                     setFieldValue('description', htmlValue);
                                 }}
                                 onBlur={() => {
                                     setIsEditingDesc(false);
                                 }}
+                                placeholder={__('Add a description...', 'zenboards')}
+                                maxHeight="240px"
+                                minHeight="160px"
+                                size="xs"
+                                autoFocus
+                                border="none"
+                                padding="8px"
+                                fontSize="14px"
+                                fontWeight="400"
+                                lineHeight="20px"
+                                style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent', width: '100%', }}
+                                marginBottom='0'
                             />
                         ) : (
-                            <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
+                            <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1" width="100%">
                                 {values?.description ? (
                                     <MentionParser
                                         htmlString={values?.description}
@@ -226,9 +228,10 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                                         bg="var(--zenboards-secondary-color)"
                                         wordBreak="break-all"
                                         isShowMoreOption={false}
+                                        width="100%"
                                     />
                                 ) : (
-                                    <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px">Add description...</Text>
+                                    <Text onClick={() => setIsEditingDesc(true)} color="#586774" {...fontBold} cursor="pointer">Add description...</Text>
                                 )}
                             </Box>
                         )}
@@ -283,7 +286,7 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                                         attachment={item}
                                         onRemove={(attachmentID) => {
                                             const payload = {
-                                                ...cardData, 
+                                                ...cardData,
                                                 attachments: cardData.attachments.filter(item => Number(item.id) !== Number(attachmentID)),
                                             }
                                             // todo: need api for removing attachments

@@ -5154,7 +5154,8 @@ function MentionParser({
   whiteSpace,
   wordBreak,
   bg,
-  padding
+  padding,
+  width
 }) {
   const [showFullText, setShowFullText] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [displayHtml, setDisplayHtml] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("");
@@ -5212,6 +5213,7 @@ function MentionParser({
     className: "zenboards-mention-parser",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
       as: "div",
+      width: width,
       fontSize: fontSize,
       fontWeight: fontWeight,
       whiteSpace: whiteSpace,
@@ -6265,6 +6267,1210 @@ const Notification = () => {
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Notification);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/PostTextWithMention/helper.js":
+/*!****************************************************************!*\
+  !*** ./dev_zenboards/components/PostTextWithMention/helper.js ***!
+  \****************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   base64ToFile: () => (/* binding */ base64ToFile),
+/* harmony export */   cleanPasteContent: () => (/* binding */ cleanPasteContent),
+/* harmony export */   fixUnicode: () => (/* binding */ fixUnicode),
+/* harmony export */   handlePasteLinkinEditor: () => (/* binding */ handlePasteLinkinEditor),
+/* harmony export */   zcBold: () => (/* binding */ zcBold),
+/* harmony export */   zcCode: () => (/* binding */ zcCode),
+/* harmony export */   zcItalic: () => (/* binding */ zcItalic),
+/* harmony export */   zcLink: () => (/* binding */ zcLink),
+/* harmony export */   zcList: () => (/* binding */ zcList),
+/* harmony export */   zcMedia: () => (/* binding */ zcMedia),
+/* harmony export */   zcQuote: () => (/* binding */ zcQuote),
+/* harmony export */   zcUnderline: () => (/* binding */ zcUnderline)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__);
+
+const zcBold = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "11",
+    height: "13",
+    viewBox: "0 0 11 13",
+    fill: "inherit",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M9.49967 8.93132C9.49967 8.40088 9.28881 7.89233 8.91374 7.51725C8.53866 7.14218 8.03011 6.93132 7.49967 6.93132H2.16634V10.9313H7.49967C8.03011 10.9313 8.53866 10.7205 8.91374 10.3454C9.28881 9.9703 9.49967 9.46175 9.49967 8.93132ZM10.833 8.93132C10.833 9.81537 10.4816 10.663 9.85645 11.2881C9.23133 11.9132 8.38373 12.2646 7.49967 12.2646H2.16634C1.81272 12.2646 1.47368 12.1241 1.22363 11.874C0.973585 11.624 0.833008 11.2849 0.833008 10.9313V1.59798C0.833008 1.24436 0.973585 0.905322 1.22363 0.655273C1.47368 0.405225 1.81272 0.264648 2.16634 0.264648H6.83301C7.71706 0.264648 8.56466 0.61609 9.18978 1.24121C9.8149 1.86633 10.1663 2.71393 10.1663 3.59798C10.1663 4.48204 9.8149 5.32963 9.18978 5.95475C9.16738 5.97715 9.14373 5.99816 9.12077 6.01986C9.38812 6.16871 9.63622 6.35432 9.85645 6.57454C10.4816 7.19967 10.833 8.04726 10.833 8.93132ZM2.16634 5.59798H6.83301C7.36344 5.59798 7.872 5.38712 8.24707 5.01204C8.62214 4.63697 8.83301 4.12841 8.83301 3.59798C8.83301 3.06755 8.62214 2.55899 8.24707 2.18392C7.872 1.80885 7.36344 1.59798 6.83301 1.59798H2.16634V5.59798Z"
+    })
+  });
+};
+const zcItalic = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "11",
+    height: "13",
+    viewBox: "0 0 11 13",
+    fill: "inherit",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M10.167 0.264648C10.5352 0.264648 10.8337 0.563125 10.8337 0.931315C10.8337 1.2995 10.5352 1.59798 10.167 1.59798H7.96256L4.46256 10.9313H6.83366C7.20185 10.9313 7.50033 11.2298 7.50033 11.598C7.50033 11.9662 7.20185 12.2646 6.83366 12.2646H0.833659C0.465469 12.2646 0.166992 11.9662 0.166992 11.598C0.166992 11.2298 0.465469 10.9313 0.833659 10.9313H3.03809L6.53809 1.59798H4.16699C3.7988 1.59798 3.50033 1.2995 3.50033 0.931315C3.50033 0.563125 3.7988 0.264648 4.16699 0.264648H10.167Z"
+    })
+  });
+};
+const zcUnderline = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "17",
+    height: "17",
+    viewBox: "0 0 17 17",
+    fill: "inherit",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M13.8333 12.9313C14.2015 12.9313 14.5 13.2298 14.5 13.598C14.5 13.9662 14.2015 14.2646 13.8333 14.2646H3.16667C2.79848 14.2646 2.5 13.9662 2.5 13.598C2.5 13.2298 2.79848 12.9313 3.16667 12.9313H13.8333ZM3.83333 6.93132V2.93132C3.83333 2.56313 4.13181 2.26465 4.5 2.26465C4.86819 2.26465 5.16667 2.56313 5.16667 2.93132V6.93132C5.16667 7.81537 5.51811 8.66296 6.14323 9.28809C6.76835 9.91321 7.61595 10.2646 8.5 10.2646C9.38405 10.2646 10.2316 9.91321 10.8568 9.28809C11.4819 8.66296 11.8333 7.81537 11.8333 6.93132V2.93132C11.8333 2.56313 12.1318 2.26465 12.5 2.26465C12.8682 2.26465 13.1667 2.56313 13.1667 2.93132V6.93132C13.1667 8.16899 12.6753 9.35628 11.8001 10.2314C10.925 11.1066 9.73768 11.598 8.5 11.598C7.26232 11.598 6.07504 11.1066 5.19987 10.2314C4.3247 9.35628 3.83333 8.16899 3.83333 6.93132Z"
+    })
+  });
+};
+const zcCode = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "17",
+    height: "17",
+    viewBox: "0 0 17 17",
+    fill: "inherit",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M5.36225 3.79292C5.6226 3.53257 6.04461 3.53257 6.30496 3.79292C6.56531 4.05327 6.56531 4.47528 6.30496 4.73563L2.77632 8.26427L6.30496 11.7929C6.56531 12.0533 6.56531 12.4753 6.30496 12.7356C6.04461 12.996 5.6226 12.996 5.36225 12.7356L1.36225 8.73563C1.1019 8.47528 1.1019 8.05327 1.36225 7.79292L5.36225 3.79292ZM10.6956 3.79292C10.9559 3.53257 11.3779 3.53257 11.6383 3.79292L15.6383 7.79292C15.8986 8.05327 15.8986 8.47528 15.6383 8.73563L11.6383 12.7356C11.3779 12.996 10.9559 12.996 10.6956 12.7356C10.4352 12.4753 10.4352 12.0533 10.6956 11.7929L14.2242 8.26427L10.6956 4.73563C10.4352 4.47528 10.4352 4.05327 10.6956 3.79292Z"
+    })
+  });
+};
+const zcQuote = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "16",
+    height: "17",
+    viewBox: "0 0 16 17",
+    fill: "inherit",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M5.99992 10.5V3.83333C5.99992 3.65652 5.92963 3.487 5.80461 3.36197C5.67958 3.23695 5.51006 3.16666 5.33325 3.16666H3.33325C3.15644 3.16666 2.98692 3.23695 2.8619 3.36197C2.73687 3.487 2.66659 3.65652 2.66659 3.83333V7.83333C2.66659 8.01014 2.73687 8.17966 2.8619 8.30468C2.97133 8.41411 3.11483 8.48161 3.2675 8.49674L3.46476 8.50651C3.7701 8.53676 4.0571 8.67176 4.27596 8.89062C4.52601 9.14067 4.66659 9.47971 4.66659 9.83333V10.5C4.66659 11.0304 4.45572 11.539 4.08065 11.9141C3.70558 12.2891 3.19702 12.5 2.66659 12.5V13.8333C3.55064 13.8333 4.39823 13.4819 5.02336 12.8568C5.64848 12.2316 5.99992 11.384 5.99992 10.5ZM13.3333 10.5V3.83333C13.3333 3.65652 13.263 3.487 13.1379 3.36197C13.0129 3.23695 12.8434 3.16666 12.6666 3.16666H10.6666C10.4898 3.16666 10.3203 3.23695 10.1952 3.36197C10.0702 3.487 9.99992 3.65652 9.99992 3.83333V7.83333C9.99992 8.01014 10.0702 8.17966 10.1952 8.30468C10.3047 8.41411 10.4482 8.48161 10.6008 8.49674L10.7981 8.50651C11.1034 8.53676 11.3904 8.67176 11.6093 8.89062C11.8593 9.14067 11.9999 9.47971 11.9999 9.83333V10.5C11.9999 11.0304 11.7891 11.539 11.414 11.9141C11.0389 12.2891 10.5304 12.5 9.99992 12.5V13.8333C10.884 13.8333 11.7316 13.4819 12.3567 12.8568C12.9818 12.2316 13.3333 11.3841 13.3333 10.5ZM7.33325 10.5C7.33325 11.7377 6.84189 12.925 5.96672 13.8001C5.09155 14.6753 3.90426 15.1667 2.66659 15.1667C2.31296 15.1667 1.97393 15.0261 1.72388 14.776C1.47383 14.526 1.33325 14.1869 1.33325 13.8333V12.5C1.33325 12.1464 1.47383 11.8073 1.72388 11.5573C1.94274 11.3384 2.22974 11.2034 2.53507 11.1732L2.73234 11.1634C2.88501 11.1483 3.02851 11.0808 3.13794 10.9713C3.26296 10.8463 3.33325 10.6768 3.33325 10.5V9.83333C2.80282 9.83333 2.29426 9.62246 1.91919 9.24739C1.54412 8.87232 1.33325 8.36376 1.33325 7.83333V3.83333C1.33325 3.3029 1.54412 2.79434 1.91919 2.41927C2.29426 2.04419 2.80282 1.83333 3.33325 1.83333H5.33325C5.86369 1.83333 6.37224 2.04419 6.74731 2.41927C7.12239 2.79434 7.33325 3.3029 7.33325 3.83333V10.5ZM14.6666 10.5C14.6666 11.7377 14.1752 12.925 13.3 13.8001C12.4249 14.6753 11.2376 15.1667 9.99992 15.1667C9.6463 15.1667 9.30726 15.0261 9.05721 14.776C8.80716 14.526 8.66659 14.1869 8.66659 13.8333V12.5C8.66659 12.1464 8.80716 11.8073 9.05721 11.5573C9.27607 11.3384 9.56308 11.2034 9.86841 11.1732L10.0657 11.1634C10.2183 11.1483 10.3618 11.0808 10.4713 10.9713C10.5963 10.8463 10.6666 10.6768 10.6666 10.5V9.83333C10.1362 9.83333 9.6276 9.62246 9.25252 9.24739C8.87745 8.87232 8.66659 8.36376 8.66659 7.83333V3.83333C8.66659 3.3029 8.87745 2.79434 9.25252 2.41927C9.6276 2.04419 10.1362 1.83333 10.6666 1.83333H12.6666C13.197 1.83333 13.7056 2.04419 14.0806 2.41927C14.4557 2.79434 14.6666 3.3029 14.6666 3.83333V10.5Z"
+    })
+  });
+};
+const zcList = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "15",
+    height: "10",
+    viewBox: "0 0 15 10",
+    fill: "inherit",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M1.50618 8.59766C1.87437 8.59766 2.17285 8.89613 2.17285 9.26432C2.17285 9.63251 1.87437 9.93099 1.50618 9.93099H1.49967C1.13148 9.93099 0.833008 9.63251 0.833008 9.26432C0.833008 8.89613 1.13148 8.59766 1.49967 8.59766H1.50618ZM13.4997 8.59766C13.8679 8.59766 14.1663 8.89613 14.1663 9.26432C14.1663 9.63251 13.8679 9.93099 13.4997 9.93099H4.83301C4.46482 9.93099 4.16634 9.63251 4.16634 9.26432C4.16634 8.89613 4.46482 8.59766 4.83301 8.59766H13.4997ZM1.50618 4.59766C1.87437 4.59766 2.17285 4.89613 2.17285 5.26432C2.17285 5.63251 1.87437 5.93099 1.50618 5.93099H1.49967C1.13148 5.93099 0.833008 5.63251 0.833008 5.26432C0.833008 4.89613 1.13148 4.59766 1.49967 4.59766H1.50618ZM13.4997 4.59766C13.8679 4.59766 14.1663 4.89613 14.1663 5.26432C14.1663 5.63251 13.8679 5.93099 13.4997 5.93099H4.83301C4.46482 5.93099 4.16634 5.63251 4.16634 5.26432C4.16634 4.89613 4.46482 4.59766 4.83301 4.59766H13.4997ZM1.50618 0.597656C1.87437 0.597656 2.17285 0.896133 2.17285 1.26432C2.17285 1.63251 1.87437 1.93099 1.50618 1.93099H1.49967C1.13148 1.93099 0.833008 1.63251 0.833008 1.26432C0.833008 0.896133 1.13148 0.597656 1.49967 0.597656H1.50618ZM13.4997 0.597656C13.8679 0.597656 14.1663 0.896133 14.1663 1.26432C14.1663 1.63251 13.8679 1.93099 13.4997 1.93099H4.83301C4.46482 1.93099 4.16634 1.63251 4.16634 1.26432C4.16634 0.896133 4.46482 0.597656 4.83301 0.597656H13.4997Z"
+    })
+  });
+};
+const zcLink = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "17",
+    height: "17",
+    viewBox: "0 0 17 17",
+    fill: "inherit",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M1.16699 8.26465C1.16699 7.20378 1.58872 6.18667 2.33887 5.43652C3.08901 4.68638 4.10613 4.26465 5.16699 4.26465H6.50033C6.86852 4.26465 7.16699 4.56313 7.16699 4.93132C7.16699 5.2995 6.86852 5.59798 6.50033 5.59798H5.16699C4.45975 5.59798 3.78167 5.87913 3.28158 6.37923C2.78148 6.87933 2.50033 7.5574 2.50033 8.26465C2.50033 8.97189 2.78148 9.64997 3.28158 10.1501C3.78167 10.6502 4.45975 10.9313 5.16699 10.9313H6.50033C6.86852 10.9313 7.16699 11.2298 7.16699 11.598C7.16699 11.9662 6.86852 12.2646 6.50033 12.2646H5.16699C4.10613 12.2646 3.08901 11.8429 2.33887 11.0928C1.58872 10.3426 1.16699 9.32551 1.16699 8.26465ZM14.5003 8.26465C14.5003 7.5574 14.2192 6.87933 13.7191 6.37923C13.219 5.87913 12.5409 5.59798 11.8337 5.59798H10.5003C10.1321 5.59798 9.83366 5.2995 9.83366 4.93132C9.83366 4.56313 10.1321 4.26465 10.5003 4.26465H11.8337C12.8945 4.26465 13.9116 4.68638 14.6618 5.43652C15.4119 6.18667 15.8337 7.20378 15.8337 8.26465C15.8337 9.32551 15.4119 10.3426 14.6618 11.0928C13.9116 11.8429 12.8945 12.2646 11.8337 12.2646H10.5003C10.1321 12.2646 9.83366 11.9662 9.83366 11.598C9.83366 11.2298 10.1321 10.9313 10.5003 10.9313H11.8337C12.5409 10.9313 13.219 10.6502 13.7191 10.1501C14.2192 9.64997 14.5003 8.97189 14.5003 8.26465ZM11.167 7.59798C11.5352 7.59798 11.8337 7.89646 11.8337 8.26465C11.8337 8.63284 11.5352 8.93132 11.167 8.93132H5.83366C5.46547 8.93132 5.16699 8.63284 5.16699 8.26465C5.16699 7.89646 5.46547 7.59798 5.83366 7.59798H11.167Z"
+    })
+  });
+};
+const zcMedia = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "17",
+    height: "16",
+    viewBox: "0 0 17 16",
+    fill: "inherit",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M13.833 10.2762L11.971 8.41423C11.846 8.28926 11.6764 8.21891 11.4997 8.21891C11.345 8.21891 11.1958 8.27278 11.0771 8.36995L11.0283 8.41423L6.10905 13.3335H13.1663C13.5345 13.3335 13.833 13.035 13.833 12.6668V10.2762ZM7.16634 6.00016C7.16634 5.63197 6.86786 5.3335 6.49967 5.3335C6.13148 5.3335 5.83301 5.63197 5.83301 6.00016C5.83301 6.36835 6.13148 6.66683 6.49967 6.66683C6.86786 6.66683 7.16634 6.36835 7.16634 6.00016ZM13.833 3.3335C13.833 2.96531 13.5345 2.66683 13.1663 2.66683H3.83301C3.46482 2.66683 3.16634 2.96531 3.16634 3.3335V12.6668C3.16634 13.035 3.46482 13.3335 3.83301 13.3335H4.22363L10.0856 7.47152L10.2321 7.3387C10.588 7.04708 11.0355 6.88558 11.4997 6.88558C12.03 6.88558 12.5387 7.09657 12.9137 7.47152L13.833 8.39079V3.3335ZM8.49967 6.00016C8.49967 7.10473 7.60424 8.00016 6.49967 8.00016C5.39511 8.00016 4.49967 7.10473 4.49967 6.00016C4.49967 4.89559 5.39511 4.00016 6.49967 4.00016C7.60424 4.00016 8.49967 4.89559 8.49967 6.00016ZM15.1663 12.6668C15.1663 13.7714 14.2709 14.6668 13.1663 14.6668H3.83301C2.72844 14.6668 1.83301 13.7714 1.83301 12.6668V3.3335C1.83301 2.22893 2.72844 1.3335 3.83301 1.3335H13.1663C14.2709 1.3335 15.1663 2.22893 15.1663 3.3335V12.6668Z"
+    })
+  });
+};
+const handlePasteLinkinEditor = e => {
+  const pastedText = e.clipboardData?.getData("text")?.trim() || "";
+
+  // Not a URL → return false to continue normal paste
+  if (!/^https?:\/\//.test(pastedText)) return false;
+  e.preventDefault();
+  const sanitizedUrl = pastedText.replace(/["'<>\u0000-\u001F]+/g, "");
+
+  // Check if there's selected text
+  const selection = window.getSelection();
+  const selectedText = selection.toString().trim();
+  if (selectedText) {
+    // User has selected text - wrap it with the link
+    const range = selection.getRangeAt(0);
+
+    // Create anchor element
+    const anchor = document.createElement('a');
+    anchor.href = sanitizedUrl;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.style.textDecoration = 'underline';
+    anchor.textContent = selectedText;
+
+    // Replace selected text with the anchor
+    range.deleteContents();
+    range.insertNode(anchor);
+
+    // Move cursor after the link
+    range.setStartAfter(anchor);
+    range.setEndAfter(anchor);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  } else {
+    // No selection - insert the link with URL as display text
+    const displayUrl = sanitizedUrl.replace(/^https?:\/\//, "");
+    document.execCommand("insertHTML", false, `<a href="${sanitizedUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${displayUrl}</a>`);
+  }
+  return true; // tell parent "I handled the paste"
+};
+const cleanPasteContent = (str = "") => {
+  if (!str) return "";
+
+  // Remove leading whitespace and empty lines
+  str = str.replace(/^[\s\n\r\t]+/g, "");
+  str = str.replace(/^(\s*<br\s*\/?>\s*)+/gi, "");
+
+  // Fix broken UTF-16 surrogate pairs (emoji issues)
+  str = fixUnicode(str);
+  return str;
+};
+const base64ToFile = (base64, filename) => {
+  const arr = base64.split(",");
+  const mime = arr[0].match(/:(.*?);/)[1];
+  const bstr = atob(arr[1]);
+  let n = bstr.length;
+  const u8arr = new Uint8Array(n);
+  while (n--) {
+    u8arr[n] = bstr.charCodeAt(n);
+  }
+  return new File([u8arr], filename, {
+    type: mime
+  });
+};
+const fixUnicode = str => {
+  // 1. Fix surrogate pairs first
+  str = str.replace(/\\u[dD][0-9A-Fa-f]{3}\\u[dD][0-9A-Fa-f]{3}/g, match => {
+    try {
+      const parts = match.split("\\u").filter(Boolean);
+      const high = parseInt(parts[0], 16);
+      const low = parseInt(parts[1], 16);
+      return String.fromCodePoint((high - 0xD800) * 0x400 + (low - 0xDC00) + 0x10000);
+    } catch {
+      return "";
+    }
+  });
+
+  // 2. Remove lone (broken) surrogates to avoid JSON errors
+  return str.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/g, "") // orphan high
+  .replace(/(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, ""); // orphan low
+};
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/PostTextWithMention/index.js":
+/*!***************************************************************!*\
+  !*** ./dev_zenboards/components/PostTextWithMention/index.js ***!
+  \***************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/index.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/text/index.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
+/* harmony import */ var react_icons_io5__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react-icons/io5 */ "./node_modules/react-icons/io5/index.mjs");
+/* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./helper */ "./dev_zenboards/components/PostTextWithMention/helper.js");
+/* harmony import */ var tributejs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! tributejs */ "./node_modules/tributejs/dist/tribute.min.js");
+/* harmony import */ var tributejs__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(tributejs__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var react_icons_bs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-icons/bs */ "./node_modules/react-icons/bs/index.mjs");
+/* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/components/PostTextWithMention/styles.scss");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__);
+
+
+
+
+
+
+
+// import { fetchSearchedMembers } from '@Redux/slices/membersSlice/membersSlice';
+
+
+
+const PostTextWithMention = ({
+  value,
+  onChangeHandler,
+  onKeyDown,
+  onBlur,
+  placeholder = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Enter your content', 'zencommunity'),
+  marginTop = "8px",
+  padding = "8px 12px",
+  height,
+  maxHeight,
+  minHeight,
+  showToolbar = false,
+  uploadedImages = [],
+  onRemoveImage,
+  isUploading = false,
+  onImageChange = false,
+  imageType = 'card_image',
+  marginBottom = '40px',
+  inputWidth,
+  autoFocus,
+  style = {}
+}) => {
+  const [fieldText, setFieldText] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(value !== null && value !== void 0 ? value : "");
+  const editorRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const tributeRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const mentionFormatData = [];
+  // const { mentionFormatData } = useSelector(state => state.members);
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_10__.useDispatch)();
+  const [isEmpty, setIsEmpty] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
+
+  // Helper function to normalize code block to have a single text node
+  const normalizeCodeBlock = codeElement => {
+    if (!codeElement) return;
+
+    // Get all text content
+    const textContent = codeElement.textContent || '';
+
+    // Remove all child nodes
+    while (codeElement.firstChild) {
+      codeElement.removeChild(codeElement.firstChild);
+    }
+
+    // Create a single text node
+    const textNode = document.createTextNode(textContent);
+    codeElement.appendChild(textNode);
+    return textNode;
+  };
+
+  // Helper function to ensure code blocks have escaped content
+  const escapeCodeBlocks = html => {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    const codeElements = div.querySelectorAll('code');
+    let needsUpdate = false;
+    codeElements.forEach(codeEl => {
+      // Check if code element contains HTML tags (not just text)
+      const hasHtmlTags = codeEl.innerHTML !== codeEl.textContent;
+      if (hasHtmlTags) {
+        // Get the text content and escape it
+        const textContent = codeEl.textContent || codeEl.innerText;
+        codeEl.textContent = textContent; // This will automatically escape HTML
+        needsUpdate = true;
+      }
+    });
+    return needsUpdate ? div.innerHTML : html;
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (editorRef.current && value !== undefined) {
+      const hasMentionTags = /<Mention[^>]*username="([^"]+)"[^>]*\/>/g.test(value);
+      let processedValue = hasMentionTags ? value.replace(/<Mention[^>]*username="([^"]+)"[^>]*\/>/g, '@$1') : value || '';
+
+      // Ensure code blocks are properly escaped
+      processedValue = escapeCodeBlocks(processedValue);
+      if (editorRef.current.innerHTML !== processedValue) {
+        editorRef.current.innerHTML = processedValue;
+        const textContent = editorRef.current.textContent?.trim() || '';
+        setIsEmpty(!textContent);
+      }
+    }
+  }, [value]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!mentionFormatData || !Array.isArray(mentionFormatData) || mentionFormatData.length === 0) {
+      return;
+    }
+    if (editorRef.current) {
+      if (editorRef.current.hasAttribute('data-tribute')) {
+        return;
+      }
+      if (tributeRef.current) {
+        try {
+          tributeRef.current.detach(editorRef.current);
+        } catch (error) {
+          console.error('Error detaching tribute:', error);
+        }
+        tributeRef.current = null;
+      }
+      if (editorRef.current._tributeHandler) {
+        editorRef.current.removeEventListener('tribute-replaced', editorRef.current._tributeHandler);
+        editorRef.current._tributeHandler = null;
+      }
+      tributeRef.current = new (tributejs__WEBPACK_IMPORTED_MODULE_8___default())({
+        collection: [{
+          trigger: '@',
+          values: (text, cb) => {
+            if (!mentionFormatData || mentionFormatData.length === 0) {
+              cb([]);
+              return;
+            }
+            const filteredData = mentionFormatData.filter(user => !text || text === "" || user.key.toLowerCase().includes(text.toLowerCase()) || user.value.toLowerCase().includes(text.toLowerCase()));
+            cb(filteredData);
+          },
+          selectTemplate: function (item) {
+            return `@${item.original.value}`;
+          },
+          containerClass: 'tribute-container zenboards-mentions',
+          menuItemTemplate: function (item) {
+            return `
+                                <div class="zenboards-mention-item">
+                                    <img src="${item.original.avatar}" 
+                                        onerror="this.src='/default-avatar.png'" />
+                                    <div>
+                                        <div class="zenboards-mention-item--user-name">${item.original.key}</div>
+                                        <div class="zenboards-mention-item--username">@${item.original.value}</div>
+                                    </div>
+                                </div>
+                            `;
+          },
+          noMatchTemplate: null,
+          lookup: 'key',
+          fillAttr: 'key'
+        }]
+      });
+      try {
+        tributeRef.current.attach(editorRef.current);
+      } catch (error) {
+        console.error('Error attaching tribute:', error);
+        return;
+      }
+      const handleTributeReplaced = e => {
+        const content = editorRef.current.innerHTML;
+        setFieldText(content);
+        onChangeHandler(content);
+        searchHandler(editorRef.current.textContent);
+      };
+      editorRef.current.addEventListener('tribute-replaced', handleTributeReplaced);
+      editorRef.current._tributeHandler = handleTributeReplaced;
+    }
+    return () => {
+      if (editorRef.current) {
+        if (editorRef.current._tributeHandler) {
+          editorRef.current.removeEventListener('tribute-replaced', editorRef.current._tributeHandler);
+          editorRef.current._tributeHandler = null;
+        }
+        editorRef.current.removeAttribute('data-tribute');
+      }
+      if (tributeRef.current && editorRef.current) {
+        try {
+          tributeRef.current.detach(editorRef.current);
+        } catch (error) {
+          console.error('Error during cleanup detach:', error);
+        }
+        tributeRef.current = null;
+      }
+    };
+  }, [mentionFormatData]);
+  const searchHandler = text => {
+    const splitedTexts = text?.split(' ');
+    const lastText = splitedTexts[splitedTexts.length - 1]?.includes('@') ? splitedTexts[splitedTexts.length - 1]?.split('@')[1] : "";
+    if (lastText && !mentionFormatData.find(user => user?.value?.includes(lastText))) {
+      // dispatch(fetchSearchedMembers({ searchKey: lastText }));
+    }
+  };
+  const updateContent = () => {
+    if (!editorRef.current) return;
+    const editor = editorRef.current;
+    const imgs = Array.from(editor.querySelectorAll("img"));
+    const seen = new Set();
+    imgs.forEach(img => {
+      const src = img.getAttribute("src");
+      if (!src) return;
+      const insideWrapper = img.closest("span[style*='overflow:hidden'], span[style*='inline-block']");
+      if (!seen.has(src)) {
+        seen.add(src);
+      } else {
+        if (!insideWrapper) {
+          img.remove();
+        }
+      }
+    });
+
+    // Escape code blocks to prevent HTML rendering
+    const rawContent = editor.innerHTML;
+    const escapedContent = escapeCodeBlocks(rawContent);
+
+    // Update editor if content changed
+    if (rawContent !== escapedContent) {
+      const selection = window.getSelection();
+      const range = selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+      const cursorPosition = range ? {
+        start: range.startOffset,
+        end: range.endOffset,
+        node: range.startContainer
+      } : null;
+      editor.innerHTML = escapedContent;
+
+      // Restore cursor position if possible
+      if (cursorPosition && range) {
+        try {
+          const newRange = document.createRange();
+          if (cursorPosition.node && cursorPosition.node.parentNode) {
+            newRange.setStart(cursorPosition.node, Math.min(cursorPosition.start, cursorPosition.node.textContent.length));
+            newRange.setEnd(cursorPosition.node, Math.min(cursorPosition.end, cursorPosition.node.textContent.length));
+            selection.removeAllRanges();
+            selection.addRange(newRange);
+          }
+        } catch (e) {
+          // If cursor restoration fails, just focus the editor
+          editor.focus();
+        }
+      }
+    }
+    const content = editor.innerHTML;
+    const textContent = editor.textContent || "";
+    setFieldText(content);
+    setIsEmpty(!textContent.trim());
+    onChangeHandler(content);
+    searchHandler(textContent);
+  };
+  const exec = (cmd, value = null) => {
+    document.execCommand(cmd, false, value);
+    editorRef.current?.focus();
+    updateContent();
+  };
+  const handleBold = () => exec('bold');
+  const handleUnderline = () => exec('underline');
+  const handleItalic = () => {
+    const sel = window.getSelection();
+    if (!sel.rangeCount) return;
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+
+    // if selection is inside <em>, unwrap it
+    const emParent = container.nodeType === 3 ? container.parentElement.closest('em') : container.closest?.('em');
+    if (emParent) {
+      // unwrap: replace <em> with its contents
+      const parent = emParent.parentNode;
+      while (emParent.firstChild) {
+        parent.insertBefore(emParent.firstChild, emParent);
+      }
+      emParent.remove();
+      updateContent();
+      return;
+    }
+
+    // otherwise wrap selected text with <em>
+    const selectedText = range.toString();
+    if (!selectedText) return;
+    const em = document.createElement('em');
+    em.textContent = selectedText;
+    range.deleteContents();
+    range.insertNode(em);
+
+    // move cursor after inserted element
+    range.setStartAfter(em);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    updateContent();
+  };
+  const handleCode = () => {
+    const editor = editorRef.current;
+    if (!editor) return;
+
+    // Focus the editor first
+    editor.focus();
+    const sel = window.getSelection();
+    let range;
+    if (!sel.rangeCount) {
+      // If no selection, create one at the end of editor
+      range = document.createRange();
+      range.selectNodeContents(editor);
+      range.collapse(false); // Collapse to end
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } else {
+      range = sel.getRangeAt(0);
+
+      // Check if selection is within the editor
+      const isSelectionInEditor = editor.contains(range.commonAncestorContainer) || range.commonAncestorContainer === editor;
+      if (!isSelectionInEditor) {
+        // Selection is outside editor, move cursor to end of editor
+        range = document.createRange();
+        range.selectNodeContents(editor);
+        range.collapse(false); // Collapse to end
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    }
+    const codeNodes = [];
+    const walker = document.createTreeWalker(editor, NodeFilter.SHOW_ELEMENT, {
+      acceptNode(node) {
+        if (node.tagName === "CODE") {
+          const nodeRange = document.createRange();
+          nodeRange.selectNodeContents(node);
+
+          // Check if node intersects selection range
+          return range.compareBoundaryPoints(Range.END_TO_START, nodeRange) < 0 && range.compareBoundaryPoints(Range.START_TO_END, nodeRange) > 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+        }
+        return NodeFilter.FILTER_SKIP;
+      }
+    });
+    while (walker.nextNode()) codeNodes.push(walker.currentNode);
+    if (codeNodes.length > 0) {
+      codeNodes.forEach(codeNode => {
+        const parent = codeNode.parentNode;
+
+        // Move children out
+        while (codeNode.firstChild) {
+          parent.insertBefore(codeNode.firstChild, codeNode);
+        }
+        codeNode.remove();
+      });
+      updateContent();
+      return;
+    }
+    const selectedText = range.toString();
+
+    // If no text is selected, create an empty code block at cursor position
+    if (!selectedText) {
+      const code = document.createElement("code");
+      code.style.backgroundColor = "var(--zenboards-secondary-color)";
+      code.style.padding = "10px 16px";
+      code.style.borderRadius = "3px";
+      code.style.display = "block";
+      code.style.minHeight = "40px";
+      const textNode = document.createTextNode('');
+      code.appendChild(textNode);
+
+      // Get the container where cursor is
+      const container = range.startContainer;
+
+      // Find the closest block element (div, p, etc.)
+      let blockElement = null;
+      if (container.nodeType === Node.ELEMENT_NODE) {
+        if (container.tagName === 'DIV' || container.tagName === 'P') {
+          blockElement = container;
+        } else if (container === editor) {
+          blockElement = container;
+        }
+      } else {
+        // Text node - find parent block
+        let parent = container.parentElement;
+        while (parent && parent !== editor) {
+          if (parent.tagName === 'DIV' || parent.tagName === 'P') {
+            blockElement = parent;
+            break;
+          }
+          parent = parent.parentElement;
+        }
+        if (!blockElement) blockElement = editor;
+      }
+
+      // Check if block is empty (only whitespace, br, or nothing)
+      const isEmpty = blockElement && (!blockElement.textContent || blockElement.textContent.trim() === '' || blockElement.children.length === 0 && blockElement.innerHTML.trim() === '' || blockElement.children.length === 1 && blockElement.querySelector('br'));
+      if (isEmpty && blockElement && blockElement !== editor && blockElement.parentNode) {
+        // Replace empty block with code block
+        blockElement.parentNode.replaceChild(code, blockElement);
+      } else {
+        // Insert code block
+        if (blockElement === editor) {
+          // Append to editor
+          editor.appendChild(code);
+        } else if (blockElement && blockElement.parentNode) {
+          // Insert after the block element
+          if (blockElement.nextSibling) {
+            blockElement.parentNode.insertBefore(code, blockElement.nextSibling);
+          } else {
+            blockElement.parentNode.appendChild(code);
+          }
+        } else {
+          // Fallback: try to insert at cursor
+          try {
+            range.insertNode(code);
+          } catch (e) {
+            editor.appendChild(code);
+          }
+        }
+      }
+
+      // Place cursor inside code block
+      const newRange = document.createRange();
+      newRange.setStart(textNode, 0);
+      newRange.setEnd(textNode, 0);
+      sel.removeAllRanges();
+      sel.addRange(newRange);
+      updateContent();
+      return;
+    }
+
+    // If text is selected, wrap it in code block
+    const code = document.createElement("code");
+    code.style.backgroundColor = "var(--zenboards-secondary-color)";
+    code.style.padding = "10px 16px";
+    code.style.borderRadius = "3px";
+    code.style.display = "block";
+    code.style.minHeight = "40px";
+    // Use textContent to ensure HTML entities are escaped
+    code.textContent = selectedText;
+    range.deleteContents();
+    range.insertNode(code);
+
+    // Place cursor inside code block at the end
+    const textNode = code.firstChild;
+    if (textNode && textNode.nodeType === Node.TEXT_NODE) {
+      range.setStart(textNode, textNode.textContent.length);
+      range.setEnd(textNode, textNode.textContent.length);
+    } else {
+      range.setStartAfter(code);
+      range.setEndAfter(code);
+    }
+    sel.removeAllRanges();
+    sel.addRange(range);
+    updateContent();
+  };
+  const handleQuote = () => {
+    const sel = window.getSelection();
+    if (!sel.rangeCount) return;
+    const anchor = sel.anchorNode;
+    const parentEl = anchor.nodeType === 3 ? anchor.parentElement : anchor;
+    const inBlockquote = parentEl.closest("blockquote");
+    if (inBlockquote) {
+      // Remove blockquote → convert back to paragraph
+      document.execCommand("formatBlock", false, "p");
+    } else {
+      // Add blockquote
+      document.execCommand("formatBlock", false, "blockquote");
+    }
+    updateContent();
+  };
+  const handleBullet = () => exec('insertUnorderedList');
+  const handleLink = () => {
+    const url = prompt('Enter URL:');
+    if (!url) return;
+
+    // Insert the link using execCommand
+    exec('createLink', url);
+
+    // Now add custom attributes to the inserted link
+    const selection = window.getSelection();
+    if (!selection.rangeCount) return;
+    const anchor = selection.anchorNode?.parentElement;
+    if (anchor && anchor.tagName === "A") {
+      anchor.setAttribute("target", "_blank");
+      anchor.setAttribute("rel", "noopener noreferrer");
+      anchor.setAttribute("data-custom", "my-meta");
+      anchor.style.textDecoration = "underline";
+    }
+    updateContent();
+  };
+  const handleKeyDownInternal = e => {
+    // Handle Enter key inside code blocks
+    if (e.key === 'Enter') {
+      const selection = window.getSelection();
+      if (selection.rangeCount > 0) {
+        const range = selection.getRangeAt(0);
+        const codeElement = range.commonAncestorContainer.nodeType === 3 ? range.commonAncestorContainer.parentElement?.closest('code') : range.commonAncestorContainer.closest?.('code');
+        if (codeElement) {
+          e.preventDefault();
+
+          // Calculate cursor position before normalization
+          let cursorOffset = 0;
+          try {
+            // Create a range from start of code element to cursor
+            const tempRange = document.createRange();
+            tempRange.selectNodeContents(codeElement);
+            tempRange.setEnd(range.startContainer, range.startOffset);
+            cursorOffset = tempRange.toString().length;
+          } catch (err) {
+            // Fallback: estimate position
+            const fullText = codeElement.textContent || '';
+            cursorOffset = fullText.length;
+          }
+
+          // Normalize code block to have a single text node
+          const codeTextNode = normalizeCodeBlock(codeElement);
+          if (!codeTextNode) return;
+          const textContent = codeTextNode.textContent || '';
+          // Ensure cursor offset is within bounds
+          cursorOffset = Math.min(Math.max(0, cursorOffset), textContent.length);
+          if (e.shiftKey) {
+            // Shift+Enter: Insert line break inside code block
+            const beforeText = textContent.substring(0, cursorOffset);
+            const afterText = textContent.substring(cursorOffset);
+            codeTextNode.textContent = beforeText + '\n' + afterText;
+            range.setStart(codeTextNode, cursorOffset + 1);
+            range.setEnd(codeTextNode, cursorOffset + 1);
+            selection.removeAllRanges();
+            selection.addRange(range);
+          } else {
+            // Regular Enter: Exit code block and create new div
+            const afterText = textContent.substring(cursorOffset);
+
+            // Update code block with text before cursor
+            if (cursorOffset === 0) {
+              codeTextNode.textContent = '';
+            } else {
+              codeTextNode.textContent = textContent.substring(0, cursorOffset);
+            }
+
+            // Create new div after code block
+            const newDiv = document.createElement('div');
+
+            // Insert after code block
+            if (codeElement.nextSibling) {
+              codeElement.parentNode.insertBefore(newDiv, codeElement.nextSibling);
+            } else {
+              codeElement.parentNode.appendChild(newDiv);
+            }
+
+            // If there's text after cursor, add it to the new div
+            if (afterText) {
+              const newTextNode = document.createTextNode(afterText);
+              newDiv.appendChild(newTextNode);
+              range.setStart(newTextNode, afterText.length);
+              range.setEnd(newTextNode, afterText.length);
+            } else {
+              // Place cursor in the new div (create a br for empty div)
+              newDiv.innerHTML = '<br>';
+              range.setStart(newDiv, 0);
+              range.setEnd(newDiv, 0);
+            }
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+          updateContent();
+          return;
+        }
+      }
+    }
+    if (e.key === 'Enter' && e.shiftKey) {
+      e.preventDefault();
+      exec('insertLineBreak');
+    }
+    if (onKeyDown) {
+      onKeyDown(e);
+    }
+  };
+  const cleanPastedHTMLImages = async html => {
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    const base64Imgs = div.querySelectorAll("img[src^='data:image']");
+    let uploadedImages = []; // store {id, url, name, ...}
+
+    for (const img of base64Imgs) {
+      const base64 = img.src;
+      const file = (0,_helper__WEBPACK_IMPORTED_MODULE_7__.base64ToFile)(base64, "pasted-image.png");
+
+      // Upload file & get full object
+      const uploaded = await handleImageChange({
+        target: {
+          files: [file]
+        }
+      }, imageType);
+      uploadedImages.push(uploaded);
+
+      // REPLACE IMG SRC
+      img.src = uploaded.url;
+
+      // WRAP with remove button
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "relative";
+      wrapper.style.display = "inline-block";
+      wrapper.style.margin = "10px 0";
+      wrapper.style.padding = "20px";
+      wrapper.style.boxSizing = "border-box";
+      wrapper.className = `zenboards-image-wrapper-${uploaded.id}`;
+      const removeBtn = document.createElement("button");
+      removeBtn.className = "zenboards-remove-image-editor";
+      removeBtn.textContent = "✕";
+      removeBtn.style.position = "absolute";
+      removeBtn.style.top = "4px";
+      removeBtn.style.right = "4px";
+      removeBtn.style.background = "rgba(0,0,0,0.6)";
+      removeBtn.style.color = "#fff";
+      removeBtn.style.border = "none";
+      removeBtn.style.cursor = "pointer";
+      removeBtn.style.padding = "4px 6px";
+      removeBtn.style.borderRadius = "4px";
+      removeBtn.style.fontSize = "12px";
+      removeBtn.dataset.imageId = uploaded.id;
+      removeBtn.onclick = e => {
+        e.stopPropagation();
+        wrapper.remove();
+        handleRemoveImage(uploaded.id);
+      };
+
+      // wrap original img
+      img.parentNode.insertBefore(wrapper, img);
+      wrapper.appendChild(img);
+      wrapper.appendChild(removeBtn);
+    }
+
+    // REMOVE duplicate images outside wrappers
+    const allImgs = div.querySelectorAll("img");
+    const seen = new Set();
+    allImgs.forEach(img => {
+      const url = img.src;
+      const wrapper = img.closest("div[style*='inline-block']");
+      if (!seen.has(url)) {
+        seen.add(url);
+      } else if (!wrapper) {
+        img.remove();
+      }
+    });
+    return {
+      html: div.innerHTML,
+      uploadedImages
+    };
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const editor = editorRef.current;
+    if (!editor) return;
+    const handleClick = e => {
+      const btn = e.target.closest(".zenboards-remove-image-editor");
+      if (!btn) return;
+      const imageId = btn.dataset.imageId; // MUST match data-image-id=""
+      const wrapper = btn.closest(".zenboards-image-wrapper-" + imageId);
+
+      // Call your removal callback (external cleanup, DB, state)
+      handleRemoveImage(imageId);
+
+      // Remove the visual wrapper (and the image inside it)
+      if (wrapper) wrapper.remove();
+
+      // Update the editor HTML
+      updateContent();
+    };
+
+    // Prevent HTML rendering inside code blocks
+    const handleBeforeInput = e => {
+      const selection = window.getSelection();
+      if (!selection.rangeCount) return;
+      const range = selection.getRangeAt(0);
+      const codeElement = range.commonAncestorContainer.nodeType === 3 ? range.commonAncestorContainer.parentElement?.closest('code') : range.commonAncestorContainer.closest?.('code');
+      if (codeElement && e.inputType === 'insertFromPaste' && e.dataTransfer) {
+        // For paste events, we'll handle in handlePaste
+        return;
+      }
+      if (codeElement && e.inputType === 'insertHTML') {
+        // Prevent HTML insertion in code blocks
+        e.preventDefault();
+        const text = e.data || '';
+        // Insert as plain text
+        const textNode = document.createTextNode(text);
+        range.deleteContents();
+        range.insertNode(textNode);
+        range.setStartAfter(textNode);
+        range.setEndAfter(textNode);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        updateContent();
+      }
+    };
+    editor.addEventListener("click", handleClick);
+    editor.addEventListener("beforeinput", handleBeforeInput);
+    return () => {
+      editor.removeEventListener("click", handleClick);
+      editor.removeEventListener("beforeinput", handleBeforeInput);
+    };
+  }, []);
+  const stripCSSFromHTML = html => {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+
+    // Remove all style attributes
+    const elementsWithStyle = div.querySelectorAll('[style]');
+    elementsWithStyle.forEach(el => {
+      el.removeAttribute('style');
+    });
+
+    // Remove all class attributes
+    const elementsWithClass = div?.querySelectorAll('[class]');
+    elementsWithClass.forEach(el => {
+      el.removeAttribute('class');
+    });
+
+    // Remove all data-* attributes except data-imageId (for custom image wrapper)
+    const elementsWithData = div?.querySelectorAll('[data-*]');
+    elementsWithData.forEach(el => {
+      Array.from(el.attributes).forEach(attr => {
+        if (attr.name.startsWith('data-') && attr.name !== 'data-imageId' && attr.name !== 'data-image-id') {
+          el.removeAttribute(attr.name);
+        }
+      });
+    });
+    return div.innerHTML;
+  };
+  const handlePaste = async e => {
+    const selection = window.getSelection();
+    if (!selection.rangeCount) return;
+    const range = selection.getRangeAt(0);
+    const codeElement = range.commonAncestorContainer.nodeType === 3 ? range.commonAncestorContainer.parentElement?.closest('code') : range.commonAncestorContainer.closest?.('code');
+
+    // If pasting into a code block, treat as plain text only
+    if (codeElement) {
+      e.preventDefault();
+      const text = e.clipboardData.getData("text/plain");
+      const textNode = document.createTextNode(text);
+      range.deleteContents();
+      range.insertNode(textNode);
+      range.setStartAfter(textNode);
+      range.setEndAfter(textNode);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      updateContent();
+      return;
+    }
+
+    // Check if it's a URL paste - handlePasteLinkinEditor returns true if it handled the paste
+    const linkResult = (0,_helper__WEBPACK_IMPORTED_MODULE_7__.handlePasteLinkinEditor)(e);
+    if (linkResult === true) {
+      // Link was already inserted by handlePasteLinkinEditor, just update content
+      updateContent();
+      return;
+    }
+    e.preventDefault();
+    const html = e.clipboardData.getData("text/html");
+    const text = e.clipboardData.getData("text/plain");
+    if (html) {
+      const strippedHtml = stripCSSFromHTML(html);
+      const cleaned = await cleanPastedHTMLImages(strippedHtml);
+      document.execCommand("insertHTML", false, (0,_helper__WEBPACK_IMPORTED_MODULE_7__.cleanPasteContent)(cleaned.html));
+    } else {
+      const safe = text.replace(/\n/g, "<br>");
+      const cleaned = await cleanPastedHTMLImages(safe);
+      document.execCommand("insertHTML", false, (0,_helper__WEBPACK_IMPORTED_MODULE_7__.cleanPasteContent)(cleaned.html));
+    }
+    updateContent();
+  };
+  const handleImageChange = async (event, type) => {
+    if (onImageChange) {
+      return await onImageChange(event, type, editorRef, updateContent);
+    }
+  };
+  const handleRemoveImage = imageId => {
+    if (onRemoveImage) {
+      onRemoveImage(imageId, editorRef, updateContent);
+    }
+  };
+  const truncateFileName = (name, maxLength = 25) => {
+    if (name.length <= maxLength) return name;
+    const extension = name.split('.').pop();
+    const nameWithoutExt = name.substring(0, name.lastIndexOf('.'));
+    const truncated = nameWithoutExt.substring(0, maxLength - extension.length - 4);
+    return `${truncated}...${extension}`;
+  };
+  const imageOption = onImageChange ? [{
+    icon: _helper__WEBPACK_IMPORTED_MODULE_7__.zcMedia,
+    onClick: () => document.getElementById('card-image-upload')?.click()
+  }] : [];
+  const toolbarButtons = [{
+    icon: _helper__WEBPACK_IMPORTED_MODULE_7__.zcBold,
+    onClick: handleBold
+  }, {
+    icon: _helper__WEBPACK_IMPORTED_MODULE_7__.zcItalic,
+    onClick: handleItalic
+  }, {
+    icon: _helper__WEBPACK_IMPORTED_MODULE_7__.zcUnderline,
+    onClick: handleUnderline
+  }, {
+    icon: _helper__WEBPACK_IMPORTED_MODULE_7__.zcCode,
+    onClick: handleCode
+  }, {
+    icon: _helper__WEBPACK_IMPORTED_MODULE_7__.zcList,
+    onClick: handleBullet
+  }, {
+    icon: _helper__WEBPACK_IMPORTED_MODULE_7__.zcLink,
+    onClick: handleLink
+  }, {
+    icon: _helper__WEBPACK_IMPORTED_MODULE_7__.zcQuote,
+    onClick: handleQuote
+  }, ...imageOption];
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.Fragment, {
+    children: showToolbar ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Box, {
+      color: "var(--zenboards-font-color)",
+      className: "parent",
+      width: "100%",
+      border: "1px solid var(--zenboards-border-color)",
+      borderRadius: "6px",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+        gap: 5,
+        flexWrap: "wrap",
+        marginBottom: "10px",
+        direction: "row",
+        className: "parent-1",
+        bg: "var(--zenboards-secondary-color)",
+        p: "8px",
+        children: toolbarButtons.map(({
+          icon,
+          onClick
+        }, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
+          size: "sm",
+          variant: "plain",
+          onClick: onClick,
+          minWidth: "auto",
+          height: "auto",
+          padding: 0,
+          disabled: isUploading && index === toolbarButtons.length - 1,
+          fill: "#586774",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+            as: icon,
+            boxSize: "md",
+            fill: 'inherit !important'
+          })
+        }, index))
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
+        id: "card-image-upload",
+        type: "file",
+        accept: "image/*",
+        style: {
+          display: 'none'
+        },
+        onChange: e => handleImageChange(e, imageType)
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Box, {
+        ref: editorRef,
+        contentEditable: true,
+        suppressContentEditableWarning: true,
+        onInput: updateContent,
+        onKeyDown: handleKeyDownInternal,
+        onBlur: onBlur,
+        onPaste: handlePaste,
+        marginTop: showToolbar ? "0" : marginTop,
+        marginBottom: marginBottom,
+        autoFocus: autoFocus,
+        style: {
+          caretColor: 'var(--zenboards-primary-color)',
+          outline: 'none',
+          resize: 'vertical',
+          minHeight: minHeight || '36px',
+          height: height || '36px',
+          maxHeight: maxHeight || '36px',
+          overflow: 'auto',
+          padding: padding,
+          position: 'relative',
+          ...style
+        },
+        _before: isEmpty ? {
+          content: `"${placeholder}"`,
+          position: 'absolute',
+          color: 'var(--zenboards-font-color',
+          pointerEvents: 'none',
+          fontSize: '14px'
+        } : {},
+        fontSize: "14px",
+        fontWeight: "normal",
+        css: {
+          '&::-webkit-scrollbar': {
+            width: '6px'
+          },
+          '&::-webkit-scrollbar-track': {
+            width: '6px'
+          },
+          '&::-webkit-scrollbar-thumb': {
+            background: "#CBD1D7",
+            borderRadius: '9999px'
+          }
+        },
+        className: "zenboards-post-editor",
+        width: inputWidth
+      }), isUploading && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+        margin: "12px 0",
+        fontSize: "14px",
+        fontWeight: "500",
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Uploading image...', 'zencommunity')
+      }), uploadedImages.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+        gap: 2,
+        flexWrap: "wrap",
+        margin: "12px 0",
+        children: uploadedImages.map(image => {
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 2,
+            padding: "16px",
+            borderRadius: "4px",
+            border: "1px solid var(--zenboards-gray-light)",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+              alignItems: "center",
+              gap: 1,
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+                as: react_icons_io5__WEBPACK_IMPORTED_MODULE_6__.IoDocumentOutline
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+                fontSize: "14px",
+                fontWeight: "500",
+                children: truncateFileName(image.name || 'image.jpg')
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
+              variant: "plain",
+              onClick: () => handleRemoveImage(image.id),
+              height: "auto",
+              minWidth: "auto",
+              padding: 0,
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+                as: react_icons_bs__WEBPACK_IMPORTED_MODULE_11__.BsTrash,
+                size: "xs"
+              })
+            })]
+          }, image.id);
+        })
+      })]
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Box, {
+      ref: editorRef,
+      contentEditable: true,
+      suppressContentEditableWarning: true,
+      onInput: updateContent,
+      onKeyDown: onKeyDown,
+      autoFocus: autoFocus,
+      style: {
+        caretColor: 'var(--zenboards-primary-color)',
+        outline: 'none',
+        resize: 'vertical',
+        minHeight: minHeight || '36px',
+        height: height || '36px',
+        maxHeight: maxHeight,
+        overflow: 'auto',
+        position: 'relative',
+        color: "var(--zenboards-font-color)",
+        ...style
+      },
+      _before: isEmpty ? {
+        content: `"${placeholder}"`,
+        position: 'absolute',
+        left: '12px',
+        top: '8px',
+        color: 'gray.400',
+        pointerEvents: 'none'
+      } : {},
+      fontSize: "14px",
+      textAlign: "left",
+      padding: 3,
+      className: "zenboards-post-editor"
+    })
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PostTextWithMention);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/PostTextWithMention/styles.scss":
+/*!******************************************************************!*\
+  !*** ./dev_zenboards/components/PostTextWithMention/styles.scss ***!
+  \******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
 
 /***/ }),
 
@@ -16449,10 +17655,12 @@ const UserRole = () => {
         <LuChevronLeft />
       </IconButton>
     </Pagination.PrevTrigger>
-     <Pagination.Items render={(pa) => <IconButton variant={{ base: 'ghost', _selected: 'outline' }} 
+ 
+    <Pagination.Items render={(pa) => <IconButton variant={{ base: 'ghost', _selected: 'outline' }} 
     onClick={() => setPage(pa.value)}
     >{pa.value}</IconButton>} />
-     <Pagination.NextTrigger asChild>
+ 
+    <Pagination.NextTrigger asChild>
       <IconButton aria-label="Next" isDisabled={page === Math.ceil(total / per_page)}>
         <LuChevronRight />
       </IconButton>
@@ -17811,8 +19019,7 @@ const CommentsAndActivity = ({
   const [show, setShow] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("activity");
   const {
     values,
-    setSubmitting,
-    setValues
+    setSubmitting
   } = (0,formik__WEBPACK_IMPORTED_MODULE_7__.useFormikContext)();
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
   const handleSubmitComment = async () => {
@@ -17822,19 +19029,7 @@ const CommentsAndActivity = ({
       comment: inputValue,
       column_id: values?.column_id,
       board_id: values?.board_id
-    })).then(paylaod => {
-      if (paylaod?.res) {
-        setValues({
-          ...values,
-          comments: [{
-            id: paylaod?.res?.id,
-            content: paylaod?.res?.content,
-            date_time: paylaod?.res?.date,
-            author: paylaod?.res?.name,
-            avatar: paylaod?.res?.avatar
-          }, ...values.comments]
-        });
-      }
+    })).then(() => {
       setInputValue("");
     });
   };
@@ -17892,7 +19087,6 @@ const CommentsAndActivity = ({
         },
         overflowY: resizeCard === "full" ? "auto" : null,
         bg: "var(--zenboards-secondary-color)",
-        height: resizeCard === "full" && "calc(100vh - 190px)",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
           p: resizeCard === "full" ? "0 16px" : "0 24px",
           children: Boolean(values?.activity) && values?.activity.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
@@ -17988,6 +19182,17 @@ const CommentsAndActivity = ({
                     outlineColor: 'transparent'
                   },
                   value: editComment.content,
+                  onBlur: () => {
+                    dispatch((0,_ZBRedux_slices_BoardSlice_comments_comments__WEBPACK_IMPORTED_MODULE_9__.updateTaskComment)({
+                      comment: editComment.content,
+                      comment_id: editComment.id,
+                      task_id: values.task_id,
+                      column_id: values?.column_id,
+                      board_id: values?.board_id
+                    })).then(() => {
+                      handleCancel();
+                    });
+                  },
                   onChange: e => setEditComment({
                     id: item.id,
                     content: e.target.value
@@ -18000,6 +19205,9 @@ const CommentsAndActivity = ({
                     bg: "var(--zenboards-primary-color)",
                     border: "1px solid var(--zenboards-primary-color)",
                     padding: "6px 14px",
+                    fontSize: "14px",
+                    fontWeight: "500",
+                    cursor: "pointer",
                     height: "auto",
                     minWidth: "auto",
                     color: "#fff",
@@ -18019,6 +19227,7 @@ const CommentsAndActivity = ({
                     bg: "transparent",
                     border: "1px solid var(--zenboards-border-color)",
                     padding: "6px 14px",
+                    cursor: "pointer",
                     height: "auto",
                     minWidth: "auto",
                     color: "var(--zenboards-font-black)",
@@ -18435,7 +19644,7 @@ __webpack_require__.r(__webpack_exports__);
 const Labels = ({
   cardData = {},
   top = "35%",
-  left = "160px",
+  left = "",
   right
 }) => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_10__.useDispatch)();
@@ -18481,6 +19690,7 @@ const Labels = ({
   }, [isOpen, isFormOpen]);
   const handleSave = async () => {
     if (!labelTitle.trim()) return;
+    setLoading(true);
     const payload = {
       name: labelTitle,
       meta: {
@@ -18546,7 +19756,7 @@ const Labels = ({
   const [action, setActions] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.Fragment, {
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
-      alignItems: "center",
+      alignItems: "flex-start",
       p: "6px 0",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
         gap: 2,
@@ -18590,13 +19800,9 @@ const Labels = ({
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add label', 'zenboards')
         }), isOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
           ref: dropdownRef,
-          position: "absolute"
-          // top={0}
-          // left={0}
-          ,
-          top: top
-          // left={left}
-          ,
+          position: "absolute",
+          top: top,
+          left: left,
           right: right,
           width: "300px",
           bg: "#FFF",
@@ -18628,6 +19834,7 @@ const Labels = ({
               return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.CheckboxRoot, {
                 checked: isChecked,
                 onChange: e => toggleLabel(e.target.checked, label),
+                disabled: isSubmitting,
                 size: "sm",
                 colorPalette: "blue",
                 _hover: {
@@ -18855,18 +20062,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var react_icons_io__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! react-icons/io */ "./node_modules/react-icons/io/index.mjs");
 /* harmony import */ var _ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @ZBComponents/SelectAndAddMembers */ "./dev_zenboards/components/SelectAndAddMembers/index.js");
-/* harmony import */ var _ZBComponents_ResizeAbleTextArea__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @ZBComponents/ResizeAbleTextArea */ "./dev_zenboards/components/ResizeAbleTextArea/index.js");
-/* harmony import */ var _ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/cardMember/cardMember */ "./dev_zenboards/redux/slices/BoardSlice/cardMember/cardMember.js");
-/* harmony import */ var _Checklist__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../../Checklist */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Checklist/index.js");
-/* harmony import */ var _cardDate__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../cardDate */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardDate/index.js");
-/* harmony import */ var _assets_icons__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../../../../../../../assets/icons */ "./assets/icons/index.js");
-/* harmony import */ var _Labels__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../../Labels */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Labels/index.js");
-/* harmony import */ var _CommentsAndActivity__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../../CommentsAndActivity */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/CommentsAndActivity.js");
-/* harmony import */ var _cardStage__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../cardStage */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardStage/index.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _assets_staticIcons__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../../../../../../../../assets/staticIcons */ "./assets/staticIcons/index.js");
-/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ../../../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
+/* harmony import */ var _ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/cardMember/cardMember */ "./dev_zenboards/redux/slices/BoardSlice/cardMember/cardMember.js");
+/* harmony import */ var _Checklist__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../../Checklist */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Checklist/index.js");
+/* harmony import */ var _cardDate__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../cardDate */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardDate/index.js");
+/* harmony import */ var _assets_icons__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../../../../../../../../assets/icons */ "./assets/icons/index.js");
+/* harmony import */ var _Labels__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../Labels */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Labels/index.js");
+/* harmony import */ var _CommentsAndActivity__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../../CommentsAndActivity */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/CommentsAndActivity.js");
+/* harmony import */ var _cardStage__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../cardStage */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardStage/index.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var _assets_staticIcons__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../../../../../../../../assets/staticIcons */ "./assets/staticIcons/index.js");
+/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../../../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
+/* harmony import */ var _ZBComponents_PostTextWithMention__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @ZBComponents/PostTextWithMention */ "./dev_zenboards/components/PostTextWithMention/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__);
 
@@ -18912,10 +20119,8 @@ const Full = ({
   const {
     values,
     setFieldValue
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_25__.useFormikContext)();
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_26__.useDispatch)();
-  const [isOpenAddDate, setOpenAddDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const [isOpenAddDateFromRight, setOpenAddDateFromRight] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_24__.useFormikContext)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_25__.useDispatch)();
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerBody, {
     overflow: "hidden",
     bg: "var(--zenboards-secondary-color)",
@@ -18925,7 +20130,7 @@ const Full = ({
       alignItems: "flex-start",
       justifyContent: "space-between",
       width: "100%",
-      height: "calc(100vh - 55px)",
+      height: "calc(100vh - 79px)",
       bg: "#fff",
       p: "0 0px 24px 24px",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
@@ -18945,6 +20150,7 @@ const Full = ({
         overflowY: "auto",
         height: "calc(100vh - 55px)",
         bg: "#FFF",
+        p: "0 24px 0 0",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.EditableRoot, {
           fontSize: "24px",
           fontWeight: "600",
@@ -18990,12 +20196,12 @@ const Full = ({
                 minW: "140px",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
                   boxSize: "16px",
-                  children: _assets_icons__WEBPACK_IMPORTED_MODULE_21__.loadingIcon
+                  children: _assets_icons__WEBPACK_IMPORTED_MODULE_20__.loadingIcon
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                  ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_28__.fontBold,
+                  ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__.fontBold,
                   children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Stage', 'zenboards')
                 })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_cardStage__WEBPACK_IMPORTED_MODULE_24__["default"], {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_cardStage__WEBPACK_IMPORTED_MODULE_23__["default"], {
                 cardData: cardData,
                 currentBoard: currentBoard,
                 isBacklog: isBacklog
@@ -19008,9 +20214,9 @@ const Full = ({
                 minW: "140px",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
                   boxSize: "16px",
-                  children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_27__.user
+                  children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_26__.user
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                  ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_28__.fontBold,
+                  ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__.fontBold,
                   children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Assignee', 'zenboards')
                 })]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_16__["default"], {
@@ -19044,7 +20250,7 @@ const Full = ({
                         className: "zenboards-avatar-btn",
                         onClick: e => {
                           e.stopPropagation();
-                          dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_18__.removeMemberFromCard)({
+                          dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_17__.removeMemberFromCard)({
                             board_id: values.board_id,
                             column_id: values.column_id,
                             card_id: values.id,
@@ -19063,7 +20269,7 @@ const Full = ({
                     p: "5px",
                     borderRadius: "999px",
                     cursor: "pointer",
-                    children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_27__.add
+                    children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_26__.add
                   })
                 }),
                 btnIcon: "",
@@ -19075,7 +20281,7 @@ const Full = ({
                   setFieldValue("assignees", [...members, member]);
                 },
                 removeAction: member => {
-                  dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_18__.removeMemberFromCard)({
+                  dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_17__.removeMemberFromCard)({
                     board_id: values.board_id,
                     column_id: values.column_id,
                     card_id: values.id,
@@ -19084,8 +20290,6 @@ const Full = ({
                 },
                 projectID: currentBoard.project_id
               })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_cardDate__WEBPACK_IMPORTED_MODULE_20__["default"], {
-              cardData: cardData
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
             direction: "column",
@@ -19100,9 +20304,9 @@ const Full = ({
                 minW: "140px",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
                   boxSize: "16px",
-                  children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_27__.flag
+                  children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_26__.flag
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                  ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_28__.fontBold,
+                  ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__.fontBold,
                   children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Priority', 'zenboards')
                 })]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_10__["default"], {
@@ -19110,13 +20314,13 @@ const Full = ({
                 options: priorityOptions,
                 placeholder: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
                   color: "#586774",
-                  ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_28__.fontBold,
+                  ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__.fontBold,
                   cursor: "pointer",
                   children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Priority', 'zenboards')
                 }),
                 classNamePrefix: "zenboards-select",
                 className: "zenboards-select zenboards-select--task-view-priority",
-                value: priorityOptions.find(opt => opt.value === values?.priority?.slug || opt.value === values?.priority) || null,
+                value: priorityOptions.find(opt => opt.value === values?.priority?.slug || opt.value === values.priority) || null,
                 onChange: selected => {
                   const currentValue = values?.priority?.slug || values.priority;
                   if (selected?.value === currentValue) {
@@ -19127,32 +20331,48 @@ const Full = ({
                 },
                 isSearchable: false
               })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_Labels__WEBPACK_IMPORTED_MODULE_22__["default"], {
-              cardData: cardData,
-              top: "224px",
-              right: "calc(35% + 16px)"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_cardDate__WEBPACK_IMPORTED_MODULE_19__["default"], {
+              cardData: cardData
             })]
           })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_Labels__WEBPACK_IMPORTED_MODULE_21__["default"], {
+          cardData: cardData,
+          top: "248px",
+          left: "166px",
+          mt: "4px"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
           alignItems: "flex-start",
-          m: "16px 0",
+          direction: isEditingDesc || values?.description ? "column" : "row",
+          gap: isEditingDesc || values?.description ? "16px" : "0",
+          p: "6px 0",
+          mt: "4px",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
             gap: 2,
             alignItems: "center",
             minWidth: "140px",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
               boxSize: "16px",
-              children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_27__.editPen
+              children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_26__.editPen
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_28__.fontBold,
+              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__.fontBold,
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Description", "zenboards")
             })]
-          }), isEditingDesc ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_ZBComponents_ResizeAbleTextArea__WEBPACK_IMPORTED_MODULE_17__["default"], {
-            name: "description",
+          }), isEditingDesc ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_ZBComponents_PostTextWithMention__WEBPACK_IMPORTED_MODULE_28__["default"], {
+            showToolbar: true,
+            value: formatForEdit(values?.description),
+            onChangeHandler: value => {
+              const val = value;
+              const htmlValue = val.replace(/\n/g, "<br>");
+              setFieldValue('description', htmlValue);
+            },
+            onBlur: () => {
+              setIsEditingDesc(false);
+            },
             placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add a description...', 'zenboards'),
+            maxHeight: "240px",
+            minHeight: "160px",
             size: "xs",
             autoFocus: true,
-            maxHeight: "200px",
             border: "none",
             padding: "8px",
             fontSize: "14px",
@@ -19160,21 +20380,15 @@ const Full = ({
             lineHeight: "20px",
             style: {
               caretColor: 'var(--zenboards-primary-color)',
-              outlineColor: 'transparent'
+              outlineColor: 'transparent',
+              width: '100%'
             },
-            value: formatForEdit(values?.description),
-            onChange: e => {
-              const val = e.target.value;
-              const htmlValue = val.replace(/\n/g, "<br>");
-              setFieldValue('description', htmlValue);
-            },
-            onBlur: () => {
-              setIsEditingDesc(false);
-            }
+            marginBottom: "0"
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
             onClick: () => setIsEditingDesc(true),
             cursor: "text",
             flex: "1",
+            width: "100%",
             children: values?.description ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_ZBComponents_Mention_MentionParser__WEBPACK_IMPORTED_MODULE_11__["default"], {
               htmlString: values?.description,
               color: "var(--zenboards-font-black)",
@@ -19184,14 +20398,13 @@ const Full = ({
               padding: "8px",
               bg: "var(--zenboards-secondary-color)",
               wordBreak: "break-all",
-              isShowMoreOption: false
+              isShowMoreOption: false,
+              width: "100%"
             }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+              onClick: () => setIsEditingDesc(true),
               color: "#586774",
-              fontSize: "12px",
-              lineHeight: "16px",
-              fontWeight: "500",
+              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__.fontBold,
               cursor: "pointer",
-              p: 1,
               children: "Add description..."
             })
           })]
@@ -19260,7 +20473,7 @@ const Full = ({
               }
             }, i))
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_Checklist__WEBPACK_IMPORTED_MODULE_19__["default"], {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_Checklist__WEBPACK_IMPORTED_MODULE_18__["default"], {
           isOpenChecklistPopover: isOpenChecklistPopover,
           setOpenChecklistPopover: setOpenChecklistPopover
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)("input", {
@@ -19277,7 +20490,8 @@ const Full = ({
         minHeight: "100%",
         maxHeight: "fit-content",
         overflowY: "auto",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_CommentsAndActivity__WEBPACK_IMPORTED_MODULE_23__["default"], {
+        height: "calc(100vh - 55px)",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_CommentsAndActivity__WEBPACK_IMPORTED_MODULE_22__["default"], {
           cardData: cardData,
           resizeCard: resizeCard
         })
@@ -19318,18 +20532,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var react_icons_io__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-icons/io */ "./node_modules/react-icons/io/index.mjs");
 /* harmony import */ var _ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ZBComponents/SelectAndAddMembers */ "./dev_zenboards/components/SelectAndAddMembers/index.js");
-/* harmony import */ var _ZBComponents_ResizeAbleTextArea__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @ZBComponents/ResizeAbleTextArea */ "./dev_zenboards/components/ResizeAbleTextArea/index.js");
-/* harmony import */ var _ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/cardMember/cardMember */ "./dev_zenboards/redux/slices/BoardSlice/cardMember/cardMember.js");
-/* harmony import */ var _Checklist__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../../Checklist */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Checklist/index.js");
-/* harmony import */ var _cardDate__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../cardDate */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardDate/index.js");
-/* harmony import */ var _assets_icons__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../../../../../../../../assets/icons */ "./assets/icons/index.js");
-/* harmony import */ var _Labels__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../Labels */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Labels/index.js");
-/* harmony import */ var _CommentsAndActivity__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../../CommentsAndActivity */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/CommentsAndActivity.js");
-/* harmony import */ var _cardStage__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../cardStage */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardStage/index.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _assets_staticIcons__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../../../../../../../../assets/staticIcons */ "./assets/staticIcons/index.js");
-/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../../../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
+/* harmony import */ var _ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/cardMember/cardMember */ "./dev_zenboards/redux/slices/BoardSlice/cardMember/cardMember.js");
+/* harmony import */ var _Checklist__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../Checklist */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Checklist/index.js");
+/* harmony import */ var _cardDate__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../cardDate */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardDate/index.js");
+/* harmony import */ var _assets_icons__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../../../../../../../../assets/icons */ "./assets/icons/index.js");
+/* harmony import */ var _Labels__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../../Labels */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Labels/index.js");
+/* harmony import */ var _CommentsAndActivity__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../CommentsAndActivity */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/CommentsAndActivity.js");
+/* harmony import */ var _cardStage__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../cardStage */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardStage/index.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var _assets_staticIcons__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../../../../../../../../assets/staticIcons */ "./assets/staticIcons/index.js");
+/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../../../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
+/* harmony import */ var _ZBComponents_PostTextWithMention__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @ZBComponents/PostTextWithMention */ "./dev_zenboards/components/PostTextWithMention/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__);
 
@@ -19373,10 +20587,8 @@ const Medium = ({
   const {
     values,
     setFieldValue
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_24__.useFormikContext)();
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_25__.useDispatch)();
-  const [isOpenAddDate, setOpenAddDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const [isOpenAddDateFromRight, setOpenAddDateFromRight] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_23__.useFormikContext)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_24__.useDispatch)();
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerBody, {
     p: 0,
     css: {
@@ -19402,6 +20614,7 @@ const Medium = ({
         gap: 6,
         flexWrap: "wrap",
         width: "100%",
+        mb: "16px",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
           direction: "column",
           gap: "12px",
@@ -19414,12 +20627,12 @@ const Medium = ({
               minW: "140px",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Icon, {
                 boxSize: "16px",
-                children: _assets_icons__WEBPACK_IMPORTED_MODULE_20__.loadingIcon
+                children: _assets_icons__WEBPACK_IMPORTED_MODULE_19__.loadingIcon
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__.fontBold,
+                ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_26__.fontBold,
                 children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Stage', 'zenboards')
               })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_cardStage__WEBPACK_IMPORTED_MODULE_23__["default"], {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_cardStage__WEBPACK_IMPORTED_MODULE_22__["default"], {
               cardData: cardData,
               currentBoard: currentBoard,
               isBacklog: isBacklog
@@ -19432,9 +20645,9 @@ const Medium = ({
               minW: "140px",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Icon, {
                 boxSize: "16px",
-                children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_26__.user
+                children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_25__.user
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__.fontBold,
+                ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_26__.fontBold,
                 children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Assignee', 'zenboards')
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_15__["default"], {
@@ -19468,7 +20681,7 @@ const Medium = ({
                       className: "zenboards-avatar-btn",
                       onClick: e => {
                         e.stopPropagation();
-                        dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_17__.removeMemberFromCard)({
+                        dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_16__.removeMemberFromCard)({
                           board_id: values.board_id,
                           column_id: values.column_id,
                           card_id: values.id,
@@ -19487,7 +20700,7 @@ const Medium = ({
                   p: "5px",
                   borderRadius: "999px",
                   cursor: "pointer",
-                  children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_26__.add
+                  children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_25__.add
                 })
               }),
               btnIcon: "",
@@ -19499,7 +20712,7 @@ const Medium = ({
                 setFieldValue("assignees", [...members, member]);
               },
               removeAction: member => {
-                dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_17__.removeMemberFromCard)({
+                dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_16__.removeMemberFromCard)({
                   board_id: values.board_id,
                   column_id: values.column_id,
                   card_id: values.id,
@@ -19508,7 +20721,7 @@ const Medium = ({
               },
               projectID: currentBoard.project_id
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_cardDate__WEBPACK_IMPORTED_MODULE_19__["default"], {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_cardDate__WEBPACK_IMPORTED_MODULE_18__["default"], {
             cardData: cardData
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
@@ -19524,9 +20737,9 @@ const Medium = ({
               minW: "140px",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Icon, {
                 boxSize: "16px",
-                children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_26__.flag
+                children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_25__.flag
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__.fontBold,
+                ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_26__.fontBold,
                 children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Priority', 'zenboards')
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_9__["default"], {
@@ -19534,7 +20747,7 @@ const Medium = ({
               options: priorityOptions,
               placeholder: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
                 color: "#586774",
-                ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__.fontBold,
+                ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_26__.fontBold,
                 cursor: "pointer",
                 children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Priority', 'zenboards')
               }),
@@ -19551,7 +20764,7 @@ const Medium = ({
               },
               isSearchable: false
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_Labels__WEBPACK_IMPORTED_MODULE_21__["default"], {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_Labels__WEBPACK_IMPORTED_MODULE_20__["default"], {
             cardData: cardData,
             top: "224px",
             right: "8px"
@@ -19559,24 +20772,35 @@ const Medium = ({
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
         alignItems: "flex-start",
-        m: "16px 0 0 0",
+        direction: isEditingDesc || values?.description ? "column" : "row",
+        gap: isEditingDesc || values?.description ? "16px" : "0",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
           gap: 2,
           alignItems: "center",
           minWidth: "140px",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Icon, {
             boxSize: "16px",
-            children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_26__.editPen
+            children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_25__.editPen
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-            ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_27__.fontBold,
+            ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_26__.fontBold,
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Description", "zenboards")
           })]
-        }), isEditingDesc ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_ZBComponents_ResizeAbleTextArea__WEBPACK_IMPORTED_MODULE_16__["default"], {
-          name: "description",
+        }), isEditingDesc ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_ZBComponents_PostTextWithMention__WEBPACK_IMPORTED_MODULE_27__["default"], {
+          showToolbar: true,
+          value: formatForEdit(values?.description),
+          onChangeHandler: value => {
+            const val = value;
+            const htmlValue = val.replace(/\n/g, "<br>");
+            setFieldValue('description', htmlValue);
+          },
+          onBlur: () => {
+            setIsEditingDesc(false);
+          },
           placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add a description...', 'zenboards'),
+          maxHeight: "240px",
+          minHeight: "160px",
           size: "xs",
           autoFocus: true,
-          maxHeight: "200px",
           border: "none",
           padding: "8px",
           fontSize: "14px",
@@ -19584,21 +20808,15 @@ const Medium = ({
           lineHeight: "20px",
           style: {
             caretColor: 'var(--zenboards-primary-color)',
-            outlineColor: 'transparent'
+            outlineColor: 'transparent',
+            width: '100%'
           },
-          value: formatForEdit(values?.description),
-          onChange: e => {
-            const val = e.target.value;
-            const htmlValue = val.replace(/\n/g, "<br>");
-            setFieldValue('description', htmlValue);
-          },
-          onBlur: () => {
-            setIsEditingDesc(false);
-          }
+          marginBottom: "0"
         }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
           onClick: () => setIsEditingDesc(true),
           cursor: "text",
           flex: "1",
+          width: "100%",
           children: values?.description ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_ZBComponents_Mention_MentionParser__WEBPACK_IMPORTED_MODULE_10__["default"], {
             htmlString: values?.description,
             color: "var(--zenboards-font-black)",
@@ -19608,14 +20826,13 @@ const Medium = ({
             padding: "8px",
             bg: "var(--zenboards-secondary-color)",
             wordBreak: "break-all",
-            isShowMoreOption: false
+            isShowMoreOption: false,
+            width: "100%"
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            onClick: () => setIsEditingDesc(true),
             color: "#586774",
-            fontSize: "12px",
-            lineHeight: "16px",
-            fontWeight: "500",
+            ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_26__.fontBold,
             cursor: "pointer",
-            p: 1,
             children: "Add description..."
           })
         })]
@@ -19684,7 +20901,7 @@ const Medium = ({
             }
           }, i))
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_Checklist__WEBPACK_IMPORTED_MODULE_18__["default"], {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_Checklist__WEBPACK_IMPORTED_MODULE_17__["default"], {
         isOpenChecklistPopover: isOpenChecklistPopover,
         setOpenChecklistPopover: setOpenChecklistPopover
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)("input", {
@@ -19694,7 +20911,7 @@ const Medium = ({
         hidden: true,
         onChange: e => Array.from(e.target.files).forEach(uploadFile)
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_CommentsAndActivity__WEBPACK_IMPORTED_MODULE_22__["default"], {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_CommentsAndActivity__WEBPACK_IMPORTED_MODULE_21__["default"], {
       cardData: cardData,
       resizeCard: resizeCard
     })]
@@ -19733,22 +20950,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var react_icons_io__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-icons/io */ "./node_modules/react-icons/io/index.mjs");
 /* harmony import */ var _ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ZBComponents/SelectAndAddMembers */ "./dev_zenboards/components/SelectAndAddMembers/index.js");
-/* harmony import */ var _ZBComponents_ResizeAbleTextArea__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @ZBComponents/ResizeAbleTextArea */ "./dev_zenboards/components/ResizeAbleTextArea/index.js");
-/* harmony import */ var _ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/cardMember/cardMember */ "./dev_zenboards/redux/slices/BoardSlice/cardMember/cardMember.js");
-/* harmony import */ var _ZBComponents_ZenBoardsTooltip__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @ZBComponents/ZenBoardsTooltip */ "./dev_zenboards/components/ZenBoardsTooltip/index.js");
-/* harmony import */ var _ZBComponents_AttachmentViewer__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @ZBComponents/AttachmentViewer */ "./dev_zenboards/components/AttachmentViewer/index.js");
-/* harmony import */ var _Checklist__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../../Checklist */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Checklist/index.js");
-/* harmony import */ var _cardDate__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../cardDate */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardDate/index.js");
-/* harmony import */ var _assets_icons__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../../../../../../../../assets/icons */ "./assets/icons/index.js");
-/* harmony import */ var _Labels__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../../Labels */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Labels/index.js");
-/* harmony import */ var _CommentsAndActivity__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../../CommentsAndActivity */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/CommentsAndActivity.js");
-/* harmony import */ var _cardStage__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../cardStage */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardStage/index.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _ZBRedux_slices_upgradeToProSlice_upgradeToProSlice__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @ZBRedux/slices/upgradeToProSlice/upgradeToProSlice */ "./dev_zenboards/redux/slices/upgradeToProSlice/upgradeToProSlice.js");
-/* harmony import */ var _ZBComponents_ZBProTags_Pro2__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! @ZBComponents/ZBProTags/Pro2 */ "./dev_zenboards/components/ZBProTags/Pro2.js");
-/* harmony import */ var _assets_staticIcons__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ../../../../../../../../assets/staticIcons */ "./assets/staticIcons/index.js");
-/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ../../../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
+/* harmony import */ var _ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/cardMember/cardMember */ "./dev_zenboards/redux/slices/BoardSlice/cardMember/cardMember.js");
+/* harmony import */ var _ZBComponents_ZenBoardsTooltip__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @ZBComponents/ZenBoardsTooltip */ "./dev_zenboards/components/ZenBoardsTooltip/index.js");
+/* harmony import */ var _ZBComponents_AttachmentViewer__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @ZBComponents/AttachmentViewer */ "./dev_zenboards/components/AttachmentViewer/index.js");
+/* harmony import */ var _Checklist__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../../Checklist */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Checklist/index.js");
+/* harmony import */ var _cardDate__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../cardDate */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardDate/index.js");
+/* harmony import */ var _assets_icons__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../../../../../../../assets/icons */ "./assets/icons/index.js");
+/* harmony import */ var _Labels__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../../Labels */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/Labels/index.js");
+/* harmony import */ var _CommentsAndActivity__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../../CommentsAndActivity */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/CommentsAndActivity.js");
+/* harmony import */ var _cardStage__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../cardStage */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/cardStage/index.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var _ZBRedux_slices_upgradeToProSlice_upgradeToProSlice__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @ZBRedux/slices/upgradeToProSlice/upgradeToProSlice */ "./dev_zenboards/redux/slices/upgradeToProSlice/upgradeToProSlice.js");
+/* harmony import */ var _ZBComponents_ZBProTags_Pro2__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @ZBComponents/ZBProTags/Pro2 */ "./dev_zenboards/components/ZBProTags/Pro2.js");
+/* harmony import */ var _assets_staticIcons__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ../../../../../../../../assets/staticIcons */ "./assets/staticIcons/index.js");
+/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ../../../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
+/* harmony import */ var _ZBComponents_PostTextWithMention__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! @ZBComponents/PostTextWithMention */ "./dev_zenboards/components/PostTextWithMention/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__);
 
@@ -19796,8 +21013,8 @@ const Sidebar = ({
   const {
     values,
     setFieldValue
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_26__.useFormikContext)();
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_27__.useDispatch)();
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_25__.useFormikContext)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_26__.useDispatch)();
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerBody, {
     p: 0,
     position: "relative",
@@ -19830,12 +21047,12 @@ const Sidebar = ({
             minW: "140px",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Icon, {
               boxSize: "16px",
-              children: _assets_icons__WEBPACK_IMPORTED_MODULE_22__.loadingIcon
+              children: _assets_icons__WEBPACK_IMPORTED_MODULE_21__.loadingIcon
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_31__.fontBold,
+              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_30__.fontBold,
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Stage', 'zenboards')
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_cardStage__WEBPACK_IMPORTED_MODULE_25__["default"], {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_cardStage__WEBPACK_IMPORTED_MODULE_24__["default"], {
             cardData: cardData,
             currentBoard: currentBoard,
             isBacklog: isBacklog
@@ -19848,9 +21065,9 @@ const Sidebar = ({
             minW: "140px",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Icon, {
               boxSize: "16px",
-              children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_30__.user
+              children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_29__.user
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_31__.fontBold,
+              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_30__.fontBold,
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Assignee', 'zenboards')
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_15__["default"], {
@@ -19884,7 +21101,7 @@ const Sidebar = ({
                     className: "zenboards-avatar-btn",
                     onClick: e => {
                       e.stopPropagation();
-                      dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_17__.removeMemberFromCard)({
+                      dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_16__.removeMemberFromCard)({
                         board_id: values.board_id,
                         column_id: values.column_id,
                         card_id: values.id,
@@ -19903,7 +21120,7 @@ const Sidebar = ({
                 p: "5px",
                 borderRadius: "999px",
                 cursor: "pointer",
-                children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_30__.add
+                children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_29__.add
               })
             }),
             btnIcon: "",
@@ -19915,7 +21132,7 @@ const Sidebar = ({
               setFieldValue("assignees", [...members, member]);
             },
             removeAction: member => {
-              dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_17__.removeMemberFromCard)({
+              dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_16__.removeMemberFromCard)({
                 board_id: values.board_id,
                 column_id: values.column_id,
                 card_id: values.id,
@@ -19924,7 +21141,7 @@ const Sidebar = ({
             },
             projectID: currentBoard.project_id
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_cardDate__WEBPACK_IMPORTED_MODULE_21__["default"], {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_cardDate__WEBPACK_IMPORTED_MODULE_20__["default"], {
           cardData: cardData
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
           alignItems: "center",
@@ -19935,9 +21152,9 @@ const Sidebar = ({
             minW: "140px",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Icon, {
               boxSize: "16px",
-              children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_30__.flag
+              children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_29__.flag
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_31__.fontBold,
+              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_30__.fontBold,
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Priority', 'zenboards')
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_9__["default"], {
@@ -19945,7 +21162,7 @@ const Sidebar = ({
             options: priorityOptions,
             placeholder: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
               color: "#586774",
-              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_31__.fontBold,
+              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_30__.fontBold,
               cursor: "pointer",
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Priority', 'zenboards')
             }),
@@ -19962,29 +21179,40 @@ const Sidebar = ({
             },
             isSearchable: false
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_Labels__WEBPACK_IMPORTED_MODULE_23__["default"], {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_Labels__WEBPACK_IMPORTED_MODULE_22__["default"], {
           cardData: cardData,
           top: "25%"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
           alignItems: "flex-start",
+          direction: isEditingDesc || values?.description ? "column" : "row",
+          gap: isEditingDesc || values?.description ? "16px" : "0",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
             gap: 2,
             alignItems: "center",
             minWidth: "140px",
-            mt: "6px",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Icon, {
               boxSize: "16px",
-              children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_30__.editPen
+              children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_29__.editPen
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_31__.fontBold,
+              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_30__.fontBold,
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Description", "zenboards")
             })]
-          }), isEditingDesc ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_ZBComponents_ResizeAbleTextArea__WEBPACK_IMPORTED_MODULE_16__["default"], {
-            name: "description",
+          }), isEditingDesc ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_ZBComponents_PostTextWithMention__WEBPACK_IMPORTED_MODULE_31__["default"], {
+            showToolbar: true,
+            value: formatForEdit(values?.description),
+            onChangeHandler: value => {
+              const val = value;
+              const htmlValue = val.replace(/\n/g, "<br>");
+              setFieldValue('description', htmlValue);
+            },
+            onBlur: () => {
+              setIsEditingDesc(false);
+            },
             placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add a description...', 'zenboards'),
+            maxHeight: "240px",
+            minHeight: "160px",
             size: "xs",
             autoFocus: true,
-            maxHeight: "200px",
             border: "none",
             padding: "8px",
             fontSize: "14px",
@@ -19992,21 +21220,15 @@ const Sidebar = ({
             lineHeight: "20px",
             style: {
               caretColor: 'var(--zenboards-primary-color)',
-              outlineColor: 'transparent'
+              outlineColor: 'transparent',
+              width: '100%'
             },
-            value: formatForEdit(values?.description),
-            onChange: e => {
-              const val = e.target.value;
-              const htmlValue = val.replace(/\n/g, "<br>");
-              setFieldValue('description', htmlValue);
-            },
-            onBlur: () => {
-              setIsEditingDesc(false);
-            }
+            marginBottom: "0"
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
             onClick: () => setIsEditingDesc(true),
             cursor: "text",
             flex: "1",
+            width: "100%",
             children: values?.description ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_ZBComponents_Mention_MentionParser__WEBPACK_IMPORTED_MODULE_10__["default"], {
               htmlString: values?.description,
               color: "var(--zenboards-font-black)",
@@ -20016,14 +21238,13 @@ const Sidebar = ({
               padding: "8px",
               bg: "var(--zenboards-secondary-color)",
               wordBreak: "break-all",
-              isShowMoreOption: false
+              isShowMoreOption: false,
+              width: "100%"
             }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+              onClick: () => setIsEditingDesc(true),
               color: "#586774",
-              fontSize: "12px",
-              lineHeight: "16px",
-              fontWeight: "500",
+              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_30__.fontBold,
               cursor: "pointer",
-              p: "8px 4px",
               children: "Add description..."
             })
           })]
@@ -20050,7 +21271,7 @@ const Sidebar = ({
           color: "#454F59",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_14__.IoIosCheckboxOutline, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Checklist", "zenboards")]
         }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
-          onClick: () => dispatch((0,_ZBRedux_slices_upgradeToProSlice_upgradeToProSlice__WEBPACK_IMPORTED_MODULE_28__.upgradeProModal)(true)),
+          onClick: () => dispatch((0,_ZBRedux_slices_upgradeToProSlice_upgradeToProSlice__WEBPACK_IMPORTED_MODULE_27__.upgradeProModal)(true)),
           position: "relative",
           display: "flex",
           gap: 1,
@@ -20058,7 +21279,7 @@ const Sidebar = ({
           border: "1px solid var(--zenboards-border-color)",
           bg: "transparent",
           color: "#454F59",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_14__.IoIosCheckboxOutline, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Checklist", "zenboards"), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_ZBComponents_ZBProTags_Pro2__WEBPACK_IMPORTED_MODULE_29__["default"], {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_14__.IoIosCheckboxOutline, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Checklist", "zenboards"), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_ZBComponents_ZBProTags_Pro2__WEBPACK_IMPORTED_MODULE_28__["default"], {
             position: "absolute",
             top: "-8px",
             right: "-4px"
@@ -20076,7 +21297,7 @@ const Sidebar = ({
             fontWeight: "500",
             lineHeight: "24px",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Attachments", "zenboards")
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_ZBComponents_ZenBoardsTooltip__WEBPACK_IMPORTED_MODULE_18__["default"], {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_ZBComponents_ZenBoardsTooltip__WEBPACK_IMPORTED_MODULE_17__["default"], {
             content: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Upload attachments", "zenboards"),
             position: "left",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
@@ -20094,7 +21315,7 @@ const Sidebar = ({
         }), values?.attachments.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
           wrap: "wrap",
           gap: "8px",
-          children: values?.attachments.map((item, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_ZBComponents_AttachmentViewer__WEBPACK_IMPORTED_MODULE_19__["default"], {
+          children: values?.attachments.map((item, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_ZBComponents_AttachmentViewer__WEBPACK_IMPORTED_MODULE_18__["default"], {
             attachment: item,
             onRemove: attachmentID => {
               const payload = {
@@ -20107,7 +21328,7 @@ const Sidebar = ({
             }
           }, i))
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_Checklist__WEBPACK_IMPORTED_MODULE_20__["default"], {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_Checklist__WEBPACK_IMPORTED_MODULE_19__["default"], {
         isOpenChecklistPopover: isOpenChecklistPopover,
         setOpenChecklistPopover: setOpenChecklistPopover
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)("input", {
@@ -20117,7 +21338,7 @@ const Sidebar = ({
         hidden: true,
         onChange: e => Array.from(e.target.files).forEach(uploadFile)
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_CommentsAndActivity__WEBPACK_IMPORTED_MODULE_24__["default"], {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_CommentsAndActivity__WEBPACK_IMPORTED_MODULE_23__["default"], {
       cardData: cardData,
       resizeCard: resizeCard
     })]
@@ -20227,9 +21448,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
 /* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__);
 
 
 
@@ -20241,22 +21461,16 @@ __webpack_require__.r(__webpack_exports__);
 //icons
 
 
-
 function CardStage({
   currentBoard,
   cardData,
   isBacklog
 }) {
   const [positionOptions, setPositionOptions] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
-  const [stageUpdateLoading, setStageUpdateLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [cardStagePosition, setCardStagePosition] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
     column_id: "",
     sort_order: 0
   });
-  const {
-    values,
-    setValues
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_9__.useFormikContext)();
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useDispatch)();
   const currentSprint = currentBoard?.sprints?.find(sprint => Number(sprint.id) === Number(cardData?.sprint_id));
   const currentColumn = currentBoard?.columns?.find(column => Number(column.id) === Number(cardData?.column_id));
@@ -20317,11 +21531,11 @@ function CardStage({
     label: currentColumn?.title
   });
   const placeholderText = getConditionalData((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'zenboards'), (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.capitalizeFirstLetter)(currentSprint?.title)), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move card to backlog", "zenboards"), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'zenboards'), (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.capitalizeFirstLetter)(currentColumn?.title)));
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.Fragment, {
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_2__["default"], {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_2__["default"], {
       options: stageOptions,
-      placeholder: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.Fragment, {
-        children: [placeholderText, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Icon, {
+      placeholder: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
+        children: [placeholderText, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Icon, {
           as: react_icons_ri__WEBPACK_IMPORTED_MODULE_8__.RiArrowDownSLine,
           size: "sm"
         })]
@@ -20333,9 +21547,7 @@ function CardStage({
         SingleValue: _ZBComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.CustomSingleValue,
         Placeholder: _ZBComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.PriorityPlaceholder
       },
-      isLoading: stageUpdateLoading,
       onChange: option => {
-        setStageUpdateLoading(true);
         setCardStagePosition({
           ...cardStagePosition,
           column_id: option.value
@@ -20351,17 +21563,7 @@ function CardStage({
           } : {
             column_id: option.value
           })
-        })).then(({
-          payload
-        }) => {
-          if (payload?.res) {
-            setValues({
-              ...values,
-              ...payload?.res
-            });
-          }
-          setStageUpdateLoading(false);
-        });
+        }));
       },
       defaultValue: defaultValue
     })
@@ -20527,7 +21729,7 @@ const ViewTask = ({
         ...cardData,
         labels: cardData?.labels?.length > 0 ? cardData.labels : "",
         due_date: cardData?.due_date ? cardData.due_date : "",
-        assignees: cardData?.assignees.length > 0 ? cardData?.assignees.map(item => item.id).join(',') : [],
+        assignees: cardData?.assignees.map(item => item.id).join(','),
         attachments: cardData?.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data]
       }));
     }
@@ -29600,7 +30802,7 @@ const deleteTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.creat
       comment_id
     }).then(res => {
       thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
-        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Comment deleted successfully', 'zenboards'),
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Comment updated successfully', 'zenboards'),
         isShow: true,
         type: 'success'
       }));
@@ -299600,6 +300802,18 @@ function warning(condition, message) {
 }
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (warning);
+
+
+/***/ }),
+
+/***/ "./node_modules/tributejs/dist/tribute.min.js":
+/*!****************************************************!*\
+  !*** ./node_modules/tributejs/dist/tribute.min.js ***!
+  \****************************************************/
+/***/ (function(module) {
+
+!function(e,t){ true?module.exports=t():0}(this,(function(){"use strict";function e(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}function t(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}function n(e,n,i){return n&&t(e.prototype,n),i&&t(e,i),e}function i(e,t){return function(e){if(Array.isArray(e))return e}(e)||function(e,t){if(!(Symbol.iterator in Object(e)||"[object Arguments]"===Object.prototype.toString.call(e)))return;var n=[],i=!0,r=!1,o=void 0;try{for(var u,l=e[Symbol.iterator]();!(i=(u=l.next()).done)&&(n.push(u.value),!t||n.length!==t);i=!0);}catch(e){r=!0,o=e}finally{try{i||null==l.return||l.return()}finally{if(r)throw o}}return n}(e,t)||function(){throw new TypeError("Invalid attempt to destructure non-iterable instance")}()}if(Array.prototype.find||(Array.prototype.find=function(e){if(null===this)throw new TypeError("Array.prototype.find called on null or undefined");if("function"!=typeof e)throw new TypeError("predicate must be a function");for(var t,n=Object(this),i=n.length>>>0,r=arguments[1],o=0;o<i;o++)if(t=n[o],e.call(r,t,o,n))return t}),window&&"function"!=typeof window.CustomEvent){var r=function(e,t){t=t||{bubbles:!1,cancelable:!1,detail:void 0};var n=document.createEvent("CustomEvent");return n.initCustomEvent(e,t.bubbles,t.cancelable,t.detail),n};void 0!==window.Event&&(r.prototype=window.Event.prototype),window.CustomEvent=r}var o=function(){function t(n){e(this,t),this.tribute=n,this.tribute.events=this}return n(t,[{key:"bind",value:function(e){e.boundKeydown=this.keydown.bind(e,this),e.boundKeyup=this.keyup.bind(e,this),e.boundInput=this.input.bind(e,this),e.addEventListener("keydown",e.boundKeydown,!1),e.addEventListener("keyup",e.boundKeyup,!1),e.addEventListener("input",e.boundInput,!1)}},{key:"unbind",value:function(e){e.removeEventListener("keydown",e.boundKeydown,!1),e.removeEventListener("keyup",e.boundKeyup,!1),e.removeEventListener("input",e.boundInput,!1),delete e.boundKeydown,delete e.boundKeyup,delete e.boundInput}},{key:"keydown",value:function(e,n){e.shouldDeactivate(n)&&(e.tribute.isActive=!1,e.tribute.hideMenu());var i=this;e.commandEvent=!1,t.keys().forEach((function(t){t.key===n.keyCode&&(e.commandEvent=!0,e.callbacks()[t.value.toLowerCase()](n,i))}))}},{key:"input",value:function(e,t){e.inputEvent=!0,e.keyup.call(this,e,t)}},{key:"click",value:function(e,t){var n=e.tribute;if(n.menu&&n.menu.contains(t.target)){var i=t.target;for(t.preventDefault(),t.stopPropagation();"li"!==i.nodeName.toLowerCase();)if(!(i=i.parentNode)||i===n.menu)throw new Error("cannot find the <li> container for the click");n.selectItemAtIndex(i.getAttribute("data-index"),t),n.hideMenu()}else n.current.element&&!n.current.externalTrigger&&(n.current.externalTrigger=!1,setTimeout((function(){return n.hideMenu()})))}},{key:"keyup",value:function(e,t){if(e.inputEvent&&(e.inputEvent=!1),e.updateSelection(this),27!==t.keyCode){if(!e.tribute.allowSpaces&&e.tribute.hasTrailingSpace)return e.tribute.hasTrailingSpace=!1,e.commandEvent=!0,void e.callbacks().space(t,this);if(!e.tribute.isActive)if(e.tribute.autocompleteMode)e.callbacks().triggerChar(t,this,"");else{var n=e.getKeyCode(e,this,t);if(isNaN(n)||!n)return;var i=e.tribute.triggers().find((function(e){return e.charCodeAt(0)===n}));void 0!==i&&e.callbacks().triggerChar(t,this,i)}e.tribute.current.mentionText.length<e.tribute.current.collection.menuShowMinLength||((e.tribute.current.trigger||e.tribute.autocompleteMode)&&!1===e.commandEvent||e.tribute.isActive&&8===t.keyCode)&&e.tribute.showMenuFor(this,!0)}}},{key:"shouldDeactivate",value:function(e){if(!this.tribute.isActive)return!1;if(0===this.tribute.current.mentionText.length){var n=!1;return t.keys().forEach((function(t){e.keyCode===t.key&&(n=!0)})),!n}return!1}},{key:"getKeyCode",value:function(e,t,n){var i=e.tribute,r=i.range.getTriggerInfo(!1,i.hasTrailingSpace,!0,i.allowSpaces,i.autocompleteMode);return!!r&&r.mentionTriggerChar.charCodeAt(0)}},{key:"updateSelection",value:function(e){this.tribute.current.element=e;var t=this.tribute.range.getTriggerInfo(!1,this.tribute.hasTrailingSpace,!0,this.tribute.allowSpaces,this.tribute.autocompleteMode);t&&(this.tribute.current.selectedPath=t.mentionSelectedPath,this.tribute.current.mentionText=t.mentionText,this.tribute.current.selectedOffset=t.mentionSelectedOffset)}},{key:"callbacks",value:function(){var e=this;return{triggerChar:function(t,n,i){var r=e.tribute;r.current.trigger=i;var o=r.collection.find((function(e){return e.trigger===i}));r.current.collection=o,r.current.mentionText.length>=r.current.collection.menuShowMinLength&&r.inputEvent&&r.showMenuFor(n,!0)},enter:function(t,n){e.tribute.isActive&&e.tribute.current.filteredItems&&(t.preventDefault(),t.stopPropagation(),setTimeout((function(){e.tribute.selectItemAtIndex(e.tribute.menuSelected,t),e.tribute.hideMenu()}),0))},escape:function(t,n){e.tribute.isActive&&(t.preventDefault(),t.stopPropagation(),e.tribute.isActive=!1,e.tribute.hideMenu())},tab:function(t,n){e.callbacks().enter(t,n)},space:function(t,n){e.tribute.isActive&&(e.tribute.spaceSelectsMatch?e.callbacks().enter(t,n):e.tribute.allowSpaces||(t.stopPropagation(),setTimeout((function(){e.tribute.hideMenu(),e.tribute.isActive=!1}),0)))},up:function(t,n){if(e.tribute.isActive&&e.tribute.current.filteredItems){t.preventDefault(),t.stopPropagation();var i=e.tribute.current.filteredItems.length,r=e.tribute.menuSelected;i>r&&r>0?(e.tribute.menuSelected--,e.setActiveLi()):0===r&&(e.tribute.menuSelected=i-1,e.setActiveLi(),e.tribute.menu.scrollTop=e.tribute.menu.scrollHeight)}},down:function(t,n){if(e.tribute.isActive&&e.tribute.current.filteredItems){t.preventDefault(),t.stopPropagation();var i=e.tribute.current.filteredItems.length-1,r=e.tribute.menuSelected;i>r?(e.tribute.menuSelected++,e.setActiveLi()):i===r&&(e.tribute.menuSelected=0,e.setActiveLi(),e.tribute.menu.scrollTop=0)}},delete:function(t,n){e.tribute.isActive&&e.tribute.current.mentionText.length<1?e.tribute.hideMenu():e.tribute.isActive&&e.tribute.showMenuFor(n)}}}},{key:"setActiveLi",value:function(e){var t=this.tribute.menu.querySelectorAll("li"),n=t.length>>>0;e&&(this.tribute.menuSelected=parseInt(e));for(var i=0;i<n;i++){var r=t[i];if(i===this.tribute.menuSelected){r.classList.add(this.tribute.current.collection.selectClass);var o=r.getBoundingClientRect(),u=this.tribute.menu.getBoundingClientRect();if(o.bottom>u.bottom){var l=o.bottom-u.bottom;this.tribute.menu.scrollTop+=l}else if(o.top<u.top){var s=u.top-o.top;this.tribute.menu.scrollTop-=s}}else r.classList.remove(this.tribute.current.collection.selectClass)}}},{key:"getFullHeight",value:function(e,t){var n=e.getBoundingClientRect().height;if(t){var i=e.currentStyle||window.getComputedStyle(e);return n+parseFloat(i.marginTop)+parseFloat(i.marginBottom)}return n}}],[{key:"keys",value:function(){return[{key:9,value:"TAB"},{key:8,value:"DELETE"},{key:13,value:"ENTER"},{key:27,value:"ESCAPE"},{key:32,value:"SPACE"},{key:38,value:"UP"},{key:40,value:"DOWN"}]}}]),t}(),u=function(){function t(n){e(this,t),this.tribute=n,this.tribute.menuEvents=this,this.menu=this.tribute.menu}return n(t,[{key:"bind",value:function(e){var t=this;this.menuClickEvent=this.tribute.events.click.bind(null,this),this.menuContainerScrollEvent=this.debounce((function(){t.tribute.isActive&&t.tribute.showMenuFor(t.tribute.current.element,!1)}),300,!1),this.windowResizeEvent=this.debounce((function(){t.tribute.isActive&&t.tribute.range.positionMenuAtCaret(!0)}),300,!1),this.tribute.range.getDocument().addEventListener("MSPointerDown",this.menuClickEvent,!1),this.tribute.range.getDocument().addEventListener("mousedown",this.menuClickEvent,!1),window.addEventListener("resize",this.windowResizeEvent),this.menuContainer?this.menuContainer.addEventListener("scroll",this.menuContainerScrollEvent,!1):window.addEventListener("scroll",this.menuContainerScrollEvent)}},{key:"unbind",value:function(e){this.tribute.range.getDocument().removeEventListener("mousedown",this.menuClickEvent,!1),this.tribute.range.getDocument().removeEventListener("MSPointerDown",this.menuClickEvent,!1),window.removeEventListener("resize",this.windowResizeEvent),this.menuContainer?this.menuContainer.removeEventListener("scroll",this.menuContainerScrollEvent,!1):window.removeEventListener("scroll",this.menuContainerScrollEvent)}},{key:"debounce",value:function(e,t,n){var i,r=arguments,o=this;return function(){var u=o,l=r,s=n&&!i;clearTimeout(i),i=setTimeout((function(){i=null,n||e.apply(u,l)}),t),s&&e.apply(u,l)}}}]),t}(),l=function(){function t(n){e(this,t),this.tribute=n,this.tribute.range=this}return n(t,[{key:"getDocument",value:function(){var e;return this.tribute.current.collection&&(e=this.tribute.current.collection.iframe),e?e.contentWindow.document:document}},{key:"positionMenuAtCaret",value:function(e){var t,n=this,i=this.tribute.current,r=this.getTriggerInfo(!1,this.tribute.hasTrailingSpace,!0,this.tribute.allowSpaces,this.tribute.autocompleteMode);if(void 0!==r){if(!this.tribute.positionMenu)return void(this.tribute.menu.style.cssText="display: block;");t=this.isContentEditable(i.element)?this.getContentEditableCaretPosition(r.mentionPosition):this.getTextAreaOrInputUnderlinePosition(this.tribute.current.element,r.mentionPosition),this.tribute.menu.style.cssText="top: ".concat(t.top,"px;\n                                     left: ").concat(t.left,"px;\n                                     right: ").concat(t.right,"px;\n                                     bottom: ").concat(t.bottom,"px;\n                                     position: absolute;\n                                     display: block;"),"auto"===t.left&&(this.tribute.menu.style.left="auto"),"auto"===t.top&&(this.tribute.menu.style.top="auto"),e&&this.scrollIntoView(),window.setTimeout((function(){var i={width:n.tribute.menu.offsetWidth,height:n.tribute.menu.offsetHeight},r=n.isMenuOffScreen(t,i),o=window.innerWidth>i.width&&(r.left||r.right),u=window.innerHeight>i.height&&(r.top||r.bottom);(o||u)&&(n.tribute.menu.style.cssText="display: none",n.positionMenuAtCaret(e))}),0)}else this.tribute.menu.style.cssText="display: none"}},{key:"selectElement",value:function(e,t,n){var i,r=e;if(t)for(var o=0;o<t.length;o++){if(void 0===(r=r.childNodes[t[o]]))return;for(;r.length<n;)n-=r.length,r=r.nextSibling;0!==r.childNodes.length||r.length||(r=r.previousSibling)}var u=this.getWindowSelection();(i=this.getDocument().createRange()).setStart(r,n),i.setEnd(r,n),i.collapse(!0);try{u.removeAllRanges()}catch(e){}u.addRange(i),e.focus()}},{key:"replaceTriggerText",value:function(e,t,n,i,r){var o=this.getTriggerInfo(!0,n,t,this.tribute.allowSpaces,this.tribute.autocompleteMode);if(void 0!==o){var u=this.tribute.current,l=new CustomEvent("tribute-replaced",{detail:{item:r,instance:u,context:o,event:i}});if(this.isContentEditable(u.element)){e+="string"==typeof this.tribute.replaceTextSuffix?this.tribute.replaceTextSuffix:" ";var s=o.mentionPosition+o.mentionText.length;this.tribute.autocompleteMode||(s+=o.mentionTriggerChar.length),this.pasteHtml(e,o.mentionPosition,s)}else{var a=this.tribute.current.element,c="string"==typeof this.tribute.replaceTextSuffix?this.tribute.replaceTextSuffix:" ";e+=c;var h=o.mentionPosition,d=o.mentionPosition+o.mentionText.length+c.length;this.tribute.autocompleteMode||(d+=o.mentionTriggerChar.length-1),a.value=a.value.substring(0,h)+e+a.value.substring(d,a.value.length),a.selectionStart=h+e.length,a.selectionEnd=h+e.length}u.element.dispatchEvent(new CustomEvent("input",{bubbles:!0})),u.element.dispatchEvent(l)}}},{key:"pasteHtml",value:function(e,t,n){var i,r;r=this.getWindowSelection(),(i=this.getDocument().createRange()).setStart(r.anchorNode,t),i.setEnd(r.anchorNode,n),i.deleteContents();var o=this.getDocument().createElement("div");o.innerHTML=e;for(var u,l,s=this.getDocument().createDocumentFragment();u=o.firstChild;)l=s.appendChild(u);i.insertNode(s),l&&((i=i.cloneRange()).setStartAfter(l),i.collapse(!0),r.removeAllRanges(),r.addRange(i))}},{key:"getWindowSelection",value:function(){return this.tribute.collection.iframe?this.tribute.collection.iframe.contentWindow.getSelection():window.getSelection()}},{key:"getNodePositionInParent",value:function(e){if(null===e.parentNode)return 0;for(var t=0;t<e.parentNode.childNodes.length;t++){if(e.parentNode.childNodes[t]===e)return t}}},{key:"getContentEditableSelectedPath",value:function(e){var t=this.getWindowSelection(),n=t.anchorNode,i=[];if(null!=n){for(var r,o=n.contentEditable;null!==n&&"true"!==o;)r=this.getNodePositionInParent(n),i.push(r),null!==(n=n.parentNode)&&(o=n.contentEditable);return i.reverse(),{selected:n,path:i,offset:t.getRangeAt(0).startOffset}}}},{key:"getTextPrecedingCurrentSelection",value:function(){var e=this.tribute.current,t="";if(this.isContentEditable(e.element)){var n=this.getWindowSelection().anchorNode;if(null!=n){var i=n.textContent,r=this.getWindowSelection().getRangeAt(0).startOffset;i&&r>=0&&(t=i.substring(0,r))}}else{var o=this.tribute.current.element;if(o){var u=o.selectionStart;o.value&&u>=0&&(t=o.value.substring(0,u))}}return t}},{key:"getLastWordInText",value:function(e){var t=(e=e.replace(/\u00A0/g," ")).split(/\s+/);return t[t.length-1].trim()}},{key:"getTriggerInfo",value:function(e,t,n,i,r){var o,u,l,s=this,a=this.tribute.current;if(this.isContentEditable(a.element)){var c=this.getContentEditableSelectedPath(a);c&&(o=c.selected,u=c.path,l=c.offset)}else o=this.tribute.current.element;var h=this.getTextPrecedingCurrentSelection(),d=this.getLastWordInText(h);if(r)return{mentionPosition:h.length-d.length,mentionText:d,mentionSelectedElement:o,mentionSelectedPath:u,mentionSelectedOffset:l};if(null!=h){var f,m=-1;if(this.tribute.collection.forEach((function(e){var t=e.trigger,i=e.requireLeadingSpace?s.lastIndexWithLeadingSpace(h,t):h.lastIndexOf(t);i>m&&(m=i,f=t,n=e.requireLeadingSpace)})),m>=0&&(0===m||!n||/[\xA0\s]/g.test(h.substring(m-1,m)))){var p=h.substring(m+f.length,h.length);f=h.substring(m,m+f.length);var v=p.substring(0,1),g=p.length>0&&(" "===v||" "===v);t&&(p=p.trim());var b=i?/[^\S ]/g:/[\xA0\s]/g;if(this.tribute.hasTrailingSpace=b.test(p),!g&&(e||!b.test(p)))return{mentionPosition:m,mentionText:p,mentionSelectedElement:o,mentionSelectedPath:u,mentionSelectedOffset:l,mentionTriggerChar:f}}}}},{key:"lastIndexWithLeadingSpace",value:function(e,t){for(var n=e.split("").reverse().join(""),i=-1,r=0,o=e.length;r<o;r++){for(var u=r===e.length-1,l=/\s/.test(n[r+1]),s=!0,a=t.length-1;a>=0;a--)if(t[a]!==n[r-a]){s=!1;break}if(s&&(u||l)){i=e.length-1-r;break}}return i}},{key:"isContentEditable",value:function(e){return"INPUT"!==e.nodeName&&"TEXTAREA"!==e.nodeName}},{key:"isMenuOffScreen",value:function(e,t){var n=window.innerWidth,i=window.innerHeight,r=document.documentElement,o=(window.pageXOffset||r.scrollLeft)-(r.clientLeft||0),u=(window.pageYOffset||r.scrollTop)-(r.clientTop||0),l="number"==typeof e.top?e.top:u+i-e.bottom-t.height,s="number"==typeof e.right?e.right:e.left+t.width,a="number"==typeof e.bottom?e.bottom:e.top+t.height,c="number"==typeof e.left?e.left:o+n-e.right-t.width;return{top:l<Math.floor(u),right:s>Math.ceil(o+n),bottom:a>Math.ceil(u+i),left:c<Math.floor(o)}}},{key:"getMenuDimensions",value:function(){var e={width:null,height:null};return this.tribute.menu.style.cssText="top: 0px;\n                                 left: 0px;\n                                 position: fixed;\n                                 display: block;\n                                 visibility; hidden;",e.width=this.tribute.menu.offsetWidth,e.height=this.tribute.menu.offsetHeight,this.tribute.menu.style.cssText="display: none;",e}},{key:"getTextAreaOrInputUnderlinePosition",value:function(e,t,n){var i=null!==window.mozInnerScreenX,r=this.getDocument().createElement("div");r.id="input-textarea-caret-position-mirror-div",this.getDocument().body.appendChild(r);var o=r.style,u=window.getComputedStyle?getComputedStyle(e):e.currentStyle;o.whiteSpace="pre-wrap","INPUT"!==e.nodeName&&(o.wordWrap="break-word"),o.position="absolute",o.visibility="hidden",["direction","boxSizing","width","height","overflowX","overflowY","borderTopWidth","borderRightWidth","borderBottomWidth","borderLeftWidth","paddingTop","paddingRight","paddingBottom","paddingLeft","fontStyle","fontVariant","fontWeight","fontStretch","fontSize","fontSizeAdjust","lineHeight","fontFamily","textAlign","textTransform","textIndent","textDecoration","letterSpacing","wordSpacing"].forEach((function(e){o[e]=u[e]})),i?(o.width="".concat(parseInt(u.width)-2,"px"),e.scrollHeight>parseInt(u.height)&&(o.overflowY="scroll")):o.overflow="hidden",r.textContent=e.value.substring(0,t),"INPUT"===e.nodeName&&(r.textContent=r.textContent.replace(/\s/g," "));var l=this.getDocument().createElement("span");l.textContent=e.value.substring(t)||".",r.appendChild(l);var s=e.getBoundingClientRect(),a=document.documentElement,c=(window.pageXOffset||a.scrollLeft)-(a.clientLeft||0),h=(window.pageYOffset||a.scrollTop)-(a.clientTop||0),d=0,f=0;this.menuContainerIsBody&&(d=s.top,f=s.left);var m={top:d+h+l.offsetTop+parseInt(u.borderTopWidth)+parseInt(u.fontSize)-e.scrollTop,left:f+c+l.offsetLeft+parseInt(u.borderLeftWidth)},p=window.innerWidth,v=window.innerHeight,g=this.getMenuDimensions(),b=this.isMenuOffScreen(m,g);b.right&&(m.right=p-m.left,m.left="auto");var y=this.tribute.menuContainer?this.tribute.menuContainer.offsetHeight:this.getDocument().body.offsetHeight;if(b.bottom){var w=y-(v-(this.tribute.menuContainer?this.tribute.menuContainer.getBoundingClientRect():this.getDocument().body.getBoundingClientRect()).top);m.bottom=w+(v-s.top-l.offsetTop),m.top="auto"}return(b=this.isMenuOffScreen(m,g)).left&&(m.left=p>g.width?c+p-g.width:c,delete m.right),b.top&&(m.top=v>g.height?h+v-g.height:h,delete m.bottom),this.getDocument().body.removeChild(r),m}},{key:"getContentEditableCaretPosition",value:function(e){var t,n=this.getWindowSelection();(t=this.getDocument().createRange()).setStart(n.anchorNode,e),t.setEnd(n.anchorNode,e),t.collapse(!1);var i=t.getBoundingClientRect(),r=document.documentElement,o=(window.pageXOffset||r.scrollLeft)-(r.clientLeft||0),u=(window.pageYOffset||r.scrollTop)-(r.clientTop||0),l={left:i.left+o,top:i.top+i.height+u},s=window.innerWidth,a=window.innerHeight,c=this.getMenuDimensions(),h=this.isMenuOffScreen(l,c);h.right&&(l.left="auto",l.right=s-i.left-o);var d=this.tribute.menuContainer?this.tribute.menuContainer.offsetHeight:this.getDocument().body.offsetHeight;if(h.bottom){var f=d-(a-(this.tribute.menuContainer?this.tribute.menuContainer.getBoundingClientRect():this.getDocument().body.getBoundingClientRect()).top);l.top="auto",l.bottom=f+(a-i.top)}return(h=this.isMenuOffScreen(l,c)).left&&(l.left=s>c.width?o+s-c.width:o,delete l.right),h.top&&(l.top=a>c.height?u+a-c.height:u,delete l.bottom),this.menuContainerIsBody||(l.left=l.left?l.left-this.tribute.menuContainer.offsetLeft:l.left,l.top=l.top?l.top-this.tribute.menuContainer.offsetTop:l.top),l}},{key:"scrollIntoView",value:function(e){var t,n=this.menu;if(void 0!==n){for(;void 0===t||0===t.height;)if(0===(t=n.getBoundingClientRect()).height&&(void 0===(n=n.childNodes[0])||!n.getBoundingClientRect))return;var i=t.top,r=i+t.height;if(i<0)window.scrollTo(0,window.pageYOffset+t.top-20);else if(r>window.innerHeight){var o=window.pageYOffset+t.top-20;o-window.pageYOffset>100&&(o=window.pageYOffset+100);var u=window.pageYOffset-(window.innerHeight-r);u>o&&(u=o),window.scrollTo(0,u)}}}},{key:"menuContainerIsBody",get:function(){return this.tribute.menuContainer===document.body||!this.tribute.menuContainer}}]),t}(),s=function(){function t(n){e(this,t),this.tribute=n,this.tribute.search=this}return n(t,[{key:"simpleFilter",value:function(e,t){var n=this;return t.filter((function(t){return n.test(e,t)}))}},{key:"test",value:function(e,t){return null!==this.match(e,t)}},{key:"match",value:function(e,t,n){n=n||{};t.length;var i=n.pre||"",r=n.post||"",o=n.caseSensitive&&t||t.toLowerCase();if(n.skip)return{rendered:t,score:0};e=n.caseSensitive&&e||e.toLowerCase();var u=this.traverse(o,e,0,0,[]);return u?{rendered:this.render(t,u.cache,i,r),score:u.score}:null}},{key:"traverse",value:function(e,t,n,i,r){if(t.length===i)return{score:this.calculateScore(r),cache:r.slice()};if(!(e.length===n||t.length-i>e.length-n)){for(var o,u,l=t[i],s=e.indexOf(l,n);s>-1;){if(r.push(s),u=this.traverse(e,t,s+1,i+1,r),r.pop(),!u)return o;(!o||o.score<u.score)&&(o=u),s=e.indexOf(l,s+1)}return o}}},{key:"calculateScore",value:function(e){var t=0,n=1;return e.forEach((function(i,r){r>0&&(e[r-1]+1===i?n+=n+1:n=1),t+=n})),t}},{key:"render",value:function(e,t,n,i){var r=e.substring(0,t[0]);return t.forEach((function(o,u){r+=n+e[o]+i+e.substring(o+1,t[u+1]?t[u+1]:e.length)})),r}},{key:"filter",value:function(e,t,n){var i=this;return n=n||{},t.reduce((function(t,r,o,u){var l=r;n.extract&&((l=n.extract(r))||(l=""));var s=i.match(e,l,n);return null!=s&&(t[t.length]={string:s.rendered,score:s.score,index:o,original:r}),t}),[]).sort((function(e,t){var n=t.score-e.score;return n||e.index-t.index}))}}]),t}();return function(){function t(n){var i,r=this,a=n.values,c=void 0===a?null:a,h=n.iframe,d=void 0===h?null:h,f=n.selectClass,m=void 0===f?"highlight":f,p=n.containerClass,v=void 0===p?"tribute-container":p,g=n.itemClass,b=void 0===g?"":g,y=n.trigger,w=void 0===y?"@":y,T=n.autocompleteMode,C=void 0!==T&&T,S=n.selectTemplate,E=void 0===S?null:S,k=n.menuItemTemplate,x=void 0===k?null:k,M=n.lookup,A=void 0===M?"key":M,L=n.fillAttr,I=void 0===L?"value":L,N=n.collection,O=void 0===N?null:N,D=n.menuContainer,P=void 0===D?null:D,R=n.noMatchTemplate,W=void 0===R?null:R,H=n.requireLeadingSpace,B=void 0===H||H,F=n.allowSpaces,_=void 0!==F&&F,j=n.replaceTextSuffix,Y=void 0===j?null:j,z=n.positionMenu,K=void 0===z||z,q=n.spaceSelectsMatch,U=void 0!==q&&q,X=n.searchOpts,Q=void 0===X?{}:X,V=n.menuItemLimit,G=void 0===V?null:V,J=n.menuShowMinLength,Z=void 0===J?0:J;if(e(this,t),this.autocompleteMode=C,this.menuSelected=0,this.current={},this.inputEvent=!1,this.isActive=!1,this.menuContainer=P,this.allowSpaces=_,this.replaceTextSuffix=Y,this.positionMenu=K,this.hasTrailingSpace=!1,this.spaceSelectsMatch=U,this.autocompleteMode&&(w="",_=!1),c)this.collection=[{trigger:w,iframe:d,selectClass:m,containerClass:v,itemClass:b,selectTemplate:(E||t.defaultSelectTemplate).bind(this),menuItemTemplate:(x||t.defaultMenuItemTemplate).bind(this),noMatchTemplate:(i=W,"string"==typeof i?""===i.trim()?null:i:"function"==typeof i?i.bind(r):W||function(){return"<li>No Match Found!</li>"}.bind(r)),lookup:A,fillAttr:I,values:c,requireLeadingSpace:B,searchOpts:Q,menuItemLimit:G,menuShowMinLength:Z}];else{if(!O)throw new Error("[Tribute] No collection specified.");this.autocompleteMode&&console.warn("Tribute in autocomplete mode does not work for collections"),this.collection=O.map((function(e){return{trigger:e.trigger||w,iframe:e.iframe||d,selectClass:e.selectClass||m,containerClass:e.containerClass||v,itemClass:e.itemClass||b,selectTemplate:(e.selectTemplate||t.defaultSelectTemplate).bind(r),menuItemTemplate:(e.menuItemTemplate||t.defaultMenuItemTemplate).bind(r),noMatchTemplate:function(e){return"string"==typeof e?""===e.trim()?null:e:"function"==typeof e?e.bind(r):W||function(){return"<li>No Match Found!</li>"}.bind(r)}(W),lookup:e.lookup||A,fillAttr:e.fillAttr||I,values:e.values,requireLeadingSpace:e.requireLeadingSpace,searchOpts:e.searchOpts||Q,menuItemLimit:e.menuItemLimit||G,menuShowMinLength:e.menuShowMinLength||Z}}))}new l(this),new o(this),new u(this),new s(this)}return n(t,[{key:"triggers",value:function(){return this.collection.map((function(e){return e.trigger}))}},{key:"attach",value:function(e){if(!e)throw new Error("[Tribute] Must pass in a DOM node or NodeList.");if("undefined"!=typeof jQuery&&e instanceof jQuery&&(e=e.get()),e.constructor===NodeList||e.constructor===HTMLCollection||e.constructor===Array)for(var t=e.length,n=0;n<t;++n)this._attach(e[n]);else this._attach(e)}},{key:"_attach",value:function(e){e.hasAttribute("data-tribute")&&console.warn("Tribute was already bound to "+e.nodeName),this.ensureEditable(e),this.events.bind(e),e.setAttribute("data-tribute",!0)}},{key:"ensureEditable",value:function(e){if(-1===t.inputTypes().indexOf(e.nodeName)){if(!e.contentEditable)throw new Error("[Tribute] Cannot bind to "+e.nodeName);e.contentEditable=!0}}},{key:"createMenu",value:function(e){var t=this.range.getDocument().createElement("div"),n=this.range.getDocument().createElement("ul");return t.className=e,t.appendChild(n),this.menuContainer?this.menuContainer.appendChild(t):this.range.getDocument().body.appendChild(t)}},{key:"showMenuFor",value:function(e,t){var n=this;if(!this.isActive||this.current.element!==e||this.current.mentionText!==this.currentMentionTextSnapshot){this.currentMentionTextSnapshot=this.current.mentionText,this.menu||(this.menu=this.createMenu(this.current.collection.containerClass),e.tributeMenu=this.menu,this.menuEvents.bind(this.menu)),this.isActive=!0,this.menuSelected=0,this.current.mentionText||(this.current.mentionText="");var r=function(e){if(n.isActive){var r=n.search.filter(n.current.mentionText,e,{pre:n.current.collection.searchOpts.pre||"<span>",post:n.current.collection.searchOpts.post||"</span>",skip:n.current.collection.searchOpts.skip,extract:function(e){if("string"==typeof n.current.collection.lookup)return e[n.current.collection.lookup];if("function"==typeof n.current.collection.lookup)return n.current.collection.lookup(e,n.current.mentionText);throw new Error("Invalid lookup attribute, lookup must be string or function.")}});n.current.collection.menuItemLimit&&(r=r.slice(0,n.current.collection.menuItemLimit)),n.current.filteredItems=r;var o=n.menu.querySelector("ul");if(n.range.positionMenuAtCaret(t),!r.length){var u=new CustomEvent("tribute-no-match",{detail:n.menu});return n.current.element.dispatchEvent(u),void("function"==typeof n.current.collection.noMatchTemplate&&!n.current.collection.noMatchTemplate()||!n.current.collection.noMatchTemplate?n.hideMenu():"function"==typeof n.current.collection.noMatchTemplate?o.innerHTML=n.current.collection.noMatchTemplate():o.innerHTML=n.current.collection.noMatchTemplate)}o.innerHTML="";var l=n.range.getDocument().createDocumentFragment();r.forEach((function(e,t){var r=n.range.getDocument().createElement("li");r.setAttribute("data-index",t),r.className=n.current.collection.itemClass,r.addEventListener("mousemove",(function(e){var t=i(n._findLiTarget(e.target),2),r=(t[0],t[1]);0!==e.movementY&&n.events.setActiveLi(r)})),n.menuSelected===t&&r.classList.add(n.current.collection.selectClass),r.innerHTML=n.current.collection.menuItemTemplate(e),l.appendChild(r)})),o.appendChild(l)}};"function"==typeof this.current.collection.values?this.current.collection.values(this.current.mentionText,r):r(this.current.collection.values)}}},{key:"_findLiTarget",value:function(e){if(!e)return[];var t=e.getAttribute("data-index");return t?[e,t]:this._findLiTarget(e.parentNode)}},{key:"showMenuForCollection",value:function(e,t){e!==document.activeElement&&this.placeCaretAtEnd(e),this.current.collection=this.collection[t||0],this.current.externalTrigger=!0,this.current.element=e,e.isContentEditable?this.insertTextAtCursor(this.current.collection.trigger):this.insertAtCaret(e,this.current.collection.trigger),this.showMenuFor(e)}},{key:"placeCaretAtEnd",value:function(e){if(e.focus(),void 0!==window.getSelection&&void 0!==document.createRange){var t=document.createRange();t.selectNodeContents(e),t.collapse(!1);var n=window.getSelection();n.removeAllRanges(),n.addRange(t)}else if(void 0!==document.body.createTextRange){var i=document.body.createTextRange();i.moveToElementText(e),i.collapse(!1),i.select()}}},{key:"insertTextAtCursor",value:function(e){var t,n;(n=(t=window.getSelection()).getRangeAt(0)).deleteContents();var i=document.createTextNode(e);n.insertNode(i),n.selectNodeContents(i),n.collapse(!1),t.removeAllRanges(),t.addRange(n)}},{key:"insertAtCaret",value:function(e,t){var n=e.scrollTop,i=e.selectionStart,r=e.value.substring(0,i),o=e.value.substring(e.selectionEnd,e.value.length);e.value=r+t+o,i+=t.length,e.selectionStart=i,e.selectionEnd=i,e.focus(),e.scrollTop=n}},{key:"hideMenu",value:function(){this.menu&&(this.menu.style.cssText="display: none;",this.isActive=!1,this.menuSelected=0,this.current={})}},{key:"selectItemAtIndex",value:function(e,t){if("number"==typeof(e=parseInt(e))&&!isNaN(e)){var n=this.current.filteredItems[e],i=this.current.collection.selectTemplate(n);null!==i&&this.replaceText(i,t,n)}}},{key:"replaceText",value:function(e,t,n){this.range.replaceTriggerText(e,!0,!0,t,n)}},{key:"_append",value:function(e,t,n){if("function"==typeof e.values)throw new Error("Unable to append to values, as it is a function.");e.values=n?t:e.values.concat(t)}},{key:"append",value:function(e,t,n){var i=parseInt(e);if("number"!=typeof i)throw new Error("please provide an index for the collection to update.");var r=this.collection[i];this._append(r,t,n)}},{key:"appendCurrent",value:function(e,t){if(!this.isActive)throw new Error("No active state. Please use append instead and pass an index.");this._append(this.current.collection,e,t)}},{key:"detach",value:function(e){if(!e)throw new Error("[Tribute] Must pass in a DOM node or NodeList.");if("undefined"!=typeof jQuery&&e instanceof jQuery&&(e=e.get()),e.constructor===NodeList||e.constructor===HTMLCollection||e.constructor===Array)for(var t=e.length,n=0;n<t;++n)this._detach(e[n]);else this._detach(e)}},{key:"_detach",value:function(e){var t=this;this.events.unbind(e),e.tributeMenu&&this.menuEvents.unbind(e.tributeMenu),setTimeout((function(){e.removeAttribute("data-tribute"),t.isActive=!1,e.tributeMenu&&e.tributeMenu.remove()}))}},{key:"isActive",get:function(){return this._isActive},set:function(e){if(this._isActive!=e&&(this._isActive=e,this.current.element)){var t=new CustomEvent("tribute-active-".concat(e));this.current.element.dispatchEvent(t)}}}],[{key:"defaultSelectTemplate",value:function(e){return void 0===e?"".concat(this.current.collection.trigger).concat(this.current.mentionText):this.range.isContentEditable(this.current.element)?'<span class="tribute-mention">'+(this.current.collection.trigger+e.original[this.current.collection.fillAttr])+"</span>":this.current.collection.trigger+e.original[this.current.collection.fillAttr]}},{key:"defaultMenuItemTemplate",value:function(e){return e.string}},{key:"inputTypes",value:function(){return["TEXTAREA","INPUT"]}}]),t}()}));
+//# sourceMappingURL=tribute.min.js.map
 
 
 /***/ }),

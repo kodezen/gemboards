@@ -16,6 +16,7 @@ function MentionParser({
   wordBreak,
   bg,
   padding,
+  width,
 }) {
   const [showFullText, setShowFullText] = useState(false);
   const [displayHtml, setDisplayHtml] = useState("");
@@ -82,7 +83,7 @@ function MentionParser({
 
   return (
     <div className="zenboards-mention-parser">
-      <Text as="div" fontSize={fontSize} fontWeight={fontWeight} whiteSpace={whiteSpace} wordBreak={wordBreak}>
+      <Text as="div" width={width} fontSize={fontSize} fontWeight={fontWeight} whiteSpace={whiteSpace} wordBreak={wordBreak}>
         {parse(processMentions(visibleHtml), options)}
 
         {shouldShowToggle && (

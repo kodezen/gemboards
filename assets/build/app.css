@@ -718,6 +718,9 @@ body.zenboards-drawer-open--start-md {
 .grid {
   display: grid;
 }
+.contents {
+  display: contents;
+}
 .hidden {
   display: none;
 }
@@ -2308,6 +2311,132 @@ body.zenboards-drawer-open--start-md {
   transform: translateY(0);
   transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 0ms;
   pointer-events: auto;
+}
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/PostTextWithMention/styles.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-mentions {
+  background: var(--zenboards-background);
+  margin-top: 5px;
+  margin-left: 14px;
+  z-index: 999;
+  border-radius: 6px;
+  box-shadow: var(--zenboards-shadow);
+  max-height: 240px;
+  width: 240px;
+  overflow-y: scroll;
+  padding: 4px 0;
+  scrollbar-width: thin;
+  /* Firefox */
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+  /* Firefox */
+}
+.zenboards-mentions::-webkit-scrollbar {
+  width: 6px;
+  /* Chrome, Safari, Edge */
+}
+.zenboards-mentions::-webkit-scrollbar-track {
+  background: transparent;
+}
+.zenboards-mentions::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+.zenboards-mentions .highlight {
+  background: rgba(42, 59, 238, 0.1);
+  color: #fff;
+  cursor: pointer;
+}
+.zenboards-mentions .zenboards-mention-item {
+  width: 240px;
+}
+.zenboards-mentions .zenboards-mention-item--user-name {
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 16px;
+}
+.zenboards-mentions .zenboards-mention-item--username {
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 400;
+}
+.zenboards-mentions .zenboards-mention-item {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  width: 240px;
+}
+.zenboards-mentions .zenboards-mention-item img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.zenboards-mentions .zenboards-mention-item--user-name {
+  color: #2f371f;
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.zenboards-mentions .zenboards-mention-item--username {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+  white-space: nowrap;
+}
+.zenboards-mentions ul, .zenboards-mentions ol {
+  list-style: none !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+ul,
+ol {
+  margin-left: 1.5rem;
+  padding-left: 1.5rem;
+  list-style-position: outside;
+}
+blockquote {
+  margin: 1em 0;
+  padding: 0.75em 1em;
+  border-left: 4px solid #999;
+  background: #f9f9f9;
+  color: #444;
+  font-style: italic;
+}
+pre {
+  background: #272822;
+  color: #f8f8f2;
+  padding: 0.75em 1em;
+  border-radius: 4px;
+  font-family: "Courier New", monospace;
+  overflow-x: auto;
+  margin: 1em 0;
+  white-space: pre-wrap;
+}
+.output {
+  margin-top: 1rem;
+}
+.output pre {
+  background: #f5f5f5;
+  padding: 8px;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+ol {
+  list-style-type: decimal;
+}
+ul {
+  list-style-type: disc;
+}
+em {
+  font-style: italic;
+}
+strong {
+  font-weight: bold;
+}
+.zenboards-post-editor img {
+  padding: 10px 0;
 }
 /*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/ZenBoardsMenu/styles.scss ***!

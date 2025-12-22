@@ -20,7 +20,7 @@ import { useFormikContext } from 'formik';
 import { label } from '../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../assets/scss/chakra';
 
-const Labels = ({ cardData = {}, top = "35%", left = "160px", right }) => {
+const Labels = ({ cardData = {}, top = "35%", left = "", right }) => {
   const dispatch = useDispatch();
   const { data: boards } = useSelector((state) => state.boards);
   const currentBoard = boards.find((b) => b.board_id === cardData?.board_id);
@@ -145,7 +145,7 @@ const Labels = ({ cardData = {}, top = "35%", left = "160px", right }) => {
 
   return (
     <>
-      <Flex alignItems="center" p="6px 0">
+      <Flex alignItems="flex-start" p="6px 0">
         <Flex gap={2} alignItems="center" minW="140px">
           <Icon boxSize="16px">{label}</Icon>
           <Text {...fontBold}>
@@ -191,10 +191,8 @@ const Labels = ({ cardData = {}, top = "35%", left = "160px", right }) => {
             <Flex
               ref={dropdownRef}
               position="absolute"
-              // top={0}
-              // left={0}
               top={top}
-              // left={left}
+              left={left}
               right={right}
               width="300px"
               bg="#FFF"
@@ -438,9 +436,8 @@ const Labels = ({ cardData = {}, top = "35%", left = "160px", right }) => {
               </Button>
             </Flex>
           )}
-        </Flex >
+        </Flex>
       </Flex>
-
     </>
   );
 };
