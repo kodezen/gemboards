@@ -20247,7 +20247,9 @@ const Full = ({
                 isSearchable: false
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_cardDate__WEBPACK_IMPORTED_MODULE_19__["default"], {
-              cardData: cardData
+              cardData: cardData,
+              top: "23%",
+              left: "calc(41% - 12px)"
             })]
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_Labels__WEBPACK_IMPORTED_MODULE_21__["default"], {
@@ -20636,7 +20638,8 @@ const Medium = ({
               projectID: currentBoard.project_id
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_cardDate__WEBPACK_IMPORTED_MODULE_18__["default"], {
-            cardData: cardData
+            cardData: cardData,
+            top: "27%"
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
           direction: "column",
@@ -21056,7 +21059,8 @@ const Sidebar = ({
             projectID: currentBoard.project_id
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_cardDate__WEBPACK_IMPORTED_MODULE_20__["default"], {
-          cardData: cardData
+          cardData: cardData,
+          top: "15%"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
           alignItems: "center",
           p: "6px 0",
@@ -21298,7 +21302,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const CardDate = ({
-  cardData
+  cardData,
+  top,
+  left = '164px'
 }) => {
   const [isOpenAddDate, setOpenAddDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenAddDateFromRight, setOpenAddDateFromRight] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
@@ -21330,8 +21336,8 @@ const CardDate = ({
     }), (isOpenAddDate || isOpenAddDateFromRight) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_CustomDateSelector__WEBPACK_IMPORTED_MODULE_5__["default"], {
       setIsOpen: isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight,
       cardData: cardData,
-      top: '27%',
-      left: '164px',
+      top: top,
+      left: left,
       dropDownType: 'drawerView'
     })]
   });

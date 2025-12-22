@@ -9,6 +9,8 @@ import { fontBold } from '../../../../../../../../assets/scss/chakra';
 
 const CardDate = ({
     cardData,
+    top,
+    left = '164px',
 }) => {
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
@@ -33,8 +35,8 @@ const CardDate = ({
                 <CustomDateDropdown
                     setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
                     cardData={cardData}
-                    top={'27%'}
-                    left={'164px'}
+                    top={top}
+                    left={left}
                     dropDownType={'drawerView'}
                 />
             )}

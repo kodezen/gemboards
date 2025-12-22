@@ -203,7 +203,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                 />
                             </Flex>
 
-                            <CardDate cardData={cardData} />
+                            <CardDate cardData={cardData} top="23%" left="calc(41% - 12px)" />
                         </Flex>
                     </Flex>
 

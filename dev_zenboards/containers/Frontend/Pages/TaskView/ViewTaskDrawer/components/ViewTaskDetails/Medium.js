@@ -134,7 +134,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                             />
                         </Flex>
 
-                        <CardDate cardData={cardData} />
+                        <CardDate cardData={cardData} top="27%" />
                     </Flex>
 
                     <Flex direction="column" gap="8px" width="calc(50% - 12px)">

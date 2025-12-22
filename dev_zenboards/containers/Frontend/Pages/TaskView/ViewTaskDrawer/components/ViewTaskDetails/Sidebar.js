@@ -140,7 +140,7 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                     </Flex>
 
                     {/* DATE */}
-                    <CardDate cardData={cardData} />
+                    <CardDate cardData={cardData} top="15%" />
 
                     {/* PRIORITY */}
                     <Flex alignItems="center" p="6px 0">
