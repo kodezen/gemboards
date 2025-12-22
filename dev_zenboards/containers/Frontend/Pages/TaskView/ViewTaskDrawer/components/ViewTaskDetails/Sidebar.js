@@ -25,6 +25,7 @@ import Pro2 from '@ZBComponents/ZBProTags/Pro2';
 import { add, editPen, flag, label, user } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import PostTextWithMention from '@ZBComponents/PostTextWithMention';
 
 const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
     const { values, setFieldValue } = useFormikContext();
@@ -192,27 +193,49 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                         </Flex>
 
                         {isEditingDesc ? (
-                            <ResizeAbleTextArea
-                                name="description"
-                                placeholder={__('Add a description...', 'zenboards')}
-                                size="xs"
-                                autoFocus
-                                maxHeight="200px"
-                                border="none"
-                                padding="8px"
-                                fontSize="14px"
-                                fontWeight="400"
-                                lineHeight="20px"
-                                style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                            // <ResizeAbleTextArea
+                            //     name="description"
+                            //     placeholder={__('Add a description...', 'zenboards')}
+                            //     size="xs"
+                            //     autoFocus
+                            //     maxHeight="200px"
+                            //     border="none"
+                            //     padding="8px"
+                            //     fontSize="14px"
+                            //     fontWeight="400"
+                            //     lineHeight="20px"
+                            //     style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                            //     value={formatForEdit(values?.description)}
+                            //     onChange={(e) => {
+                            //         const val = e.target.value;
+                            //         const htmlValue = val.replace(/\n/g, "<br>");
+                            //         setFieldValue('description', htmlValue);
+                            //     }}
+                            //     onBlur={() => {
+                            //         setIsEditingDesc(false);
+                            //     }}
+                            // />
+                            <PostTextWithMention
+                                showToolbar={true}
                                 value={formatForEdit(values?.description)}
-                                onChange={(e) => {
-                                    const val = e.target.value;
+                                onChangeHandler={(value) => {
+                                    const val = value;
                                     const htmlValue = val.replace(/\n/g, "<br>");
                                     setFieldValue('description', htmlValue);
                                 }}
                                 onBlur={() => {
                                     setIsEditingDesc(false);
                                 }}
+                                placeholder={__('Add a description...', 'zenboards')}
+                                maxHeight="200px"
+                                size="xs"
+                                autoFocus
+                                border="none"
+                                padding="8px"
+                                fontSize="14px"
+                                fontWeight="400"
+                                lineHeight="20px"
+                                style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent', width: '100%' }}
                             />
                         ) : (
                             <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
