@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, } from '@chakra-ui/react';
 import Select from 'react-select';
@@ -8,7 +8,6 @@ import { RiCloseLargeLine } from 'react-icons/ri';
 import { GoPlus } from 'react-icons/go';
 import { IoIosCheckboxOutline } from 'react-icons/io';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import Checklist from '../../Checklist';
 import CardDate from '../cardDate';
@@ -20,12 +19,11 @@ import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
 import { add, editPen, flag, user } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
+import PostTextWithMention from '@ZBComponents/PostTextWithMention';
 
 const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
     const { values, setFieldValue } = useFormikContext();
     const dispatch = useDispatch();
-    const [isOpenAddDate, setOpenAddDate] = useState(false);
-    const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
 
     return (
         <Drawer.Body p={0}
@@ -46,7 +44,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
             className="zenboards-view-card__body"
         >
             <Box p="0 24px" bg="#fff">
-                <Flex alignItems="flex-start" gap={6} flexWrap="wrap" width="100%">
+                <Flex alignItems="flex-start" gap={6} flexWrap="wrap" width="100%" mb="16px">
                     <Flex direction="column" gap="12px" width="calc(50% - 12px)">
                         <Flex alignItems="center">
                             <Flex gap={2} alignItems="center" minW="140px">
@@ -182,7 +180,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                 </Flex>
 
                 {/* DESCRIPTION */}
-                <Flex alignItems={"flex-start"} m="16px 0 0 0">
+                <Flex alignItems={"flex-start"} direction={isEditingDesc || values?.description ? "column" : "row"} gap={isEditingDesc || values?.description ? "16px" : "0"}>
                     <Flex gap={2} alignItems="center" minWidth="140px">
                         <Icon boxSize="16px">{editPen}</Icon>
                         <Text {...fontBold}>
@@ -191,30 +189,32 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                     </Flex>
 
                     {isEditingDesc ? (
-                        <ResizeAbleTextArea
-                            name="description"
-                            placeholder={__('Add a description...', 'zenboards')}
-                            size="xs"
-                            autoFocus
-                            maxHeight="200px"
-                            border="none"
-                            padding="8px"
-                            fontSize="14px"
-                            fontWeight="400"
-                            lineHeight="20px"
-                            style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                        <PostTextWithMention
+                            showToolbar={true}
                             value={formatForEdit(values?.description)}
-                            onChange={(e) => {
-                                const val = e.target.value;
+                            onChangeHandler={(value) => {
+                                const val = value;
                                 const htmlValue = val.replace(/\n/g, "<br>");
                                 setFieldValue('description', htmlValue);
                             }}
                             onBlur={() => {
                                 setIsEditingDesc(false);
                             }}
+                            placeholder={__('Add a description...', 'zenboards')}
+                            maxHeight="240px"
+                            minHeight="160px"
+                            size="xs"
+                            autoFocus
+                            border="none"
+                            padding="8px"
+                            fontSize="14px"
+                            fontWeight="400"
+                            lineHeight="20px"
+                            style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent', width: '100%', }}
+                            marginBottom='0'
                         />
                     ) : (
-                        <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
+                        <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1" width="100%">
                             {values?.description ? (
                                 <MentionParser
                                     htmlString={values?.description}
@@ -226,9 +226,10 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                                     bg="var(--zenboards-secondary-color)"
                                     wordBreak="break-all"
                                     isShowMoreOption={false}
+                                    width="100%"
                                 />
                             ) : (
-                                <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p={1}>Add description...</Text>
+                                <Text onClick={() => setIsEditingDesc(true)} color="#586774" {...fontBold} cursor="pointer">Add description...</Text>
                             )}
                         </Box>
                     )}
@@ -245,7 +246,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                 </Flex>
 
                 {/* Attachments */}
-                {/* {values?.attachments.length > 0 && (
+                {values?.attachments?.length > 0 && (
                     <Flex padding="16px 0" direction="column">
                         <Flex alignItems="center" justifyContent="space-between" mb={4}>
                             <Text fontSize="16px" fontWeight="500" lineHeight="24px">
@@ -274,13 +275,21 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                                     <AttachmentViewer
                                         key={i}
                                         attachment={item}
-                                        idx={i}
+                                        onRemove={(attachmentID) => {
+                                            const payload = {
+                                                ...cardData,
+                                                attachments: cardData.attachments.filter(item => Number(item.id) !== Number(attachmentID)),
+                                            }
+                                            // todo: need api for removing attachments
+                                            // dispatch(updateCard(payload))
+                                            // dispatch(updateCardAttachment(payload))
+                                        }}
                                     />
                                 ))}
                             </Flex>
                         )}
                     </Flex>
-                )} */}
+                )}
 
                 {/* Checklist */}
                 <Checklist

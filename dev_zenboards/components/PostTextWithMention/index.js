@@ -926,10 +926,11 @@ const PostTextWithMention = ({
         <>
             {showToolbar ? (
                 <Box 
-                    color={'var(--zenboards-font-color)'}
-                    padding={'0'}
+                    color='var(--zenboards-font-color)'
                     className='parent'
-                    width={'100%'}
+                    width='100%'
+                    border="1px solid var(--zenboards-border-color)" 
+                    borderRadius="6px"
                 >
                     <Flex
                         gap={5}
@@ -937,6 +938,8 @@ const PostTextWithMention = ({
                         marginBottom="10px"
                         direction="row"
                         className='parent-1'
+                        bg='var(--zenboards-secondary-color)'
+                        p="8px"
                     >
                         {toolbarButtons.map(({ icon, onClick }, index) => (
                             <Button
