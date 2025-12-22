@@ -1865,7 +1865,7 @@ const boardSlice = createSlice({
                 sprint.is_active = true;
             })
             .addCase(completeSprint.fulfilled, (state, action) => {
-                const { sprint_id, board_id, res, current_sprint_id, move_cards } = action.payload;
+                const { sprint_id, board_id, current_sprint_id, move_cards } = action.payload;
 
                 const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;

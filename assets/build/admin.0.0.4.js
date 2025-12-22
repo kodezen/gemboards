@@ -3374,7 +3374,6 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
       const {
         sprint_id,
         board_id,
-        res,
         current_sprint_id,
         move_cards
       } = action.payload;
@@ -4343,7 +4342,6 @@ const completeSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAs
       return {
         sprint_id: (_formData$sprint_id = formData.sprint_id) !== null && _formData$sprint_id !== void 0 ? _formData$sprint_id : 0,
         board_id: formData.board_id,
-        res,
         current_sprint_id: formData.current_sprint_id,
         move_cards: formData.move_cards
       };
