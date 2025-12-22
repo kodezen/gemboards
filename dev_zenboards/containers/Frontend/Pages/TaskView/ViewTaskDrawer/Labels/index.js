@@ -63,8 +63,6 @@ const Labels = ({ cardData = {}, top = "35%", left = "160px", right }) => {
 
   const handleSave = async () => {
     if (!labelTitle.trim()) return;
-
-    setLoading(true);
     const payload = {
       name: labelTitle,
       meta: {
@@ -232,9 +230,6 @@ const Labels = ({ cardData = {}, top = "35%", left = "160px", right }) => {
                       checked={isChecked}
                       onChange={(e) =>
                         toggleLabel(e.target.checked, label)
-                      }
-                      disabled={
-                        isSubmitting
                       }
                       size="sm"
                       colorPalette="blue"
