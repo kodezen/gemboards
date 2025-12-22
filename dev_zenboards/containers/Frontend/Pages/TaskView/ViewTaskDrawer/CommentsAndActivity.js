@@ -28,7 +28,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
     const [inputValue, setInputValue] = useState("");
     const [show, setShow] = useState("activity");
 
-    const { values, setSubmitting } = useFormikContext();
+    const { values, setSubmitting, setValues } = useFormikContext();
     const dispatch = useDispatch();
 
     const handleSubmitComment = async () => {
@@ -38,7 +38,22 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
             comment: inputValue,
             column_id: values?.column_id,
             board_id: values?.board_id
-        })).then(() => {
+        })).then((paylaod) => {
+            if(paylaod?.res) {
+                setValues({
+                    ...values, 
+                    comments: [
+                        {
+                            id: paylaod?.res?.id,
+                            content: paylaod?.res?.content,
+                            date_time: paylaod?.res?.date,
+                            author: paylaod?.res?.name,
+                            avatar: paylaod?.res?.avatar,
+                        },
+                        ...values.comments, 
+                    ]}
+                )
+            }
             setInputValue("");
         });
     };

@@ -17811,7 +17811,8 @@ const CommentsAndActivity = ({
   const [show, setShow] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("activity");
   const {
     values,
-    setSubmitting
+    setSubmitting,
+    setValues
   } = (0,formik__WEBPACK_IMPORTED_MODULE_7__.useFormikContext)();
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
   const handleSubmitComment = async () => {
@@ -17821,7 +17822,19 @@ const CommentsAndActivity = ({
       comment: inputValue,
       column_id: values?.column_id,
       board_id: values?.board_id
-    })).then(() => {
+    })).then(paylaod => {
+      if (paylaod?.res) {
+        setValues({
+          ...values,
+          comments: [{
+            id: paylaod?.res?.id,
+            content: paylaod?.res?.content,
+            date_time: paylaod?.res?.date,
+            author: paylaod?.res?.name,
+            avatar: paylaod?.res?.avatar
+          }, ...values.comments]
+        });
+      }
       setInputValue("");
     });
   };
