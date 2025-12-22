@@ -141,7 +141,7 @@ const Labels = ({ cardData = {}, top = "35%", left = "160px", right }) => {
   };
 
   const mergedLabels = labels.length ? labels : boardLabels;
-  const selectedLabels = values.labels || [];
+  const selectedLabels = values?.labels || [];
 
   const [action, setActions] = useState(null);
 

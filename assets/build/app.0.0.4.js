@@ -18461,7 +18461,7 @@ const Labels = ({
     setIsFormOpen(false);
   };
   const mergedLabels = labels.length ? labels : boardLabels;
-  const selectedLabels = values.labels || [];
+  const selectedLabels = values?.labels || [];
   const [action, setActions] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.Fragment, {
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
@@ -19788,9 +19788,9 @@ const Sidebar = ({
             }),
             classNamePrefix: "zenboards-select",
             className: "zenboards-select zenboards-select--task-view-priority",
-            value: priorityOptions.find(opt => opt.value === values?.priority?.slug || opt.value === values.priority) || null,
+            value: priorityOptions.find(opt => opt.value === values?.priority?.slug || opt.value === values?.priority) || null,
             onChange: selected => {
-              const currentValue = values?.priority?.slug || values.priority;
+              const currentValue = values?.priority?.slug || values?.priority;
               if (selected?.value === currentValue) {
                 setFieldValue("priority", "");
               } else {
@@ -20393,7 +20393,7 @@ const ViewTask = ({
   const initialData = (cardItem = null) => {
     if (cardData && !loadingCard) {
       if (currentBoard?.board_type === 'scrum') {
-        if (!!cardData.sprint_id) {
+        if (!Boolean(cardData.sprint_id)) {
           const card = currentBoard?.backlog_cards.find(item => Number(item.id) === Number(cardItem.id));
           return card;
         } else {

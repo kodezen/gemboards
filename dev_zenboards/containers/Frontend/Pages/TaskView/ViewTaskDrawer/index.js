@@ -126,7 +126,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
     const initialData = (cardItem = null) => {
         if(cardData && !loadingCard) {
             if(currentBoard?.board_type === 'scrum') {
-                if(!!cardData.sprint_id) {
+                if(!Boolean(cardData.sprint_id)) {
                     const card = currentBoard?.backlog_cards.find(item => Number(item.id) === Number(cardItem.id));
                     return card;
                 } else {
