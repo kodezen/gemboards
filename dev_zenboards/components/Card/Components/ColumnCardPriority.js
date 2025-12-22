@@ -1,7 +1,7 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import Select from 'react-select';
-import { IoFlagSharp } from 'react-icons/io5';
+import { LuFlag } from 'react-icons/lu';
 import { useFormikContext } from 'formik';
 import { Flex, Icon, Text } from '@chakra-ui/react';
 
@@ -16,9 +16,9 @@ const ColumnCardPriority = ({ priorityOptions, priorityValue, isListTab }) => {
                 <>
                     {priorityOptions.find(opt => opt.value === priorityValue)?.label || (
                         <Flex alignItems="center" gap={1} border={!isListTab ? "1px solid var(--zenboards-border-color)" : ""} padding={!isListTab ? "4px" : "0"}>
-                            <Icon as={IoFlagSharp} boxSize="16px" />
+                            <Icon as={LuFlag} boxSize="16px" />
                             {isListTab &&
-                                <Text fontWeight="500" color="var(--zenboards-font-black)">
+                                <Text fontWeight="500" color="var(--zenboards-font-color)">
                                     {__('Select Priority', 'zenboards')}
                                 </Text>
                             }

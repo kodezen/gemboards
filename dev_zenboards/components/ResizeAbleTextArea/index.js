@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from "react";
 import { Textarea } from "@chakra-ui/react";
 import { __ } from '@wordpress/i18n';
+import { commonInput } from "../../../assets/scss/chakra";
 
 const ResizeAbleTextArea = ({
     minRows = 1,
@@ -78,6 +79,7 @@ const ResizeAbleTextArea = ({
                     borderRadius: '9999px',
                 },
             }}
+            {...commonInput}
         />
     );
 };

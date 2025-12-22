@@ -1,23 +1,21 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Avatar, AvatarGroup, Box, Button, Flex, Icon, Input, Menu, Portal, Text } from '@chakra-ui/react';
-import { CiFlag1 } from 'react-icons/ci';
 import { Formik } from 'formik';
 import { generateSlug, plugin_root_url } from '@ZBUtils/helper';
-import { FiFlag } from 'react-icons/fi';
+import { FiUserPlus } from 'react-icons/fi';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector.js';
-import { FiCalendar } from 'react-icons/fi';
 import { IoCloseSharp, IoFlagSharp } from 'react-icons/io5';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice.js';
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember.js';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers/index.js';
 import { RiCloseLargeLine } from 'react-icons/ri';
-import { MdPersonAddAlt1 } from 'react-icons/md';
 import moment from "moment";
-import { HiUserPlus } from 'react-icons/hi2';
+import { LuFlag } from 'react-icons/lu';
+import { RxCalendar } from 'react-icons/rx';
 
 const ListRow = ({
     newTask,
@@ -144,6 +142,9 @@ const ListRow = ({
                                 border="none"
                                 maxHeight="26px"
                                 style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                                fontSize="14px"
+                                fontWeight="500"
+                                lineHeight="20px"
                             />
 
                             <Flex align="center" gap="6px" position={"relative"}>
@@ -202,7 +203,7 @@ const ListRow = ({
                                                 </AvatarGroup>
                                             ) : (
                                                 <Text fontSize="14px" border="1px solid var(--zenboards-border-color)" borderRadius="4px" p="2px 4px" cursor="pointer">
-                                                    <Icon as={HiUserPlus} boxSize="16px" />
+                                                    <Icon as={FiUserPlus} boxSize="16px" />
                                                 </Text>
                                             )}
                                         </>
@@ -234,7 +235,7 @@ const ListRow = ({
                                         border="1px solid var(--zenboards-border-color)"
                                         onClick={() => setOpenAddDate((p) => !p)}
                                     >
-                                        <FiCalendar /> {values?.due_date ?? moment(values?.due_date).format("DD/MM/YY")}
+                                        <RxCalendar /> {values?.due_date ?? moment(values?.due_date).format("DD/MM/YY")}
                                     </Button>
 
                                     {openAddDate && (
@@ -263,7 +264,7 @@ const ListRow = ({
                                             justifyContent="flex-start"
                                             border="1px solid var(--zenboards-border-color)"
                                         >
-                                            <IoFlagSharp color={priorityColors[values?.priority]} />
+                                            <LuFlag color={priorityColors[values?.priority]} />
                                         </Button>
                                     </Menu.Trigger>
 

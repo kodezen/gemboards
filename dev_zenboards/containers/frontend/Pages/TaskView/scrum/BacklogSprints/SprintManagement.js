@@ -13,6 +13,17 @@ const SprintManagement = ({
     isNew,
     setIsNew,
 }) => {
+    const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
+    const getModalType = () => {
+        if (currentSprint?.is_active) {
+            return 'complete';
+        }
+        if (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed && !isNew) {
+            return 'start';
+        }
+        return 'create';
+    };
+    const [modalType, setModalTyepe] = useState( getModalType() ?? null)
     const [dateTime, setDateTime] = useState({
         duration: '2',
         startDate: new Date(),
@@ -21,7 +32,6 @@ const SprintManagement = ({
         endTime: getLocalTime(),
     });
     
-    const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
 
     const getInitialValues = () => {
         if (currentSprint && !isNew) {
@@ -42,18 +52,6 @@ const SprintManagement = ({
         }
     };
 
-    const getModalType = () => {
-        if (currentSprint?.is_active) {
-            return 'complete';
-        }
-        if (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed && !isNew) {
-            return 'start';
-        }
-        return 'create';
-    };
-
-    const modalType = getModalType();
-
     const currentBoardSprints = currentBoard?.sprints ?? [];
 
     const completeSprintOptions = [
@@ -67,6 +65,7 @@ const SprintManagement = ({
     const handleClose = () => {
         setIsNew(false);
         onClose();
+        setModalTyepe(null)
     };
 
     const dateAccordingToWeek = (week) => {

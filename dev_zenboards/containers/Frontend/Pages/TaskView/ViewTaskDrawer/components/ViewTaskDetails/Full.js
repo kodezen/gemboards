@@ -1,41 +1,38 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, Editable, } from '@chakra-ui/react';
 import Select from 'react-select';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
-import { plugin_root_url, } from '@ZBUtils/helper';
+import { plugin_root_url } from '@ZBUtils/helper';
+import { RiCloseLargeLine } from 'react-icons/ri';
 import { GoPlus } from 'react-icons/go';
-import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
-import { FaRegCalendarAlt, FaRegUser } from 'react-icons/fa';
 import { IoIosCheckboxOutline } from 'react-icons/io';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import { MdPersonAddAlt1 } from 'react-icons/md';
-import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
-import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
-import AttachmentViewer from '@ZBComponents/AttachmentViewer';
 import Checklist from '../../Checklist';
+import CardDate from '../cardDate';
 import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
-import CustomDateDropdown from '../../CustomDateSelector';
 import CommentsAndActivity from '../../CommentsAndActivity';
 import CardStage from '../cardStage';
-import { useDispatch } from 'react-redux';
 import { useFormikContext } from 'formik';
-import { RiCloseLargeLine } from 'react-icons/ri';
+import { useDispatch } from 'react-redux';
+import { add, editPen, flag, user } from '../../../../../../../../assets/staticIcons';
+import { fontBold } from '../../../../../../../../assets/scss/chakra';
+import PostTextWithMention from '@ZBComponents/PostTextWithMention';
 
 const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, handleResize }) => {
     const { values, setFieldValue } = useFormikContext();
     const dispatch = useDispatch();
-    const [isOpenAddDate, setOpenAddDate] = useState(false);
-    const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
 
     return (
         <Drawer.Body
-            p="0 0 24px 24px"
             overflow="hidden"
+            bg="var(--zenboards-secondary-color)"
+            className="zenboards-view-card__body"
+            p="0"
         >
-            <Flex alignItems="flex-start" justifyContent="space-between" width="100%" height="calc(100vh - 42px)">
+            <Flex alignItems="flex-start" justifyContent="space-between" width="100%" height="calc(100vh - 79px)" bg="#fff" p="0 0px 24px 24px">
                 <Box width="calc(65% - 0px)"
                     css={{
                         '&::-webkit-scrollbar': {
@@ -51,7 +48,8 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                     }}
                     overflowY="auto"
                     height="calc(100vh - 55px)"
-                    pr={6}
+                    bg="#FFF"
+                    p="0 24px 0 0"
                 >
                     <Editable.Root
                         fontSize="24px"
@@ -82,7 +80,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                             <Flex alignItems="center">
                                 <Flex gap={2} alignItems="center" minW="140px">
                                     <Icon boxSize="16px">{loadingIcon}</Icon>
-                                    <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                    <Text {...fontBold}>
                                         {__('Stage', 'zenboards')}
                                     </Text>
                                 </Flex>
@@ -96,8 +94,8 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
 
                             <Flex alignItems="center">
                                 <Flex gap={2} alignItems="center" minW="140px">
-                                    <Icon as={FaRegUser} boxSize="16px"></Icon>
-                                    <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                    <Icon boxSize="16px">{user}</Icon>
+                                    <Text {...fontBold}>
                                         {__('Assignee', 'zenboards')}
                                     </Text>
                                 </Flex>
@@ -149,7 +147,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                                         </Avatar.Root>
                                                     ))}
                                                 </AvatarGroup>
-                                            ) : <MdPersonAddAlt1 />}
+                                            ) : <Text bg="var(--zenboards-border-color)" p="5px" borderRadius="999px" cursor="pointer">{add}</Text>}
                                         </>
                                     }
                                     btnIcon=""
@@ -166,28 +164,14 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                     projectID={currentBoard.project_id}
                                 />
                             </Flex>
-
-                            <Flex alignItems="center">
-                                <Flex gap={2} alignItems="center" minW="140px">
-                                    <Icon as={FaRegCalendarAlt} boxSize="16px" />
-                                    <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                                        {__("Date", "zenboards")}
-                                    </Text>
-                                </Flex>
-
-                                <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px"
-                                    onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}
-                                >
-                                    {cardData?.due_date ? cardData?.due_date : __("Set Dates", "zenboards")}
-                                </Text>
-                            </Flex>
                         </Flex>
 
                         <Flex direction="column" gap="8px" width="calc(50% - 12px)">
-                            <Flex alignItems="center" mb={1}>
+                            {/* PRIORITY */}
+                            <Flex alignItems="center" p="6px 0">
                                 <Flex gap={2} alignItems="center" minW="140px">
-                                    <Icon as={LuFlag} boxSize="16px" />
-                                    <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                    <Icon boxSize="16px">{flag}</Icon>
+                                    <Text {...fontBold}>
                                         {__('Priority', 'zenboards')}
                                     </Text>
                                 </Flex>
@@ -196,7 +180,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                     name="priority"
                                     options={priorityOptions}
                                     placeholder={
-                                        <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px">{__('Select Priority', 'zenboards')}</Text>
+                                        <Text color="#586774" {...fontBold} cursor="pointer">{__('Select Priority', 'zenboards')}</Text>
                                     }
                                     classNamePrefix="zenboards-select"
                                     className="zenboards-select zenboards-select--task-view-priority"
@@ -204,7 +188,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                         priorityOptions.find(
                                             opt =>
                                                 opt.value === values?.priority?.slug ||
-                                                opt.value === values.priority
+                                                opt.value === values?.priority
                                         ) || null
                                     }
                                     onChange={(selected) => {
@@ -219,63 +203,49 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                 />
                             </Flex>
 
-                            <Flex alignItems="flex-start">
-                                <Flex gap={2} alignItems="center" minW="140px">
-                                    <Icon as={LuTag} boxSize="16px" />
-                                    <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                                        {__('Label', 'zenboards')}
-                                    </Text>
-                                </Flex>
-
-                                <Labels cardData={cardData} top="35%" left="40%" />
-                            </Flex>
+                            <CardDate cardData={cardData} top="23%" left="calc(41% - 12px)" />
                         </Flex>
                     </Flex>
 
-                    {(isOpenAddDate || isOpenAddDateFromRight) && (
-                        <CustomDateDropdown
-                            setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
-                            cardData={cardData}
-                            top={'13%'}
-                            left={'34%'}
-                            dropDownType={'drawerView'}
-                        />
-                    )}
+                    {/* LABELS */}
+                    <Labels cardData={cardData} top='248px' left='166px' mt="4px" />
 
                     {/* DESCRIPTION */}
-                    <Flex alignItems={"flex-start"} m="8px 0">
-                        <Flex gap={2} alignItems="center" minW="140px">
-                            <Icon as={LuPencilLine} boxSize="16px" />
-                            <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                    <Flex alignItems={"flex-start"} direction={isEditingDesc || values?.description ? "column" : "row"} gap={isEditingDesc || values?.description ? "16px" : "0"} p="6px 0" mt="4px">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <Icon boxSize="16px">{editPen}</Icon>
+                            <Text {...fontBold}>
                                 {__("Description", "zenboards")}
                             </Text>
                         </Flex>
 
                         {isEditingDesc ? (
-                            <ResizeAbleTextArea
-                                name="description"
-                                placeholder={__('Add a description...', 'zenboards')}
-                                size="xs"
-                                autoFocus
-                                maxHeight="200px"
-                                border="none"
-                                padding="8px"
-                                fontSize="14px"
-                                fontWeight="400"
-                                lineHeight="20px"
-                                style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                            <PostTextWithMention
+                                showToolbar={true}
                                 value={formatForEdit(values?.description)}
-                                onChange={(e) => {
-                                    const val = e.target.value;
+                                onChangeHandler={(value) => {
+                                    const val = value;
                                     const htmlValue = val.replace(/\n/g, "<br>");
                                     setFieldValue('description', htmlValue);
                                 }}
                                 onBlur={() => {
                                     setIsEditingDesc(false);
                                 }}
+                                placeholder={__('Add a description...', 'zenboards')}
+                                maxHeight="240px"
+                                minHeight="160px"
+                                size="xs"
+                                autoFocus
+                                border="none"
+                                padding="8px"
+                                fontSize="14px"
+                                fontWeight="400"
+                                lineHeight="20px"
+                                style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent', width: '100%', }}
+                                marginBottom='0'
                             />
                         ) : (
-                            <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
+                            <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1" width="100%">
                                 {values?.description ? (
                                     <MentionParser
                                         htmlString={values?.description}
@@ -287,9 +257,10 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                         bg="var(--zenboards-secondary-color)"
                                         wordBreak="break-all"
                                         isShowMoreOption={false}
+                                        width="100%"
                                     />
                                 ) : (
-                                    <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p={1}>Add description...</Text>
+                                    <Text onClick={() => setIsEditingDesc(true)} color="#586774" {...fontBold} cursor="pointer">Add description...</Text>
                                 )}
                             </Box>
                         )}
@@ -306,7 +277,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                     </Flex>
 
                     {/* Attachments */}
-                    {values?.attachments.length > 0 && (
+                    {values?.attachments?.length > 0 && (
                         <Flex padding="16px 0" direction="column">
                             <Flex alignItems="center" justifyContent="space-between" mb={4}>
                                 <Text fontSize="16px" fontWeight="500" lineHeight="24px">
@@ -335,7 +306,15 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                         <AttachmentViewer
                                             key={i}
                                             attachment={item}
-                                            idx={i}
+                                            onRemove={(attachmentID) => {
+                                                const payload = {
+                                                    ...cardData,
+                                                    attachments: cardData.attachments.filter(item => Number(item.id) !== Number(attachmentID)),
+                                                }
+                                                // todo: need api for removing attachments
+                                                // dispatch(updateCard(payload))
+                                                // dispatch(updateCardAttachment(payload))
+                                            }}
                                         />
                                     ))}
                                 </Flex>
@@ -358,7 +337,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                     />
                 </Box>
 
-                <Box width="calc(35% - 0px)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" minHeight="100%" maxHeight="fit-content" overflowY="auto" height="calc(100vh - 55px)">
+                <Box width="calc(35% - 0px)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" minHeight="100%" maxHeight="fit-content" overflowY="auto">
                     <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
                 </Box>
             </Flex>

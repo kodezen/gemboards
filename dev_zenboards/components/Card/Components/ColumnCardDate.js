@@ -12,7 +12,7 @@ const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, c
             <Button
                 variant="outline"
                 size="xs"
-                color="var(--zenboards-font-black)"
+                color="var(--zenboards-font-color)"
                 borderRadius="4px"
                 border="none"
                 {...commonBtn}

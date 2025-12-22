@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { Box, Button, Editable, Flex, IconButton, Table } from '@chakra-ui/react';
+import { Box, Button, Editable, Flex, IconButton, Table, Text } from '@chakra-ui/react';
 import { primaryBtn } from '../../../../../../../assets/scss/chakra';
 import ListRow from '../../components/SingleTaskItems/ListRow';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
@@ -17,6 +17,8 @@ import { closestCenter, DndContext } from '@dnd-kit/core';
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { LuArchive, LuCheck } from 'react-icons/lu';
 import { GoPlus } from 'react-icons/go';
+import { sliceString } from '@ZBUtils/helper';
+import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 
 export default function BacklogSprint({
     index: columnIndex,
@@ -149,6 +151,7 @@ export default function BacklogSprint({
             alignItems="flex-start"
             gap="4px"
             key={`column_${column.id}`}
+            className="zenboards-tab-backlog__sprint"
         >
             <Button
                 onClick={() =>
@@ -183,86 +186,180 @@ export default function BacklogSprint({
                     cursor="grab"
                     padding="4px"
                     borderRadius="4px"
-                    height="32px"
+                    height={column?.goal ? "72px" : "32px"}
                     bg="#22a06b0f"
                 >
-                    <Flex
-                        justifyContent="space-between"
-                        alignItems="center"
-                        gap="8px"
-                    >
-                        <Editable.Root defaultValue={column?.title || "Click to edit"}>
-                            <Editable.Preview
-                                bg="#22A06B"
-                                color="#fff"
-                                fontWeight="500"
-                                fontSize="12px"
-                                lineHeight="16px"
-                                padding="4px"
-                                borderRadius="4px"
-                                minHeight="24px"
-                            />
-                            <Editable.Input
-                                padding="4px"
-                                minHeight="24px"
-                                fontWeight="500"
-                                fontSize="12px"
-                                lineHeight="16px"
-                                onBlur={(e) => {
-                                    handleUpdateColumnTitle(e.target.value);
-                                }}
-                            />
-                            <Editable.Control>
-                                <Editable.SubmitTrigger asChild>
-                                    <IconButton variant="outline" size="xs" height='auto' padding={1} >
-                                        <LuCheck />
-                                    </IconButton>
-                                </Editable.SubmitTrigger>
-                            </Editable.Control>
-                        </Editable.Root>
-
-                        <Box display="flex" gap="4px" alignItems="center">
-                            <ZBMenu
-                                btnStyles={{ bg: "transparent" }}
-                                items={[
-                                    {
-                                        label: __("Delete", "zenboards"),
-                                        value: "delete",
-                                        icon: LuArchive,
-                                        styles: {
-                                            color: "fg.error",
-                                            _hover: { bg: "bg.error", color: "fg.error" },
-                                        },
-                                        onClick: () => handleDeleteColumn(column?.id),
-                                    },
-                                ]}
-                            />
-
-                            {!openTaskInput && (
-                                <Button
-                                    variant="plain"
-                                    justifyContent="flex-start"
-                                    gap="4px"
-                                    minWidth="auto"
-                                    height="auto"
-                                    onClick={() => setOpenTaskInput(true)}
+                    {column?.goal ? (
+                        <Flex direction="column" gap="8px" width="100%">
+                            <Flex justifyContent="space-between" alignItems="center" gap="8px">
+                                <Flex
+                                    justifyContent="space-between"
+                                    alignItems="center"
+                                    gap="8px"
                                 >
-                                    <GoPlus /> {__("Add Task", "zenboards")}
-                                </Button>
-                            )}
-                        </Box>
-                    </Flex>
+                                    <Editable.Root defaultValue={column?.title || "Click to edit"}>
+                                        <Editable.Preview
+                                            bg="#22A06B"
+                                            color="#fff"
+                                            fontWeight="500"
+                                            fontSize="12px"
+                                            lineHeight="16px"
+                                            padding="4px"
+                                            borderRadius="4px"
+                                            minHeight="24px"
+                                        />
+                                        <Editable.Input
+                                            padding="4px"
+                                            minHeight="24px"
+                                            fontWeight="500"
+                                            fontSize="12px"
+                                            lineHeight="16px"
+                                            onBlur={(e) => {
+                                                handleUpdateColumnTitle(e.target.value);
+                                            }}
+                                        />
+                                        <Editable.Control>
+                                            <Editable.SubmitTrigger asChild>
+                                                <IconButton variant="outline" size="xs" height='auto' padding={1} >
+                                                    <LuCheck />
+                                                </IconButton>
+                                            </Editable.SubmitTrigger>
+                                        </Editable.Control>
+                                    </Editable.Root>
 
-                    <Button {...primaryBtn} size="sm" height="24px !important" padding="0 12px !important"
-                        onClick={(e) => {
-                            e.stopPropagation;
-                            setOpenSprintModal(true);
-                            setCurrentColumnId(column.id);
-                        }}
-                    >
-                        {column.is_active && __("Complete sprint", "zenboards")}
-                        {!column.is_active && !column.is_completed && __('Start sprint', 'zenboards')}
-                    </Button>
+                                    <Box display="flex" gap="4px" alignItems="center">
+                                        <ZBMenu
+                                            btnStyles={{ bg: "transparent" }}
+                                            items={[
+                                                {
+                                                    label: __("Delete", "zenboards"),
+                                                    value: "delete",
+                                                    icon: LuArchive,
+                                                    styles: {
+                                                        color: "fg.error",
+                                                        _hover: { bg: "bg.error", color: "fg.error" },
+                                                    },
+                                                    onClick: () => handleDeleteColumn(column?.id),
+                                                },
+                                            ]}
+                                        />
+
+                                        {!openTaskInput && (
+                                            <Button
+                                                variant="plain"
+                                                justifyContent="flex-start"
+                                                gap="4px"
+                                                minWidth="auto"
+                                                height="auto"
+                                                onClick={() => setOpenTaskInput(true)}
+                                            >
+                                                <GoPlus /> {__("Add Task", "zenboards")}
+                                            </Button>
+                                        )}
+                                    </Box>
+                                </Flex>
+
+                                <Button {...primaryBtn} size="sm" height="24px !important" padding="0 12px !important"
+                                    onClick={(e) => {
+                                        e.stopPropagation;
+                                        setOpenSprintModal(true);
+                                        setCurrentColumnId(column.id);
+                                    }}
+                                >
+                                    {column.is_active && __("Complete sprint", "zenboards")}
+                                    {!column.is_active && !column.is_completed && __('Start sprint', 'zenboards')}
+                                </Button>
+                            </Flex>
+
+                            {column?.goal && column?.goal?.length > 110 ? (
+                                <ZenBoardsTooltip content={column?.goal} delay={100} suffix="sprint-goal">
+                                    <Text fontSize="16px" fontWeight="400" lineHeight="24px" color="var(--zenboards-font-color)" p="0 12px" cursor="pointer">{sliceString(column?.goal, 100, "...")}</Text>
+                                </ZenBoardsTooltip>
+                            ) : (
+                                <Text fontSize="16px" fontWeight="400" lineHeight="24px" color="var(--zenboards-font-color)" p="0 12px">{column?.goal}</Text>
+                            )}
+                        </Flex>
+                    ) : (
+                        <>
+                            <Flex
+                                justifyContent="space-between"
+                                alignItems="center"
+                                gap="8px"
+                            >
+                                <Editable.Root defaultValue={column?.title || "Click to edit"}>
+                                    <Editable.Preview
+                                        bg="#22A06B"
+                                        color="#fff"
+                                        fontWeight="500"
+                                        fontSize="12px"
+                                        lineHeight="16px"
+                                        padding="4px"
+                                        borderRadius="4px"
+                                        minHeight="24px"
+                                    />
+                                    <Editable.Input
+                                        padding="4px"
+                                        minHeight="24px"
+                                        fontWeight="500"
+                                        fontSize="12px"
+                                        lineHeight="16px"
+                                        onBlur={(e) => {
+                                            handleUpdateColumnTitle(e.target.value);
+                                        }}
+                                    />
+                                    <Editable.Control>
+                                        <Editable.SubmitTrigger asChild>
+                                            <IconButton variant="outline" size="xs" height='auto' padding={1} >
+                                                <LuCheck />
+                                            </IconButton>
+                                        </Editable.SubmitTrigger>
+                                    </Editable.Control>
+                                </Editable.Root>
+
+                                <Box display="flex" gap="4px" alignItems="center">
+                                    <ZBMenu
+                                        btnStyles={{ bg: "transparent" }}
+                                        items={[
+                                            {
+                                                label: __("Delete", "zenboards"),
+                                                value: "delete",
+                                                icon: LuArchive,
+                                                styles: {
+                                                    color: "fg.error",
+                                                    _hover: { bg: "bg.error", color: "fg.error" },
+                                                },
+                                                onClick: () => handleDeleteColumn(column?.id),
+                                            },
+                                        ]}
+                                    />
+
+                                    {!openTaskInput && (
+                                        <Button
+                                            variant="plain"
+                                            justifyContent="flex-start"
+                                            gap="4px"
+                                            minWidth="auto"
+                                            height="auto"
+                                            onClick={() => setOpenTaskInput(true)}
+                                        >
+                                            <GoPlus /> {__("Add Task", "zenboards")}
+                                        </Button>
+                                    )}
+                                </Box>
+                            </Flex>
+
+                            <Button {...primaryBtn} size="sm" height="24px !important" padding="0 12px !important"
+                                onClick={(e) => {
+                                    e.stopPropagation;
+                                    setOpenSprintModal(true);
+                                    setCurrentColumnId(column.id);
+                                }}
+                            >
+                                {column.is_active && __("Complete sprint", "zenboards")}
+                                {!column.is_active && !column.is_completed && __('Start sprint', 'zenboards')}
+                            </Button>
+                        </>
+                    )}
                 </Box>
 
                 {/* Cards area */}

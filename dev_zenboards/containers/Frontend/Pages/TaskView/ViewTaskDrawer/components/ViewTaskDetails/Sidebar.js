@@ -3,15 +3,11 @@ import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, } from '@chakra-ui/react';
 import Select from 'react-select';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
-import { plugin_root_url, } from '@ZBUtils/helper';
-import {  RiCloseLargeLine } from 'react-icons/ri';
+import { plugin_root_url, is_pro } from '@ZBUtils/helper';
+import { RiCloseLargeLine } from 'react-icons/ri';
 import { GoPlus } from 'react-icons/go';
-import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
-import { FaRegUser } from 'react-icons/fa';
 import { IoIosCheckboxOutline } from 'react-icons/io';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import { MdPersonAddAlt1 } from 'react-icons/md';
-import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import AttachmentViewer from '@ZBComponents/AttachmentViewer';
@@ -23,13 +19,18 @@ import CommentsAndActivity from '../../CommentsAndActivity';
 import CardStage from '../cardStage';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
+import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice';
+import Pro2 from '@ZBComponents/ZBProTags/Pro2';
+import { add, editPen, flag, label, user } from '../../../../../../../../assets/staticIcons';
+import { fontBold } from '../../../../../../../../assets/scss/chakra';
+import PostTextWithMention from '@ZBComponents/PostTextWithMention';
 
 const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
     const { values, setFieldValue } = useFormikContext();
     const dispatch = useDispatch();
-
+    
     return (
-        <Drawer.Body p={0}
+        <Drawer.Body p={0} position="relative"
             css={{
                 '&::-webkit-scrollbar': {
                     width: '8px',
@@ -43,199 +44,198 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                 },
             }}
             overflowX="hidden"
+            bg="var(--zenboards-secondary-color)"
+            className="zenboards-view-card__body"
         >
-            <Box p="0 24px">
-                {/* STATUS */}
-                <Flex alignItems="center" mb={2}>
-                    <Flex gap={2} alignItems="center" minW="140px">
-                        <Icon boxSize="16px">{loadingIcon}</Icon>
-                        <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                            {__('Stage', 'zenboards')}
-                        </Text>
-                    </Flex>
+            <Box p="0 24px" bg="#fff">
+                <Flex direction="column" gap="12px">
+                    {/* STATUS */}
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minW="140px">
+                            <Icon boxSize="16px">{loadingIcon}</Icon>
+                            <Text {...fontBold}>
+                                {__('Stage', 'zenboards')}
+                            </Text>
+                        </Flex>
 
-                    <CardStage
-                        cardData={cardData}
-                        currentBoard={currentBoard}
-                        isBacklog={isBacklog}
-                    />
-                </Flex>
-
-                {/* ASSIGNEE */}
-                <Flex alignItems="center" mb={2} height="32px">
-                    <Flex gap={2} alignItems="center" minW="140px">
-                        <Icon as={FaRegUser} boxSize="16px"></Icon>
-                        <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                            {__('Assignee', 'zenboards')}
-                        </Text>
-                    </Flex>
-
-                    <SelectAndAddMembers
-                        btnTitle={
-                            <>
-                                {hasAssignees ? (
-                                    <AvatarGroup
-                                        size="xs"
-                                        stacking="last-on-top"
-                                        cursor="pointer"
-                                    >
-                                        {values.assignees.map((item) => (
-                                            <Avatar.Root
-                                                key={item.name || item.id}
-                                                className="zenboards-avatar"
-                                                boxSize={6}
-                                                size="xs"
-                                                cursor="pointer"
-                                            >
-                                                <Avatar.Fallback name={item.name || item.id} />
-                                                <Avatar.Image
-                                                    src={item?.avatar ? item?.avatar : plugin_root_url + "/assets/images/avatar_placeholder.png"}
-                                                    boxSize="24px"
-                                                />
-                                                {!disableAssigneeEdit && (
-                                                    <Button
-                                                        position="absolute"
-                                                        top="-4px"
-                                                        left="-4px"
-                                                        bg="red"
-                                                        color="#fff"
-                                                        borderRadius="50%"
-                                                        padding="2px"
-                                                        width="auto"
-                                                        minWidth="auto"
-                                                        height="auto"
-                                                        border={'1px solid var(--zenboards-border-color)'}
-                                                        className='zenboards-avatar-btn'
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: item.id }));
-                                                        }}
-                                                    >
-                                                        <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
-                                                    </Button>
-                                                )}
-                                            </Avatar.Root>
-                                        ))}
-                                    </AvatarGroup>
-                                ) : <MdPersonAddAlt1 />}
-                            </>
-                        }
-                        btnIcon=""
-                        margin="4px"
-                        btnBorder='1px solid transparent'
-                        assignees={values?.assignees}
-                        addAction={(member) => {
-                            const members = values?.assignees;
-                            setFieldValue("assignees", [...members, member])
-                        }}
-                        removeAction={(member) => {
-                            dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: member.id }));
-                        }}
-                        projectID={currentBoard.project_id}
-                    />
-                </Flex>
-
-                {/* DATE */}
-                <CardDate cardData={cardData} />
-
-                {/* PRIORITY */}
-                <Flex alignItems="center" mb="14px">
-                    <Flex gap={2} alignItems="center" minW="140px">
-                        <Icon as={LuFlag} boxSize="16px" />
-                        <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                            {__('Priority', 'zenboards')}
-                        </Text>
-                    </Flex>
-
-                    <Select
-                        name="priority"
-                        options={priorityOptions}
-                        placeholder={
-                            <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px">{__('Select Priority', 'zenboards')}</Text>
-                        }
-                        classNamePrefix="zenboards-select"
-                        className="zenboards-select zenboards-select--task-view-priority"
-                        value={
-                            priorityOptions.find(
-                                opt =>
-                                    opt.value === values?.priority?.slug ||
-                                    opt.value === values.priority
-                            ) || null
-                        }
-                        onChange={(selected) => {
-                            const currentValue = values?.priority?.slug || values.priority;
-                            if (selected?.value === currentValue) {
-                                setFieldValue("priority", "");
-                            } else {
-                                setFieldValue("priority", selected?.value || "");
-                            }
-                        }}
-                        isSearchable={false}
-                    />
-                </Flex>
-
-                {/* LABELS */}
-                <Flex alignItems="center" mb="14px">
-                    <Flex gap={2} alignItems="center" minW="140px">
-                        <Icon as={LuTag} boxSize="16px" />
-                        <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                            {__('Label', 'zenboards')}
-                        </Text>
-                    </Flex>
-                    <Labels cardData={cardData} />
-                </Flex>
-
-                {/* DESCRIPTION */}
-                <Flex alignItems={"flex-start"} mb={2}>
-                    <Flex gap={2} alignItems="center" minWidth="140px" mt={"6px"}>
-                        <Icon as={LuPencilLine} boxSize="16px" />
-                        <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                            {__("Description", "zenboards")}
-                        </Text>
-                    </Flex>
-
-                    {isEditingDesc ? (
-                        <ResizeAbleTextArea
-                            name="description"
-                            placeholder={__('Add a description...', 'zenboards')}
-                            size="xs"
-                            autoFocus
-                            maxHeight="200px"
-                            border="none"
-                            padding="8px"
-                            fontSize="14px"
-                            fontWeight="400"
-                            lineHeight="20px"
-                            style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
-                            value={formatForEdit(values?.description)}
-                            onChange={(e) => {
-                                const val = e.target.value;
-                                const htmlValue = val.replace(/\n/g, "<br>");
-                                setFieldValue('description', htmlValue);
-                            }}
-                            onBlur={() => {
-                                setIsEditingDesc(false);
-                            }}
+                        <CardStage
+                            cardData={cardData}
+                            currentBoard={currentBoard}
+                            isBacklog={isBacklog}
                         />
-                    ) : (
-                        <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
-                            {values?.description ? (
-                                <MentionParser
-                                    htmlString={values?.description}
-                                    color="var(--zenboards-font-black)"
-                                    fontSize="14px"
-                                    fontWeight="400"
-                                    lineHeight="20px"
-                                    padding="8px"
-                                    bg="var(--zenboards-secondary-color)"
-                                    wordBreak="break-all"
-                                    isShowMoreOption={false}
-                                />
-                            ) : (
-                                <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px">Add description...</Text>
-                            )}
-                        </Box>
-                    )}
+                    </Flex>
+
+                    {/* ASSIGNEE */}
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minW="140px">
+                            <Icon boxSize="16px">{user}</Icon>
+                            <Text {...fontBold}>
+                                {__('Assignee', 'zenboards')}
+                            </Text>
+                        </Flex>
+
+                        <SelectAndAddMembers
+                            btnTitle={
+                                <>
+                                    {hasAssignees ? (
+                                        <AvatarGroup
+                                            size="xs"
+                                            stacking="last-on-top"
+                                            cursor="pointer"
+                                        >
+                                            {values.assignees.map((item) => (
+                                                <Avatar.Root
+                                                    key={item.name || item.id}
+                                                    className="zenboards-avatar"
+                                                    boxSize={6}
+                                                    size="xs"
+                                                    cursor="pointer"
+                                                >
+                                                    <Avatar.Fallback name={item.name || item.id} />
+                                                    <Avatar.Image
+                                                        src={item?.avatar ? item?.avatar : plugin_root_url + "/assets/images/avatar_placeholder.png"}
+                                                        boxSize="24px"
+                                                    />
+                                                    {!disableAssigneeEdit && (
+                                                        <Button
+                                                            position="absolute"
+                                                            top="-4px"
+                                                            left="-4px"
+                                                            bg="red"
+                                                            color="#fff"
+                                                            borderRadius="50%"
+                                                            padding="2px"
+                                                            width="auto"
+                                                            minWidth="auto"
+                                                            height="auto"
+                                                            border={'1px solid var(--zenboards-border-color)'}
+                                                            className='zenboards-avatar-btn'
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: item.id }));
+                                                            }}
+                                                        >
+                                                            <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
+                                                        </Button>
+                                                    )}
+                                                </Avatar.Root>
+                                            ))}
+                                        </AvatarGroup>
+                                    ) : <Text bg="var(--zenboards-border-color)" p="5px" borderRadius="999px" cursor="pointer">{add}</Text>}
+                                </>
+                            }
+                            btnIcon=""
+                            margin="4px"
+                            btnBorder='1px solid transparent'
+                            assignees={values?.assignees}
+                            addAction={(member) => {
+                                const members = values?.assignees;
+                                setFieldValue("assignees", [...members, member])
+                            }}
+                            removeAction={(member) => {
+                                dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: member.id }));
+                            }}
+                            projectID={currentBoard.project_id}
+                        />
+                    </Flex>
+
+                    {/* DATE */}
+                    <CardDate cardData={cardData} top="15%" />
+
+                    {/* PRIORITY */}
+                    <Flex alignItems="center" p="6px 0">
+                        <Flex gap={2} alignItems="center" minW="140px">
+                            <Icon boxSize="16px">{flag}</Icon>
+                            <Text {...fontBold}>
+                                {__('Priority', 'zenboards')}
+                            </Text>
+                        </Flex>
+
+                        <Select
+                            name="priority"
+                            options={priorityOptions}
+                            placeholder={
+                                <Text color="#586774" {...fontBold} cursor="pointer">{__('Select Priority', 'zenboards')}</Text>
+                            }
+                            classNamePrefix="zenboards-select"
+                            className="zenboards-select zenboards-select--task-view-priority"
+                            value={
+                                priorityOptions.find(
+                                    opt =>
+                                        opt.value === values?.priority?.slug ||
+                                        opt.value === values?.priority
+                                ) || null
+                            }
+                            onChange={(selected) => {
+                                const currentValue = values?.priority?.slug || values?.priority;
+                                if (selected?.value === currentValue) {
+                                    setFieldValue("priority", "");
+                                } else {
+                                    setFieldValue("priority", selected?.value || "");
+                                }
+                            }}
+                            isSearchable={false}
+                        />
+                    </Flex>
+
+                    {/* LABELS */}
+                    <Labels cardData={cardData} top='25%' />
+
+                    {/* DESCRIPTION */}
+                    <Flex alignItems={"flex-start"} direction={isEditingDesc || values?.description ? "column" : "row"} gap={isEditingDesc || values?.description ? "16px" : "0"}>
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <Icon boxSize="16px">{editPen}</Icon>
+                            <Text {...fontBold}>
+                                {__("Description", "zenboards")}
+                            </Text>
+                        </Flex>
+
+                        {isEditingDesc ? (
+                            <PostTextWithMention
+                                showToolbar={true}
+                                value={formatForEdit(values?.description)}
+                                onChangeHandler={(value) => {
+                                    const val = value;
+                                    const htmlValue = val.replace(/\n/g, "<br>");
+                                    setFieldValue('description', htmlValue);
+                                }}
+                                onBlur={() => {
+                                    setIsEditingDesc(false);
+                                }}
+                                placeholder={__('Add a description...', 'zenboards')}
+                                maxHeight="240px"
+                                minHeight="160px"
+                                size="xs"
+                                autoFocus
+                                border="none"
+                                padding="8px"
+                                fontSize="14px"
+                                fontWeight="400"
+                                lineHeight="20px"
+                                style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent', width: '100%', }}
+                                marginBottom='0'
+                            />
+                        ) : (
+                            <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1" width="100%">
+                                {values?.description ? (
+                                    <MentionParser
+                                        htmlString={values?.description}
+                                        color="var(--zenboards-font-black)"
+                                        fontSize="14px"
+                                        fontWeight="400"
+                                        lineHeight="20px"
+                                        padding="8px"
+                                        bg="var(--zenboards-secondary-color)"
+                                        wordBreak="break-all"
+                                        isShowMoreOption={false}
+                                        width="100%"
+                                    />
+                                ) : (
+                                    <Text onClick={() => setIsEditingDesc(true)} color="#586774" {...fontBold} cursor="pointer">Add description...</Text>
+                                )}
+                            </Box>
+                        )}
+                    </Flex>
                 </Flex>
 
                 <Flex gap={2} padding="16px 0">
@@ -243,13 +243,19 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                         <GoPlus /> {__("Attachments", "zenboards")}
                     </Button>
 
-                    <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
-                        <IoIosCheckboxOutline /> {__("Checklist", "zenboards")}
-                    </Button>
+                    {is_pro ? (
+                        <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
+                            <IoIosCheckboxOutline /> {__("Checklist", "zenboards")}
+                        </Button>
+                    ) : (
+                        <Button onClick={() => dispatch(upgradeProModal(true))} position="relative" display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
+                            <IoIosCheckboxOutline /> {__("Checklist", "zenboards")} <Pro2 position="absolute" top="-8px" right="-4px" />
+                        </Button>
+                    )}
                 </Flex>
 
                 {/* Attachments */}
-                {values?.attachments.length > 0 && (
+                {values?.attachments?.length > 0 && (
                     <Flex padding="16px 0" direction="column">
                         <Flex alignItems="center" justifyContent="space-between" mb={4}>
                             <Text fontSize="16px" fontWeight="500" lineHeight="24px">
@@ -278,7 +284,15 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                                     <AttachmentViewer
                                         key={i}
                                         attachment={item}
-                                        idx={i}
+                                        onRemove={(attachmentID) => {
+                                            const payload = {
+                                                ...cardData,
+                                                attachments: cardData.attachments.filter(item => Number(item.id) !== Number(attachmentID)),
+                                            }
+                                            // todo: need api for removing attachments
+                                            // dispatch(updateCard(payload))
+                                            // dispatch(updateCardAttachment(payload))
+                                        }}
                                     />
                                 ))}
                             </Flex>

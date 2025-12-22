@@ -234,7 +234,7 @@ const FolderMap = ({
                                             fontSize="10px"
                                             fontWeight="600"
                                             lineHeight="14px"
-                                            color={board?.icon_color}
+                                            color={board?.color}
                                             borderRadius="4px"
                                             boxSize="20px"
                                         >
@@ -429,7 +429,7 @@ const FolderMap = ({
                                                                     fontSize="10px"
                                                                     fontWeight="600"
                                                                     lineHeight="14px"
-                                                                    color={board?.icon_color}
+                                                                    color={board?.color}
                                                                     borderRadius="4px"
                                                                     boxSize="20px"
                                                                 >

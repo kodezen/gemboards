@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
 import { formatDateForTaskDetails } from '@ZBUtils/helper';
@@ -10,25 +10,39 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
     const containerRef = useRef(null);
     useClickOutside(containerRef, () => setIsOpen(false));
     const { setFieldValue, handleSubmit, values } = useFormikContext();
-    const [date, setDate] = useState(values?.due_date ?? new Date());
+    const [date, setDate] = useState(values?.due_date ? new Date(values?.due_date) : new Date());
+
+    const formatDateToYYYYMMDD = (dateObj) => {
+        if (!dateObj) return '';
+        const d = new Date(dateObj);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
 
     const handleSave = async () => {
-        if (date) {
-            setFieldValue('due_date', date);
-        }
+        setFieldValue('due_date', formatDateToYYYYMMDD(date));
 
         if (dropDownType !== 'create-task') handleSubmit();
         setIsOpen(false);
     };
 
     const handleValueChange = (newValue) => {
-        setDate(newValue.endDate);
+        setDate(newValue.endDate instanceof Date ? newValue.endDate : new Date(newValue.endDate));
     }
+
+    useEffect(() => {
+        const hiddenInput = containerRef.current?.querySelector('input');
+        if (hiddenInput) {
+            hiddenInput.focus();
+        }
+    }, []);
 
     return (
         <Flex
             flexDirection="column"
-            width="268px"
+            width="340px"
             borderRadius="4px"
             padding="12px 0"
             borderWidth="1px"
@@ -40,7 +54,7 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
             boxShadow="var(--zenboards-box-shadow)"
             ref={containerRef}
         >
-            <Flex alignItems="center" justifyContent="space-between" gap="4px" height="auto" borderBottom="1px solid var(--zenboards-border-color)" padding="0 12px 16px 12px" mb={4}>
+            <Flex alignItems="center" justifyContent="space-between" gap="4px" height="auto" borderBottom="1px solid var(--zenboards-border-color)" padding="0 12px 16px 12px">
                 <Text
                     fontSize="14px"
                     fontWeight="500"
@@ -66,6 +80,7 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
                     value={date}
                     onChange={handleValueChange}
                     primaryColor="blue"
+                    variant='auto-show'
                 />
             </Box>
 

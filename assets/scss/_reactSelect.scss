@@ -144,7 +144,7 @@
     &--task-view-priority {
         width: auto;
         font-size: 12px;
-        font-weight: 400;
+        font-weight: 500;
         line-height: 16px;
         .zenboards-select {
             &__control {
@@ -172,7 +172,6 @@
                     font-size: 12px;
                     font-weight: 400;
                     line-height: 16px;
-                    padding: 8px 4px;
                 }
             }
 
@@ -281,7 +280,7 @@
         }
     }
 
-    &--clear {
+    &--stage {
         width: auto;
         font-size: 12px;
         font-weight: 500;
@@ -308,15 +307,26 @@
             &__input-container {
                 padding: 0;
                 margin: 0;
+                font-size: 12px;
+                color: var(--zenboards-font-color);
+                font-weight: 500;
+                line-height: 16px;
+            }
+            &__input {
+                font-size: 12px;
+                color: var(--zenboards-font-color);
+                font-weight: 500;
+                line-height: 16px;
             }
             &__single-value {
                 margin: 0;
             }
 
             &__placeholder {
-                font-size: 14px;
+                font-size: 12px;
                 color: var(--zenboards-font-color);
                 font-weight: 500;
+                line-height: 16px;
             }
 
             &__dropdown-indicator {
@@ -337,10 +347,6 @@
                 padding-bottom: 0;
             }
         }
-    }
-
-    &--move-card {
-        margin: 4px;
     }
 
     &--add-member {

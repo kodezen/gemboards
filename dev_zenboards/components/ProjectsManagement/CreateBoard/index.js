@@ -6,7 +6,7 @@ import { current_user_id } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
+import { fetchMenus, updateMenuBoard } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null, boardType = 'kanban' }) => {
   const boards = useSelector(state => state.boards);
@@ -43,6 +43,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
 
       dispatch(updateBoard(updateData))
         .then(() => {
+          dispatch(updateMenuBoard(updateData))
           actions.setValues({});
           actions.setSubmitting(false);
           onRequestClose();
@@ -74,7 +75,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
           board_title: boardData.title || '',
           board_slug: boardData.slug || '',
           board_type: boardData.board_type || boardType,
-          board_icon_color: boardData.icon_color || boardData.board_icon_color || '',
+          board_icon_color: boardData?.icon_color || boardData?.board_icon_color || '',
           board_icon_bg_color: boardData.board_icon_bg_color || '',
           description: boardData.description || '',
           owner_id: boardData.owner_id,
