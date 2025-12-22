@@ -313,6 +313,11 @@ class Boards extends WP_REST_Controller {
 		}
 
 		foreach ( ( $columns_cards_count_list ?? [] ) as $columns_cards_count_item ) {
+			$column_id = absint( $columns_cards_count_item->column_id );
+			if ( 0 === $column_id) {
+				$response['backlog_cards_count'] = (int) $columns_cards_count_item->cards;
+				continue;
+			}
 			$response['columns'][ (int) $columns_cards_count_item->column_id ]['total_cards_count'] = (int) $columns_cards_count_item->cards;
 		}
 
