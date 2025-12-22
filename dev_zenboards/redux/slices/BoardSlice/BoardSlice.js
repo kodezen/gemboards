@@ -145,6 +145,53 @@ const boardSlice = createSlice({
     reducers: {
         openBoardDrawer: (state, action) => {
             state.isDrawerOpen = action.payload;
+        },
+        updateCardAttachment: (state, action) => {
+            const payload = action.payload;
+
+            // for backlog cards
+            if (!payload?.sprint_id && !payload?.column_id) {
+                const board = state.scrumBoards.find(b => Number(b.id) === Number(payload?.board_id));
+                if (!board) return;
+
+                board.backlog_cards = board.backlog_cards.map(c =>
+                    Number(c.task_id) === Number(payload?.task_id) ? { ...c, attachments: payload?.attachments } : c
+                );
+                return;
+            }
+
+            // for sprint cards
+            if (payload?.sprint_id) {
+                const board = state.scrumBoards.find(b => Number(b.id) === Number(payload?.board_id));
+                if (!board) return;
+
+                const foundSprint = board.sprints.find(c => Number(c.id) === Number(payload?.sprint_id));
+                if (!foundSprint) return;
+
+                if (foundSprint.is_active) {
+                    const foundColumn = board.columns.find(c => Number(c.id) === Number(payload?.column_id));
+                    if (!foundColumn) return;
+
+                    foundColumn.cards = foundColumn.cards.map(c =>
+                        Number(c.task_id) === Number(payload?.task_id) ? { ...c, attachments: payload?.attachments } : c
+                    );
+                }
+
+                foundSprint.cards = foundSprint.cards.map(c =>
+                    Number(c.task_id) === Number(payload?.task_id) ? { ...c, attachments: payload?.attachments } : c
+                );
+                return;
+            }
+
+            const board = state.data.find(b => Number(b.id) === Number(payload?.board_id));
+            if (!board) return;
+
+            const column = board.columns.find(c => Number(c.id) === Number(payload?.column_id));
+            if (!column) return;
+
+            column.cards = column.cards.map(c =>
+                Number(c.task_id) === Number(payload?.task_id) ? { ...c, attachments: payload?.attachments } : c
+            );
         }
     },
     extraReducers: (builder) => {
@@ -1871,5 +1918,5 @@ const boardSlice = createSlice({
             })
     },
 })
-export const { openBoardDrawer } = boardSlice.actions;
+export const { openBoardDrawer, updateCardAttachment } = boardSlice.actions;
 export default boardSlice.reducer;

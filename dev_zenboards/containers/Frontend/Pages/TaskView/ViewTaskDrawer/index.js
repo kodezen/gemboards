@@ -19,6 +19,7 @@ import Sidebar from './components/ViewTaskDetails/Sidebar';
 import Medium from './components/ViewTaskDetails/Medium';
 import Full from './components/ViewTaskDetails/Full';
 import { AiOutlineClose } from 'react-icons/ai';
+import { updateCardAttachment } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -66,7 +67,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
         const response = await axios.post(ajax_url, formData);
 
         if (response.data?.success && response.data?.data?.file_url) {
-            dispatch(updateCard({
+            dispatch(updateCardAttachment({
                 ...cardData,
                 labels: cardData?.labels?.length > 0 ? cardData.labels : "",
                 due_date: cardData?.due_date ? cardData.due_date : "",
@@ -122,6 +123,14 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
         }
     }, []);
 
+    const initialData = (cardItem = null) => {
+        if(cardData && !loadingCard) {
+            const currentItemColumn = currentBoard.columns.find(item => Number(item.id) === Number(cardItem?.column_id));
+            const card = currentItemColumn.cards.find(item => Number(item.id) === Number(cardItem.id))
+            return card;
+        }
+    }
+
     return (
         <Drawer.Root
             open={isOpen}
@@ -157,9 +166,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
                         ) : (
                             <Formik
                                 enableReinitialize
-                                initialValues={{
-                                    ...cardData,
-                                }}
+                                initialValues={initialData(cardData)}
                                 onSubmit={onSubmitHandler}
                             >
                                 {({ values, setFieldValue, dirty }) => {
