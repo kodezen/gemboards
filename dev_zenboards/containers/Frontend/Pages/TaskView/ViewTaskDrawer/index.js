@@ -124,10 +124,21 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
     }, []);
 
     const initialData = (cardItem = null) => {
-        if (cardData && !loadingCard) {
-            const currentItemColumn = currentBoard.columns.find(item => Number(item.id) === Number(cardItem?.column_id));
-            const card = currentItemColumn.cards.find(item => Number(item.id) === Number(cardItem.id))
-            return card;
+        if(cardData && !loadingCard) {
+            if(currentBoard?.board_type === 'scrum') {
+                if(!!cardData.sprint_id) {
+                    const card = currentBoard?.backlog_cards.find(item => Number(item.id) === Number(cardItem.id));
+                    return card;
+                } else {
+                    const sprint = currentBoard?.sprints.find(item => Number(item.id) === Number(cardItem.sprint_id));
+                    const card = sprint?.cards.find(item => Number(item.id) === Number(cardItem.id));
+                    return card;
+                }
+            } else {
+                const currentItemColumn = currentBoard.columns.find(item => Number(item.id) === Number(cardItem?.column_id));
+                const card = currentItemColumn.cards.find(item => Number(item.id) === Number(cardItem.id))
+                return card;
+            }
         }
     }
 

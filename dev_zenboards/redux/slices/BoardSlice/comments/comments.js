@@ -8,13 +8,13 @@ export const addTaskComment = createAsyncThunk('zenBoards/addTaskComment', (comm
     try {
         return makeRequest('add_task_comment', { task_id, comment })
             .then((res) => {
-                thunkAPI.dispatch(
-                    showNotification({
-                        message: __('Comment added successfully', 'zenboards'),
-                        isShow: true,
-                        type: 'success',
-                    })
-                );
+                // thunkAPI.dispatch(
+                //     showNotification({
+                //         message: __('Comment added successfully', 'zenboards'),
+                //         isShow: true,
+                //         type: 'success',
+                //     })
+                // );
                 return { res, column_id, board_id };
             })
     } catch (error) {

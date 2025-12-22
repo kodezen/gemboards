@@ -97,7 +97,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                             bg="var(--zenboards-secondary-color)"
                         >
                             <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
-                                {Boolean(cardData?.activity) && cardData?.activity.map((item) => (
+                                {Boolean(values?.activity) && values?.activity.map((item) => (
                                     <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
                                         <AvatarRoot size="xs">
                                             <AvatarFallback name={item.name || item.author} />
@@ -143,7 +143,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
             ) : (
                 <Box bg="var(--zenboards-secondary-color)" p={resizeCard === "full" ? "0 16px" : "0 24px"}>
                     <Text fontSize="14px" fontWeight="600" mb="12px">
-                        {__(`Comments (${cardData?.comments?.length})`, "zenboards")}
+                        {__(`Comments (${values?.comments?.length})`, "zenboards")}
                     </Text>
 
                     <Flex flexDirection="column" gap="12px"
@@ -162,7 +162,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                         overflowY="auto"
                         maxH="calc(100vh - 220px)"
                     >
-                        {Boolean(cardData?.comments) && cardData?.comments.map((item) => {
+                        {Boolean(values?.comments) && values?.comments.map((item) => {
                             const isEditingThisItem = editComment?.id === item.id;
 
                             return (

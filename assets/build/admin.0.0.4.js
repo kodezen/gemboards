@@ -4162,11 +4162,13 @@ const addTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAs
       task_id,
       comment
     }).then(res => {
-      thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
-        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Comment added successfully', 'zenboards'),
-        isShow: true,
-        type: 'success'
-      }));
+      // thunkAPI.dispatch(
+      //     showNotification({
+      //         message: __('Comment added successfully', 'zenboards'),
+      //         isShow: true,
+      //         type: 'success',
+      //     })
+      // );
       return {
         res,
         column_id,

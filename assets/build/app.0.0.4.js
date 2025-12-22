@@ -17821,7 +17821,7 @@ const CommentsAndActivity = ({
         bg: "var(--zenboards-secondary-color)",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
           p: resizeCard === "full" ? "0 16px" : "0 24px",
-          children: Boolean(cardData?.activity) && cardData?.activity.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+          children: Boolean(values?.activity) && values?.activity.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
             gap: "8px",
             width: "100%",
             alignItems: "center",
@@ -17865,7 +17865,7 @@ const CommentsAndActivity = ({
         fontSize: "14px",
         fontWeight: "600",
         mb: "12px",
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Comments (${cardData?.comments?.length})`, "zenboards")
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Comments (${values?.comments?.length})`, "zenboards")
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
         flexDirection: "column",
         gap: "12px",
@@ -17883,7 +17883,7 @@ const CommentsAndActivity = ({
         },
         overflowY: "auto",
         maxH: "calc(100vh - 220px)",
-        children: [Boolean(cardData?.comments) && cardData?.comments.map(item => {
+        children: [Boolean(values?.comments) && values?.comments.map(item => {
           const isEditingThisItem = editComment?.id === item.id;
           return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
             gap: "8px",
@@ -20392,9 +20392,20 @@ const ViewTask = ({
   }, []);
   const initialData = (cardItem = null) => {
     if (cardData && !loadingCard) {
-      const currentItemColumn = currentBoard.columns.find(item => Number(item.id) === Number(cardItem?.column_id));
-      const card = currentItemColumn.cards.find(item => Number(item.id) === Number(cardItem.id));
-      return card;
+      if (currentBoard?.board_type === 'scrum') {
+        if (!!cardData.sprint_id) {
+          const card = currentBoard?.backlog_cards.find(item => Number(item.id) === Number(cardItem.id));
+          return card;
+        } else {
+          const sprint = currentBoard?.sprints.find(item => Number(item.id) === Number(cardItem.sprint_id));
+          const card = sprint?.cards.find(item => Number(item.id) === Number(cardItem.id));
+          return card;
+        }
+      } else {
+        const currentItemColumn = currentBoard.columns.find(item => Number(item.id) === Number(cardItem?.column_id));
+        const card = currentItemColumn.cards.find(item => Number(item.id) === Number(cardItem.id));
+        return card;
+      }
     }
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerRoot, {
@@ -20410,6 +20421,8 @@ const ViewTask = ({
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerBackdrop, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerPositioner, {
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerContent, {
           className: "zenboards-view-card",
+          minWidth: resizeCard === "lg" ? "560px" : resizeCard === "xl" ? "860px" : "100%",
+          maxWidth: resizeCard === "lg" ? "560px" : resizeCard === "xl" ? "860px" : "100%",
           children: [loadingCard ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.Fragment, {
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerHeader, {
               padding: "12px 24px",
@@ -29363,11 +29376,13 @@ const addTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAs
       task_id,
       comment
     }).then(res => {
-      thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
-        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Comment added successfully', 'zenboards'),
-        isShow: true,
-        type: 'success'
-      }));
+      // thunkAPI.dispatch(
+      //     showNotification({
+      //         message: __('Comment added successfully', 'zenboards'),
+      //         isShow: true,
+      //         type: 'success',
+      //     })
+      // );
       return {
         res,
         column_id,
