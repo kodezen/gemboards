@@ -20235,6 +20235,7 @@ function CardStage({
   isBacklog
 }) {
   const [positionOptions, setPositionOptions] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
+  const [stageUpdateLoading, setStageUpdateLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [cardStagePosition, setCardStagePosition] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
     column_id: "",
     sort_order: 0
@@ -20319,7 +20320,9 @@ function CardStage({
         SingleValue: _ZBComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.CustomSingleValue,
         Placeholder: _ZBComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.PriorityPlaceholder
       },
+      isLoading: stageUpdateLoading,
       onChange: option => {
+        setStageUpdateLoading(true);
         setCardStagePosition({
           ...cardStagePosition,
           column_id: option.value
@@ -20340,9 +20343,11 @@ function CardStage({
         }) => {
           if (payload?.res) {
             setValues({
+              ...values,
               ...payload?.res
             });
           }
+          setStageUpdateLoading(false);
         });
       },
       defaultValue: defaultValue

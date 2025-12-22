@@ -16,6 +16,7 @@ export default function CardStage({
     isBacklog
 }) {
     const [positionOptions, setPositionOptions] = useState([]);
+    const [stageUpdateLoading, setStageUpdateLoading] = useState(false);
     const [cardStagePosition, setCardStagePosition] = useState({
         column_id: "",
         sort_order: 0
@@ -134,7 +135,9 @@ export default function CardStage({
                     SingleValue: CustomSingleValue,
                     Placeholder: PriorityPlaceholder
                 }}
+                isLoading={stageUpdateLoading}
                 onChange={(option) => {
+                    setStageUpdateLoading(true);
                     setCardStagePosition({
                         ...cardStagePosition,
                         column_id: option.value
@@ -145,8 +148,10 @@ export default function CardStage({
                         ...(effectiveIsBacklog ? { sprint_id: option.value } : isSprintTab ? { sprint_id: currentSprint?.id, column_id: option.value } : { column_id: option.value })
                     })).then(({payload}) => {
                         if(payload?.res) {
-                            setValues({...payload?.res})
+                            setValues({...values, ...payload?.res})
                         }
+                        
+                        setStageUpdateLoading(false)
                     })
                 }}
                 defaultValue={defaultValue}
