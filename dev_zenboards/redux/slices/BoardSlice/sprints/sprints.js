@@ -71,7 +71,7 @@ export const completeSprint = createAsyncThunk('zenBoards/completeSprint', (form
                         type: 'success',
                     })
                 );
-                return {sprint_id: formData.sprint_id ?? 0, board_id: formData.board_id, res, current_sprint_id: formData.current_sprint_id, move_cards: formData.move_cards};
+                return {sprint_id: formData.sprint_id ?? 0, board_id: formData.board_id, current_sprint_id: formData.current_sprint_id, move_cards: formData.move_cards};
             })
     } catch (error) {
         thunkAPI.dispatch(

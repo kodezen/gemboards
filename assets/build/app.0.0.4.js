@@ -25173,7 +25173,18 @@ const SprintManagement = ({
   isNew,
   setIsNew
 }) => {
-  var _currentBoard$sprints;
+  var _getModalType, _currentBoard$sprints;
+  const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
+  const getModalType = () => {
+    if (currentSprint?.is_active) {
+      return 'complete';
+    }
+    if (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed && !isNew) {
+      return 'start';
+    }
+    return 'create';
+  };
+  const [modalType, setModalTyepe] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)((_getModalType = getModalType()) !== null && _getModalType !== void 0 ? _getModalType : null);
   const [dateTime, setDateTime] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
     duration: '2',
     startDate: new Date(),
@@ -25181,7 +25192,6 @@ const SprintManagement = ({
     endDate: (0,_helper__WEBPACK_IMPORTED_MODULE_5__.getDateAfterWeeks)(1),
     endTime: (0,_helper__WEBPACK_IMPORTED_MODULE_5__.getLocalTime)()
   });
-  const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
   const getInitialValues = () => {
     if (currentSprint && !isNew) {
       const {
@@ -25203,16 +25213,6 @@ const SprintManagement = ({
       goal: ""
     };
   };
-  const getModalType = () => {
-    if (currentSprint?.is_active) {
-      return 'complete';
-    }
-    if (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed && !isNew) {
-      return 'start';
-    }
-    return 'create';
-  };
-  const modalType = getModalType();
   const currentBoardSprints = (_currentBoard$sprints = currentBoard?.sprints) !== null && _currentBoard$sprints !== void 0 ? _currentBoard$sprints : [];
   const completeSprintOptions = [...currentBoardSprints.filter(sprint => sprint.id !== currentSprint?.id).map(sprint => ({
     label: sprint.title,
@@ -25227,6 +25227,7 @@ const SprintManagement = ({
   const handleClose = () => {
     setIsNew(false);
     onClose();
+    setModalTyepe(null);
   };
   const dateAccordingToWeek = week => {
     if (week === 'custom') {
@@ -28477,7 +28478,6 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
       const {
         sprint_id,
         board_id,
-        res,
         current_sprint_id,
         move_cards
       } = action.payload;
@@ -29557,7 +29557,6 @@ const completeSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAs
       return {
         sprint_id: (_formData$sprint_id = formData.sprint_id) !== null && _formData$sprint_id !== void 0 ? _formData$sprint_id : 0,
         board_id: formData.board_id,
-        res,
         current_sprint_id: formData.current_sprint_id,
         move_cards: formData.move_cards
       };
