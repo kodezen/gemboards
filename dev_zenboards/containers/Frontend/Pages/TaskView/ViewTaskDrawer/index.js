@@ -50,12 +50,12 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
 
     useEffect(() => {
         setLoadingCard(true)
-        dispatch(fetchCard(card.id)).then(({payload}) => {
+        dispatch(fetchCard(card.id)).then(({ payload }) => {
             setLoadingCard(false)
             setCardData(payload.res)
         })
     }, [card.id])
-    
+
 
     const uploadFile = async (file) => {
         const formData = new FormData();
@@ -85,7 +85,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
             labels: labels?.length > 0 ? labels : "",
             due_date: due_date ? due_date : "",
             assignees: assignees.map(item => item.id).join(','),
-            priority: typeof priority === "string" ? priority : priority?.slug, 
+            priority: typeof priority === "string" ? priority : priority?.slug,
         })).then(() => {
             actions.setSubmitting(false)
         })
@@ -124,7 +124,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
     }, []);
 
     const initialData = (cardItem = null) => {
-        if(cardData && !loadingCard) {
+        if (cardData && !loadingCard) {
             const currentItemColumn = currentBoard.columns.find(item => Number(item.id) === Number(cardItem?.column_id));
             const card = currentItemColumn.cards.find(item => Number(item.id) === Number(cardItem.id))
             return card;
@@ -145,7 +145,11 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
             <Portal>
                 <Drawer.Backdrop />
                 <Drawer.Positioner>
-                    <Drawer.Content className="zenboards-view-card">
+                    <Drawer.Content
+                        className="zenboards-view-card"
+                        minWidth={resizeCard === "lg" ? "560px" : resizeCard === "xl" ? "860px" : "100%"}
+                        maxWidth={resizeCard === "lg" ? "560px" : resizeCard === "xl" ? "860px" : "100%"}
+                    >
                         {loadingCard ? (
                             <>
                                 <Drawer.Header padding="12px 24px" borderBottom="1px solid var(--zenboards-border-color)">
