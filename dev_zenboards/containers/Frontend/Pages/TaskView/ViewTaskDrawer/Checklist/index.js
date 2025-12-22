@@ -22,7 +22,7 @@ const Checklist = ({ isOpenChecklistPopover, setOpenChecklistPopover }) => {
     const handleAddChecklistGroup = () => {
         makeRequest('create_checklist_group', {
             label: labelData,
-            card_id: values.id
+            card_id: values?.id
         }).then(res => {
             if (res) {
                 setCheckListData(prev => [...prev, {
@@ -39,7 +39,7 @@ const Checklist = ({ isOpenChecklistPopover, setOpenChecklistPopover }) => {
 
     const fetchCheckListGroup = () => {
         makeRequest('fetch_checklist_group', {
-            card_id: values.id
+            card_id: values?.id
         }).then(res => {
             setCheckListData(res);
         })

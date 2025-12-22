@@ -42,13 +42,6 @@ export const createCard = createAsyncThunk('zenBoards/createCard', async (cardDa
 export const fetchCard = createAsyncThunk('zenBoards/fetchCard', async (id, thunkAPI) => {
   try {
     const res = await API.get(namespace + 'cards/' + id );
-    thunkAPI.dispatch(
-      showNotification({
-        message: __('Card fetched successfully', 'zenboards'),
-        isShow: true,
-        type: 'success',
-      })
-    );
 
     return {
       res: res.data,

@@ -20,6 +20,7 @@ import Medium from './components/ViewTaskDetails/Medium';
 import Full from './components/ViewTaskDetails/Full';
 import { AiOutlineClose } from 'react-icons/ai';
 import { updateCardAttachment } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import ViewCardSkeleton from '@ZBComponents/Skeletons/ViewCardSkeleton';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -143,169 +144,163 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
     }
 
     return (
-        <Drawer.Root
-            open={isOpen}
-            onOpenChange={(details) => {
-                if (!details.open) {
-                    onDrawerClose();
-                }
-            }}
-            size={resizeCard}
-            onEscapeKeyDown={false}
-        >
-            <Portal>
-                <Drawer.Backdrop />
-                <Drawer.Positioner>
-                    <Drawer.Content
-                        className="zenboards-view-card"
-                        minWidth={resizeCard === "lg" ? "560px" : resizeCard === "xl" ? "860px" : "100%"}
-                        maxWidth={resizeCard === "lg" ? "560px" : resizeCard === "xl" ? "860px" : "100%"}
-                    >
+        <>
+            <Drawer.Root
+                open={isOpen}
+                onOpenChange={(details) => {
+                    if (!details.open) {
+                        onDrawerClose();
+                    }
+                }}
+                size={resizeCard}
+                onEscapeKeyDown={false}
+            >
+                <Portal>
+                    <Drawer.Backdrop />
+                    <Drawer.Positioner>
                         {loadingCard ? (
-                            <>
-                                <Drawer.Header padding="12px 24px" borderBottom="1px solid var(--zenboards-border-color)">
-                                    <Skeleton height="5" width="40%" />
-                                    <Flex gap={1} mr="36px" mt="12px">
-                                        <Skeleton height="8" width="8" borderRadius="4px" />
-                                        <Skeleton height="8" width="8" borderRadius="4px" />
-                                    </Flex>
-                                </Drawer.Header>
-
-                                {resizeCard !== "full" && (
-                                    <Skeleton height="32px" m="24px" borderRadius="4px" />
-                                )}
-
-                                <Skeleton height="20px" m="24px" borderRadius="4px" />
-                                <Skeleton height="16px" m="24px" width="60%" borderRadius="4px" />
-                            </>
-                        ) : (
-                            <Formik
-                                enableReinitialize
-                                initialValues={initialData(cardData)}
-                                onSubmit={onSubmitHandler}
+                            <Drawer.Content
+                                minWidth={resizeCard === "lg" ? "560px" : resizeCard === "xl" ? "860px" : "100%"}
+                                maxWidth={resizeCard === "lg" ? "560px" : resizeCard === "xl" ? "860px" : "100%"}
                             >
-                                {({ values, setFieldValue, dirty }) => {
-                                    const hasAssignees = values?.assignees && values?.assignees?.length > 0;
+                                <Drawer.Body p="0">
+                                    <ViewCardSkeleton />
+                                </Drawer.Body>
+                            </Drawer.Content>
+                        ) : (
+                            <Drawer.Content
+                                className="zenboards-view-card"
+                                minWidth={resizeCard === "lg" ? "560px" : resizeCard === "xl" ? "860px" : "100%"}
+                                maxWidth={resizeCard === "lg" ? "560px" : resizeCard === "xl" ? "860px" : "100%"}
+                            >
+                                <Formik
+                                    enableReinitialize
+                                    initialValues={initialData(cardData)}
+                                    onSubmit={onSubmitHandler}
+                                >
+                                    {({ values, setFieldValue, dirty }) => {
+                                        const hasAssignees = values?.assignees && values?.assignees?.length > 0;
 
-                                    const props = {
-                                        currentBoard,
-                                        cardData,
-                                        isBacklog,
-                                        isEditingDesc,
-                                        isOpenChecklistPopover,
-                                        setOpenChecklistPopover,
-                                        priorityOptions,
-                                        setIsEditingDesc,
-                                        disableAssigneeEdit,
-                                        formatForEdit,
-                                        uploadFile,
-                                        resizeCard,
-                                        hasAssignees,
-                                        handleResize,
-                                    };
+                                        const props = {
+                                            currentBoard,
+                                            cardData,
+                                            isBacklog,
+                                            isEditingDesc,
+                                            isOpenChecklistPopover,
+                                            setOpenChecklistPopover,
+                                            priorityOptions,
+                                            setIsEditingDesc,
+                                            disableAssigneeEdit,
+                                            formatForEdit,
+                                            uploadFile,
+                                            resizeCard,
+                                            hasAssignees,
+                                            handleResize,
+                                        };
 
-                                    return (
-                                        <>
-                                            <AutoSave />
+                                        return (
+                                            <>
+                                                <AutoSave />
 
-                                            <Drawer.Header padding="12px 24px" borderBottom="1px solid var(--zenboards-border-color)">
-                                                <Drawer.Title fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-color)" padding="0 12px 8px 0">
-                                                    {__("Project", "zenboards")} <Icon as={RiArrowRightSLine} boxSize="16px" margin="0 12px" /> {menu.find(item => Number(item.id) === Number(currentBoard.project_id))?.name}
-                                                </Drawer.Title>
+                                                <Drawer.Header padding="12px 24px" borderBottom="1px solid var(--zenboards-border-color)">
+                                                    <Drawer.Title fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-color)" padding="0 12px 8px 0">
+                                                        {__("Project", "zenboards")} <Icon as={RiArrowRightSLine} boxSize="16px" margin="0 12px" /> {menu.find(item => Number(item.id) === Number(currentBoard.project_id))?.name}
+                                                    </Drawer.Title>
 
-                                                <Flex gap={1} mr="36px">
-                                                    <ZenBoardsTooltip content={__("Open in new tab", "zenboards")} position="bottom" suffix="board-header">
-                                                        <Button {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" _hover={{ bg: "var(--zenboards-secondary-color)" }} onClick={handleOpenNewTab}>
-                                                            <FiExternalLink />
-                                                        </Button>
-                                                    </ZenBoardsTooltip>
+                                                    <Flex gap={1} mr="36px">
+                                                        <ZenBoardsTooltip content={__("Open in new tab", "zenboards")} position="bottom" suffix="board-header">
+                                                            <Button {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" _hover={{ bg: "var(--zenboards-secondary-color)" }} onClick={handleOpenNewTab}>
+                                                                <FiExternalLink />
+                                                            </Button>
+                                                        </ZenBoardsTooltip>
 
-                                                    <ZBMenu
-                                                        btnStyles={{ height: "auto", minWidth: "auto", padding: "6px", border: "1px solid var(--zenboards-border-color)", bg: "#FFF", }}
-                                                        open={resizeCard === "lg" ? sidebarIcon : resizeCard === "xl" ? mediumIcon : fullIcon}
-                                                        items={[
-                                                            {
-                                                                label: __("Sidebar", "zenboards"),
-                                                                value: "sidebar",
-                                                                icon: sidebarIcon,
-                                                                onClick: () => setResizeCard("lg"),
-                                                            },
-                                                            {
-                                                                label: __("Medium Screen", "zenboards"),
-                                                                value: "medium",
-                                                                icon: mediumIcon,
-                                                                onClick: () => setResizeCard("xl"),
-                                                            },
-                                                            {
-                                                                label: __("Full Screen", "zenboards"),
-                                                                value: "full",
-                                                                icon: fullIcon,
-                                                                onClick: () => setResizeCard("full"),
-                                                            },
-                                                        ]}
-                                                        positioning={{ gutter: 1 }}
+                                                        <ZBMenu
+                                                            btnStyles={{ height: "auto", minWidth: "auto", padding: "6px", border: "1px solid var(--zenboards-border-color)", bg: "#FFF", }}
+                                                            open={resizeCard === "lg" ? sidebarIcon : resizeCard === "xl" ? mediumIcon : fullIcon}
+                                                            items={[
+                                                                {
+                                                                    label: __("Sidebar", "zenboards"),
+                                                                    value: "sidebar",
+                                                                    icon: sidebarIcon,
+                                                                    onClick: () => setResizeCard("lg"),
+                                                                },
+                                                                {
+                                                                    label: __("Medium Screen", "zenboards"),
+                                                                    value: "medium",
+                                                                    icon: mediumIcon,
+                                                                    onClick: () => setResizeCard("xl"),
+                                                                },
+                                                                {
+                                                                    label: __("Full Screen", "zenboards"),
+                                                                    value: "full",
+                                                                    icon: fullIcon,
+                                                                    onClick: () => setResizeCard("full"),
+                                                                },
+                                                            ]}
+                                                            positioning={{ gutter: 1 }}
+                                                        />
+                                                    </Flex>
+                                                </Drawer.Header>
+
+                                                {resizeCard !== "full" && (
+                                                    <Editable.Root
+                                                        fontSize="24px"
+                                                        fontWeight="600"
+                                                        color="var(--zenboards-font-black)"
+                                                        p={6}
+                                                        textAlign="start"
+                                                        defaultValue={values?.title ?? ""}
+                                                        value={values?.title ?? ""}
+                                                        onValueChange={({ value }) => setFieldValue("title", value || "")}
+                                                        style={{ caretColor: 'var(--zenboards-primary-color)' }}
+                                                    >
+                                                        <Editable.Preview width="100%" whiteSpace="pre-wrap" wordBreak="break-word" />
+                                                        <Editable.Textarea
+                                                            autoComplete="off"
+                                                            border="none"
+                                                            outline="none"
+                                                            resize="none"
+                                                            overflow="hidden"
+                                                            width="100%"
+                                                            onInput={handleResize}
+                                                            onFocus={handleResize}
+                                                        />
+                                                    </Editable.Root>
+                                                )}
+
+                                                {resizeCard === "lg" && (
+                                                    <Sidebar
+                                                        {...props}
                                                     />
-                                                </Flex>
-                                            </Drawer.Header>
+                                                )}
 
-                                            {resizeCard !== "full" && (
-                                                <Editable.Root
-                                                    fontSize="24px"
-                                                    fontWeight="600"
-                                                    color="var(--zenboards-font-black)"
-                                                    p={6}
-                                                    textAlign="start"
-                                                    defaultValue={values?.title ?? ""}
-                                                    value={values?.title ?? ""}
-                                                    onValueChange={({ value }) => setFieldValue("title", value || "")}
-                                                    style={{ caretColor: 'var(--zenboards-primary-color)' }}
-                                                >
-                                                    <Editable.Preview width="100%" whiteSpace="pre-wrap" wordBreak="break-word" />
-                                                    <Editable.Textarea
-                                                        autoComplete="off"
-                                                        border="none"
-                                                        outline="none"
-                                                        resize="none"
-                                                        overflow="hidden"
-                                                        width="100%"
-                                                        onInput={handleResize}
-                                                        onFocus={handleResize}
+                                                {resizeCard === "xl" && (
+                                                    <Medium
+                                                        {...props}
                                                     />
-                                                </Editable.Root>
-                                            )}
+                                                )}
 
-                                            {resizeCard === "lg" && (
-                                                <Sidebar
-                                                    {...props}
-                                                />
-                                            )}
+                                                {resizeCard === "full" && (
+                                                    <Full
+                                                        {...props}
+                                                    />
+                                                )}
+                                            </>
+                                        )
+                                    }}
+                                </Formik>
 
-                                            {resizeCard === "xl" && (
-                                                <Medium
-                                                    {...props}
-                                                />
-                                            )}
-
-                                            {resizeCard === "full" && (
-                                                <Full
-                                                    {...props}
-                                                />
-                                            )}
-                                        </>
-                                    )
-                                }}
-                            </Formik>
+                                <Drawer.CloseTrigger asChild>
+                                    <CloseButton onClick={onDrawerClose} size="xs" border="1px solid var(--zenboards-border-color)" top="12px" right="24px">
+                                        <AiOutlineClose />
+                                    </CloseButton>
+                                </Drawer.CloseTrigger>
+                            </Drawer.Content>
                         )}
-
-                        <Drawer.CloseTrigger asChild>
-                            <CloseButton onClick={onDrawerClose} size="xs" border="1px solid var(--zenboards-border-color)" top="12px" right="24px">
-                                <AiOutlineClose />
-                            </CloseButton>
-                        </Drawer.CloseTrigger>
-                    </Drawer.Content>
-                </Drawer.Positioner>
-            </Portal>
-        </Drawer.Root>
+                    </Drawer.Positioner>
+                </Portal>
+            </Drawer.Root>
+        </>
     )
 };
 
