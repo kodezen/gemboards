@@ -8622,6 +8622,7 @@ const CreateProject = ({
       }));
       return;
     }
+    setLoading(true);
     actions.setSubmitting(true);
     try {
       if (!values?.id) {
@@ -8693,6 +8694,7 @@ const CreateProject = ({
       console.error("Error in onSubmitHandler:", error);
     } finally {
       actions.setSubmitting(false);
+      setLoading(false);
     }
   };
   const backdrop = drawerOpen && openModal || !drawerOpen && openModal;
@@ -8703,7 +8705,8 @@ const CreateProject = ({
       setId: setId,
       setOpenModal: setOpenModal,
       toggleOpen: toggleOpen,
-      loading: loading
+      loading: loading,
+      setLoading: setLoading
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZBComponents_Modal_ZBChakraModal__WEBPACK_IMPORTED_MODULE_3__["default"], {
       label: projectCreateLabel,
       open: openModal,
@@ -9779,9 +9782,9 @@ const ProjectMenus = ({
   setId,
   setOpenModal,
   toggleOpen,
-  loading
+  loading,
+  setLoading
 }) => {
-  const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_3__.useSelector)(state => state.projects);
   const menu = (0,react_redux__WEBPACK_IMPORTED_MODULE_3__.useSelector)(state => state.menu.data);
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_15__.useNavigate)();
   const location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_15__.useLocation)();
@@ -9825,14 +9828,16 @@ const ProjectMenus = ({
     });
   };
   const handleDelete = id => {
+    setLoading(true);
     dispatch((0,_ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_2__.deleteProject)(id)).then(() => {
+      dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_14__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Project deleted successful.', 'zenboards'),
+        isShow: true,
+        type: 'success'
+      }));
       dispatch((0,_ZBRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_23__.fetchMenus)());
     });
-    dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_14__.showNotification)({
-      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Project deleted successful.', 'zenboards'),
-      isShow: true,
-      type: 'success'
-    }));
+    setLoading(true);
   };
   const getCreateMenuItems = itemId => [{
     type: "group",
@@ -11516,23 +11521,27 @@ __webpack_require__.r(__webpack_exports__);
 const SidebarSkeleton = () => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Stack, {
     gap: "4",
+    width: "90%",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.SkeletonText, {
       noOfLines: 2,
-      gap: "4"
+      gap: "4",
+      mb: "12px"
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.SkeletonText, {
       noOfLines: 3,
       gap: "4"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.SkeletonText, {
+      noOfLines: 2,
+      gap: "4",
+      mb: "16px"
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.SkeletonText, {
       noOfLines: 2,
       gap: "4"
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.SkeletonText, {
       noOfLines: 4,
-      gap: "4"
+      gap: "4",
+      mb: "8px"
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.SkeletonText, {
       noOfLines: 3,
-      gap: "4"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.SkeletonText, {
-      noOfLines: 2,
       gap: "4"
     })]
   });

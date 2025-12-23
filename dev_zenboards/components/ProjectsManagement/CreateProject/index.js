@@ -43,6 +43,7 @@ const CreateProject = ({ toggleOpen }) => {
 			);
 			return;
 		}
+		setLoading(true)
 		actions.setSubmitting(true)
 		try {
 			if (!values?.id) {
@@ -115,6 +116,7 @@ const CreateProject = ({ toggleOpen }) => {
 			console.error("Error in onSubmitHandler:", error);
 		} finally {
 			actions.setSubmitting(false)
+			setLoading(false)
 		}
 	};
 	
@@ -131,6 +133,7 @@ const CreateProject = ({ toggleOpen }) => {
 				setOpenModal={setOpenModal}
 				toggleOpen={toggleOpen}
 				loading={loading}
+				setLoading={setLoading}
 			/>
 
 			<ZBChakraModal
