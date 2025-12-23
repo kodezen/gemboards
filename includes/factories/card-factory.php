@@ -4,9 +4,9 @@ namespace ZenBoards\factories;
 
 use ZenBoards\Entities\Card;
 use ZenBoards\entities\CardAssignee;
-use ZenBoards\Entities\TaskChecklist;
-use ZenBoards\Entities\TaskChecklistGroup;
 use ZenBoards\Utils\Helper;
+use ZenBoardsPro\Entities\TaskChecklist;
+use ZenBoardsPro\Entities\TaskChecklistGroup;
 
 class CardFactory extends ZenboardsFactory {
 
@@ -71,7 +71,7 @@ class CardFactory extends ZenboardsFactory {
 			}
 		}
 
-		if ( $this->faker->boolean() && ! ( $data['disable_checklist_creation'] ?? false ) ) {
+		if ( $this->faker->boolean() && ! ( $data['disable_checklist_creation'] ?? false ) && Helper::has_pro() ) {
 			$checklist_groups = TaskChecklistGroup::factory()->with( [
 				'card_id' => $card->get_id(),
 			] )->create( $this->faker->numberBetween( 1, 4 ) );

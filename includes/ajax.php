@@ -6,7 +6,6 @@ use ZenBoards\Ajax\Auth;
 use ZenBoards\Ajax\Board;
 use ZenBoards\Ajax\BoardMembers;
 use ZenBoards\Ajax\Card;
-use ZenBoards\Ajax\Checklist;
 use ZenBoards\Ajax\Columns;
 use ZenBoards\Ajax\Folder;
 use ZenBoards\Ajax\Project;
@@ -32,7 +31,6 @@ class Ajax {
 		( new BoardMembers() )->dispatch_actions();
 		( new Tasks() )->dispatch_actions();
 		( new Taxonomy() )->dispatch_actions();
-		( new Checklist() )->dispatch_actions();
 		( new Folder() )->dispatch_actions();
 		( new Project() )->dispatch_actions();
 		( new Setting() )->dispatch_actions();

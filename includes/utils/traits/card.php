@@ -7,8 +7,8 @@ use WP_Error;
 use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\entities\CardAssignee as AssigneeEntity;
 use ZenBoards\Entities\TaskAttachment;
-use ZenBoards\Entities\TaskChecklist;
-use ZenBoards\Entities\TaskChecklistGroup;
+use ZenBoardsPro\Entities\TaskChecklist;
+use ZenBoardsPro\Entities\TaskChecklistGroup;
 
 trait Card {
 
