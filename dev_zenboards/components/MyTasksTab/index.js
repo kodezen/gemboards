@@ -7,6 +7,7 @@ import UpcomingTab from '@ZBComponents/MyTasksTab/UpcomingTab';
 import { getDashboardTasks } from '@ZBRedux/slices/tasksSlice/tasksSlice';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+
 import './styles.scss'
 
 const MyTasksTab = () => {
@@ -40,16 +41,16 @@ const MyTasksTab = () => {
             content: <OthersTab tasks={tasks?.data?.no_due_date} />
         }
     ];
+
     return (
-        <div>
-            <Tab
-                defaultValue="upcoming"
-                tabValue={tabValue}
-                tabs={tabs}
-                onValueChange={(e) => setTabValue(e.value)}
-                tabContentStyles={{ minH: "244px", p: "16px" }}
-            />
-        </div>
+        <Tab
+            defaultValue="upcoming"
+            tabValue={tabValue}
+            tabs={tabs}
+            onValueChange={(e) => setTabValue(e.value)}
+            tabContentStyles={{ minH: "244px", p: "16px" }}
+        />
     );
 };
+
 export default MyTasksTab;

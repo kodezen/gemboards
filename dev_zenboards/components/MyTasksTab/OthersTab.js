@@ -1,34 +1,34 @@
-import { __ } from '@wordpress/i18n';
 import React from 'react';
+import { __ } from '@wordpress/i18n';
 import { Box } from '@chakra-ui/react';
 import TaskCard from '@ZBComponents/Card/TaskCard';
-import EmptyState from '@ZBComponents/EmptyState';
+import { IoSearchOutline } from 'react-icons/io5';
+import NoData from '@ZBComponents/NoData';
 
 const OthersTab = ({ tasks }) => {
     return (
         <Box
             className="zenboards-task-card-list"
             width="100%"
-            borderWidth="1px"
+            border="1px solid var(--zenboards-border-color)"
             borderRadius="4px"
         >
-            {
-                tasks?.length === 0 ? (
-                    <EmptyState
-                        label={__('No others tasks found', 'zenboards')}
-                        message={__('First add task and try again', 'zenboards')}
+            {tasks?.length === 0 ? (
+                <NoData
+                    title={__('No tasks found', 'zenboards')}
+                    subTitle={__('Please add task to see upcoming task data.', 'zenboards')}
+                    icon={IoSearchOutline}
+                />
+            ) : (
+                tasks?.map((task) => (
+                    <TaskCard
+                        key={task.id}
+                        {...task}
                     />
-                ) : (
-                    tasks?.map((task) => (
-                        <TaskCard
-                            key={task.id}
-                            {...task}
-                        />
-                    )
-                    )
-                )
-            }
+                ))
+            )}
         </Box>
     );
 };
+
 export default OthersTab;

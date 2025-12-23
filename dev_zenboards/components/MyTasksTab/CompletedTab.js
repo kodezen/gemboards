@@ -1,34 +1,34 @@
 import React from 'react';
 import { Box } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import EmptyState from '@ZBComponents/EmptyState';
 import TaskCard from '@ZBComponents/Card/TaskCard';
+import { IoSearchOutline } from 'react-icons/io5';
+import NoData from '@ZBComponents/NoData';
 
 const CompletedTab = ({ tasks }) => {
     return (
         <Box
             className="zenboards-task-card-list"
             width="100%"
-            borderWidth="1px"
+            border="1px solid var(--zenboards-border-color)"
             borderRadius="4px"
         >
-            {
-                tasks?.length === 0 ? (
-                    <EmptyState
-                        label={__('No Completed tasks found', 'zenboards')}
-                        message={__('First add task and try again', 'zenboards')}
+            {tasks?.length === 0 ? (
+                <NoData
+                    title={__('No tasks found', 'zenboards')}
+                    subTitle={__('All task completed, add new task.', 'zenboards')}
+                    icon={IoSearchOutline}
+                />
+            ) : (
+                tasks?.map((task) => (
+                    <TaskCard
+                        key={task.id}
+                        {...task}
                     />
-                ) : (
-                    tasks?.map((task) => (
-                        <TaskCard
-                            key={task.id}
-                            {...task}
-                        />
-                    )
-                    )
-                )
-            }
+                ))
+            )}
         </Box>
     );
 };
+
 export default CompletedTab;
