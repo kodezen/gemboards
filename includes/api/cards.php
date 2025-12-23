@@ -123,7 +123,7 @@ class Cards extends WP_REST_Controller {
 		$labels   = [];
 
 		$terms = wp_get_object_terms(
-			9005,
+			$task_id,
 			[ 'zenboards_label', 'zenboards_priority' ],
 		);
 		foreach ( $terms as $term ) {

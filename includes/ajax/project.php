@@ -263,8 +263,10 @@ class Project extends AbstractAjaxHandler {
 				$user_ids[] = $role['user_id'];
 			}
 
+			$roles = array_values( $roles );
+
 			wp_send_json_success( [
-				'roles' => $roles,
+					'roles' => $roles,
 			] );
 		} catch ( ZenboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );

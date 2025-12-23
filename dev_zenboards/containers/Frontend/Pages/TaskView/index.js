@@ -200,7 +200,7 @@ const TaskView = () => {
         },
     ];
 
-    const kanabanTabs = [
+    const kanbanTabs = [
         {
             value: "List",
             label: "List",
@@ -370,7 +370,7 @@ const TaskView = () => {
                 />
             ) : (
                 <ZBTabs
-                    tabs={kanabanTabs}
+                    tabs={kanbanTabs}
                     defaultValue={"List"}
                     localStorageKey="zb-board-kanaban"
                     key="zb-board-kanaban"

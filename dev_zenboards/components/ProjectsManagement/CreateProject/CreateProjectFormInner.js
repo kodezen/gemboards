@@ -49,8 +49,9 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 
 	useEffect(() => {
 		if (values.id) {
-			if (projectMembers[values?.id]) {
-				const selectedMember = projectMembers[values?.id]?.map(m => {
+			const currentProjectMember = projectMembers[`${values?.id}`];
+			if (currentProjectMember) {
+				const selectedMember = (!!values?.id && !!currentProjectMember?.length) && currentProjectMember?.map(m => {
 					return {
 						id: m?.user_id,
 						name: m?.user?.username,
@@ -77,7 +78,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	}, [values.id])
 
 	// Filter selected members for display
-	const displayedMembers = (values.selectedMembers || []).filter(member =>
+	const displayedMembers = !!values?.selectedMembers.length && values?.selectedMembers?.filter(member =>
 		member?.name?.toLowerCase()?.includes(searchSelectedMembers?.toLowerCase())
 	);
 
@@ -89,6 +90,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 			setAddRole('member');
 		}
 	};
+
 
 	const handleRemoveMember = (userId) => {
 		const currentMembers = values.selectedMembers || [];

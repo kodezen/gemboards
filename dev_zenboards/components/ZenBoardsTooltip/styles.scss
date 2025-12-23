@@ -179,6 +179,18 @@
         }
     }
 
+    &--sprint-goal {
+        .zenboards-tooltip__box {
+            width: 100%;
+            white-space: wrap;
+            word-break: break-all;
+
+            &--top {
+                left: 50%;
+            }
+        }
+    }
+
     &--board-header {
         .zenboards-tooltip__box {
             color: #fff;

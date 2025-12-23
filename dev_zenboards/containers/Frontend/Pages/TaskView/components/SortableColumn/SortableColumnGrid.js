@@ -1,5 +1,5 @@
-import React from "react";
-import { Box, Button, Editable, Flex, Icon, IconButton, Text, } from "@chakra-ui/react";
+import React, { useState } from "react";
+import { Box, Button, Editable, Flex, Icon, IconButton, Input, InputGroup, Text, } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import { SortableContext, verticalListSortingStrategy, } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -11,18 +11,24 @@ import { RiArrowLeftSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
 import GridRow from "../SingleTaskItems/GridRow";
 import { FiCheckSquare } from "react-icons/fi";
-import { cancelSm, saveSm } from "../../../../../../../assets/scss/chakra";
 import { updateBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
 import { useDispatch } from "react-redux";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 import { FaRegTrashAlt } from "react-icons/fa";
 import ZenBoardsTooltip from "@ZBComponents/ZenBoardsTooltip";
+import { commonInput } from "../../../../../../../assets/scss/chakra";
+import { AiOutlineEnter } from "react-icons/ai";
+import { IoClose } from "react-icons/io5";
+import { updateColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
 
 const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getGridColumnToggleKey, currentBoard }) => {
     const dispatch = useDispatch();
-    const isCompletedColumn =
-        currentBoard?.board_type === 'scrum' &&
-        Number(column?.id) === Number(currentBoard?.completed_column_id);
+    const isCompletedColumn = currentBoard?.board_type === 'scrum' && Number(column?.id) === Number(currentBoard?.completed_column_id);
+
+    const [isEditingTitle, setIsEditingTitle] = useState({
+        isEditing: false,
+        title: null
+    });
 
     return (
         <Flex
@@ -66,7 +72,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             alignItems="center"
                             borderRadius="6px"
                             whiteSpace="nowrap"
-                            bg={adjustOpacity(baseBg, 0.06)}
+                            bg={adjustOpacity(baseBg, 0.2)}
                         >
                             <Text
                                 bg={baseBg}
@@ -95,7 +101,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                         gap="8px"
                         width="264px"
                         mb="40px"
-                        bg={adjustOpacity(baseBg, 0.06)}
+                        bg={adjustOpacity(baseBg, 0.1)}
                         {...listeners}
                     >
                         <Box
@@ -107,134 +113,173 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             padding="0px"
                             borderRadius="4px"
                             height="32px"
-                            bg={adjustOpacity(baseBg, 0.06)}
+                            bg={adjustOpacity(baseBg, 0.2)}
                         >
-                            <Flex align="center" gap="8px">
-                                <ZenBoardsTooltip content={__("Marked as complete", 'zenboards')} position="right" suffix="mark-complete">
-                                    {isCompletedColumn && <Icon as={FiCheckSquare} color="var(--zenboards-font-black)" boxSize="16px" ml={2} />}
-                                </ZenBoardsTooltip>
-
-                                <Editable.Root defaultValue={column?.title || "Click to edit"}>
-                                    <Box position="relative">
-                                        <Editable.Preview
-                                            bg={baseBg}
-                                            color="#fff"
-                                            fontWeight="500"
-                                            fontSize="12px"
-                                            lineHeight="16px"
-                                            padding="4px"
-                                            borderRadius="4px"
-                                            minHeight="24px"
-                                        />
-                                        <Editable.Input
-                                            padding="4px"
-                                            minHeight="24px"
-                                            fontWeight="500"
-                                            fontSize="12px"
-                                            lineHeight="16px"
-                                            style={{
-                                                caretColor: 'var(--zenboards-primary-color)',
-                                                border: "1px solid var(--zenboards-primary-color)",
-                                                outline: "none",
-                                            }}
-                                        />
-                                    </Box>
-                                    <Flex alignItems="center" gap={2} position="absolute" bottom="-36px" bg={adjustOpacity(baseBg, 0.06)} zIndex="1">
-                                        <Editable.CancelTrigger asChild>
-                                            <IconButton {...cancelSm}>
-                                                <LuX />
+                            {isEditingTitle?.isEditing ? (
+                                <InputGroup
+                                    endElement={
+                                        <Flex gap={1}>
+                                            <IconButton size="xs" p={1} height="auto" minWidth="auto" bg={adjustOpacity(baseBg, 0.1)} color="var(--zenboards-font-black)" _hover={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)" }} onClick={() => setIsEditingTitle({
+                                                isEditing: false,
+                                                title: null
+                                            })}>
+                                                <Icon as={IoClose} boxSize="12px" />
                                             </IconButton>
-                                        </Editable.CancelTrigger>
-                                        <Editable.Control>
-                                            <Editable.SubmitTrigger asChild>
-                                                <IconButton {...saveSm}>
-                                                    <LuCheck />
-                                                </IconButton>
-                                            </Editable.SubmitTrigger>
-                                        </Editable.Control>
-                                    </Flex>
-                                </Editable.Root>
+                                            <IconButton size="xs" p={1} height="auto" minWidth="auto" bg="var(--zenboards-primary-color)" color="#fff" _hover={{ opacity: 0.9 }}
+                                                onClick={() => {
+                                                    dispatch(updateColumn({
+                                                        id: column.id,
+                                                        board_id: column.board_id,
+                                                        column_title: isEditingTitle.title,
+                                                        column_color: column?.color,
+                                                        sort_order: column.sort_order,
+                                                    }))
+                                                    setIsEditingTitle({
+                                                        isEditing: false,
+                                                        title: null
+                                                    })
+                                                }}
+                                            >
+                                                <Icon as={AiOutlineEnter} boxSize="12px" />
+                                            </IconButton>
+                                        </Flex>
+                                    }
+                                >
 
-                                <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>
-                            </Flex>
-
-                            <Box display="flex" gap="4px" alignItems="center">
-                                <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} position="left">
-                                    <Button
-                                        onClick={() =>
-                                            setCollapse(prev => {
-                                                const newValue = !prev;
-                                                localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
-                                                return newValue;
+                                    <Input placeholder={"Click to edit"} size="xs" {...commonInput} height="26px" p={0}
+                                        value={isEditingTitle?.title}
+                                        onChange={e => {
+                                            setIsEditingTitle({
+                                                ...isEditingTitle,
+                                                title: e.target.value
                                             })
-                                        }
-                                        variant="plain"
-                                        minWidth="auto"
-                                        height="auto"
-                                        padding={1}
-                                    >
-                                        <RiArrowLeftSLine />
-                                    </Button>
-                                </ZenBoardsTooltip>
-
-                                <ZBMenu
-                                    btnStyles={{ bg: "transparent" }}
-                                    items={currentBoard?.board_type === "scrum" && !isCompletedColumn ? [
-                                        {
-                                            label: __("Mark as complete", "zenboards"),
-                                            value: "mark_complete",
-                                            icon: FiCheckSquare,
-                                            onClick: () => {
-                                                dispatch(updateBoard({
-                                                    id: currentBoard?.id,
-                                                    board_title: currentBoard?.board_title ?? currentBoard?.title ?? '',
-                                                    completed_column_id: column?.id,
+                                        }}
+                                        onKeyDown={e => {
+                                            if (e.key === 'Enter') {
+                                                dispatch(updateColumn({
+                                                    id: column.id,
+                                                    board_id: column.board_id,
+                                                    column_title: isEditingTitle.title,
+                                                    column_color: column?.color,
+                                                    sort_order: column.sort_order,
                                                 }))
-                                                dispatch(showNotification({
-                                                    message: __(`${column?.title} is marked as complete`, 'zenboards'),
-                                                    isShow: true,
-                                                    type: 'success'
-                                                }));
-                                            },
-                                        },
-                                        {
-                                            label: __("Delete", "zenboards"),
-                                            value: "delete",
-                                            icon: FaRegTrashAlt,
-                                            styles: {
-                                                color: "fg.error",
-                                                _hover: { bg: "bg.error", color: "fg.error" },
-                                            },
-                                            onClick: () => handleDeleteColumn(column?.id),
-                                        },
-                                    ] : [
-                                        {
-                                            label: __("Delete", "zenboards"),
-                                            value: "delete",
-                                            icon: FaRegTrashAlt,
-                                            styles: {
-                                                color: "fg.error",
-                                                _hover: { bg: "bg.error", color: "fg.error" },
-                                            },
-                                            onClick: () => handleDeleteColumn(column?.id),
-                                        },
-                                    ]}
-                                />
+                                                setIsEditingTitle({
+                                                    isEditing: false,
+                                                    title: null
+                                                })
+                                            }
+                                        }}
+                                    />
+                                </InputGroup>
+                            ) : (
+                                <>
+                                    <Flex alignItems="center" gap="8px">
+                                        <Text
+                                            bg={baseBg}
+                                            color="#FFF"
+                                            fontWeight="500"
+                                            fontSize="12px"
+                                            lineHeight="16px"
+                                            borderRadius="4px"
+                                            whiteSpace="nowrap"
+                                            padding="4px"
+                                            onClick={() => setIsEditingTitle({
+                                                isEditing: !isEditingTitle.isEditing,
+                                                title: column.title
+                                            })}
+                                            cursor="pointer"
+                                        >
+                                            {column?.title}
+                                        </Text>
 
-                                {!openTaskInput && (
-                                    <Button
-                                        variant="plain"
-                                        justifyContent="flex-start"
-                                        gap="4px"
-                                        minWidth="auto"
-                                        height="auto"
-                                        padding={tabView !== "List" && 0}
-                                        onClick={() => setOpenTaskInput(true)}
-                                    >
-                                        <GoPlus />
-                                    </Button>
-                                )}
-                            </Box>
+                                        {isCompletedColumn ? (
+                                            <ZenBoardsTooltip content={__("Marked as complete", 'zenboards')} position="right" suffix="mark-complete">
+                                                <Icon as={FiCheckSquare} color="var(--zenboards-font-black)" boxSize="16px" />
+                                            </ZenBoardsTooltip>
+                                        ) : null}
+
+                                        <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.total_cards_count > 0 && column?.total_cards_count}</Text>
+                                    </Flex>
+
+                                    <Flex gap="4px" alignItems="center">
+                                        <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} position="left">
+                                            <Button
+                                                onClick={() =>
+                                                    setCollapse(prev => {
+                                                        const newValue = !prev;
+                                                        localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
+                                                        return newValue;
+                                                    })
+                                                }
+                                                variant="plain"
+                                                minWidth="auto"
+                                                height="auto"
+                                                padding={1}
+                                            >
+                                                <RiArrowLeftSLine />
+                                            </Button>
+                                        </ZenBoardsTooltip>
+
+                                        <ZBMenu
+                                            btnStyles={{ bg: "transparent" }}
+                                            items={currentBoard?.board_type === "scrum" && !isCompletedColumn ? [
+                                                {
+                                                    label: __("Mark as complete", "zenboards"),
+                                                    value: "mark_complete",
+                                                    icon: FiCheckSquare,
+                                                    onClick: () => {
+                                                        dispatch(updateBoard({
+                                                            id: currentBoard?.id,
+                                                            board_title: currentBoard?.board_title ?? currentBoard?.title ?? '',
+                                                            completed_column_id: column?.id,
+                                                        }))
+                                                        dispatch(showNotification({
+                                                            message: __(`${column?.title} is marked as complete`, 'zenboards'),
+                                                            isShow: true,
+                                                            type: 'success'
+                                                        }));
+                                                    },
+                                                },
+                                                {
+                                                    label: __("Delete", "zenboards"),
+                                                    value: "delete",
+                                                    icon: FaRegTrashAlt,
+                                                    styles: {
+                                                        color: "fg.error",
+                                                        _hover: { bg: "bg.error", color: "fg.error" },
+                                                    },
+                                                    onClick: () => handleDeleteColumn(column?.id),
+                                                },
+                                            ] : [
+                                                {
+                                                    label: __("Delete", "zenboards"),
+                                                    value: "delete",
+                                                    icon: FaRegTrashAlt,
+                                                    styles: {
+                                                        color: "fg.error",
+                                                        _hover: { bg: "bg.error", color: "fg.error" },
+                                                    },
+                                                    onClick: () => handleDeleteColumn(column?.id),
+                                                },
+                                            ]}
+                                        />
+
+                                        {!openTaskInput && (
+                                            <Button
+                                                variant="plain"
+                                                justifyContent="flex-start"
+                                                gap="4px"
+                                                minWidth="auto"
+                                                height="auto"
+                                                padding={tabView !== "List" && 0}
+                                                onClick={() => setOpenTaskInput(true)}
+                                            >
+                                                <GoPlus /> {tabView === "List" && __("Add Task", "zenboards")}
+                                            </Button>
+                                        )}
+                                    </Flex>
+                                </>
+                            )}
                         </Box>
 
                         <SortableContext

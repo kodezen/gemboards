@@ -1,94 +1,18 @@
 import React from 'react';
-import { HStack, Skeleton, SkeletonCircle, Stack, } from "@chakra-ui/react"
+import { Box, Flex, HStack, Skeleton, SkeletonCircle } from "@chakra-ui/react"
 
 const ListTabSkeleton = () => {
     return (
-        <Stack gap="6" p={6} width="50%">
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-            <HStack gap="5">
-                <SkeletonCircle size="6" />
-                <Stack flex="1">
-                    <Skeleton height="6" />
-                </Stack>
-            </HStack>
-        </Stack>
+        <Box height="calc(100vh - 154px)" overflowY="auto" p="16px 12px 16px 16px">
+            <Flex direction="column" gap="16px">
+                {[...Array(15)].map((_, i) => (
+                    <HStack gap="4">
+                        <SkeletonCircle size="5" />
+                        <Skeleton height="5" width="80%" />
+                    </HStack>
+                ))}
+            </Flex>
+        </Box>
     );
 };
 

@@ -5,7 +5,7 @@ import Select from 'react-select';
 import { __ } from '@wordpress/i18n';
 
 const options = [
-    { value: 'kanaban', label: 'Kanaban Board' },
+    { value: 'kanban', label: 'Kanban Board' },
     { value: 'scrum', label: 'Scrum Board' },
     { value: 'another', label: 'Another Board' },
 ]

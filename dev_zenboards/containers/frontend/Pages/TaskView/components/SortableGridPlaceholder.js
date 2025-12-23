@@ -19,6 +19,7 @@ const SortableGridPlaceholder = ({ card, column }) => {
             display="flex"
             flexDirection="column"
             width="100%"
+            height="90px"
         >
             <Text
                 fontWeight="600"
