@@ -1,4 +1,4 @@
-import { Button, Flex, Table, Text } from '@chakra-ui/react';
+import { Button, Flex, Spinner, Table } from '@chakra-ui/react';
 import React from 'react';
 import {
     primaryBtn,
@@ -11,7 +11,8 @@ import { useFormikContext } from 'formik';
 import Checkbox from '@ZBComponents/Formik/Checkbox';
 
 const Permission = () => {
-    const { values, handleSubmit, dirty } = useFormikContext();
+    const { values, handleSubmit, dirty, isSubmitting } = useFormikContext();
+
     const permissions = [
         {
             id: 1,
@@ -165,12 +166,17 @@ const Permission = () => {
                 title={__("Permissions", "zenboards")}
                 subtitle={__("Manage Permissions", "zenboards")}
                 rightContent={
-                    <Button
-                        onClick={handleSubmit}
-                        disabled={!dirty}
-                        {...primaryBtn}
-                    >
-                        {__("Save changes", "zenboards")}
+                    <Button {...primaryBtn} loading={isSubmitting} disabled={isSubmitting || !dirty} onClick={handleSubmit}>
+                        {isSubmitting ? (
+                            <>
+                                <Spinner
+                                    color="var(--zenboards-primary-color)"
+                                    css={{ "--spinner-track-color": "var(--zenboards-secondary-color)" }}
+                                />
+
+                                {__('Save changes', 'zenboards')}
+                            </>
+                        ) : __('Save changes', 'zenboards')}
                     </Button>
                 }
             />

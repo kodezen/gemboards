@@ -30,8 +30,8 @@ const SprintManagement = ({
         return 'create';
     };
     
-    const [modalType, setModalTyepe] = useState( getModalType() ?? null);
-    
+    const [modalType, setModalType] = useState( getModalType() ?? null);
+
     const [dateTime, setDateTime] = useState({
         duration: '2',
         startDate: new Date(),
@@ -71,7 +71,7 @@ const SprintManagement = ({
     ];
 
     const handleClose = () => {
-        setModalTyepe(null);
+        setModalType(null);
         setIsNew(false);
         onClose();
     };

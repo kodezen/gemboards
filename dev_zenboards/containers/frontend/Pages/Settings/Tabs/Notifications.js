@@ -1,4 +1,4 @@
-import { Button, Flex, Table, Row,Text } from '@chakra-ui/react';
+import { Button, Flex, Table, Text, Spinner } from '@chakra-ui/react';
 import React from 'react';
 import ZenTopBar from '@ZBComponents/ZenTopBar';
 import { __ } from '@wordpress/i18n';
@@ -7,17 +7,16 @@ import {
 	primaryBtn,
 	settingsContent,
 } from '../../../../../../assets/scss/chakra';
-import CustomSwitch from '@ZBComponents/CustomSwitch';
 import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import Checkbox from '@ZBComponents/Formik/Checkbox';
 
 const Notifications = () => {
-	const { values, handleSubmit, dirty } = useFormikContext();
+	const { values, handleSubmit, dirty, isSubmitting } = useFormikContext();
 	const notificationInfo = [
 		{
 			id: 1,
-			label: __( 'Assigned to task', 'zenboards' ),
-			desc: __( 'Allow creating new posts.', 'zenboards' ),
+			label: __('Assigned to task', 'zenboards'),
+			desc: __('Allow creating new posts.', 'zenboards'),
 			zenBoard: (
 				<Checkbox
 					name="notifications.assign_tasks.zenboards"
@@ -35,8 +34,8 @@ const Notifications = () => {
 		},
 		{
 			id: 2,
-			label: __( 'Commenting', 'zenboards' ),
-			desc: __( 'Allow creating new posts.', 'zenboards' ),
+			label: __('Commenting', 'zenboards'),
+			desc: __('Allow creating new posts.', 'zenboards'),
 			zenBoard: (
 				<Checkbox
 					name="notifications.new_comment.zenboards"
@@ -54,8 +53,8 @@ const Notifications = () => {
 		},
 		{
 			id: 4,
-			label: __( 'Status changed', 'zenboards' ),
-			desc: __( 'Enable post deletion.', 'zenboards' ),
+			label: __('Status changed', 'zenboards'),
+			desc: __('Enable post deletion.', 'zenboards'),
 			zenBoard: (
 				<Checkbox
 					name="notifications.status_changes.zenboards"
@@ -73,8 +72,8 @@ const Notifications = () => {
 		},
 		{
 			id: 8,
-			label: __( 'Remove from task', 'zenboards' ),
-			desc: __( 'Allow banning of members.', 'zenboards' ),
+			label: __('Remove from task', 'zenboards'),
+			desc: __('Allow banning of members.', 'zenboards'),
 			zenBoard: (
 				<Checkbox
 					name="notifications.unassign_tasks.zenboards"
@@ -93,29 +92,34 @@ const Notifications = () => {
 	];
 
 	return (
-		<Flex { ...settingsContent }>
+		<Flex {...settingsContent}>
 			<ZenTopBar
-				isStickyScroll={ true }
-				title={ __( 'Notifications', 'zenboards' ) }
-				subtitle={ __( 'Manage your personal details', 'zenboards' ) }
+				isStickyScroll={true}
+				title={__('Notifications', 'zenboards')}
+				subtitle={__('Manage your personal details', 'zenboards')}
 				rightContent={
-					<Button
-						onClick={ handleSubmit }
-						disabled={ ! dirty }
-						{ ...primaryBtn }
-					>
-						{ __( 'Save changes', 'zenboards' ) }
+					<Button {...primaryBtn} loading={isSubmitting} disabled={isSubmitting || !dirty} onClick={handleSubmit}>
+						{isSubmitting ? (
+							<>
+								<Spinner
+									color="var(--zenboards-primary-color)"
+									css={{ "--spinner-track-color": "var(--zenboards-secondary-color)" }}
+								/>
+
+								{__('Save changes', 'zenboards')}
+							</>
+						) : __('Save changes', 'zenboards')}
 					</Button>
 				}
 			/>
 
 			<ZenTopBar
-				title={ __( 'Customize notifications', 'zenboards' ) }
+				title={__('Customize notifications', 'zenboards')}
 				titleSize="md"
-				subtitle={ __(
+				subtitle={__(
 					'Configure the basic settings for your projects.',
 					'zenboards'
-				) }
+				)}
 				subtitleSize="sm"
 				subtitleWeight="normal"
 				marginBottom="16px"
@@ -127,88 +131,88 @@ const Notifications = () => {
 				<Table.Root size="lg">
 					<Table.Row border="1px solid #CBD1D7">
 						<Table.ColumnHeader
-							border={ 'none' }
-							padding={ '10px 0'}
-							textAlign={ 'left' }
+							border={'none'}
+							padding={'10px 0'}
+							textAlign={'left'}
 						>
 							<Text marginLeft={'10px'}>
 								<ZBLabel
 									type="basic"
-									label={ __( 'Items', 'zenboards' ) }
+									label={__('Items', 'zenboards')}
 									color="#586774"
 								/>
 							</Text>
 						</Table.ColumnHeader>
 
 						<Table.ColumnHeader
-							paddingBlock={ '12px' }
-							border={ 'none' }
-							padding={ 'none' }
-							margin={ '0' }
+							paddingBlock={'12px'}
+							border={'none'}
+							padding={'none'}
+							margin={'0'}
 							width="115px"
 							textAlign="center"
 						>
 							<ZBLabel
 								type="basic"
-								label={ __( 'ZenBoards', 'zenboards' ) }
+								label={__('ZenBoards', 'zenboards')}
 								color="#586774"
 							/>
 						</Table.ColumnHeader>
 
 						<Table.ColumnHeader
-							paddingBlock={ '12px' }
-							border={ 'none' }
-							padding={ 'none' }
-							margin={ '0' }
+							paddingBlock={'12px'}
+							border={'none'}
+							padding={'none'}
+							margin={'0'}
 							width="115px"
-							textAlign={ 'center' }
+							textAlign={'center'}
 						>
 							<ZBLabel
 								type="basic"
-								label={ __( 'Email', 'zenboards' ) }
+								label={__('Email', 'zenboards')}
 								color="#586774"
 							/>
 						</Table.ColumnHeader>
 					</Table.Row>
 
-					{ notificationInfo.map( ( item ) => (
+					{notificationInfo.map((item) => (
 						<Table.Row
-							key={ item.id }
-							width={ '100%' }
+							key={item.id}
+							width={'100%'}
 							border="1px solid #CBD1D7"
-							alignItems={ 'center' }
+							alignItems={'center'}
 						>
-							<Table.Cell border={ 'none' }>
+							<Table.Cell border={'none'}>
 								<ZBLabel
 									type="basic"
 									lineHeight="20px"
-									label={ __(
-										`${ item?.label }`,
+									label={__(
+										`${item?.label}`,
 										'zenboards'
-									) }
+									)}
 								/>
 								<ZBLabel
 									type="miniTitle"
 									lineHeight="16 px"
-									label={ __( item?.desc, 'zenboards' ) }
+									label={__(item?.desc, 'zenboards')}
 								/>
 							</Table.Cell>
 
 							<Table.Cell
-								border={ 'none' }
+								border={'none'}
 								width="115px"
-								textAlign={ 'center' }
+								textAlign={'center'}
 							>
-								{ item.zenBoard }
+								{item.zenBoard}
 							</Table.Cell>
 							<Table.Cell
-								border={ 'none' }
-								textAlign={ 'center' }
+								border={'none'}
+								textAlign={'center'}
 							>
-								{ item.email }
+								{item.email}
 							</Table.Cell>
 						</Table.Row>
-					) ) }
+					))}
 				</Table.Root>
 			</Table.ScrollArea>
 		</Flex>
