@@ -13,7 +13,6 @@ import { getSettings, updateSettings } from '@ZBRedux/slices/settingSlice/settin
 import { useDispatch, useSelector } from 'react-redux';
 import { current_user_can, site_url } from '@ZBUtils/helper';
 import SettingsSkeleton from '@ZBComponents/Skeletons/SettingsSkeleton';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 
 const Settings = () => {
   const { data: settings, isSettingsFetching } = useSelector((state) => state?.settings);

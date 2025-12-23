@@ -13,7 +13,7 @@ import Checklist from '../../Checklist';
 import CardDate from '../cardDate';
 import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
-import CommentsAndActivity from '../../CommentsAndActivity';
+import CommentsAndActivity from '../CommentsAndActivity/CommentsAndActivity';
 import CardStage from '../cardStage';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
@@ -32,7 +32,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
             className="zenboards-view-card__body"
             p="0"
         >
-            <Flex alignItems="flex-start" justifyContent="space-between" width="100%" height="calc(100vh - 79px)" bg="#fff" p="0 0px 24px 24px">
+            <Flex alignItems="flex-start" justifyContent="space-between" width="100%" bg="#fff" p="0 0px 24px 24px">
                 <Box width="calc(65% - 0px)"
                     css={{
                         '&::-webkit-scrollbar': {
@@ -47,9 +47,10 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                         },
                     }}
                     overflowY="auto"
-                    height="calc(100vh - 55px)"
+                    height="calc(100vh - 79px)"
                     bg="#FFF"
                     p="0 24px 0 0"
+                    borderRight="1px solid var(--zenboards-border-color)"
                 >
                     <Editable.Root
                         fontSize="24px"
@@ -337,9 +338,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                     />
                 </Box>
 
-                <Box width="calc(35% - 0px)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" minHeight="100%" maxHeight="fit-content" overflowY="auto">
-                    <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
-                </Box>
+                <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
             </Flex>
         </Drawer.Body>
     );
