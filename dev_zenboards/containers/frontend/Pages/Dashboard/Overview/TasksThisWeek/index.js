@@ -38,11 +38,6 @@ const TaskThisWeek = () => {
                 <Table.Cell colSpan={3} border='none' fontSize="1rem" fontWeight="500" color="var(--zenboards-font-black)">
                   {__('Tasks this week', 'zenboards')}
                 </Table.Cell>
-                <Table.Cell colSpan={2} border='none' textAlign='right'>
-                  <Button color='var(--zenboards-primary-color)' variant='plain' padding={0}>
-                    {__('View All', 'zenboards')}
-                  </Button>
-                </Table.Cell>
               </Table.Row>
               <Table.Row borderBottom='1px solid var(--zenboards-border-color)'>
                 {tableHeaders.map((header, index) => (
