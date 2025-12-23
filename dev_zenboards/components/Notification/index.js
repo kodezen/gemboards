@@ -31,7 +31,6 @@ const Notification = () => {
 	const notification = useSelector((state) => state.notification);
 	
 	useEffect(() => {
-		console.log({targetElement, notification, notification_position});
 		if (notification.isShow && targetElement) {
 			console.log("1");
 			notificationRef.current.style.position = 'fixed';
@@ -79,18 +78,18 @@ const Notification = () => {
 		};
 	}, [notification.isShow, notification_position]);
 
-	// useEffect(() => {
-	// 	if (notification.isShow) {
-	// 		// if (notification.type === "notification") {
-	// 		// 	playAudio('notification')
-	// 		// };
-	// 		// const timeout_id = setTimeout(() => {
-	// 		// 	closeHandler();
-	// 		// }, 6000);
+	useEffect(() => {
+		if (notification.isShow) {
+			// if (notification.type === "notification") {
+			// 	playAudio('notification')
+			// };
+			const timeout_id = setTimeout(() => {
+				closeHandler();
+			}, 6000);
 
-	// 		return () => clearTimeout(timeout_id);
-	// 	}
-	// }, [notification.isShow]);
+			return () => clearTimeout(timeout_id);
+		}
+	}, [notification.isShow]);
 
 	const closeHandler = () => {
 		dispatch(
