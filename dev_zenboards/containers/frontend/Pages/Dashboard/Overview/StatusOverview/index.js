@@ -12,7 +12,6 @@ const COLORS_MAP = {
 };
 
 const StatusOverview = ({ statusOverview }) => {
-
   const data = statusOverview?.map(item => ({
     name: item.title,
     value: parseInt(item.card_count, 10) || 0,

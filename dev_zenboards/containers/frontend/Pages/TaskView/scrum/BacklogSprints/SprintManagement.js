@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import CreateSprint from './Components/CreateSprint';
 import StartSprint from './Components/StartSprint';
@@ -13,8 +13,14 @@ const SprintManagement = ({
     isNew,
     setIsNew,
 }) => {
-    const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
+    const currentSprint = useMemo(()=> {
+        return currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
+    }, [currentColumnId]);
+
     const getModalType = () => {
+        if (isNew) {
+            return 'create';
+        }
         if (currentSprint?.is_active) {
             return 'complete';
         }
@@ -23,7 +29,9 @@ const SprintManagement = ({
         }
         return 'create';
     };
-    const [modalType, setModalTyepe] = useState( getModalType() ?? null)
+    
+    const [modalType, setModalType] = useState( getModalType() ?? null);
+
     const [dateTime, setDateTime] = useState({
         duration: '2',
         startDate: new Date(),
@@ -63,9 +71,9 @@ const SprintManagement = ({
     ];
 
     const handleClose = () => {
+        setModalType(null);
         setIsNew(false);
         onClose();
-        setModalTyepe(null)
     };
 
     const dateAccordingToWeek = (week) => {

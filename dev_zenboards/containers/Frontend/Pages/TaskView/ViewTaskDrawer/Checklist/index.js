@@ -6,7 +6,7 @@ import {
     Text,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
-import { makeRequest } from "@ZBUtils/helper";
+import { makeRequestPro } from "@ZBUtils/helper";
 import { useFormikContext } from "formik";
 import ZenBoardsTooltip from "@ZBComponents/ZenBoardsTooltip/index.js";
 import { GoPlus } from "react-icons/go";
@@ -20,7 +20,7 @@ const Checklist = ({ isOpenChecklistPopover, setOpenChecklistPopover }) => {
     const { values } = useFormikContext();
 
     const handleAddChecklistGroup = () => {
-        makeRequest('create_checklist_group', {
+        makeRequestPro('create_checklist_group', {
             label: labelData,
             card_id: values?.id
         }).then(res => {
@@ -38,7 +38,7 @@ const Checklist = ({ isOpenChecklistPopover, setOpenChecklistPopover }) => {
     }
 
     const fetchCheckListGroup = () => {
-        makeRequest('fetch_checklist_group', {
+        makeRequestPro('fetch_checklist_group', {
             card_id: values?.id
         }).then(res => {
             setCheckListData(res);

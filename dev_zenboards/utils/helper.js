@@ -23,6 +23,7 @@ export const {
 	logo_url,
 	title,
 	notification_position,
+	zenboards_pro_nonce,
 } = window.ZenBoardsGlobal;
 
 export const is_pro = Boolean(window.ZenBoardsGlobal.is_pro)
@@ -151,6 +152,33 @@ export const makeRequest = async (action, payload = {}, isRaw = false) => {
 	form_data.append('action', `zenboards/${action}`);
 	if (!payload.security) {
 		form_data.append('security', zenboards_nonce);
+	}
+	Object.entries(payload).forEach(([key, value]) => {
+		if (!isRaw && typeof value === 'object' && value !== null) {
+			form_data.append(key, JSON.stringify(value));
+		} else {
+			form_data.append(key, value);
+		}
+	});
+
+	const response = await axios.post(ajax_url, form_data);
+
+	const {
+		data: { success, data },
+	} = response;
+
+	if (!success) {
+		processAjaxError(data, response);
+	}
+
+	return data;
+};
+export const makeRequestPro = async (action, payload = {}, isRaw = false) => {
+	// if(current_user_id === "0" || !current_user_id) return;
+	let form_data = new FormData(); // eslint-disable-line
+	form_data.append('action', `zenboards_pro/${action}`);
+	if (!payload.security) {
+		form_data.append('security', zenboards_pro_nonce);
 	}
 	Object.entries(payload).forEach(([key, value]) => {
 		if (!isRaw && typeof value === 'object' && value !== null) {

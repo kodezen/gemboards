@@ -20,8 +20,7 @@ import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 import { plusIcon } from '../../../assets/staticIcons';
 import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
-const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
-    const projects = useSelector(state => state.projects);
+const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading, setLoading }) => {
     const menu = useSelector(state => state.menu.data);
     const navigate = useNavigate();
     const location = useLocation();
@@ -64,14 +63,16 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
     };
 
     const handleDelete = (id) => {
+        setLoading(true)
         dispatch(deleteProject(id)).then(() => {
+            dispatch(showNotification({
+                message: __('Project deleted successful.', 'zenboards'),
+                isShow: true,
+                type: 'success',
+            }));
             dispatch(fetchMenus())
         });
-        dispatch(showNotification({
-            message: __('Project deleted successful.', 'zenboards'),
-            isShow: true,
-            type: 'success',
-        }));
+        setLoading(true)
     };
 
     const getCreateMenuItems = (itemId) => [

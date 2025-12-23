@@ -155,3 +155,16 @@ export const fontBold = {
     lineHeight: "20px",
     fontWeight: "500",
 }
+
+export const smPlainBtn = {
+    _hover: {bg: "var(--zenboards-secondary-color)" },
+    size: "sm",
+    fontSize: "14px",
+    lineHeight: "20px",
+    fontWeight: "500",
+    variant: "plain",
+    display: "flex",
+    justifyContent: "flex-start",
+    gap: "8px",
+    color: "var(--zenboards-font-black)",
+}

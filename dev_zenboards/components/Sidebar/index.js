@@ -1,22 +1,19 @@
-import { Flex, Text, Button, Image, Box, } from "@chakra-ui/react"
+import { Flex, Text, Button, Image, Box, Separator, } from "@chakra-ui/react"
 import { __ } from '@wordpress/i18n';
 import { useLocation, useNavigate } from "react-router-dom"
 import CreateProject from "@ZBComponents/ProjectsManagement/CreateProject";
 import ZBCustomDrawer from "@ZBComponents/Chakra/ZBDrawer/ZBCustomDrawer";
-import { plugin_root_url } from "@ZBUtils/helper";
+import { is_pro, plugin_root_url } from "@ZBUtils/helper";
 import ZenBoardsTooltip from "@ZBComponents/ZenBoardsTooltip";
 //icons
 import { RxDashboard } from "react-icons/rx";
-import { IoSettingsOutline } from "react-icons/io5";
 import { IoIosArrowForward } from "react-icons/io";
 import { TbLayoutSidebarLeftExpand, TbLayoutSidebarRightExpand } from "react-icons/tb";
+import { LuCrown, LuSettings } from "react-icons/lu";
+import { smPlainBtn } from "../../../assets/scss/chakra";
 
 const mainItems = [
   { title: __('Dashboard', 'zenboards'), icon: RxDashboard, url: "/", },
-]
-
-const footerItems = [
-  { title: __('Settings', 'zenboards'), icon: IoSettingsOutline, url: "/settings" },
 ]
 
 const ZBSidebar = ({ toggleOpen, setToggleOpen }) => {
@@ -104,33 +101,43 @@ const ZBSidebar = ({ toggleOpen, setToggleOpen }) => {
         </Box>
 
         <Box borderTop="1px solid var(--zenboards-border-color)" p={4} position="fixed" bottom={0} width="100%" bg="#fff">
-          {footerItems.map((item, index, array) => {
-            if (activeRoutePath === item.url) item.isActive = true;
-            else item.isActive = false;
-
-            return (
+          {is_pro ? (
+            <Button
+              onClick={() => navigate("/settings")}
+              {...smPlainBtn}
+              width="100%"
+            >
+              <LuSettings />
+              {__("Settings", "zenboards")}
+            </Button>
+          ) : (
+            <Flex justifyContent="space-between" gap={2}>
               <Button
-                onClick={() => navigate(item.url)}
-                _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                key={index}
-                size="sm"
-                fontSize="14px"
-                lineHeight="20px"
-                fontWeight="500"
-                variant="plain"
-                display="flex"
-                justifyContent="flex-start"
-                gap={2}
-                width="100%"
-                padding="4px"
-                height="auto"
-                color="var(--zenboards-font-black)"
+                onClick={() => navigate("/settings")}
+                {...smPlainBtn}
+                width="calc(50% - 8px)"
               >
-                {item.icon && <item.icon />}
-                {__(item?.title, "zenboards")}
+                <LuSettings />
+                {__("Settings", "zenboards")}
               </Button>
-            )
-          })}
+
+              <Separator orientation="vertical" height="5" />
+
+              <Button
+                onClick={() =>
+                  window.open(
+                    'https://zenboards.pro/pricing/',
+                    '_blank'
+                  )
+                }
+                {...smPlainBtn}
+                width="calc(50% - 8px)"
+              >
+                <LuCrown />
+                {__("Upgrade", "zenboards")}
+              </Button>
+            </Flex>
+          )}
         </Box>
       </ZBCustomDrawer>
     </>
