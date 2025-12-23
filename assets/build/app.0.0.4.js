@@ -8728,19 +8728,19 @@ const CreateProject = ({
           actions.setValues((0,_helper__WEBPACK_IMPORTED_MODULE_5__.getInitialValues)(projectPayload.id, [projectPayload], projects.projectMembers));
 
           // 2. Create initial board (directly under project, no folder)
-          const initialBoardData = {
-            id: 0,
-            board_title: 'List',
-            board_slug: 'list',
-            board_type: 'kanban',
-            description: '',
-            owner_id: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_8__.current_user_id,
-            project_id: projectPayload?.id,
-            folder_id: null,
-            board_assignee: [],
-            member_count: 0
-          };
-          dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_7__.createBoard)(initialBoardData));
+          // const initialBoardData = {
+          // 	id: 0,
+          // 	board_title: 'List',
+          // 	board_slug: 'list',
+          // 	board_type: 'kanban',
+          // 	description: '',
+          // 	owner_id: current_user_id,
+          // 	project_id: projectPayload?.id,
+          // 	folder_id: null,
+          // 	board_assignee: [],
+          // 	member_count: 0,
+          // };
+          // dispatch(createBoard(initialBoardData));
         });
       } else {
         // Update project if id exists
@@ -8788,7 +8788,7 @@ const CreateProject = ({
     }
   };
   const backdrop = drawerOpen && openModal || !drawerOpen && openModal;
-  const projectCreateLabel = id ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update Project', 'zenboards') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create Board', 'zenboards');
+  const projectCreateLabel = id ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update Project', 'zenboards') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create Project', 'zenboards');
   const submitProjectLabel = id ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create', 'zenboards');
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.Fragment, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ProjectMenus__WEBPACK_IMPORTED_MODULE_9__["default"], {
@@ -26572,8 +26572,13 @@ const SprintManagement = ({
   setIsNew
 }) => {
   var _getModalType, _currentBoard$sprints;
-  const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
+  const currentSprint = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    return currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
+  }, [currentColumnId]);
   const getModalType = () => {
+    if (isNew) {
+      return 'create';
+    }
     if (currentSprint?.is_active) {
       return 'complete';
     }
@@ -26623,9 +26628,9 @@ const SprintManagement = ({
     value: 'new_sprint'
   }];
   const handleClose = () => {
+    setModalTyepe(null);
     setIsNew(false);
     onClose();
-    setModalTyepe(null);
   };
   const dateAccordingToWeek = week => {
     if (week === 'custom') {

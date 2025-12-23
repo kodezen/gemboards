@@ -54,19 +54,19 @@ const CreateProject = ({ toggleOpen }) => {
 					actions.setValues(getInitialValues(projectPayload.id, [projectPayload], projects.projectMembers))
 
 					// 2. Create initial board (directly under project, no folder)
-					const initialBoardData = {
-						id: 0,
-						board_title: 'List',
-						board_slug: 'list',
-						board_type: 'kanban',
-						description: '',
-						owner_id: current_user_id,
-						project_id: projectPayload?.id,
-						folder_id: null,
-						board_assignee: [],
-						member_count: 0,
-					};
-					dispatch(createBoard(initialBoardData));
+					// const initialBoardData = {
+					// 	id: 0,
+					// 	board_title: 'List',
+					// 	board_slug: 'list',
+					// 	board_type: 'kanban',
+					// 	description: '',
+					// 	owner_id: current_user_id,
+					// 	project_id: projectPayload?.id,
+					// 	folder_id: null,
+					// 	board_assignee: [],
+					// 	member_count: 0,
+					// };
+					// dispatch(createBoard(initialBoardData));
 				});
 			} else {
 				// Update project if id exists
@@ -119,7 +119,7 @@ const CreateProject = ({ toggleOpen }) => {
 
 	const backdrop = (drawerOpen && openModal) || (!drawerOpen && openModal);
 
-	const projectCreateLabel = id ? __('Update Project', 'zenboards') : __('Create Board', 'zenboards');
+	const projectCreateLabel = id ? __('Update Project', 'zenboards') : __('Create Project', 'zenboards');
 
 	const submitProjectLabel = id ? __('Update', 'zenboards') : __('Create', 'zenboards');
 
