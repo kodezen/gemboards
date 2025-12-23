@@ -107,7 +107,7 @@ class PermissionResolver {
 		}
 
 		if ( ! empty( $request['card_id'] ) ) {
-			$cache_key   = "project_id_from_card_$request[card_id]";
+			$cache_key   = "project_id_from_card_{$request['card_id']}";
 			$cache_group = Helper::BOARD_CARD_TABLE_NAME;
 			$project_id  = wp_cache_get( $cache_key, $cache_group );
 
@@ -121,6 +121,34 @@ class PermissionResolver {
                     WHERE c.id = %d
                     LIMIT 1
                 ", (int) $request['card_id'] )
+				);
+				// phpcs:enable
+
+				if ( $project_id ) {
+					wp_cache_set( $cache_key, $project_id, $cache_group );
+				}
+			}
+
+			if ( $project_id ) {
+				return (int) $project_id;
+			}
+		}
+
+		if ( ! empty( $request['sprint_id'] ) ) {
+			$cache_key   = "project_id_from_sprint_{$request['sprint_id']}";
+			$cache_group = Helper::BOARD_CARD_TABLE_NAME;
+			$project_id  = wp_cache_get( $cache_key, $cache_group );
+
+			if ( false === $project_id ) {
+				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+				$project_id = $wpdb->get_var(
+					$wpdb->prepare( "
+                    SELECT b.project_id
+                    FROM {$wpdb->prefix}zenboards_cards c
+                    INNER JOIN {$wpdb->prefix}zenboards_boards b ON b.id = c.board_id
+                    WHERE c.sprint_id = %d
+                    LIMIT 1
+                ", (int) $request['sprint_id'] )
 				);
 				// phpcs:enable
 
