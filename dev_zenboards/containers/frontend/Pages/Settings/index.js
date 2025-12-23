@@ -1,4 +1,5 @@
-import { Flex, Loader } from '@chakra-ui/react';
+import React, { useEffect } from 'react';
+import { Flex } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { Formik } from 'formik';
 import LeftBar from './LeftBar';
@@ -8,10 +9,10 @@ import Permission from './Tabs/Permission';
 import UsersRole from './Tabs/UsersRole';
 import ZenBoardSettings from './Tabs/ZenBoardSettings';
 import { useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
 import { getSettings, updateSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { current_user_can, site_url } from '@ZBUtils/helper';
+import SettingsSkeleton from '@ZBComponents/Skeletons/SettingsSkeleton';
 
 const Settings = () => {
   const { data: settings, isSettingsFetching } = useSelector((state) => state?.settings);
@@ -51,24 +52,28 @@ const Settings = () => {
       gap="24px"
     >
       <LeftBar />
-      {tab === 'my-settings' && <MySettings />}
-      {tab === 'users-role' && <UsersRole />}
-      {!isSettingsFetching ? (
-        <Loader />
+
+      {isSettingsFetching ? (
+        <SettingsSkeleton />
       ) : (
-        <Formik
-          enableReinitialize
-          initialValues={settings}
-          onSubmit={onSubmit}
-        >
-          {() => (
-            <>
-              {tab === 'boards-settings' && <ZenBoardSettings />}
-              {tab === 'permission' && <Permission />}
-              {tab === 'notification' && <Notifications />}
-            </>
-          )}
-        </Formik>
+        <>
+          {tab === 'my-settings' && <MySettings />}
+          {tab === 'users-role' && <UsersRole />}
+
+          <Formik
+            enableReinitialize
+            initialValues={settings}
+            onSubmit={onSubmit}
+          >
+            {() => (
+              <>
+                {tab === 'boards-settings' && <ZenBoardSettings />}
+                {tab === 'permission' && <Permission />}
+                {tab === 'notification' && <Notifications />}
+              </>
+            )}
+          </Formik>
+        </>
       )}
     </Flex>
   );
