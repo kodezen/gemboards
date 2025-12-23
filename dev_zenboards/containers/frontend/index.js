@@ -44,7 +44,7 @@ const Frontend = () => {
                 </Box>
             </Flex>
 
-            <Notification />
+            {/* <Notification /> */}
         </>
     );
 };

@@ -6105,12 +6105,12 @@ const Notification = () => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.useDispatch)();
   const targetElement = document.querySelector('#ZenBoardsAppElement') || document.querySelector('#ZenBoardsSettingsElement');
   const notification = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.useSelector)(state => state.notification);
-  console.log({
-    targetElement,
-    notification,
-    notification_position: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position
-  });
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    console.log({
+      targetElement,
+      notification,
+      notification_position: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position
+    });
     if (notification.isShow && targetElement) {
       console.log("1");
       notificationRef.current.style.position = 'fixed';
@@ -6138,9 +6138,6 @@ const Notification = () => {
       if (!_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position || _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position === 'bottom-center') {
         notificationRef.current.style.left = '45%';
         notificationRef.current.style.bottom = '8%';
-      } else {
-        notificationRef.current.style.right = '-6%';
-        notificationRef.current.style.bottom = '8%';
       }
       notificationRef.current.style.transform = 'translateX(-39%)';
       document.body.appendChild(notificationRef.current);
@@ -6152,7 +6149,7 @@ const Notification = () => {
         document.body.removeChild(notificationRef.current);
       }
     };
-  }, [_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position]);
+  }, [notification.isShow, _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position]);
 
   // useEffect(() => {
   // 	if (notification.isShow) {
@@ -17636,12 +17633,10 @@ const UserRole = () => {
         <LuChevronLeft />
       </IconButton>
     </Pagination.PrevTrigger>
- 
-    <Pagination.Items render={(pa) => <IconButton variant={{ base: 'ghost', _selected: 'outline' }} 
+     <Pagination.Items render={(pa) => <IconButton variant={{ base: 'ghost', _selected: 'outline' }} 
     onClick={() => setPage(pa.value)}
     >{pa.value}</IconButton>} />
- 
-    <Pagination.NextTrigger asChild>
+     <Pagination.NextTrigger asChild>
       <IconButton aria-label="Next" isDisabled={page === Math.ceil(total / per_page)}>
         <LuChevronRight />
       </IconButton>
@@ -27993,7 +27988,7 @@ const Frontend = () => {
         height: "calc(100vh - 55px)",
         children: [!hideProjectBreadcrumbs && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZBComponents_ProjectsManagement_ProjectBreadcrumbs__WEBPACK_IMPORTED_MODULE_8__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_2__.Outlet, {})]
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZBComponents_Notification__WEBPACK_IMPORTED_MODULE_5__["default"], {})]
+    })]
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Frontend);

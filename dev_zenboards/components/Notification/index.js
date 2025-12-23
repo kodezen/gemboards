@@ -29,9 +29,9 @@ const Notification = () => {
 	const dispatch = useDispatch();
 	const targetElement = document.querySelector('#ZenBoardsAppElement') || document.querySelector('#ZenBoardsSettingsElement');
 	const notification = useSelector((state) => state.notification);
-	console.log({targetElement, notification, notification_position});
-
+	
 	useEffect(() => {
+		console.log({targetElement, notification, notification_position});
 		if (notification.isShow && targetElement) {
 			console.log("1");
 			notificationRef.current.style.position = 'fixed';
@@ -59,9 +59,6 @@ const Notification = () => {
 			if (!notification_position || notification_position === 'bottom-center') {
 				notificationRef.current.style.left = '45%';
 				notificationRef.current.style.bottom = '8%';
-			} else {
-				notificationRef.current.style.right = '-6%';
-				notificationRef.current.style.bottom = '8%';
 			}
 			notificationRef.current.style.transform = 'translateX(-39%)';
 			document.body.appendChild(notificationRef.current);
@@ -80,7 +77,7 @@ const Notification = () => {
 				document.body.removeChild(notificationRef.current);
 			}
 		};
-	}, [notification_position]);
+	}, [notification.isShow, notification_position]);
 
 	// useEffect(() => {
 	// 	if (notification.isShow) {
