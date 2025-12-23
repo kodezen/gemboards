@@ -9,6 +9,7 @@ import { createBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import ProjectMenus from '../ProjectMenus';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { fetchMenus, updateMenuProject } from '@ZBRedux/slices/menuSlice/menuSlice';
+import { current_user_id } from '@ZBUtils/helper';
 
 const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);
@@ -48,7 +49,6 @@ const CreateProject = ({ toggleOpen }) => {
 				// 1. Create project
 				await dispatch(createProject(values)).then(async ({ payload: projectPayload }) => {
 					actions.setSubmitting(false);
-					dispatch(fetchMenus())
 					setId(projectPayload.id)
 					actions.setValues(getInitialValues(projectPayload.id, [projectPayload], projects.projectMembers))
 
@@ -65,7 +65,9 @@ const CreateProject = ({ toggleOpen }) => {
 						board_assignee: [],
 						member_count: 0,
 					};
-					dispatch(createBoard(initialBoardData));
+					dispatch(createBoard(initialBoardData)).then(() => {
+						dispatch(fetchMenus())
+					});
 				});
 			} else {
 				// Update project if id exists
