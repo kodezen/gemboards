@@ -25,6 +25,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   secondaryBtn: () => (/* binding */ secondaryBtn),
 /* harmony export */   settingsContent: () => (/* binding */ settingsContent),
 /* harmony export */   settingsInner: () => (/* binding */ settingsInner),
+/* harmony export */   smPlainBtn: () => (/* binding */ smPlainBtn),
 /* harmony export */   xCloseBtn: () => (/* binding */ xCloseBtn)
 /* harmony export */ });
 const settingsContent = {
@@ -204,6 +205,20 @@ const fontBold = {
   fontSize: "14px",
   lineHeight: "20px",
   fontWeight: "500"
+};
+const smPlainBtn = {
+  _hover: {
+    bg: "var(--zenboards-secondary-color)"
+  },
+  size: "sm",
+  fontSize: "14px",
+  lineHeight: "20px",
+  fontWeight: "500",
+  variant: "plain",
+  display: "flex",
+  justifyContent: "flex-start",
+  gap: "8px",
+  color: "var(--zenboards-font-black)"
 };
 
 /***/ }),
