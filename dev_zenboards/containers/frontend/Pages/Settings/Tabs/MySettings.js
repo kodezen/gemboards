@@ -49,7 +49,7 @@ const MySettings = () => {
 						dispatch(showNotification({
 							message: __("My Settings saved."),
 							isShow: true,
-							type: 'error'
+							type: 'success'
 						}))
 					);
 				}

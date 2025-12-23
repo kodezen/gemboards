@@ -738,8 +738,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_icons_io__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-icons/io */ "./node_modules/react-icons/io/index.mjs");
 /* harmony import */ var react_icons_io5__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-icons/io5 */ "./node_modules/react-icons/io5/index.mjs");
 /* harmony import */ var react_icons_md__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-icons/md */ "./node_modules/react-icons/md/index.mjs");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__);
+/* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__);
+
 
 
 
@@ -753,27 +755,27 @@ __webpack_require__.r(__webpack_exports__);
 const iconType = type => {
   switch (type) {
     case 'success':
-      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
+      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
         as: react_icons_io__WEBPACK_IMPORTED_MODULE_7__.IoMdCheckmarkCircleOutline,
         boxSize: "20px"
       });
     case 'warning':
-      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
+      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
         as: react_icons_io5__WEBPACK_IMPORTED_MODULE_8__.IoWarningOutline,
         boxSize: "20px"
       });
     case 'error':
-      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
+      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
         as: react_icons_md__WEBPACK_IMPORTED_MODULE_9__.MdErrorOutline,
         boxSize: "20px"
       });
     case 'info':
-      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
+      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
         as: react_icons_md__WEBPACK_IMPORTED_MODULE_9__.MdInfoOutline,
         boxSize: "20px"
       });
     default:
-      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
+      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
         as: react_icons_md__WEBPACK_IMPORTED_MODULE_9__.MdInfoOutline,
         boxSize: "20px"
       });
@@ -781,16 +783,46 @@ const iconType = type => {
 };
 const Notification = () => {
   const notificationRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
-  const targetElement = document.querySelector('#ZenBoardsAppElement');
-  // document.querySelector( '#zenboardsFrontendDashWrap' ) ||
-  // document.querySelector( '#zenboards-admin' );
-  const notification = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.useSelector)(state => state.notification);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.useDispatch)();
+  const targetElement = document.querySelector('#ZenBoardsAppElement') || document.querySelector('#ZenBoardsSettingsElement');
+  const notification = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.useSelector)(state => state.notification);
+  console.log({
+    targetElement,
+    notification,
+    notification_position: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position
+  });
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (notification.isShow && targetElement) {
+      console.log("1");
       notificationRef.current.style.position = 'fixed';
-      notificationRef.current.style.left = '50%';
-      notificationRef.current.style.bottom = '50px';
+      if (_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position === 'top-left') {
+        notificationRef.current.style.left = '10%';
+        notificationRef.current.style.top = '8%';
+      }
+      if (_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position === 'top-right') {
+        console.log("2");
+        notificationRef.current.style.right = '-6%';
+        notificationRef.current.style.top = '8%';
+      }
+      if (_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position === 'top-center') {
+        notificationRef.current.style.left = '45%';
+        notificationRef.current.style.top = '8%';
+      }
+      if (_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position === 'bottom-left') {
+        notificationRef.current.style.left = '10%';
+        notificationRef.current.style.bottom = '8%';
+      }
+      if (_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position === 'bottom-right') {
+        notificationRef.current.style.right = '-6%';
+        notificationRef.current.style.bottom = '8%';
+      }
+      if (!_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position || _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position === 'bottom-center') {
+        notificationRef.current.style.left = '45%';
+        notificationRef.current.style.bottom = '8%';
+      } else {
+        notificationRef.current.style.right = '-6%';
+        notificationRef.current.style.bottom = '8%';
+      }
       notificationRef.current.style.transform = 'translateX(-39%)';
       document.body.appendChild(notificationRef.current);
     } else if (notificationRef.current && notificationRef.current.parentNode === document.body) {
@@ -801,15 +833,21 @@ const Notification = () => {
         document.body.removeChild(notificationRef.current);
       }
     };
-  }, [notification.isShow]);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (notification.isShow) {
-      const timeout_id = setTimeout(() => {
-        closeHandler();
-      }, 6000);
-      return () => clearTimeout(timeout_id);
-    }
-  }, [notification.isShow]);
+  }, [_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_10__.notification_position]);
+
+  // useEffect(() => {
+  // 	if (notification.isShow) {
+  // 		// if (notification.type === "notification") {
+  // 		// 	playAudio('notification')
+  // 		// };
+  // 		// const timeout_id = setTimeout(() => {
+  // 		// 	closeHandler();
+  // 		// }, 6000);
+
+  // 		return () => clearTimeout(timeout_id);
+  // 	}
+  // }, [notification.isShow]);
+
   const closeHandler = () => {
     dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_4__.showNotification)({
       message: '',
@@ -817,18 +855,18 @@ const Notification = () => {
       type: ''
     }));
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.Fragment, {
-    children: notification?.isShow && (0,react_dom__WEBPACK_IMPORTED_MODULE_3__.createPortal)(/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
+    children: notification?.isShow && (0,react_dom__WEBPACK_IMPORTED_MODULE_3__.createPortal)(/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
       className: `zenboards-notification ${notification.type && `zenboards-notification--${notification.type}`}`,
       ref: notificationRef,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
         className: "zenboards-notification__message",
-        children: [iconType(notification?.type), notification.isHtml ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("div", {
+        children: [iconType(notification?.type), notification.isHtml ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("div", {
           dangerouslySetInnerHTML: {
             __html: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(notification.message, 'zenboards')
           }
         }) : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(notification.message, 'zenboards')]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
         bg: "transparent",
         variant: "plain",
         color: "#fff",
@@ -837,7 +875,7 @@ const Notification = () => {
         height: "auto",
         onClick: closeHandler,
         "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Close notification', 'zenboards'),
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_7__.IoMdClose, {})
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_7__.IoMdClose, {})
       })]
     }), document.body)
   });
