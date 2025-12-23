@@ -9,7 +9,7 @@ const Pro1 = ({
     width = "100%"
 }) => {
     return (
-        <Box padding="0 12px" textAlign="center" width={width}>
+        <Box padding="0 12px" textAlign="center" width={width} mt="100px">
             {/* <Image
                 src={plugin_root_url + "/assets/images/overlay.png"}
                 position="absolute"

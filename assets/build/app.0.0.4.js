@@ -12363,6 +12363,7 @@ const Pro1 = ({
     padding: "0 12px",
     textAlign: "center",
     width: width,
+    mt: "100px",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
       justify: "center",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
@@ -18693,7 +18694,7 @@ const Checklist = ({
     values
   } = (0,formik__WEBPACK_IMPORTED_MODULE_7__.useFormikContext)();
   const handleAddChecklistGroup = () => {
-    (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_6__.makeRequest)('create_checklist_group', {
+    (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_6__.makeRequestPro)('create_checklist_group', {
       label: labelData,
       card_id: values?.id
     }).then(res => {
@@ -18710,7 +18711,7 @@ const Checklist = ({
     });
   };
   const fetchCheckListGroup = () => {
-    (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_6__.makeRequest)('fetch_checklist_group', {
+    (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_6__.makeRequestPro)('fetch_checklist_group', {
       card_id: values?.id
     }).then(res => {
       setCheckListData(res);
@@ -22063,7 +22064,6 @@ const ViewTask = ({
       actions.setSubmitting(false);
     });
   };
-  const currentProject = projects?.find(p => Number(p.id) === Number(currentBoard?.project_id));
   const handleResize = e => {
     const box = e.target;
     box.style.height = "auto";
@@ -32514,6 +32514,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   kodeZenCustomColors: () => (/* binding */ kodeZenCustomColors),
 /* harmony export */   logo_url: () => (/* binding */ logo_url),
 /* harmony export */   makeRequest: () => (/* binding */ makeRequest),
+/* harmony export */   makeRequestPro: () => (/* binding */ makeRequestPro),
 /* harmony export */   namespace: () => (/* binding */ namespace),
 /* harmony export */   nonce: () => (/* binding */ nonce),
 /* harmony export */   notification: () => (/* binding */ notification),
@@ -32529,7 +32530,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   sliceString: () => (/* binding */ sliceString),
 /* harmony export */   title: () => (/* binding */ title),
 /* harmony export */   useQuery: () => (/* binding */ useQuery),
-/* harmony export */   zenboards_nonce: () => (/* binding */ zenboards_nonce)
+/* harmony export */   zenboards_nonce: () => (/* binding */ zenboards_nonce),
+/* harmony export */   zenboards_pro_nonce: () => (/* binding */ zenboards_pro_nonce)
 /* harmony export */ });
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
@@ -32563,7 +32565,8 @@ const {
   app_route,
   logo_url,
   title,
-  notification_position
+  notification_position,
+  zenboards_pro_nonce
 } = window.ZenBoardsGlobal;
 const is_pro = Boolean(window.ZenBoardsGlobal.is_pro);
 const API = axios__WEBPACK_IMPORTED_MODULE_2__["default"].create({
@@ -32660,6 +32663,32 @@ const makeRequest = async (action, payload = {}, isRaw = false) => {
   form_data.append('action', `zenboards/${action}`);
   if (!payload.security) {
     form_data.append('security', zenboards_nonce);
+  }
+  Object.entries(payload).forEach(([key, value]) => {
+    if (!isRaw && typeof value === 'object' && value !== null) {
+      form_data.append(key, JSON.stringify(value));
+    } else {
+      form_data.append(key, value);
+    }
+  });
+  const response = await axios__WEBPACK_IMPORTED_MODULE_2__["default"].post(ajax_url, form_data);
+  const {
+    data: {
+      success,
+      data
+    }
+  } = response;
+  if (!success) {
+    processAjaxError(data, response);
+  }
+  return data;
+};
+const makeRequestPro = async (action, payload = {}, isRaw = false) => {
+  // if(current_user_id === "0" || !current_user_id) return;
+  let form_data = new FormData(); // eslint-disable-line
+  form_data.append('action', `zenboards_pro/${action}`);
+  if (!payload.security) {
+    form_data.append('security', zenboards_pro_nonce);
   }
   Object.entries(payload).forEach(([key, value]) => {
     if (!isRaw && typeof value === 'object' && value !== null) {
