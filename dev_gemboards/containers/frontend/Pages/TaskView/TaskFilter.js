@@ -212,7 +212,7 @@ const TaskFilter = ({
                             </Checkbox.Label>
                           </Checkbox.Root>
 
-                          <Checkbox.Root size="sm" colorPalette="blue" width="100%">
+                          {/* <Checkbox.Root size="sm" colorPalette="blue" width="100%">
                             <Checkbox.HiddenInput />
                             <Checkbox.Control />
                             <Checkbox.Label width="100%">
@@ -225,7 +225,7 @@ const TaskFilter = ({
                                 onChange={handleAssigneeDropdownChange}
                               />
                             </Checkbox.Label>
-                          </Checkbox.Root>
+                          </Checkbox.Root> */}
                         </Flex>
                       {/* )} */}
                     </Flex>

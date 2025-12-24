@@ -72,7 +72,7 @@ export default function SettingsUploadImage(props) {
 				) : (
 					<>
 						{(Object.keys(attachment).length === 0) ? (
-							<Flex direction={'column'} padding={"30px"} height={"fit-content"} alignItems={"center"} border={"2px dashed #CBD1D7"} borderRadius={"100%"} >
+							<Flex onClick={(e) => uploadImageHandler(e)} cursor="pointer" direction={'column'} padding={"30px"} height={"fit-content"} alignItems={"center"} border={"2px dashed #CBD1D7"} borderRadius={"100%"} >
 								<HiOutlineUpload width="18px" />
 							</Flex>
 						) : (

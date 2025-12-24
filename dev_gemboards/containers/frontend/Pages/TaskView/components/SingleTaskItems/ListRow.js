@@ -13,9 +13,9 @@ import { showNotification } from '@ZBRedux/slices/notificationSlice/notification
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember.js';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers/index.js';
 import { RiCloseLargeLine } from 'react-icons/ri';
-import moment from "moment";
 import { LuFlag } from 'react-icons/lu';
 import { RxCalendar } from 'react-icons/rx';
+import moment from "moment";
 
 const ListRow = ({
     newTask,
@@ -32,7 +32,8 @@ const ListRow = ({
     const boards = useSelector((state) => state.boards);
     const matchedBoard = boards.scrumBoards?.find((b) => Number(b.id) === Number(boardId));
     const [openAddDate, setOpenAddDate] = useState(false);
-
+    const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const currentBoard = [...kanbanBoards, ...scrumBoards].find((item) => Number(item?.id) === Number(boardId));
     const onSubmitHandler = (values, actions) => {
         actions.setSubmitting(true)
         if (!values.title) {
@@ -151,7 +152,7 @@ const ListRow = ({
                                 <SelectAndAddMembers
                                     btnTitle={
                                         <>
-                                            {values?.assignees && values?.assignees.length > 0 ? (
+                                            {values?.assignees && values?.assignees?.length > 0 ? (
                                                 <AvatarGroup size="xs" stacking="last-on-top" boxSize="24px">
                                                     {values.assignees.slice(0, 2).map((item) => (
                                                         <Avatar.Root key={item.name || item.id} className="gemboards-avatar" boxSize="24px">
@@ -208,7 +209,7 @@ const ListRow = ({
                                             )}
                                         </>
                                     }
-                                    btnStyles={{ _hover: {bg: "var(--gemboards-secondary-color)"} }}
+                                    btnStyles={{ _hover: { bg: "var(--gemboards-secondary-color)" } }}
                                     btnIcon=""
                                     assignees={values?.assignees}
                                     addAction={(member) => {
@@ -217,7 +218,7 @@ const ListRow = ({
                                     removeAction={(member) => {
                                         setFieldValue('assignees', values.assignees.filter(item => Number(item.id) !== Number(member.id)));
                                     }}
-                                    // projectID={boards.find(item => Number(item.id) === Number(boardId))?.project_id}
+                                    projectID={currentBoard?.project_id}
                                 />
 
                                 {/* Date picker */}
@@ -235,7 +236,8 @@ const ListRow = ({
                                         border="1px solid var(--gemboards-border-color)"
                                         onClick={() => setOpenAddDate((p) => !p)}
                                     >
-                                        <RxCalendar /> {values?.due_date ?? moment(values?.due_date).format("DD/MM/YY")}
+                                        <RxCalendar />
+                                        {values?.due_date ? moment(values?.due_date).format("MMM DD") : null}
                                     </Button>
 
                                     {openAddDate && (

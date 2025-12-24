@@ -18,7 +18,7 @@ import ZBMenu from "@ZBComponents/Chakra/GemBoardMenu";
 //icons
 import { MdCheckCircle, MdOutlineEdit, MdOutlineRadioButtonUnchecked } from "react-icons/md";
 import { LuArchive } from "react-icons/lu";
-import { makeRequest } from "@ZBUtils/helper";
+import { makeRequestPro } from "@ZBUtils/helper";
 import { GoPlus } from "react-icons/go";
 import { BsTrash } from "react-icons/bs";
 import { add } from "../../../../../../../assets/staticIcons";
@@ -33,7 +33,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
     const [itemLabel, setItemLabel] = useState("");
 
     const handleAddChecklist = (groupID) => {
-        makeRequest('add_checklist_item', {
+        makeRequestPro('add_checklist_item', {
             label: itemLabel,
             checklist_group_id: groupID
         }).then(res => {
@@ -112,7 +112,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
     };
 
     const handleUpdateChecklist = (id, label) => {
-        makeRequest('update_checklist_item', {
+        makeRequestPro('update_checklist_item', {
             id: editingId,
             label: editedLabel
         }).then(() => {
@@ -126,7 +126,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
     };
 
     const handleUpdateChecklistGroup = () => {
-        makeRequest('update_checklist_group', {
+        makeRequestPro('update_checklist_group', {
             id: editingGroupId,
             label: editedGroupLabel,
         }).then(() => {
@@ -140,7 +140,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
         });
     };
     const handleDeleteChecklistGroup = (groupID) => {
-        makeRequest('delete_checklist_group', {
+        makeRequestPro('delete_checklist_group', {
             id: groupID,
         }).then(() => {
             setCheckListData((prev) =>

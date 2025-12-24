@@ -66,7 +66,7 @@ const UpgradeToPro = () => {
                                 <Button
                                     onClick={() =>
                                         window.open(
-                                            'https://gemboards.pro/pricing/',
+                                            'https://gemboards.com/pricing/',
                                             '_blank'
                                         )
                                     }

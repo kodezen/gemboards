@@ -19,6 +19,7 @@ import { RiCloseLargeLine } from 'react-icons/ri';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
 import { LuFlag } from 'react-icons/lu';
 import { RxCalendar } from 'react-icons/rx';
+import moment from "moment";
 
 const GridRow = ({
     newTask,
@@ -111,7 +112,7 @@ const GridRow = ({
         priority: newTask?.priority || '',
         due_date: newTask?.dueDate || ''
     }), [column?.id, boardId, column?.cards?.length, isActiveSprint, activeSprints]);
-
+    
     return (
         <Formik
             enableReinitialize={true}
@@ -238,16 +239,12 @@ const GridRow = ({
                                     justifyContent="flex-start"
                                     onClick={() => setOpenAddDate((p) => !p)}
                                 >
+                                    <Text border="1px solid var(--gemboards-border-color)" borderRadius="4px" p={1}><RxCalendar /></Text>
+
                                     {values?.due_date ? (
-                                        <>
-                                            <Text border="1px solid var(--gemboards-border-color)" borderRadius="4px" p={1}><RxCalendar /></Text>
-                                            {values?.due_date}
-                                        </>
+                                        moment(values?.due_date).format("MMM DD")
                                     ) : (
-                                        <>
-                                            <Text border="1px solid var(--gemboards-border-color)" borderRadius="4px" p={1}><RxCalendar /></Text>
-                                            <Text color="var(--gemboards-font-color)">{__('Choose Due Date', 'gemboards')}</Text>
-                                        </>
+                                        <Text color="var(--gemboards-font-color)">{__('Choose Due Date', 'gemboards')}</Text>
                                     )}
                                 </Button>
 
