@@ -4,7 +4,7 @@ import { __ } from "@wordpress/i18n";
 import { SortableContext, verticalListSortingStrategy, } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import SortableCard from "@ZBComponents/Card/SortableCard";
-import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
+import ZBMenu from "@ZBComponents/Chakra/GemBoardMenu";
 import { adjustOpacity } from "../../helper";
 import { LuCheck, LuX } from "react-icons/lu";
 import { RiArrowLeftSLine } from "react-icons/ri";

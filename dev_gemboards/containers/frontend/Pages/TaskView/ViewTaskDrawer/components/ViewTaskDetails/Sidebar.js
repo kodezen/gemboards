@@ -20,7 +20,7 @@ import CardStage from '../cardStage';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
 import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice';
-import Pro2 from '@ZBComponents/ZBProTags/Pro2';
+import Pro2 from '@ZBComponents/GemBoardProTags/Pro2';
 import { add, editPen, flag, label, user } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
 import PostTextWithMention from '@ZBComponents/PostTextWithMention';

@@ -2,7 +2,7 @@ import { Flex, Text, Button, Image, Box, Separator, } from "@chakra-ui/react"
 import { __ } from '@wordpress/i18n';
 import { useLocation, useNavigate } from "react-router-dom"
 import CreateProject from "@ZBComponents/ProjectsManagement/CreateProject";
-import ZBCustomDrawer from "@ZBComponents/Chakra/ZBDrawer/ZBCustomDrawer";
+import ZBCustomDrawer from "@ZBComponents/Chakra/GemBoardDrawer/GemBoardCustomDrawer";
 import { is_pro, plugin_root_url } from "@ZBUtils/helper";
 import GemBoardsTooltip from "@ZBComponents/GemBoardsTooltip";
 //icons

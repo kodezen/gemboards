@@ -22,7 +22,7 @@ import { areColumnsEqual, is_pro } from "@ZBUtils/helper";
 import BacklogSprint from "../BacklogSprints";
 import ListTabSkeleton from "@ZBComponents/Skeletons/ListTabSkeleton";
 import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
-import UpgradeToProBox from "@ZBComponents/ZBProTags/UpgradeToProBox";
+import UpgradeToProBox from "@ZBComponents/GemBoardProTags/UpgradeToProBox";
 
 /**
  * ListTab Component

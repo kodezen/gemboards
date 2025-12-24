@@ -8,7 +8,7 @@ import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { Box, Button, Editable, Flex, IconButton, Table, Text } from '@chakra-ui/react';
 import { primaryBtn } from '../../../../../../../assets/scss/chakra';
 import ListRow from '../../components/SingleTaskItems/ListRow';
-import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
+import ZBMenu from '@ZBComponents/Chakra/GemBoardMenu';
 import SortableCard from '@ZBComponents/Card/SortableCard';
 import { deleteSprint, updateSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 import { handleDragEnd } from '../../helper';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
+import ZBDrawer from '@ZBComponents/Chakra/GemBoardDrawer';
 import AddBoardDrawerInner from './AddBoardDrawerInner';
 import { Button } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';

@@ -14,7 +14,7 @@ import GemBoardsTooltip from '@ZBComponents/GemBoardsTooltip';
 import { FiExternalLink } from 'react-icons/fi';
 import { commonBtn } from '../../../../../../assets/scss/chakra';
 import { fullIcon, mediumIcon, sidebarIcon } from '../../../../../../assets/staticIcons';
-import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
+import ZBMenu from '@ZBComponents/Chakra/GemBoardMenu';
 import Sidebar from './components/ViewTaskDetails/Sidebar';
 import Medium from './components/ViewTaskDetails/Medium';
 import Full from './components/ViewTaskDetails/Full';

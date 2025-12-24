@@ -7,7 +7,7 @@ import { LuSettings2 } from 'react-icons/lu';
 import { RiUserSettingsLine } from 'react-icons/ri';
 import { FiUsers } from 'react-icons/fi';
 import { IoMdNotificationsOutline } from 'react-icons/io';
-import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
+import ZBDrawer from '@ZBComponents/Chakra/GemBoardDrawer';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { current_user_can } from '@ZBUtils/helper';
 

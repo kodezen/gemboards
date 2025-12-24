@@ -14,7 +14,7 @@ import { useDispatch } from 'react-redux';
 import { addTaskComment, deleteTaskComment, updateTaskComment } from '@ZBRedux/slices/BoardSlice/comments/comments';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { LuSendHorizontal } from 'react-icons/lu';
-import Pro1 from '@ZBComponents/ZBProTags/Pro1';
+import Pro1 from '@ZBComponents/GemBoardProTags/Pro1';
 import { is_pro } from '@ZBUtils/helper';
 import { FiEdit } from 'react-icons/fi';
 import { BsTrash } from 'react-icons/bs';

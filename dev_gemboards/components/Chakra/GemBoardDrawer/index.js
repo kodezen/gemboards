@@ -14,7 +14,7 @@ import { sizeIcons } from "./helper";
 import './styles.scss';
 import './suffix.scss';
 
-const ZBDrawer = ({
+const GemBoardDrawer = ({
     key,
     placement = "end",
     backdrop = true,
@@ -143,4 +143,4 @@ const ZBDrawer = ({
     );
 };
 
-export default ZBDrawer;
+export default GemBoardDrawer;

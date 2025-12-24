@@ -8,10 +8,10 @@ import NoData from '@ZBComponents/NoData';
 import { MdOutlineChecklist } from 'react-icons/md';
 import BoxView from '@ZBComponents/BoxView/BoxView';
 import ComingSoon from '@ZBComponents/ComingSoon';
-import UpgradeToPro from '@ZBComponents/ZBProTags/UpgradeToPro';
+import UpgradeToPro from '@ZBComponents/GemBoardProTags/UpgradeToPro';
 import { is_pro } from '@ZBUtils/helper';
 import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice';
-import UpgradeToProBox from '@ZBComponents/ZBProTags/UpgradeToProBox';
+import UpgradeToProBox from '@ZBComponents/GemBoardProTags/UpgradeToProBox';
 import { getFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 
 const FolderView = () => {

@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import Select from 'react-select';
-import ZenPopup from '@ZBComponents/ZenPopup/ZenPopup';
+import ZenPopup from '@ZBComponents/GemBoardPopup/GemBoardPopup';
 import { IoCloseSharp, IoFlagSharp } from 'react-icons/io5';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { FiUserPlus } from 'react-icons/fi';

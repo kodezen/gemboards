@@ -12,8 +12,8 @@ const SwitchControl = ({
 
 	return (
 		<>
-			<div className="zen-boards-cb-switch">
-				<label className="zen-boards-cb-switcher">
+			<div className="gemboard-cb-switch">
+				<label className="gemboard-cb-switcher">
 					<input
 						type="checkbox"
 						className="form-control"
@@ -23,11 +23,11 @@ const SwitchControl = ({
 						defaultChecked={disabled ? false : field.value}
 						disabled={disabled}
 					/>
-					<span className="zen-boards-cb-slider"></span>
+					<span className="gemboard-cb-slider"></span>
 				</label>
-				<span className="zen-boards-cb-title"></span>
+				<span className="gemboard-cb-title"></span>
 				{errors[field.name] && touched[field.name] ? (
-					<span className="zen-boards-cb-switch__error">
+					<span className="gemboard-cb-switch__error">
 						{errors[field.name]}
 					</span>
 				) : null}
@@ -35,4 +35,5 @@ const SwitchControl = ({
 		</>
 	);
 };
+
 export default SwitchControl;

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Table } from "@chakra-ui/react";
 
-const ZBTable = ({
+const GemBoardTable = ({
     caption,
     size = "md",
     variant = "line",
@@ -82,7 +82,7 @@ const ZBTable = ({
     );
 };
 
-export default ZBTable;
+export default GemBoardTable;
 
 /***
  * 

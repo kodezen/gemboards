@@ -13,7 +13,7 @@ import { RxCross2 } from 'react-icons/rx';
  * - showCloseButton (bool): whether to show close (X) icon
  * - children (ReactNode): content inside popup
  */
-export default function ZenPopup({
+export default function GemBoardPopup({
     isOpen,
     onClose,
     children,

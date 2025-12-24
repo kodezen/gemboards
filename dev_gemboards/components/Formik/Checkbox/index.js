@@ -29,13 +29,13 @@ const Checkbox = ({
 	const formik = useFormikContext();
 
 	const classNames = [
-		'zen-boards-cb-wrap',
-		suffix && 'zen-boards-cb--' + suffix,
-		preset && 'zen-boards-cb--' + preset,
-		!subtitle && 'zen-boards-cb-wrap--center',
+		'gemboard-cb-wrap',
+		suffix && 'gemboard-cb--' + suffix,
+		preset && 'gemboard-cb--' + preset,
+		!subtitle && 'gemboard-cb-wrap--center',
 	].filter(Boolean).join(' ');
 
-	const childClassNames = ['zen-boards-cb'].filter(Boolean).join(' ');
+	const childClassNames = ['gemboard-cb'].filter(Boolean).join(' ');
 
 	const handleCheckboxChange = (event) => {
 		const { checked } = event.target;
@@ -58,7 +58,7 @@ const Checkbox = ({
 											{title}
 										</Text>
 										{isProOption && (
-											<span className="zen-boards-pro-badge">
+											<span className="gemboard-pro-badge">
 												{__('PRO', 'gemboards')}
 											</span>
 										)}
@@ -103,7 +103,7 @@ const Checkbox = ({
 									{title}
 								</Text>
 								{isProOption && (
-									<span className="zen-boards-pro-badge">
+									<span className="gemboard-pro-badge">
 										{__('PRO', 'gemboards')}
 									</span>
 								)}

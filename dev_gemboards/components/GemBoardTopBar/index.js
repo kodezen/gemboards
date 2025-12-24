@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Flex } from '@chakra-ui/react';
 import ZBLabel from '@ZBComponents/Chakra/Labels';
 
-const ZenBoardTopBar = ({
+const GemBoardTopBar = ({
     title = "",
     subtitle = "",
     leftContent,
@@ -100,4 +100,4 @@ const ZenBoardTopBar = ({
     );
 };
 
-export default ZenBoardTopBar;
+export default GemBoardTopBar;

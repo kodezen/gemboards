@@ -14,7 +14,7 @@ import { __ } from "@wordpress/i18n";
 import { useFormikContext } from "formik";
 import { useDispatch } from "react-redux";
 import { deleteCheckListInCard, toggleCheckListItem } from "@ZBRedux/slices/BoardSlice/checkList/checkList";
-import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
+import ZBMenu from "@ZBComponents/Chakra/GemBoardMenu";
 //icons
 import { MdCheckCircle, MdOutlineEdit, MdOutlineRadioButtonUnchecked } from "react-icons/md";
 import { LuArchive } from "react-icons/lu";

@@ -6,7 +6,7 @@ import { __ } from "@wordpress/i18n";
 import { IoIosArrowForward } from 'react-icons/io';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { copyToClipboard, site_url } from '@ZBUtils/helper';
-import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
+import ZBMenu from '@ZBComponents/Chakra/GemBoardMenu';
 import { LuCopy, LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon} from '../../../assets/icons';
 import { FaRegStar } from 'react-icons/fa';

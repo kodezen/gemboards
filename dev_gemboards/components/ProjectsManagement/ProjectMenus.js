@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { deleteProject } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Button, Flex, Icon, Text } from '@chakra-ui/react';
-import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
+import ZBMenu from '@ZBComponents/Chakra/GemBoardMenu';
 import CreateFolder from './CreateFolder';
 import CreateBoard from './CreateBoard';
 import { current_user_can } from '@ZBUtils/helper';

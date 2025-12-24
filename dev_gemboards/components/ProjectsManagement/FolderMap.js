@@ -1,7 +1,7 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Icon, Text } from '@chakra-ui/react';
-import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
+import ZBMenu from '@ZBComponents/Chakra/GemBoardMenu';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';

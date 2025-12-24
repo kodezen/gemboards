@@ -96,7 +96,7 @@
     }
 }
 
-.zen-boards-cb-switch {
+.gemboard-cb-switch {
     position: relative;
     display: inline-block;
     width: 36px;
@@ -107,7 +107,7 @@
         opacity: 0;
     }
 
-    .zen-boards-cb-slider {
+    .gemboard-cb-slider {
         position: absolute;
         cursor: pointer;
         top: 0;
@@ -135,10 +135,10 @@
     }
 }
 
-.zen-boards-cb-switch input:checked+.zen-boards-cb-slider {
+.gemboard-cb-switch input:checked+.gemboard-cb-slider {
     background: #388BFF;
 }
 
-.zen-boards-cb-switch input:checked+.zen-boards-cb-slider:before {
+.gemboard-cb-switch input:checked+.gemboard-cb-slider:before {
     transform: translateX(16px);
 }

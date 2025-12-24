@@ -10,7 +10,7 @@ import {
     InputGroup
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
+import ZBDrawer from '@ZBComponents/Chakra/GemBoardDrawer';
 import Dropdown from '@ZBComponents/Dropdown';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Select, Portal, Flex, Text, Box } from '@chakra-ui/react';
 
-const ZenBoardSelect = ({
+const GemBoardSelect = ({
     collection,
     label,
     placeholder,
@@ -38,4 +38,4 @@ const ZenBoardSelect = ({
     );
 };
 
-export default ZenBoardSelect;
+export default GemBoardSelect;

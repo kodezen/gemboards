@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Box, Flex, Tag, Text } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
 import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import ZMenu from '@ZBComponents/Chakra/ZBMenu';
+import ZMenu from '@ZBComponents/Chakra/GemBoardMenu';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';

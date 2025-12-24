@@ -7,7 +7,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import SortableCard from "@ZBComponents/Card/SortableCard";
-import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
+import ZBMenu from "@ZBComponents/Chakra/GemBoardMenu";
 import { adjustOpacity } from "../../helper";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";

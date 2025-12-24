@@ -1,4 +1,4 @@
-.zen-boards-cb-wrap {
+.gemboard-cb-wrap {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -7,7 +7,7 @@
 }
 
 // Presets 
-.zen-boards-cb {
+.gemboard-cb {
     height: 16px;
     &--reverse { // toggle btn on left side
         flex-direction: row-reverse;
