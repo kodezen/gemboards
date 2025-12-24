@@ -1,0 +1,2379 @@
+# Copyright (C) 2025 Kodezen Limited
+# This file is distributed under the GPL-3.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: GemBoards 0.0.5\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gemboards\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-12-24T13:00:46+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.10.0\n"
+"X-Domain: gemboards\n"
+
+#. Plugin Name of the plugin
+#: gemboards.php
+#: includes/admin.php:21
+#: assets/build/app.0.0.5.js:1
+msgid "GemBoards"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: gemboards.php
+msgid "https://gemboards.com"
+msgstr ""
+
+#. Description of the plugin
+#: gemboards.php
+msgid "Project management software"
+msgstr ""
+
+#. Author of the plugin
+#: gemboards.php
+msgid "Kodezen Limited"
+msgstr ""
+
+#. Author URI of the plugin
+#: gemboards.php
+msgid "https://kodezen.com"
+msgstr ""
+
+#: includes/ajax/auth.php:44
+msgid "First name is required."
+msgstr ""
+
+#: includes/ajax/auth.php:49
+msgid "Last name is required."
+msgstr ""
+
+#: includes/ajax/auth.php:54
+#: includes/ajax/auth.php:108
+msgid "Email is required."
+msgstr ""
+
+#: includes/ajax/auth.php:59
+#: includes/ajax/auth.php:113
+msgid "Password is required."
+msgstr ""
+
+#: includes/ajax/auth.php:66
+#: includes/ajax/auth.php:120
+msgid "Invalid email address."
+msgstr ""
+
+#: includes/ajax/auth.php:72
+msgid "A user with this email already exists."
+msgstr ""
+
+#: includes/ajax/auth.php:100
+msgid "Registration successful."
+msgstr ""
+
+#: includes/ajax/auth.php:127
+msgid "No account found with this email."
+msgstr ""
+
+#: includes/ajax/auth.php:140
+msgid "Invalid credentials provided."
+msgstr ""
+
+#: includes/ajax/board.php:79
+msgid "Board title is required"
+msgstr ""
+
+#: includes/ajax/board.php:85
+msgid "Project id is required"
+msgstr ""
+
+#: includes/ajax/board.php:97
+msgid "Project not found"
+msgstr ""
+
+#: includes/ajax/board.php:106
+msgid "Folder not found"
+msgstr ""
+
+#: includes/ajax/board.php:175
+#: includes/ajax/board.php:290
+msgid "Board ID is required."
+msgstr ""
+
+#: includes/ajax/board.php:181
+msgid "Board Title is required."
+msgstr ""
+
+#: includes/ajax/board.php:199
+msgid "Invalid project."
+msgstr ""
+
+#: includes/ajax/board.php:208
+msgid "Column does not exist."
+msgstr ""
+
+#: includes/ajax/board.php:217
+msgid "Invalid folder."
+msgstr ""
+
+#: includes/ajax/board.php:225
+#: includes/ajax/board.php:297
+#: includes/ajax/board.php:330
+#: includes/ajax/board.php:357
+msgid "Invalid board id"
+msgstr ""
+
+#: includes/ajax/board.php:342
+msgid "Board closed successfully."
+msgstr ""
+
+#: includes/ajax/card.php:115
+msgid "Title, Board Id and Sort Order fields are required."
+msgstr ""
+
+#: includes/ajax/card.php:123
+#: includes/ajax/card.php:272
+#: includes/ajax/card.php:362
+#: includes/ajax/card.php:381
+msgid "Invalid card id."
+msgstr ""
+
+#: includes/ajax/card.php:282
+msgid "Invalid card board."
+msgstr ""
+
+#: includes/ajax/card.php:355
+#: includes/ajax/card.php:474
+msgid "Card ID is required."
+msgstr ""
+
+#: includes/ajax/card.php:416
+#: includes/ajax/card.php:446
+msgid "Card ID and user_id integer are required."
+msgstr ""
+
+#: includes/ajax/card.php:426
+msgid "Invalid card id"
+msgstr ""
+
+#: includes/ajax/card.php:452
+msgid "User didn't assigned with selected card."
+msgstr ""
+
+#: includes/ajax/card.php:460
+msgid "Users removed successfully."
+msgstr ""
+
+#: includes/ajax/card.php:465
+msgid "Failed to delete card assignee!"
+msgstr ""
+
+#: includes/ajax/card.php:480
+#: includes/ajax/card.php:500
+msgid "Invalid Card ID"
+msgstr ""
+
+#: includes/ajax/card.php:507
+msgid "Card deleted successfully."
+msgstr ""
+
+#: includes/ajax/card.php:509
+msgid "Failed to delete card."
+msgstr ""
+
+#: includes/ajax/columns.php:68
+msgid "Column title and board ID are required."
+msgstr ""
+
+#: includes/ajax/columns.php:83
+#: includes/ajax/columns.php:118
+#: includes/ajax/columns.php:145
+#: includes/ajax/columns.php:191
+msgid "Invalid column id."
+msgstr ""
+
+#: includes/ajax/columns.php:183
+msgid "Column ID is required."
+msgstr ""
+
+#: includes/ajax/columns.php:196
+msgid "Column deleted successfully."
+msgstr ""
+
+#: includes/ajax/folder.php:48
+msgid "Project ID and Folder title are required."
+msgstr ""
+
+#: includes/ajax/folder.php:63
+#: includes/ajax/folder.php:93
+#: includes/ajax/folder.php:147
+msgid "Invalid folder id."
+msgstr ""
+
+#: includes/ajax/folder.php:87
+#: includes/ajax/folder.php:141
+msgid "Folder ID is required."
+msgstr ""
+
+#: includes/ajax/folder.php:152
+msgid "Folder deleted successfully."
+msgstr ""
+
+#: includes/ajax/project.php:81
+msgid "Project title is required."
+msgstr ""
+
+#: includes/ajax/project.php:97
+msgid "You do not have permission to update projects."
+msgstr ""
+
+#: includes/ajax/project.php:103
+msgid "You do not have permission to create projects."
+msgstr ""
+
+#: includes/ajax/project.php:112
+#: includes/ajax/project.php:151
+#: includes/ajax/project.php:346
+msgid "Invalid project id."
+msgstr ""
+
+#: includes/ajax/project.php:145
+#: includes/ajax/project.php:199
+#: includes/ajax/project.php:281
+#: includes/ajax/project.php:340
+msgid "Project ID is required."
+msgstr ""
+
+#: includes/ajax/project.php:285
+msgid "User ID is required."
+msgstr ""
+
+#: includes/ajax/project.php:291
+msgid "User not found."
+msgstr ""
+
+#: includes/ajax/project.php:296
+msgid "Permission already exists."
+msgstr ""
+
+#: includes/ajax/project.php:316
+msgid "Role ID is required."
+msgstr ""
+
+#: includes/ajax/project.php:322
+msgid "Invalid role id."
+msgstr ""
+
+#: includes/ajax/project.php:451
+msgid "Project deleted successfully."
+msgstr ""
+
+#: includes/ajax/setting.php:133
+msgid "This email is already registered."
+msgstr ""
+
+#: includes/ajax/setting.php:142
+msgid "Invalid profile image selected!"
+msgstr ""
+
+#: includes/ajax/tasks.php:157
+msgid "task_id & comment required"
+msgstr ""
+
+#: includes/ajax/tasks.php:161
+msgid "Invalid task_id"
+msgstr ""
+
+#: includes/ajax/tasks.php:165
+msgid "Comments closed"
+msgstr ""
+
+#: includes/ajax/tasks.php:184
+msgid "Failed to save"
+msgstr ""
+
+#: includes/ajax/tasks.php:205
+#: includes/ajax/tasks.php:315
+msgid "Comment ID is required."
+msgstr ""
+
+#: includes/ajax/tasks.php:209
+msgid "Comment content is required."
+msgstr ""
+
+#: includes/ajax/tasks.php:214
+msgid "Unauthorized to edit this comment."
+msgstr ""
+
+#: includes/ajax/tasks.php:222
+msgid "Failed to update comment."
+msgstr ""
+
+#: includes/ajax/tasks.php:282
+msgid "Task Attachment ID is required."
+msgstr ""
+
+#: includes/ajax/tasks.php:286
+msgid "Task ID is required."
+msgstr ""
+
+#: includes/ajax/tasks.php:292
+msgid "Invalid Task Attachment ID."
+msgstr ""
+
+#: includes/ajax/tasks.php:299
+msgid "Failed to delete attachment."
+msgstr ""
+
+#: includes/ajax/tasks.php:303
+msgid "Task Attachment successfully deleted."
+msgstr ""
+
+#: includes/ajax/tasks.php:320
+msgid "Unauthorized to delete this comment."
+msgstr ""
+
+#: includes/ajax/tasks.php:325
+msgid "Comment deleted successfully."
+msgstr ""
+
+#: includes/ajax/tasks.php:328
+msgid "Failed to delete comment."
+msgstr ""
+
+#: includes/ajax/tasks.php:336
+msgid "Task ID and title are required."
+msgstr ""
+
+#: includes/ajax/tasks.php:346
+msgid "Task title updated successfully."
+msgstr ""
+
+#: includes/ajax/tasks.php:348
+msgid "Failed to update task title."
+msgstr ""
+
+#: includes/api/boards.php:58
+#: includes/api/notification.php:75
+#: includes/database.php:181
+msgid "Board ID"
+msgstr ""
+
+#: includes/api/boards.php:64
+msgid "Search query."
+msgstr ""
+
+#: includes/api/boards.php:69
+msgid "card assignee filter"
+msgstr ""
+
+#: includes/api/boards.php:74
+msgid "Current page"
+msgstr ""
+
+#: includes/api/boards.php:104
+msgid "Board not found"
+msgstr ""
+
+#: includes/api/cards.php:37
+msgid "Card ID"
+msgstr ""
+
+#: includes/api/cards.php:99
+#: includes/api/cards.php:108
+msgid "Invalid Card ID."
+msgstr ""
+
+#: includes/api/cards.php:116
+msgid "Task not found."
+msgstr ""
+
+#: includes/api/dashboard.php:70
+#: includes/api/dashboard.php:113
+msgid "Dashboard Status Overview"
+msgstr ""
+
+#: includes/api/menu.php:54
+msgid "Object ID"
+msgstr ""
+
+#: includes/api/menu.php:59
+msgid "Target Object ID"
+msgstr ""
+
+#: includes/api/menu.php:65
+msgid "Target Object Type"
+msgstr ""
+
+#: includes/api/menu.php:221
+msgid "Invalid object id."
+msgstr ""
+
+#: includes/api/menu.php:232
+#: includes/api/menu.php:241
+msgid "Invalid target object id."
+msgstr ""
+
+#: includes/api/notification.php:37
+msgid "Page number"
+msgstr ""
+
+#: includes/api/notification.php:43
+msgid "Per Page number"
+msgstr ""
+
+#: includes/api/search.php:36
+msgid "Search query parameter"
+msgstr ""
+
+#: includes/api/users.php:67
+#: includes/api/users.php:102
+#: includes/api/users.php:125
+#: includes/api/users.php:174
+#: includes/api/users.php:330
+#: includes/api/users.php:379
+msgid "User ID"
+msgstr ""
+
+#: includes/api/users.php:118
+msgid "Users"
+msgstr ""
+
+#: includes/api/users.php:129
+#: includes/api/users.php:334
+msgid "User's First Name"
+msgstr ""
+
+#: includes/api/users.php:133
+#: includes/api/users.php:338
+msgid "User's Last Name"
+msgstr ""
+
+#: includes/api/users.php:137
+#: includes/api/users.php:342
+msgid "User's Display Name"
+msgstr ""
+
+#: includes/api/users.php:141
+#: includes/api/users.php:346
+msgid "User's Email"
+msgstr ""
+
+#: includes/api/users.php:145
+#: includes/api/users.php:350
+msgid "User's URL"
+msgstr ""
+
+#: includes/api/users.php:149
+#: includes/api/users.php:354
+msgid "User's Description"
+msgstr ""
+
+#: includes/api/users.php:153
+#: includes/api/users.php:358
+msgid "User's avatar URL"
+msgstr ""
+
+#: includes/api/users.php:157
+#: includes/api/users.php:362
+msgid "User's registered date"
+msgstr ""
+
+#: includes/api/users.php:166
+#: includes/api/users.php:371
+msgid "Permission ID"
+msgstr ""
+
+#: includes/api/users.php:170
+#: includes/api/users.php:375
+msgid "Project ID"
+msgstr ""
+
+#: includes/api/users.php:178
+#: includes/api/users.php:383
+msgid "Project's role"
+msgstr ""
+
+#: includes/api/users.php:182
+#: includes/api/users.php:387
+msgid "Permission's type"
+msgstr ""
+
+#: includes/api/users.php:186
+#: includes/api/users.php:391
+msgid "Project's Owner Id"
+msgstr ""
+
+#: includes/api/users.php:190
+#: includes/api/users.php:395
+msgid "Project's title"
+msgstr ""
+
+#: includes/api/users.php:194
+#: includes/api/users.php:399
+msgid "Project's slug"
+msgstr ""
+
+#: includes/api/users.php:198
+#: includes/api/users.php:403
+msgid "Project's status"
+msgstr ""
+
+#: includes/api/users.php:202
+#: includes/api/users.php:407
+msgid "Project's description"
+msgstr ""
+
+#: includes/api/users.php:206
+#: includes/api/users.php:411
+msgid "Project's icon"
+msgstr ""
+
+#: includes/api/users.php:210
+#: includes/api/users.php:415
+msgid "Project's color"
+msgstr ""
+
+#: includes/api/users.php:214
+#: includes/api/users.php:419
+msgid "Project's created date"
+msgstr ""
+
+#: includes/api/users.php:218
+#: includes/api/users.php:423
+msgid "Project's updated date"
+msgstr ""
+
+#: includes/api/users.php:457
+msgid "Permissions required."
+msgstr ""
+
+#: includes/api/users.php:462
+msgid "Invalid permissions data provided."
+msgstr ""
+
+#: includes/api/users.php:466
+msgid "Invalid role provided."
+msgstr ""
+
+#: includes/api/users.php:472
+#: includes/api/users.php:507
+msgid "Invalid user."
+msgstr ""
+
+#: includes/classes/abstract-collection.php:1562
+msgctxt "Pagination previous set of items"
+msgid "Previous"
+msgstr ""
+
+#: includes/classes/abstract-collection.php:1567
+msgctxt "Pagination next set of items"
+msgid "Next"
+msgstr ""
+
+#. translators: Hidden accessibility text. %s. Pagination label.
+#: includes/classes/abstract-collection.php:1572
+msgctxt "Pagination nav header"
+msgid "%s pagination"
+msgstr ""
+
+#. translators: %s. Pagination label.
+#: includes/classes/abstract-collection.php:1577
+msgctxt "Pagination nave aria-label"
+msgid "%s pagination"
+msgstr ""
+
+#. translators: 1: Starting number of items on the current page, 2: Ending number of items, 3: Total number of items.
+#: includes/classes/abstract-collection.php:1638
+msgctxt "Displaying total item before pagination. E.g. Displaying 10 of 30"
+msgid "Displaying %1$s&#8211;%2$s of %3$s"
+msgstr ""
+
+#. translators: %s: Data object type.
+#: includes/classes/abstract-entity.php:581
+msgid "ID is not set for %s."
+msgstr ""
+
+#. translators: %s: Error message.
+#: includes/classes/abstract-entity.php:638
+msgid "Error reading data from database. Error: %s"
+msgstr ""
+
+#. translators: %s: Data object type.
+#: includes/classes/abstract-entity.php:642
+msgid "Data (%s) not found."
+msgstr ""
+
+#. translators: %s: $key Key to check
+#: includes/classes/abstract-entity.php:1473
+msgid "Generic add/update/get meta methods should not be used for internal meta data, including \"%s\". Use getters and setters."
+msgstr ""
+
+#: includes/classes/abstract-request-handler.php:92
+msgid "Something went wrong!"
+msgstr ""
+
+#: includes/classes/abstract-request-handler.php:138
+#: includes/classes/abstract-request-handler.php:141
+msgid "Invalid action."
+msgstr ""
+
+#: includes/classes/abstract-request-handler.php:156
+#: includes/classes/abstract-request-handler.php:159
+msgid "Invalid nonce."
+msgstr ""
+
+#: includes/classes/abstract-request-handler.php:179
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/classes/abstract-request-handler.php:185
+msgid "Requested method not implemented."
+msgstr ""
+
+#: includes/classes/abstract-request-handler.php:460
+#: includes/classes/abstract-request-handler.php:480
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/classes/abstract-request-handler.php:463
+#: includes/classes/abstract-request-handler.php:483
+msgid "Insufficient permission!"
+msgstr ""
+
+#: includes/classes/exception/zenboards-exception.php:170
+msgid "Something went wrong."
+msgstr ""
+
+#: includes/classes/notification.php:65
+#: includes/classes/notification.php:84
+msgid "To user id[s] is empty"
+msgstr ""
+
+#: includes/classes/notification.php:77
+#: includes/classes/notification.php:96
+msgid "Invalid to user id[s]"
+msgstr ""
+
+#: includes/classes/notification.php:147
+#: includes/classes/notification.php:160
+#: includes/classes/notification.php:170
+msgid "Invalid notification  id"
+msgstr ""
+
+#: includes/database.php:43
+#: includes/installer.php:111
+msgid "GemBoards Admin"
+msgstr ""
+
+#: includes/database.php:164
+msgid "Zenboards user avatar for the user"
+msgstr ""
+
+#: includes/database.php:171
+msgid "Zenboards user recently opened boards"
+msgstr ""
+
+#: includes/database.php:185
+msgid "Board type"
+msgstr ""
+
+#: includes/functions.php:35
+msgid "Filter comments by comment type"
+msgstr ""
+
+#. translators: %s is the task title.
+#: includes/functions.php:65
+msgid "You are mentioned in %s"
+msgstr ""
+
+#. translators: %s is the comment author name.
+#: includes/functions.php:93
+msgid "You are mentioned in comment of %s"
+msgstr ""
+
+#. translators: 1: Name of an assigned user 2: Name of by-assigned user
+#: includes/functions.php:121
+msgid "%1$s is assigned by %2$s"
+msgstr ""
+
+#. translators: 1: Name of a removed user 2: Name of by-removed user
+#: includes/functions.php:169
+msgid "%1$s is removed by %2$s"
+msgstr ""
+
+#: includes/functions.php:217
+msgid "Visit Workspace"
+msgstr ""
+
+#. translators: $1 is the username of assigned user and $2 is the username of assigned-by user.
+#: includes/hooks/activity.php:50
+msgid "@%1$s is assigned by @%2$s"
+msgstr ""
+
+#. translators: $1 is the username of joined user.
+#: includes/hooks/activity.php:57
+msgid "@%1$s joined task."
+msgstr ""
+
+#. translators: $1 is the username of user.
+#: includes/hooks/activity.php:101
+msgid "@%1$s left task."
+msgstr ""
+
+#. translators: $1 is the username of removed user and $2 is the username of removed-by user.
+#: includes/hooks/activity.php:107
+msgid "@%1$s is removed by @%2$s"
+msgstr ""
+
+#. translators: $1 is the username of card creation user and $2 is the card/task title.
+#: includes/hooks/activity.php:148
+msgid "@%1$s created task %2$s"
+msgstr ""
+
+#. translators: $1 is the username of card updated user.
+#: includes/hooks/activity.php:168
+msgid "@%1$s updated title."
+msgstr ""
+
+#. translators: $1 is the username of card updated user.
+#: includes/hooks/activity.php:186
+msgid "@%1$s updated description."
+msgstr ""
+
+#. translators: $1 is the username of card updated user, $2 is the recent stage, $3 is the current stage.
+#: includes/hooks/activity.php:213
+msgid "@%1$s changed stage from %2$s to %3$s"
+msgstr ""
+
+#. translators: $1 is the username of card updated user.
+#: includes/hooks/activity.php:231
+msgid "@%1$s removed Due Date."
+msgstr ""
+
+#. translators: $1 is the username of card updated user and $2 is the due-date.
+#: includes/hooks/activity.php:237
+msgid "@%1$s added Due Date %2$s"
+msgstr ""
+
+#. translators: $1 is the username of card updated user, $2 is the old priority and $3 is the new priority.
+#: includes/hooks/activity.php:275
+msgid "@%1$s changed priority from %2$s to %3$s"
+msgstr ""
+
+#. translators: $1 is the username of card updated user and $2 is the newly added label.
+#: includes/hooks/activity.php:296
+msgid "@%1$s added label %2$s"
+msgstr ""
+
+#. translators: $1 is the username of card updated user and $2 is the removed label.
+#: includes/hooks/activity.php:320
+msgid "@%1$s removed label %2$s"
+msgstr ""
+
+#. translators: $1 is the username of card updated user and $2 is the link-html of newly added attachment.
+#: includes/hooks/activity.php:336
+msgid "@%1$s added attachment %2$s"
+msgstr ""
+
+#. translators: $1 is the username of card updated user and $2 is the link-html of removed attachment.
+#: includes/hooks/activity.php:347
+msgid "@%1$s removed attachment %2$s"
+msgstr ""
+
+#. translators: %s: Zenboards settings URL.
+#: includes/hooks/user.php:56
+msgid "<a href=\"%s\">You can change your profile picture on Zenboards settings</a>."
+msgstr ""
+
+#: includes/utils/helper.php:164
+msgid "or"
+msgstr ""
+
+#: includes/utils/traits/card.php:57
+#: includes/utils/traits/card.php:66
+msgid "Assignee not found."
+msgstr ""
+
+#: includes/zenboards-cli.php:54
+msgid "Please specify cards count."
+msgstr ""
+
+#: includes/zenboards-cli.php:58
+msgid "Generating projects......"
+msgstr ""
+
+#: includes/zenboards-cli.php:64
+msgid "Generated projects: (%d)"
+msgstr ""
+
+#: includes/zenboards-cli.php:70
+msgid "Generating users......"
+msgstr ""
+
+#: includes/zenboards-cli.php:79
+msgid "Generated users: (%d)"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Select or Upload Media"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Use this media"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Something went wrong. Please try again after sometime."
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Close"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Top Left"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Top Center"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Top Right"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Bottom Left"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Bottom Center"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Bottom Right"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Role updated successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Settings updated successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Column created successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Column updated successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Column deleted successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Column sorted successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Card created successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Card deleted successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Card archived successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Card moved successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Member added to board successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Member removed to board successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Member added to card successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Comment updated successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Comment deleted successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Priority updated successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Labels updated successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Label created successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Label removed successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Sprint created successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Sprint started"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Sprint updated"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Sprint deleted"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Board deleted successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Board created successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Board updated successfully"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "User Promoted as Admin"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "PRO"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Upload"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Site logo"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Upload logo with recommended 180x180px size."
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Gemboards title"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "This title will appear in meta tags and email notifications."
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Gemboards path"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+msgid "Enable load on entire site"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Notification position"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Set your in app notification position"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Settings"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Save changes"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+msgid "Settings saved successfully! Please reload the page to see the updated values."
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Cancel"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+msgid "Reload"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+msgid "Manage license "
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+msgid "View and manage your license"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+msgid "Manage license"
+msgstr ""
+
+#: assets/build/admin.0.0.5.js:1
+#: assets/build/app.0.0.5.js:1
+msgid "Close notification"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Color"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Project members"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add Members"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Search among the users of this WordPress site."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Type name to search..."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Select role"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No users found"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Selected Members"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Search members"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No members added yet. Search above to add members."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Admin"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Member"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Color & name "
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Ex. Dev Team"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Description"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "optional"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add description..."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Manage permission"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add new member"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Please create the project first, to add member"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Manage"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Share only with"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Only you and invited members have access"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Update"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Pro"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Coming Soon"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Name "
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Ex. Hello project"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Update Folder"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Create Folder"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Create"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Folder title is required"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Scrum"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Icon & name "
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Board Type "
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Select Board Type"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Update Board"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Create Board"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Board name is required"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Copy Link"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Favorite"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Duplicate"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Move"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Archive"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Delete"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "PROJECT"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Create project"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Project deleted successful."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Folder"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Organize tasks and files"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Kanban"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Manage workflow with boards"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Plan and track work in sprints"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Update Project"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Create Project"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Project name is required"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Drawer Title"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Dashboard"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Collapse sidebar"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "MAIN"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Upgrade"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "See Less"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "See More"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Notifications"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Mark all as read"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No Notifications!"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Notifications will show up here."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Open sidebar"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Profile"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Logout"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Link copied to clipboard"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Share"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Board 1"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Column 1"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Card 1"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Low"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No item found!"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add new item to get started"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "%s"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No tasks found"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "All task completed, add new task."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Please add task to see upcoming task data."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No date found"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Upcoming"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Over Due"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Completed"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Others"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Task"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "View, manage, and organize tasks by status to stay on top of your workflow."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Tasks"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Task Notification"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Subscribe for notifications for cards you create"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Watch created tasks"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Watch on commenting"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Removed from a task"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "You are removed from a task."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Task Archived"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Tasks you are watching are archived."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Activities"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No recent activities"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Unassigned"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "In last 7 days"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Assigned"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "In progress"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Total"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "In 7 days"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Started"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Coming soon"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "We will notify you once this feature is ready"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Sprint"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Status overview"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Total work items"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Nothing to show yet"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No items have been opened. Open an item to view its status here."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Name"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Assignees"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "End Date"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Priority"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Stage"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Tasks this week"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No data found!"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No newly created tasks have been logged in the project recently"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "N/A"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Recently open"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Board"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No recently opened items"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "You haven’t opened any items yet. Start by opening one to see it here."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Bookmark"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Gemboards Settings"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "My settings"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Users role"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Permission"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Back to home"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Menu"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Select Options"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Assigned to task"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Allow creating new posts."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Commenting"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Status changed"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enable post deletion."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Remove from task"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Allow banning of members."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Manage your personal details"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Customize notifications"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Configure the basic settings for your projects."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Items"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Email"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "My Settings"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Configure the basic settings for your profile."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Profile image"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Upload image with recommended 180x180px size"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "First Name"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Last Name"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Allow Comments"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Permit replying to card"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Update Projects"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Allow to update and modify projects."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "View Projects"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Allow viewing boards & tasks."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Manage Tasks"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Allow creating, updating and deleting tasks."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Permissions"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Manage Permissions"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "ACTION"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "GUEST"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "MEMBER"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "MANAGER"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "ADMIN"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Promote to Gemboards admin"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "User Role"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "User"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Configure the basic settings for your projects"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No data found"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Main settings overview and configuration hub"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Already have an account?"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Login"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Don't have an account?"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Signup"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Please fill in all required fields."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Password must be at least 6 characters."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Please enter username/email and password."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Invalid email format."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "%s to account"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter details to %s"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter First Name"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter Last Name"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter Email"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter Username or Email"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Password"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter password"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Keep me logged in"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Sign Up"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Rest Password"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter your email to reset your password"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter your email"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Send reset link"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Oops! Page not found"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Oops! The page you’re looking"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "for doesn’t exist."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Back to Home"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No folders or boards found for this project."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "List"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No direct boards found under this project"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No boards found for this folder."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Detailed Statistics"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Infinite Assignees"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Role Management"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Activity Tracking"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Scrum Management"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "logo"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Unlock all features"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Get unlimited access to all premium"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "features and elevate your creative"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Upgrade to pro to "
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "access sprint tasks"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Unlock Advanced Customization and"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "much more feature"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Choose your plan"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Folder not found."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Filter"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Search cards, members, and more..."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Assignee"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No assignee"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Assigned to me"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Comment..."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Select Priority"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add member"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No members found"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Due Date"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No date added"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Remove"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Save"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Set Dates"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "High"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Medium"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter task name"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Edit"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Title Missing!"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add Task"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Task Name"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Date"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Task added to sprint %s"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Task added to"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Backlog"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Assign members"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Choose Due Date"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Set priority"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Without selecting sprint, the task will be added to the backlog."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Continue"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Expand column"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Marked as complete"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Collapse column"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Mark as complete"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter stage name"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Loading more cards..."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add stage"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Download"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Checklist added successfully"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Checklist deleted successfully"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Checked successfully"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add another item"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Checklist"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add another checklist"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter Group Label"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Label"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add label"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "No labels found"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Create New Label"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Edit Label"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Create Label"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Label preview"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Title"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter label name"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Colors"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Upgrade to unlock activity"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "That feature isn't available on your current plan"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Upgrade to premium"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Comments and activity"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Activity"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Comments"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Write a comment..."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Move card to backlog"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Add a description..."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Attachments"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Upload attachments"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Project"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Open in new tab"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Sidebar"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Medium Screen"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Full Screen"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Full screen"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Small screen"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Medium screen"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "1 Week"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "2 Weeks"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "3 Weeks"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "4 Weeks"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Custom"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Create Sprint"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Sprint title is required"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Start and end date is required"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Sprint name "
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter sprint name"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Duration "
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Start date "
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "End date "
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Goal"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Enter goal"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Start Sprint"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Start"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Sprint must have at least one card"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Move open work items to"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Complete Sprint"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Complete"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Please select where to move cards"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "All work items in this sprint are already completed. Click \"Complete\" to finish the sprint."
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "New Sprint"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Complete sprint"
+msgstr ""
+
+#: assets/build/app.0.0.5.js:1
+msgid "Start sprint"
+msgstr ""
