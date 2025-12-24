@@ -19,7 +19,7 @@ class Base {
 
 	public static function get_settings_default_data() {
 		return apply_filters( 'gemboards/admin/settings_default_data', [
-			'title'                 => 'ZenBoard',
+			'title'                 => 'GemBoard',
 			'path'                  => 'workspace',
 			'logo'                  => null,
 			'load_on_entire_site'   => false,
