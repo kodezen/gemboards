@@ -4,7 +4,6 @@ import { settingsContent } from '../../../../../../assets/scss/chakra';
 import ZenTopBar from '@ZBComponents/ZenTopBar';
 import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZBComponents/CustomSwitch';
-import { IoSettingsOutline } from 'react-icons/io5';
 
 const Addons = () => {
 	return (

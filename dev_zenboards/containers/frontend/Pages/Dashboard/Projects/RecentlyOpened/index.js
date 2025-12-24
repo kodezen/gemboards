@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Flex, Text } from '@chakra-ui/react';
+import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { LuSquareKanban } from "react-icons/lu";
 import { LuFileX2 } from "react-icons/lu";
@@ -45,11 +45,11 @@ const RecentlyOpened = () => {
               {data.map((item, index) => {
                 return (
                   <Flex alignItems='center' gap={2} key={index}>
-                    <LuSquareKanban />
-                    <Text fontSize='0.875rem'>{__('Board', 'zenboards')}</Text>
+                    <Icon as={LuSquareKanban} color={item?.icon_color ? item?.icon_color : "var(--zenboards-font-color)"} boxSize="16px" />
+                    <Text fontSize='14px' fontWeight='400' lineHeight='20px'>{__('Board', 'zenboards')}</Text>
                     <Box color='var(--zenboards-gray-color)'>•</Box>
-                    <Text fontSize='0.75rem' color='var(--zenboards-gray-color)'>
-                      {item.title}
+                    <Text fontSize='12px' fontWeight='400' lineHeight='16px' color='var(--zenboards-gray-color)'>
+                      {item?.title}
                     </Text>
                   </Flex>
                 )

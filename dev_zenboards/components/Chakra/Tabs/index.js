@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Flex, Icon, Tabs } from "@chakra-ui/react";
+import { Box, Flex, Icon, Tabs, Text } from "@chakra-ui/react";
 
 const ZBTabs = ({
     variant = "unstyled",
@@ -62,8 +62,12 @@ const ZBTabs = ({
                                     fontWeight: "500",
                                 }}
                             >
-                                {tab?.icon && (typeof tab?.icon === 'object' ? <Box boxSize="16px" display="flex" alignItems="center">{tab?.icon}</Box> : <Icon as={tab?.icon} boxSize="16px"></Icon>)}
-                                {tab?.label}
+                                {tab?.icon && (typeof tab?.icon === 'object' ? (
+                                    <Box boxSize="14px">{tab?.icon}</Box>
+                                ) : (
+                                    <Icon as={tab?.icon} boxSize="14px"></Icon>
+                                ))}
+                                <Text fontSize="14px" fontWeight="500" lineHeight="20px">{tab?.label}</Text>
                             </Tabs.Trigger>
                         ))}
                     </Tabs.List>
@@ -85,11 +89,14 @@ const ZBTabs = ({
                                 _selected={{
                                     borderBottom: "2px solid var(--zenboards-primary-color)",
                                     color: "var(--zenboards-primary-color)",
-                                    fontWeight: "500",
                                 }}
                             >
-                                {tab?.icon && (typeof tab?.icon === 'object' ? <Box boxSize="16px" display="flex" alignItems="center">{tab?.icon}</Box> : <Icon as={tab?.icon} boxSize="16px"></Icon>)}
-                                {tab?.label}
+                                {tab?.icon && (typeof tab?.icon === 'object' ? (
+                                    <Box boxSize="14px">{tab?.icon}</Box>
+                                ) : (
+                                    <Icon as={tab?.icon} boxSize="14px"></Icon>
+                                ))}
+                                <Text fontSize="14px" fontWeight="500" lineHeight="20px">{tab?.label}</Text>
                             </Tabs.Trigger>
                         ))}
                     </Tabs.List>

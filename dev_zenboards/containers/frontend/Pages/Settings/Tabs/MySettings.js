@@ -1,13 +1,12 @@
 import React, { useEffect } from 'react';
-import { Box, Button, Input, Flex, Spinner } from '@chakra-ui/react';
+import { Box, Button, Input, Flex, Spinner, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik, Form } from 'formik';
 import ZenTopBar from '@ZBComponents/ZenTopBar';
-import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
 import { getProfileSettings, updateProfileSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
-import { primaryBtn, settingsContent } from '../../../../../../assets/scss/chakra';
+import { commonInput, primaryBtn, settingsContent } from '../../../../../../assets/scss/chakra';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 
 const MySettings = () => {
@@ -110,33 +109,36 @@ const MySettings = () => {
 							<Flex direction="column" width="100%" gap="20px">
 								<Flex gap="16px">
 									<Flex direction="column" gap="8px" width="100%">
-										<ZBLabel type="basic" label={__('First Name', 'zenboards')} />
+										<Text fontSize="14px" fontWeight="400" color="var(--zenboards-font-black)">{__('First Name', 'zenboards')}</Text>
 										<Input
 											name="first_name"
 											placeholder="Ex. John"
 											value={values.first_name}
 											onChange={(e) => setFieldValue('first_name', e.target.value)}
+											{...commonInput}
 										/>
 									</Flex>
 									<Flex direction="column" gap="8px" width="100%">
-										<ZBLabel type="basic" label={__('Last Name', 'zenboards')} />
+										<Text fontSize="14px" fontWeight="400" color="var(--zenboards-font-black)">{__('Last Name', 'zenboards')}</Text>
 										<Input
 											name="last_name"
 											placeholder="Ex. Doe"
 											value={values.last_name}
 											onChange={(e) => setFieldValue('last_name', e.target.value)}
+											{...commonInput}
 										/>
 									</Flex>
 								</Flex>
 
 								<Flex direction="column" gap="8px">
-									<ZBLabel type="basic" label={__('Email', 'zenboards')} />
+									<Text fontSize="14px" fontWeight="400" color="var(--zenboards-font-black)">{__('Email', 'zenboards')}</Text>
 									<Input
 										name="email"
 										type="email"
 										placeholder="johndoe@example.com"
 										value={values.email}
 										onChange={(e) => setFieldValue('email', e.target.value)}
+										{...commonInput}
 									/>
 								</Flex>
 							</Flex>

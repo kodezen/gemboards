@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Input, Spinner, Text } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
 import ZBLabel from '@ZBComponents/Chakra/Labels';
-import { primaryBtn, settingsContent } from '../../../../../../assets/scss/chakra';
+import { commonInput, primaryBtn, settingsContent } from '../../../../../../assets/scss/chakra';
 import ZenTopBar from '@ZBComponents/ZenTopBar';
 import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
 import Select from 'react-select';
@@ -37,7 +37,6 @@ const ZenBoardSettings = () => {
 
                 <Flex flexDirection="column" gap="16px" >
                     <Box width="100%"
-                        //  padding='24px'
                         gap="24px"
                         display="flex"
                         flexDirection="column"
@@ -59,42 +58,46 @@ const ZenBoardSettings = () => {
 
                         <Flex justifyContent="space-between" alignItems="center" width="100%">
                             <Flex flexDirection="column" gap="4px" alignItems="flex-start">
-                                <ZBLabel type='basic' label={__("Zenboard title", "zenboards")} margin='0' />
-                                <ZBLabel type='simple' label={__("This title will appear in meta tags and email notifications.", "zenboards")} margin='0' />
+                                <Text fontSize="14px" fontWeight="500" color="var(--zenboards-font-black)">{__('Zenboard title', 'zenboards')}</Text>
+                                <Text fontSize="14px" fontWeight="400" color="var(--zenboards-gray-color)">{__('This title will appear in meta tags and email notifications.', 'zenboards')}</Text>
                             </Flex>
                             <Input
                                 width="224px"
                                 padding="10px"
-                                border="1px solid #CBD1D7"
                                 borderRadius="4px"
                                 placeholder={__("Zenboard title", "zenboards")}
                                 value={values.title || ""}
-                                onChange={(e) => setFieldValue("title", e.target.value)} />
+                                onChange={(e) => setFieldValue("title", e.target.value)}
+                                {...commonInput}
+                            />
                         </Flex>
 
                         <Flex justifyContent="space-between" alignItems="center" width="100%">
                             <Flex flexDirection="column" gap="4px" alignItems="flex-start">
-                                <ZBLabel type='basic' label={__("Zenboard path", "zenboards")} margin='0' />
-                                <ZBLabel type='simple' label={__("This title will appear in meta tags and email notifications.", "zenboards")} margin='0' />
+                                <Text fontSize="14px" fontWeight="500" color="var(--zenboards-font-black)">{__('Zenboard path', 'zenboards')}</Text>
+                                <Text fontSize="14px" fontWeight="400" color="var(--zenboards-gray-color)">{__('This title will appear in meta tags and email notifications.', 'zenboards')}</Text>
                             </Flex>
 
                             <Input
-                                width="224px" padding="10px" border="1px solid #CBD1D7" borderRadius="4px" placeholder={__("Zenboard path", "zenboards")}
+                                width="224px" padding="10px"
+                                borderRadius="4px"
+                                placeholder={__("Zenboard path", "zenboards")}
                                 value={values.path || ""}
                                 onChange={(e) => {
                                     const newPath = e.target.value;
                                     setFieldValue("path", newPath);
                                     window.ZenBoardsGlobal.path = newPath;
                                 }}
+                                {...commonInput}
                             />
                         </Flex>
 
                         <Flex justifyContent="space-between" alignItems="start" width="100%">
                             <Flex flexDirection="column" gap="4px" alignItems="flex-start" width="100%">
-                                <Text fontSize="14px" fontWeight="500" color="#141A24" margin='0'>
+                                <Text fontSize="14px" fontWeight="500" color="var(--zenboards-font-black)" margin='0'>
                                     {__("Notification position", "zenboards")}
                                 </Text>
-                                <Text fontSize="14px" fontWeight="400" color="#586774" margin='0'>
+                                <Text fontSize="14px" fontWeight="400" color="var(--zenboards-gray-color)" margin='0'>
                                     {__("Set your in app notification position", "zenboards")}
                                 </Text>
                             </Flex>
