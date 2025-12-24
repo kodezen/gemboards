@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Box, Button, CloseButton, Drawer, Flex, Icon, Portal, Text, VStack, } from '@chakra-ui/react';
+import { Box, Button, Flex, Icon, Text, VStack, } from '@chakra-ui/react';
 import { IoArrowBack, IoMenu } from 'react-icons/io5';
-import { LuPuzzle, LuSettings2 } from 'react-icons/lu';
+import { LuSettings2 } from 'react-icons/lu';
 import { RiUserSettingsLine } from 'react-icons/ri';
 import { FiUsers } from 'react-icons/fi';
 import { IoMdNotificationsOutline } from 'react-icons/io';
-import { FaRegTrashAlt } from "react-icons/fa";
 import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { current_user_can } from '@ZBUtils/helper';
@@ -19,7 +18,7 @@ const LeftBar = () => {
 
     const mainMenu = isUserManageEverything
         ? [
-            { label: __("Zenboard Settings", "zenboards"), icon: LuSettings2, key: "boards-settings" },
+            { label: __("ZenBoard Settings", "zenboards"), icon: LuSettings2, key: "boards-settings" },
             { label: __("My settings", "zenboards"), icon: LuSettings2, key: "my-settings" },
             { label: __("Users role", "zenboards"), icon: FiUsers, key: "users-role" },
             { label: __("Permission", "zenboards"), icon: RiUserSettingsLine, key: "permission" },
@@ -28,11 +27,6 @@ const LeftBar = () => {
         : [
             { label: __("My settings", "zenboards"), icon: LuSettings2, key: "my-settings" },
         ];
-
-    const other = [
-        // { label: __("Trash", "zenboards"), icon: <FaRegTrashAlt />, key: "trash" },
-        // { label: __("Add-ons", "zenboards"), icon: <LuPuzzle />, key: "add-ons" },
-    ];
 
     const [isOpenSettings, setIsOpenSettings] = useState(false);
 
@@ -90,13 +84,6 @@ const LeftBar = () => {
                         {menuBtns(mainMenu)}
                     </VStack>
                 </Flex>
-
-                {/* <VStack gap={0} direction={"column"} justifyContent={"flex-start"} alignItems="flex-start" padding="0px 16px 4px 16px">
-                    <Text fontWeight="500" fontSize="12px" lineHeight="16px" color="#868C98" p={1}>{__("Other", "zenboards")}</Text>
-                    <VStack width="100%">
-                        {menuBtns(other)}
-                    </VStack>
-                </VStack> */}
             </Box>
 
             {/* small & medium devices */}
@@ -125,13 +112,6 @@ const LeftBar = () => {
                             {menuBtns(mainMenu)}
                         </VStack>
                     </VStack>
-
-                    {/* <VStack spacing={6} display={"flex"} flexDirection={"column"} justifyContent={"flex-start"} alignItems="flex-start">
-                        <Text fontWeight="normal" fontSize="xs" color="gray.400">{__("Other", "zenboards")}</Text>
-                        <VStack width="100%">
-                            {menuBtns(other)}
-                        </VStack>
-                    </VStack> */}
                 </ZBDrawer>
             </Box>
         </>

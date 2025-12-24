@@ -43,8 +43,6 @@ const Frontend = () => {
                     <Outlet />
                 </Box>
             </Flex>
-
-            <Notification />
         </>
     );
 };

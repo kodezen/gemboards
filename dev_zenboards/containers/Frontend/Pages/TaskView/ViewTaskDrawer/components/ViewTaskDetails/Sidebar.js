@@ -15,7 +15,7 @@ import Checklist from '../../Checklist';
 import CardDate from '../cardDate';
 import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
-import CommentsAndActivity from '../../CommentsAndActivity';
+import CommentsAndActivity from '../CommentsAndActivity/CommentsAndActivity';
 import CardStage from '../cardStage';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';

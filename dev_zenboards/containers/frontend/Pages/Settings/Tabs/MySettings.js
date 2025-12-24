@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Box, Button, Input, Flex } from '@chakra-ui/react';
+import { Box, Button, Input, Flex, Spinner } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik, Form } from 'formik';
@@ -15,8 +15,8 @@ const MySettings = () => {
 	const profileSettings = useSelector((state) => state.settings.profileSettings);
 
 	useEffect(() => {
-		if(!profileSettings) {
-				dispatch(getProfileSettings());
+		if (!profileSettings) {
+			dispatch(getProfileSettings());
 		}
 	}, [dispatch]);
 
@@ -37,7 +37,7 @@ const MySettings = () => {
 						isShow: true,
 						type: 'error'
 					}));
-				}  else if (values.email === "") {
+				} else if (values.email === "") {
 					dispatch(showNotification({
 						message: __("Enter your email address"),
 						isShow: true,
@@ -45,11 +45,17 @@ const MySettings = () => {
 					}));
 					return;
 				} else {
-					dispatch(updateProfileSettings(values));
+					dispatch(updateProfileSettings(values)).then(
+						dispatch(showNotification({
+							message: __("My Settings saved."),
+							isShow: true,
+							type: 'success'
+						}))
+					);
 				}
 			}}
 		>
-			{({ values, dirty, handleSubmit, setFieldValue }) => (
+			{({ values, dirty, handleSubmit, setFieldValue, isSubmitting }) => (
 				<Flex {...settingsContent}>
 					<Form>
 						<ZenTopBar
@@ -57,8 +63,17 @@ const MySettings = () => {
 							title={__('My Settings', 'zenboards')}
 							subtitle={__('Manage your personal details', 'zenboards')}
 							rightContent={
-								<Button {...primaryBtn} disabled={!dirty} onClick={handleSubmit}>
-									{__('Save changes', 'zenboards')}
+								<Button {...primaryBtn} loading={isSubmitting} disabled={isSubmitting || !dirty} onClick={handleSubmit}>
+									{isSubmitting ? (
+										<>
+											<Spinner
+												color="var(--zenboards-primary-color)"
+												css={{ "--spinner-track-color": "var(--zenboards-secondary-color)" }}
+											/>
+
+											{__('Save changes', 'zenboards')}
+										</>
+									) : __('Save changes', 'zenboards')}
 								</Button>
 							}
 						/>
@@ -89,7 +104,7 @@ const MySettings = () => {
 								value={values?.avatar_attachment_id}
 								saveValueHandler={(img) => setFieldValue('avatar_attachment_id', img)}
 								title={__("Profile image", "zenboards")}
-								subtitle={__("Upload logo with recommended 180x180px size", "zenboards")} 
+								subtitle={__("Upload logo with recommended 180x180px size", "zenboards")}
 							/>
 
 							<Flex direction="column" width="100%" gap="20px">

@@ -7,10 +7,12 @@ use ZenBoards\Classes\Datetime;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\CardAssigneeCollection;
 use ZenBoards\Collections\TaskAttachmentCollection;
-use ZenBoards\Collections\TaskChecklistCollection;
-use ZenBoards\Collections\TaskChecklistGroupCollection;
+use ZenBoardsPro\Collections\TaskChecklistCollection;
+use ZenBoardsPro\Collections\TaskChecklistGroupCollection;
 use ZenBoards\factories\CardFactory;
 use ZenBoards\Utils\Helper;
+use ZenBoardsPro\Entities\TaskChecklist;
+use ZenBoardsPro\Entities\TaskChecklistGroup;
 
 
 class Card extends AbstractEntity {

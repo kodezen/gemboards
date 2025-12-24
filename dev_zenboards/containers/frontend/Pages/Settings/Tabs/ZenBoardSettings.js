@@ -1,16 +1,16 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Input, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Input, Spinner, Text } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
 import ZBLabel from '@ZBComponents/Chakra/Labels';
-import { primaryBtn, settingsContent } from '../../../../../../../assets/scss/chakra';
+import { primaryBtn, settingsContent } from '../../../../../../assets/scss/chakra';
 import ZenTopBar from '@ZBComponents/ZenTopBar';
 import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
 import Select from 'react-select';
 import { notificationPositions, notification_position } from '@ZBUtils/helper';
 
 const ZenBoardSettings = () => {
-    const { setFieldValue, values, dirty, handleSubmit } = useFormikContext();
+    const { setFieldValue, values, dirty, handleSubmit, isSubmitting } = useFormikContext();
 
     return (
         <>
@@ -20,7 +20,18 @@ const ZenBoardSettings = () => {
                     title={__("Zenboard Settings", "zenboards")}
                     subtitle={__("Main settings overview and configuration hub", "zenboards")}
                     rightContent={
-                        <Button onClick={handleSubmit} disabled={!dirty} {...primaryBtn}>{__("Save changes", "zenboards")}</Button>
+                        <Button {...primaryBtn} loading={isSubmitting} disabled={isSubmitting || !dirty} onClick={handleSubmit}>
+                            {isSubmitting ? (
+                                <>
+                                    <Spinner
+                                        color="var(--zenboards-primary-color)"
+                                        css={{ "--spinner-track-color": "var(--zenboards-secondary-color)" }}
+                                    />
+
+                                    {__('Save changes', 'zenboards')}
+                                </>
+                            ) : __('Save changes', 'zenboards')}
+                        </Button>
                     }
                 />
 

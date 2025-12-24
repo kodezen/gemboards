@@ -7,6 +7,7 @@ import { Button, Icon } from '@chakra-ui/react';
 import { IoMdCheckmarkCircleOutline, IoMdClose } from 'react-icons/io';
 import { IoWarningOutline } from 'react-icons/io5';
 import { MdErrorOutline, MdInfoOutline } from 'react-icons/md';
+import { notification_position } from '@ZBUtils/helper';
 
 const iconType = (type) => {
 	switch (type) {
@@ -25,19 +26,39 @@ const iconType = (type) => {
 
 const Notification = () => {
 	const notificationRef = useRef(null);
-	const targetElement =
-		document.querySelector('#ZenBoardsAppElement')
-	// document.querySelector( '#zenboardsFrontendDashWrap' ) ||
-	// document.querySelector( '#zenboards-admin' );
-	const notification = useSelector((state) => state.notification);
-
 	const dispatch = useDispatch();
-
+	const targetElement = document.querySelector('#ZenBoardsAppElement') || document.querySelector('#ZenBoardsSettingsElement');
+	const notification = useSelector((state) => state.notification);
+	
 	useEffect(() => {
 		if (notification.isShow && targetElement) {
+			console.log("1");
 			notificationRef.current.style.position = 'fixed';
-			notificationRef.current.style.left = '50%';
-			notificationRef.current.style.bottom = '50px';
+			if (notification_position === 'top-left') {
+				notificationRef.current.style.left = '10%';
+				notificationRef.current.style.top = '8%';
+			}
+			if (notification_position === 'top-right') {
+				console.log("2");
+				notificationRef.current.style.right = '-6%';
+				notificationRef.current.style.top = '8%';
+			}
+			if (notification_position === 'top-center') {
+				notificationRef.current.style.left = '45%';
+				notificationRef.current.style.top = '8%';
+			}
+			if (notification_position === 'bottom-left') {
+				notificationRef.current.style.left = '10%';
+				notificationRef.current.style.bottom = '8%';
+			}
+			if (notification_position === 'bottom-right') {
+				notificationRef.current.style.right = '-6%';
+				notificationRef.current.style.bottom = '8%';
+			}
+			if (!notification_position || notification_position === 'bottom-center') {
+				notificationRef.current.style.left = '45%';
+				notificationRef.current.style.bottom = '8%';
+			}
 			notificationRef.current.style.transform = 'translateX(-39%)';
 			document.body.appendChild(notificationRef.current);
 		} else if (
@@ -55,10 +76,13 @@ const Notification = () => {
 				document.body.removeChild(notificationRef.current);
 			}
 		};
-	}, [notification.isShow]);
+	}, [notification.isShow, notification_position]);
 
 	useEffect(() => {
 		if (notification.isShow) {
+			// if (notification.type === "notification") {
+			// 	playAudio('notification')
+			// };
 			const timeout_id = setTimeout(() => {
 				closeHandler();
 			}, 6000);

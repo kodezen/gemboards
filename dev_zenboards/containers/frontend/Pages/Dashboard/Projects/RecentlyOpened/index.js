@@ -2,11 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Box, Flex, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { LuSquareKanban } from "react-icons/lu";
-import { FaRegFolder } from "react-icons/fa6";
 import { LuFileX2 } from "react-icons/lu";
 import { API, namespace } from "@ZBUtils/helper";
 import BoxView from '@ZBComponents/BoxView/BoxView';
-import MarketingTag from '@ZBComponents/MarketingTag';
+import BoxViewSkeleton from '@ZBComponents/Skeletons/BoxViewSkeleton';
 
 const RecentlyOpened = () => {
   const [data, setData] = useState([]);
@@ -33,58 +32,56 @@ const RecentlyOpened = () => {
     recentlyOpened();
   }, []);
 
-  if (loading) {
-    return (
-      <Text fontSize='14px' color='var(--zenboards-gray-color)'>
-        {__('Loading', 'zenboards')}
-      </Text>
-    );
-  }
-
   return (
     <>
-      <BoxView title={__("Recently open", "zenboards")}>
-        {data.length > 0 ? (
-          <Flex direction='column' gap={2}>
-            {data.map((item, index) => {
-              return (
-                <Flex alignItems='center' gap={2} key={index}>
-                  <LuSquareKanban />
-                  <Text fontSize='0.875rem'>{__('Board', 'zenboards')}</Text>
-                  <Box color='var(--zenboards-gray-color)'>•</Box>
-                  <Text fontSize='0.75rem' color='var(--zenboards-gray-color)'>
-                    {item.title}
-                  </Text>
-                </Flex>
-              )
-            })}
-          </Flex>
-        ) : (
-          <>
-            <Flex
-              flexDirection='column'
-              justifyContent='center'
-              alignItems='center'
-              padding='24px 16px'
-              gap={4}
-              height='100%'
-            >
-              <LuFileX2 size={30} />
-              <Text fontWeight='600'>
-                {__('No recently opened items', 'zenboards')}
-              </Text>
-              <Text
-                textAlign='center'
-                paddingInline={4}
-                fontSize='0.875rem'
-                color='var(--zenboards-gray-color)'
-              >
-                {__('You haven’t opened any items yet. Start by opening one to see it here.', 'zenboards')}
-              </Text>
+      {loading ? (
+        <BoxView title={__("Recently open", "zenboards")}>
+          <BoxViewSkeleton />
+        </BoxView>
+      ) : (
+        <BoxView title={__("Recently open", "zenboards")}>
+          {data.length > 0 ? (
+            <Flex direction='column' gap={2}>
+              {data.map((item, index) => {
+                return (
+                  <Flex alignItems='center' gap={2} key={index}>
+                    <LuSquareKanban />
+                    <Text fontSize='0.875rem'>{__('Board', 'zenboards')}</Text>
+                    <Box color='var(--zenboards-gray-color)'>•</Box>
+                    <Text fontSize='0.75rem' color='var(--zenboards-gray-color)'>
+                      {item.title}
+                    </Text>
+                  </Flex>
+                )
+              })}
             </Flex>
-          </>
-        )}
-      </BoxView>
+          ) : (
+            <>
+              <Flex
+                flexDirection='column'
+                justifyContent='center'
+                alignItems='center'
+                padding='24px 16px'
+                gap={4}
+                height='100%'
+              >
+                <LuFileX2 size={30} />
+                <Text fontWeight='600'>
+                  {__('No recently opened items', 'zenboards')}
+                </Text>
+                <Text
+                  textAlign='center'
+                  paddingInline={4}
+                  fontSize='0.875rem'
+                  color='var(--zenboards-gray-color)'
+                >
+                  {__('You haven’t opened any items yet. Start by opening one to see it here.', 'zenboards')}
+                </Text>
+              </Flex>
+            </>
+          )}
+        </BoxView>
+      )}
     </>
   );
 };

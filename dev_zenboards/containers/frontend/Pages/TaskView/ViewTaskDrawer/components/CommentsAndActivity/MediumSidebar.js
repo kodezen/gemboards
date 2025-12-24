@@ -1,0 +1,268 @@
+import React from 'react';
+import { __, sprintf } from '@wordpress/i18n';
+import {
+    AvatarFallback,
+    AvatarImage,
+    AvatarRoot,
+    Box,
+    Button,
+    Flex,
+    Text,
+} from '@chakra-ui/react';
+import { useFormikContext } from 'formik';
+import { useDispatch } from 'react-redux';
+import { deleteTaskComment, updateTaskComment } from '@ZBRedux/slices/BoardSlice/comments/comments';
+import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
+import { LuSendHorizontal } from 'react-icons/lu';
+import Pro1 from '@ZBComponents/ZBProTags/Pro1';
+import { is_pro } from '@ZBUtils/helper';
+import { FiEdit } from 'react-icons/fi';
+import { BsTrash } from 'react-icons/bs';
+import Header from './Header';
+
+const MediumSidebar = ({ props }) => {
+    const {
+        resizeCard,
+        show,
+        setShow,
+        shouldRenderInput,
+        handleCancel,
+        handleSubmitComment,
+        editComment,
+        setEditComment,
+        inputValue,
+        setInputValue,
+    } = props;
+    const dispatch = useDispatch();
+    const { values } = useFormikContext();
+
+    return (
+        <Flex direction="column" bg="var(--zenboards-secondary-color)">
+            <Header resizeCard={resizeCard} show={show} setShow={setShow} />
+
+            {show === "activity" && (
+                <Box pt="16px">
+                    {is_pro ? (
+                        <Flex flexDirection="column" gap="12px">
+                            <Box p="0 16px">
+                                {Boolean(values?.activity) && values?.activity.map((item) => (
+                                    <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
+                                        <AvatarRoot size="xs">
+                                            <AvatarFallback name={item.name || item.author} />
+                                            <AvatarImage src={item?.avatar} />
+                                        </AvatarRoot>
+
+                                        <Flex
+                                            direction="column"
+                                            p="6px 12px 6px 0"
+                                            borderRadius="4px"
+                                            width="calc(100% - 39px)"
+                                        >
+                                            <Text
+                                                dangerouslySetInnerHTML={{
+                                                    __html: sprintf(
+                                                        //translate : %s content
+                                                        __('%s', "zenboards"),
+                                                        item.content
+                                                    )
+                                                }}
+                                                fontSize="14px"
+                                                fontWeight="400"
+                                                color="var(--zenboards-font-black)"
+                                                wordBreak="break-all"
+                                            />
+                                            <Text
+                                                fontSize="14px"
+                                                fontWeight="400"
+                                                color="var(--zenboards-font-color)"
+                                                wordBreak="break-all"
+                                            >
+                                                {item?.date_time}
+                                            </Text>
+                                        </Flex>
+                                    </Flex>
+                                ))}
+                            </Box>
+                        </Flex>
+                    ) : (
+                        <Pro1 />
+                    )}
+                </Box>
+            )}
+
+            {show === "comments" && (
+                <Box
+                    overflow="hidden"
+                    pt="16px"
+                    bg="var(--zenboards-secondary-color)"
+                >
+                    <Box bg="var(--zenboards-secondary-color)" p="0 16px">
+                        <Text fontSize="14px" fontWeight="600" mb="12px">
+                            {__(`Comments (${values?.comments?.length})`, "zenboards")}
+                        </Text>
+
+                        <Flex flexDirection="column" gap="12px">
+                            {Boolean(values?.comments) && values?.comments.map((item) => {
+                                const isEditingThisItem = editComment?.id === item.id;
+
+                                return (
+                                    <Flex gap="16px" width="100%" alignItems="flex-start" key={item.id}>
+                                        <AvatarRoot size="xs">
+                                            <AvatarFallback name={item.name || item.author} />
+                                            <AvatarImage src={item?.avatar} />
+                                        </AvatarRoot>
+
+                                        <Flex flexDirection="column" gap="4px" w='calc(100% - 39px)'>
+                                            {isEditingThisItem ? (
+                                                <Flex alignItems="flex-start" direction="column" gap="16px">
+                                                    <ResizeAbleTextArea
+                                                        placeholder={__('Write a comment...', 'zenboards')}
+                                                        size="xs"
+                                                        autoFocus
+                                                        maxHeight="200px"
+                                                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                                                        value={editComment.content}
+                                                        onChange={(e) => setEditComment({
+                                                            id: item.id,
+                                                            content: e.target.value
+                                                        })}
+                                                    />
+
+                                                    <Flex alignItems="flex-start" justifyContent="space-between" gap="8px">
+                                                        <Button
+                                                            bg="var(--zenboards-primary-color)"
+                                                            border="1px solid var(--zenboards-primary-color)"
+                                                            padding="6px 14px"
+                                                            height="auto"
+                                                            minWidth="auto"
+                                                            color="#fff"
+                                                            size="xs"
+                                                            onClick={() => {
+                                                                dispatch(updateTaskComment({
+                                                                    comment: editComment.content,
+                                                                    comment_id: editComment.id,
+                                                                    task_id: values.task_id,
+                                                                    column_id: values?.column_id,
+                                                                    board_id: values?.board_id
+                                                                }));
+                                                                handleCancel();
+                                                            }}
+                                                        >
+                                                            {__("Update", "zenboards")}
+                                                        </Button>
+
+                                                        <Button
+                                                            bg="transparent"
+                                                            border="1px solid var(--zenboards-border-color)"
+                                                            padding="6px 14px"
+                                                            height="auto"
+                                                            minWidth="auto"
+                                                            color="var(--zenboards-font-black)"
+                                                            size="xs"
+                                                            onClick={handleCancel}
+                                                        >
+                                                            {__("Cancel", "zenboards")}
+                                                        </Button>
+                                                    </Flex>
+                                                </Flex>
+                                            ) : (
+                                                <Flex direction="column" alignItems="flex-start" gap="16px" bg="var(--zenboards-secondary-color)">
+                                                    <Text fontSize="14px" fontWeight="400" color="#161A1D" width="90%">
+                                                        {__(item.content, "zenboards")}
+                                                    </Text>
+
+                                                    <Flex gap="8px" alignItems="center">
+                                                        <Button
+                                                            bg="transparent"
+                                                            border="none"
+                                                            cursor="pointer"
+                                                            padding="0px"
+                                                            height="auto"
+                                                            minWidth="auto"
+                                                            color="var(--zenboards-font-black)"
+                                                            onClick={() => {
+                                                                setEditComment({
+                                                                    id: item.id,
+                                                                    content: item.content,
+                                                                });
+                                                            }}
+                                                            size="xs"
+                                                        >
+                                                            <FiEdit />
+                                                        </Button>
+
+                                                        <Button
+                                                            bg="transparent"
+                                                            border="none"
+                                                            cursor="pointer"
+                                                            padding="0px"
+                                                            height="auto"
+                                                            minWidth="auto"
+                                                            color="var(--zenboards-font-black)"
+                                                            onClick={() => {
+                                                                dispatch(deleteTaskComment({
+                                                                    comment_id: item.id,
+                                                                    task_id: values?.task_id,
+                                                                    column_id: values?.column_id,
+                                                                    board_id: values?.board_id
+                                                                }));
+                                                            }}
+                                                            size="xs"
+                                                        >
+                                                            <BsTrash />
+                                                        </Button>
+                                                    </Flex>
+                                                </Flex>
+                                            )}
+                                        </Flex>
+                                    </Flex>
+                                );
+                            })}
+
+                            {shouldRenderInput && (
+                                <Flex
+                                    flexDirection="column"
+                                    gap="8px"
+                                    alignItems="flex-end"
+                                    width="100%"
+                                    transition="border-color 0.2s ease"
+                                    _focusWithin={{
+                                        border: '1px solid var(--zenboards-primary-color)',
+                                    }}
+                                    padding="8px"
+                                    borderRadius="6px"
+                                    bg="#fff"
+                                    mb="24px"
+                                >
+                                    <ResizeAbleTextArea
+                                        placeholder={__('Write a comment...', 'zenboards')}
+                                        size="xs"
+                                        autoFocus
+                                        maxHeight="240px"
+                                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent', border: 'none' }}
+                                        value={inputValue}
+                                        onChange={(e) => setInputValue(e.target.value)}
+                                    />
+
+                                    <Flex gap="8px" alignItems="center">
+                                        <Button
+                                            size="xs"
+                                            variant="solid"
+                                            bg="var(--zenboards-primary-color)"
+                                            onClick={handleSubmitComment}
+                                            disabled={!inputValue.trim()}
+                                        >
+                                            <LuSendHorizontal />
+                                        </Button>
+                                    </Flex>
+                                </Flex>
+                            )}
+                        </Flex>
+                    </Box>
+                </Box>
+            )}
+        </Flex>
+    );
+};
+
+export default MediumSidebar;

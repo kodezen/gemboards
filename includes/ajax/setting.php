@@ -3,7 +3,9 @@
 namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
+use ZenBoards\RewriteRules;
 use ZenBoards\Settings\Base;
+use ZenBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -206,6 +208,8 @@ class Setting extends AbstractAjaxHandler {
 
 	public function update_settings( array $payload ) {
 		Base::save_settings( $payload );
+		$GLOBALS['zenboards_settings'] = json_decode( get_option( ZENBOARDS_SETTINGS_NAME, '{}' ) );
+		( new RewriteRules() )->add_rewrite_rules();
 		flush_rewrite_rules();
 		wp_send_json_success( $this->get_settings() );
 	}

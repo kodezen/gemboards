@@ -57,7 +57,6 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
         })
     }, [card.id])
 
-
     const uploadFile = async (file) => {
         const formData = new FormData();
         formData.append('action', `zenboards/upload_task_attachment`);
@@ -91,10 +90,6 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
             actions.setSubmitting(false)
         })
     };
-
-    const currentProject = projects?.find(
-        (p) => Number(p.id) === Number(currentBoard?.project_id)
-    );
 
     const handleResize = (e) => {
         const box = e.target;

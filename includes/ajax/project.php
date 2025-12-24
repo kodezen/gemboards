@@ -15,9 +15,9 @@ use ZenBoards\Entities\Column;
 use ZenBoards\Entities\Notification;
 use ZenBoards\Entities\Role;
 use ZenBoards\Entities\TaskAttachment;
-use ZenBoards\Entities\TaskChecklist;
-use ZenBoards\Entities\TaskChecklistGroup;
 use ZenBoards\Utils\Helper;
+use ZenBoardsPro\Entities\TaskChecklist;
+use ZenBoardsPro\Entities\TaskChecklistGroup;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

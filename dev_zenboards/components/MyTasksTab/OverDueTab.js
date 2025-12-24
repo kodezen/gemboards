@@ -1,34 +1,34 @@
-import { Box, Text } from '@chakra-ui/react';
+import React from 'react';
+import { Box } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import TaskCard from '@ZBComponents/Card/TaskCard';
-import EmptyState from '@ZBComponents/EmptyState';
-import React from 'react';
+import NoData from '@ZBComponents/NoData';
+import { IoSearchOutline } from 'react-icons/io5';
 
 const OverDueTab = ({ tasks }) => {
     return (
         <Box
             className="zenboards-task-card-list"
             width="100%"
-            borderWidth="1px"
+            border="1px solid var(--zenboards-border-color)"
             borderRadius="4px"
         >
-            {
-                tasks?.length === 0 ? (
-                    <EmptyState
-                        label={__('No Over due tasks found', 'zenboards')}
-                        message={__('First add task and try again', 'zenboards')}
+            {tasks?.length === 0 ? (
+                <NoData
+                    title={__('No date found', 'zenboards')}
+                    subTitle={__('Please add task to see upcoming task data.', 'zenboards')}
+                    icon={IoSearchOutline}
+                />
+            ) : (
+                tasks?.map((task) => (
+                    <TaskCard
+                        key={task.id}
+                        {...task}
                     />
-                ) : (
-                    tasks?.map((task) => (
-                        <TaskCard
-                            key={task.id}
-                            {...task}
-                        />
-                    )
-                    )
-                )
-            }
+                ))
+            )}
         </Box>
     );
 };
+
 export default OverDueTab;

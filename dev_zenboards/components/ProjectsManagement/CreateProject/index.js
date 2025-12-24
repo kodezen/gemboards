@@ -6,10 +6,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from '../helper';
 import { addProjectMember, createProject, getProject } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { createBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { current_user_id } from '@ZBUtils/helper';
 import ProjectMenus from '../ProjectMenus';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { fetchMenus, updateMenuProject } from '@ZBRedux/slices/menuSlice/menuSlice';
+import { current_user_id } from '@ZBUtils/helper';
 
 const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);
@@ -22,7 +22,7 @@ const CreateProject = ({ toggleOpen }) => {
 	const dispatch = useDispatch();
 
 	useEffect(() => {
-		if(id && !projects.data.find(item => Number(item.id) === Number(id))) {
+		if (id && !projects.data.find(item => Number(item.id) === Number(id))) {
 			dispatch(getProject(id))
 		}
 	}, [id])
@@ -43,13 +43,13 @@ const CreateProject = ({ toggleOpen }) => {
 			);
 			return;
 		}
+		setLoading(true)
 		actions.setSubmitting(true)
 		try {
 			if (!values?.id) {
 				// 1. Create project
 				await dispatch(createProject(values)).then(async ({ payload: projectPayload }) => {
 					actions.setSubmitting(false);
-					dispatch(fetchMenus())
 					setId(projectPayload.id)
 					actions.setValues(getInitialValues(projectPayload.id, [projectPayload], projects.projectMembers))
 
@@ -66,7 +66,9 @@ const CreateProject = ({ toggleOpen }) => {
 						board_assignee: [],
 						member_count: 0,
 					};
-					dispatch(createBoard(initialBoardData));
+					dispatch(createBoard(initialBoardData)).then(() => {
+						dispatch(fetchMenus())
+					});
 				});
 			} else {
 				// Update project if id exists
@@ -114,12 +116,13 @@ const CreateProject = ({ toggleOpen }) => {
 			console.error("Error in onSubmitHandler:", error);
 		} finally {
 			actions.setSubmitting(false)
+			setLoading(false)
 		}
 	};
-
+	
 	const backdrop = (drawerOpen && openModal) || (!drawerOpen && openModal);
 
-	const projectCreateLabel = id ? __('Update Project', 'zenboards') : __('Create Board', 'zenboards');
+	const projectCreateLabel = id ? __('Update Project', 'zenboards') : __('Create Project', 'zenboards');
 
 	const submitProjectLabel = id ? __('Update', 'zenboards') : __('Create', 'zenboards');
 
@@ -130,6 +133,7 @@ const CreateProject = ({ toggleOpen }) => {
 				setOpenModal={setOpenModal}
 				toggleOpen={toggleOpen}
 				loading={loading}
+				setLoading={setLoading}
 			/>
 
 			<ZBChakraModal
@@ -156,29 +160,29 @@ const CreateProject = ({ toggleOpen }) => {
 export default CreateProject;
 
 // await dispatch(createBoard(initialBoardData)).then(async ({ payload: boardPayload }) => {
-	// 3. Create default columns
-	// const columns = initialColumnData();
-	// await Promise.all(
-	// 	columns.map(col =>
-	// 		dispatch(createColumn({ ...col, board_id: boardPayload?.board_id }))
-	// 	)
-	// );
+// 3. Create default columns
+// const columns = initialColumnData();
+// await Promise.all(
+// 	columns.map(col =>
+// 		dispatch(createColumn({ ...col, board_id: boardPayload?.board_id }))
+// 	)
+// );
 
-	// 4. Add current user to board
-	// await dispatch(addMemberToBoard({
-	// 	board_id: boardPayload?.board_id,
-	// 	user_id: current_user_id
-	// }));
+// 4. Add current user to board
+// await dispatch(addMemberToBoard({
+// 	board_id: boardPayload?.board_id,
+// 	user_id: current_user_id
+// }));
 
-	// 5. Add selected members to the board
-	// if (values?.selectedMembers && values?.selectedMembers.length > 0) {
-	// 	await Promise.all(
-	// 		values?.selectedMembers.map(member =>
-	// 			dispatch(addMemberToBoard({
-	// 				board_id: boardPayload?.board_id,
-	// 				user_id: member.id
-	// 			}))
-	// 		)
-	// 	);
-	// }
+// 5. Add selected members to the board
+// if (values?.selectedMembers && values?.selectedMembers.length > 0) {
+// 	await Promise.all(
+// 		values?.selectedMembers.map(member =>
+// 			dispatch(addMemberToBoard({
+// 				board_id: boardPayload?.board_id,
+// 				user_id: member.id
+// 			}))
+// 		)
+// 	);
+// }
 // });
