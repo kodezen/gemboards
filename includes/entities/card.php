@@ -202,6 +202,9 @@ class Card extends AbstractEntity {
 	 * @return TaskChecklist[]
 	 */
 	public function get_checklists( bool $force_read = false ): array {
+        if ( ! Helper::has_pro() ) {
+            return [];
+        }
 		if ( ! $this->read_checklists || $force_read ) {
 			$this->read_checklists();
 		}
@@ -235,6 +238,10 @@ class Card extends AbstractEntity {
 	 * @return TaskChecklistGroup[]
 	 */
 	public function get_checklist_groups( bool $force_read = false ): array {
+        if ( ! Helper::has_pro() ) {
+            return [];
+        }
+        
 		if ( ! $this->read_checklist_groups || $force_read ) {
 			$this->read_checklist_groups();
 		}

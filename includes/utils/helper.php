@@ -58,7 +58,8 @@ class Helper {
 		return apply_filters( 'gemboards/get_settings', $value, $key );
 	}
 
-	public static function has_pro() {
+	public static function has_pro(): bool
+    {
 		return class_exists( 'GemBoardsPro' );
 	}
 
