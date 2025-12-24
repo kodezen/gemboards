@@ -1,11 +1,11 @@
 <?php
 
-namespace ZenBoards\api;
+namespace ZemBoards\api;
 
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Server;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Utils\Helper;
 
 class Menu {
 	/**
@@ -24,7 +24,7 @@ class Menu {
 
 	public static function init() {
 		$self            = new self();
-		$self->namespace = 'zenboards/v1';
+		$self->namespace = 'gemboards/v1';
 		$self->rest_base = 'workspace-menu';
 		add_action( 'rest_api_init', [ $self, 'register_routes' ] );
 	}
@@ -51,18 +51,18 @@ class Menu {
 					'object_id'          => [
 						'type'        => 'integer',
 						'required'    => true,
-						'description' => __( 'Object ID', 'zenboards' ),
+						'description' => __( 'Object ID', 'gemboards' ),
 					],
 					'target_object_id'   => [
 						'type'        => 'integer',
 						'required'    => true,
-						'description' => __( 'Target Object ID', 'zenboards' ),
+						'description' => __( 'Target Object ID', 'gemboards' ),
 					],
 					'target_object_type' => [
 						'type'        => 'string',
 						'required'    => true,
 						'enum'        => [ 'project', 'folder' ],
-						'description' => __( 'Target Object Type', 'zenboards' ),
+						'description' => __( 'Target Object Type', 'gemboards' ),
 					],
 				],
 			],
@@ -77,7 +77,7 @@ class Menu {
 		$user_id = get_current_user_id();
 
 		$cache_key   = 'menu_for_user_' . $user_id;
-		$cache_group = 'zenboards_workspace_user_menu';
+		$cache_group = 'gemboards_workspace_user_menu';
 		$has_cache   = wp_cache_get( $cache_key, $cache_group );
 		if ( false !== $has_cache ) {
 			return $has_cache;
@@ -85,8 +85,8 @@ class Menu {
 
 		global $wpdb;
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
-		if ( current_user_can( 'manage_zenboards' ) ) {
-			$projects = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}zenboards_projects" );
+		if ( current_user_can( 'manage_gemboards' ) ) {
+			$projects = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}gemboards_projects" );
 			$folders  = $wpdb->get_results( "
 				SELECT
 					'folder' AS type,
@@ -98,7 +98,7 @@ class Menu {
 					NULL AS color,
 					folder.created_at AS created_at
 				FROM
-					{$wpdb->prefix}zenboards_folders folder
+					{$wpdb->prefix}gemboards_folders folder
 			" );
 			$boards   = $wpdb->get_results(
 				"SELECT
@@ -111,13 +111,13 @@ class Menu {
 					b.icon_color AS color,
 					b.created_at
 				FROM
-					{$wpdb->prefix}zenboards_boards b"
+					{$wpdb->prefix}gemboards_boards b"
 			);
 		} else {
 			$projects              = $wpdb->get_results(
 				$wpdb->prepare( "
-					SELECT project.* FROM {$wpdb->prefix}zenboards_projects project 
-					    INNER JOIN {$wpdb->prefix}zenboards_roles role ON 
+					SELECT project.* FROM {$wpdb->prefix}gemboards_projects project 
+					    INNER JOIN {$wpdb->prefix}gemboards_roles role ON 
 					        role.object_type = 'project' AND role.object_id = project.id AND role.user_id = %d
 				", $user_id )
 			);
@@ -139,7 +139,7 @@ class Menu {
 					NULL AS color,
 					folder.created_at AS created_at
 				FROM
-					{$wpdb->prefix}zenboards_folders folder
+					{$wpdb->prefix}gemboards_folders folder
 					WHERE folder.project_id IN ($project_ids_formatter)", ...$project_ids )
 				);
 				$boards  = $wpdb->get_results(
@@ -153,7 +153,7 @@ class Menu {
 					b.icon_color AS color,
 					b.created_at
 				FROM
-					{$wpdb->prefix}zenboards_boards b
+					{$wpdb->prefix}gemboards_boards b
 					WHERE b.project_id IN ($project_ids_formatter)", ...$project_ids )
 				);
 			}
@@ -218,7 +218,7 @@ class Menu {
 		$object_id = $request->get_param( 'object_id' );
 		$board     = Helper::get_board( $object_id );
 		if ( ! $board ) {
-			return new WP_Error( 'rest_invalid_param', __( 'Invalid object id.', 'zenboards' ), [
+			return new WP_Error( 'rest_invalid_param', __( 'Invalid object id.', 'gemboards' ), [
 				'status' => 400,
 				'params' => [ 'object_id' ]
 			] );
@@ -229,7 +229,7 @@ class Menu {
 		if ( 'folder' === $target_object_type ) {
 			$folder = Helper::get_folder( $target_object_id );
 			if ( ! $folder ) {
-				return new WP_Error( 'rest_invalid_param', __( 'Invalid target object id.', 'zenboards' ), [
+				return new WP_Error( 'rest_invalid_param', __( 'Invalid target object id.', 'gemboards' ), [
 					'status' => 400,
 					'params' => [ 'target_object_id' ]
 				] );
@@ -238,7 +238,7 @@ class Menu {
 		} else {
 			$project = Helper::get_project( $target_object_id );
 			if ( ! $project ) {
-				return new WP_Error( 'rest_invalid_param', __( 'Invalid target object id.', 'zenboards' ), [
+				return new WP_Error( 'rest_invalid_param', __( 'Invalid target object id.', 'gemboards' ), [
 					'status' => 400,
 					'params' => [ 'target_object_id' ]
 				] );

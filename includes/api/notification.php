@@ -1,12 +1,12 @@
 <?php
 
-namespace ZenBoards\API;
+namespace ZemBoards\API;
 
 use WP_REST_Controller;
 use WP_REST_Server;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Collections\NotificationCollection;
-use ZenBoards\Entities\NotifiedUser;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Collections\NotificationCollection;
+use ZemBoards\Entities\NotifiedUser;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Notification extends WP_REST_Controller {
 	public static function init() {
 		$self            = new self();
-		$self->namespace = 'zenboards/v1';
+		$self->namespace = 'gemboards/v1';
 		$self->rest_base = 'notifications';
 		add_action( 'rest_api_init', [ $self, 'register_routes' ] );
 	}
@@ -34,13 +34,13 @@ class Notification extends WP_REST_Controller {
 							'type'        => 'integer',
 							'required'    => false,
 							'default'     => 1,
-							'description' => __( 'Page number', 'zenboards' ),
+							'description' => __( 'Page number', 'gemboards' ),
 						],
 						'per_page' => [
 							'type'        => 'integer',
 							'required'    => false,
 							'default'     => 10,
-							'description' => __( 'Per Page number', 'zenboards' ),
+							'description' => __( 'Per Page number', 'gemboards' ),
 						],
 					],
 				],
@@ -72,7 +72,7 @@ class Notification extends WP_REST_Controller {
 						'id' => [
 							'type'        => 'integer',
 							'required'    => true,
-							'description' => __( 'Board ID', 'zenboards' ),
+							'description' => __( 'Board ID', 'gemboards' ),
 						],
 					],
 				],
@@ -94,7 +94,7 @@ class Notification extends WP_REST_Controller {
 					'per_page' => $request->get_param( 'per_page' ),
 					'page'     => $request->get_param( 'page' ),
 				],
-				'data'       => array_map( fn( \ZenBoards\Entities\Notification $notification ) => array_merge( $notification->get_data(), [
+				'data'       => array_map( fn( \ZemBoards\Entities\Notification $notification ) => array_merge( $notification->get_data(), [
 					'id'         => $notification->get_id(),
 					'created_at' => $notification->get_date_created() ? $notification->get_date_created()->format( 'Y-m-d H:i:s' ) : null,
 				] ), $notifications->get_results() ),
@@ -109,7 +109,7 @@ class Notification extends WP_REST_Controller {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Doing cache delete under entity's clear_cache method.
 		$wpdb->query(
 			$wpdb->prepare(
-				"UPDATE {$wpdb->prefix}zenboards_boards_notified_user SET is_read = 1 WHERE to_user_id = %d AND is_read = 0", get_current_user_id()
+				"UPDATE {$wpdb->prefix}gemboards_boards_notified_user SET is_read = 1 WHERE to_user_id = %d AND is_read = 0", get_current_user_id()
 			)
 		);
 		// phpcs:enable
@@ -127,7 +127,7 @@ class Notification extends WP_REST_Controller {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Doing cache delete under entity's clear_cache method.
 		$wpdb->query(
 			$wpdb->prepare(
-				"UPDATE {$wpdb->prefix}zenboards_boards_notified_user SET is_read = 1 WHERE notification_id = %d", $request->get_param( 'id' )
+				"UPDATE {$wpdb->prefix}gemboards_boards_notified_user SET is_read = 1 WHERE notification_id = %d", $request->get_param( 'id' )
 			)
 		);
 		// phpcs:enable

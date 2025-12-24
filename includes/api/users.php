@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards\API;
+namespace ZemBoards\API;
 
 use WP_REST_Response;
 use WP_User_Query;
@@ -13,13 +13,13 @@ use WP_REST_Controller;
 use WP_REST_Server;
 use WP_REST_Request;
 use WP_Error;
-use ZenBoards\Entities\Role;
+use ZemBoards\Entities\Role;
 
 class Users extends WP_REST_Controller {
 
 	public static function init() {
 		$self            = new self();
-		$self->namespace = 'zenboards/v1';
+		$self->namespace = 'gemboards/v1';
 		$self->rest_base = 'users';
 		add_action( 'rest_api_init', [ $self, 'register_routes' ] );
 	}
@@ -64,7 +64,7 @@ class Users extends WP_REST_Controller {
 						'id' => [
 							'type'        => 'integer',
 							'required'    => true,
-							'description' => __( 'User ID', 'zenboards' ),
+							'description' => __( 'User ID', 'gemboards' ),
 						],
 					],
 					'schema'              => [ $this, 'get_item_schema' ],
@@ -99,7 +99,7 @@ class Users extends WP_REST_Controller {
 						'id' => [
 							'type'        => 'integer',
 							'required'    => true,
-							'description' => __( 'User ID', 'zenboards' ),
+							'description' => __( 'User ID', 'gemboards' ),
 						],
 					],
 					'schema'              => [ $this, 'get_item_schema' ],
@@ -115,46 +115,46 @@ class Users extends WP_REST_Controller {
 	public function get_collection_schema(): array {
 		return [
 			'$schema' => 'http://json-schema.org/draft-04/schema#',
-			'title'   => __( 'Users', 'zenboards' ),
+			'title'   => __( 'Users', 'gemboards' ),
 			'type'    => 'array',
 			'items'   => [
 				'type'       => 'object',
 				'properties' => [
 					'id'          => [
 						'type'        => 'integer',
-						'description' => __( 'User ID', 'zenboards' ),
+						'description' => __( 'User ID', 'gemboards' ),
 					],
 					'first_name'  => [
 						'type'        => 'string',
-						'description' => __( 'User\'s First Name', 'zenboards' ),
+						'description' => __( 'User\'s First Name', 'gemboards' ),
 					],
 					'last_name'   => [
 						'type'        => 'string',
-						'description' => __( 'User\'s Last Name', 'zenboards' ),
+						'description' => __( 'User\'s Last Name', 'gemboards' ),
 					],
 					'name'        => [
 						'type'        => 'string',
-						'description' => __( 'User\'s Display Name', 'zenboards' ),
+						'description' => __( 'User\'s Display Name', 'gemboards' ),
 					],
 					'email'       => [
 						'type'        => 'string',
-						'description' => __( 'User\'s Email', 'zenboards' ),
+						'description' => __( 'User\'s Email', 'gemboards' ),
 					],
 					'url'         => [
 						'type'        => 'string',
-						'description' => __( 'User\'s URL', 'zenboards' ),
+						'description' => __( 'User\'s URL', 'gemboards' ),
 					],
 					'description' => [
 						'type'        => 'string',
-						'description' => __( 'User\'s Description', 'zenboards' ),
+						'description' => __( 'User\'s Description', 'gemboards' ),
 					],
 					'avatar_url'  => [
 						'type'        => 'string',
-						'description' => __( 'User\'s avatar URL', 'zenboards' ),
+						'description' => __( 'User\'s avatar URL', 'gemboards' ),
 					],
 					'registered'  => [
 						'type'        => 'string',
-						'description' => __( 'User\'s registered date', 'zenboards' ),
+						'description' => __( 'User\'s registered date', 'gemboards' ),
 					],
 					'permissions' => [
 						'type'  => 'array',
@@ -163,59 +163,59 @@ class Users extends WP_REST_Controller {
 							'properties' => [
 								'permission_id'  => [
 									'type'        => 'integer',
-									'description' => __( 'Permission ID', 'zenboards' ),
+									'description' => __( 'Permission ID', 'gemboards' ),
 								],
 								'project_id'     => [
 									'type'        => 'integer',
-									'description' => __( 'Project ID', 'zenboards' ),
+									'description' => __( 'Project ID', 'gemboards' ),
 								],
 								'user_id'        => [
 									'type'        => 'integer',
-									'description' => __( 'User ID', 'zenboards' ),
+									'description' => __( 'User ID', 'gemboards' ),
 								],
 								'role'           => [
 									'type'        => 'string',
-									'description' => __( 'Project\'s role', 'zenboards' ),
+									'description' => __( 'Project\'s role', 'gemboards' ),
 								],
 								'type'           => [
 									'type'        => 'string',
-									'description' => __( 'Permission\'s type', 'zenboards' ),
+									'description' => __( 'Permission\'s type', 'gemboards' ),
 								],
 								'owner_id'       => [
 									'type'        => 'integer',
-									'description' => __( 'Project\'s Owner Id', 'zenboards' ),
+									'description' => __( 'Project\'s Owner Id', 'gemboards' ),
 								],
 								'title'          => [
 									'type'        => 'string',
-									'description' => __( 'Project\'s title', 'zenboards' ),
+									'description' => __( 'Project\'s title', 'gemboards' ),
 								],
 								'slug'           => [
 									'type'        => 'string',
-									'description' => __( 'Project\'s slug', 'zenboards' ),
+									'description' => __( 'Project\'s slug', 'gemboards' ),
 								],
 								'project_status' => [
 									'type'        => 'string',
-									'description' => __( 'Project\'s status', 'zenboards' ),
+									'description' => __( 'Project\'s status', 'gemboards' ),
 								],
 								'description'    => [
 									'type'        => 'string',
-									'description' => __( 'Project\'s description', 'zenboards' ),
+									'description' => __( 'Project\'s description', 'gemboards' ),
 								],
 								'icon'           => [
 									'type'        => 'string',
-									'description' => __( 'Project\'s icon', 'zenboards' ),
+									'description' => __( 'Project\'s icon', 'gemboards' ),
 								],
 								'color'          => [
 									'type'        => 'string',
-									'description' => __( 'Project\'s color', 'zenboards' ),
+									'description' => __( 'Project\'s color', 'gemboards' ),
 								],
 								'created_at'     => [
 									'type'        => 'string',
-									'description' => __( 'Project\'s created date', 'zenboards' ),
+									'description' => __( 'Project\'s created date', 'gemboards' ),
 								],
 								'updated_at'     => [
 									'type'        => 'string',
-									'description' => __( 'Project\'s updated date', 'zenboards' ),
+									'description' => __( 'Project\'s updated date', 'gemboards' ),
 								],
 							],
 						],
@@ -255,7 +255,7 @@ class Users extends WP_REST_Controller {
 				'name'           => $user->display_name,
 				'email'          => $user->user_email,
 				'url'            => $user->user_url,
-				'zenboard_admin' => in_array( 'zenboards_admin', $user->roles, true ),
+				'zenboard_admin' => in_array( 'gemboards_admin', $user->roles, true ),
 				'description'    => get_user_meta( $user->ID, 'description', true ),
 				'avatar_url'     => get_avatar_url( $user->ID ),
 				'registered'     => $user->user_registered,
@@ -270,7 +270,7 @@ class Users extends WP_REST_Controller {
 		$user_ids_formatter = implode( ',', array_fill( 0, count( $user_ids ), '%d' ) );
 
 		$cache_key   = 'projects_with_roles_for_users_' . md5(wp_json_encode( $user_ids_formatter ));
-		$cache_group = 'zenboards_roles';
+		$cache_group = 'gemboards_roles';
 		$projects    = wp_cache_get( $cache_key, $cache_group );
 		if ( false === $projects ) {
 			global $wpdb;
@@ -293,8 +293,8 @@ class Users extends WP_REST_Controller {
 						pr.created_at,
 						pr.updated_at
 					FROM
-						{$wpdb->prefix}zenboards_roles p
-						INNER JOIN {$wpdb->prefix}zenboards_projects pr ON p.object_id = pr.id
+						{$wpdb->prefix}gemboards_roles p
+						INNER JOIN {$wpdb->prefix}gemboards_projects pr ON p.object_id = pr.id
 					WHERE
 						p.object_type = 'project' AND p.user_id IN ($user_ids_formatter)", ...$user_ids
 				)
@@ -327,39 +327,39 @@ class Users extends WP_REST_Controller {
 			'properties' => [
 				'id'          => [
 					'type'        => 'integer',
-					'description' => __( 'User ID', 'zenboards' ),
+					'description' => __( 'User ID', 'gemboards' ),
 				],
 				'first_name'  => [
 					'type'        => 'string',
-					'description' => __( 'User\'s First Name', 'zenboards' ),
+					'description' => __( 'User\'s First Name', 'gemboards' ),
 				],
 				'last_name'   => [
 					'type'        => 'string',
-					'description' => __( 'User\'s Last Name', 'zenboards' ),
+					'description' => __( 'User\'s Last Name', 'gemboards' ),
 				],
 				'name'        => [
 					'type'        => 'string',
-					'description' => __( 'User\'s Display Name', 'zenboards' ),
+					'description' => __( 'User\'s Display Name', 'gemboards' ),
 				],
 				'email'       => [
 					'type'        => 'string',
-					'description' => __( 'User\'s Email', 'zenboards' ),
+					'description' => __( 'User\'s Email', 'gemboards' ),
 				],
 				'url'         => [
 					'type'        => 'string',
-					'description' => __( 'User\'s URL', 'zenboards' ),
+					'description' => __( 'User\'s URL', 'gemboards' ),
 				],
 				'description' => [
 					'type'        => 'string',
-					'description' => __( 'User\'s Description', 'zenboards' ),
+					'description' => __( 'User\'s Description', 'gemboards' ),
 				],
 				'avatar_url'  => [
 					'type'        => 'string',
-					'description' => __( 'User\'s avatar URL', 'zenboards' ),
+					'description' => __( 'User\'s avatar URL', 'gemboards' ),
 				],
 				'registered'  => [
 					'type'        => 'string',
-					'description' => __( 'User\'s registered date', 'zenboards' ),
+					'description' => __( 'User\'s registered date', 'gemboards' ),
 				],
 				'permissions' => [
 					'type'  => 'array',
@@ -368,59 +368,59 @@ class Users extends WP_REST_Controller {
 						'properties' => [
 							'permission_id'  => [
 								'type'        => 'integer',
-								'description' => __( 'Permission ID', 'zenboards' ),
+								'description' => __( 'Permission ID', 'gemboards' ),
 							],
 							'project_id'     => [
 								'type'        => 'integer',
-								'description' => __( 'Project ID', 'zenboards' ),
+								'description' => __( 'Project ID', 'gemboards' ),
 							],
 							'user_id'        => [
 								'type'        => 'integer',
-								'description' => __( 'User ID', 'zenboards' ),
+								'description' => __( 'User ID', 'gemboards' ),
 							],
 							'role'           => [
 								'type'        => 'string',
-								'description' => __( 'Project\'s role', 'zenboards' ),
+								'description' => __( 'Project\'s role', 'gemboards' ),
 							],
 							'type'           => [
 								'type'        => 'string',
-								'description' => __( 'Permission\'s type', 'zenboards' ),
+								'description' => __( 'Permission\'s type', 'gemboards' ),
 							],
 							'owner_id'       => [
 								'type'        => 'integer',
-								'description' => __( 'Project\'s Owner Id', 'zenboards' ),
+								'description' => __( 'Project\'s Owner Id', 'gemboards' ),
 							],
 							'title'          => [
 								'type'        => 'string',
-								'description' => __( 'Project\'s title', 'zenboards' ),
+								'description' => __( 'Project\'s title', 'gemboards' ),
 							],
 							'slug'           => [
 								'type'        => 'string',
-								'description' => __( 'Project\'s slug', 'zenboards' ),
+								'description' => __( 'Project\'s slug', 'gemboards' ),
 							],
 							'project_status' => [
 								'type'        => 'string',
-								'description' => __( 'Project\'s status', 'zenboards' ),
+								'description' => __( 'Project\'s status', 'gemboards' ),
 							],
 							'description'    => [
 								'type'        => 'string',
-								'description' => __( 'Project\'s description', 'zenboards' ),
+								'description' => __( 'Project\'s description', 'gemboards' ),
 							],
 							'icon'           => [
 								'type'        => 'string',
-								'description' => __( 'Project\'s icon', 'zenboards' ),
+								'description' => __( 'Project\'s icon', 'gemboards' ),
 							],
 							'color'          => [
 								'type'        => 'string',
-								'description' => __( 'Project\'s color', 'zenboards' ),
+								'description' => __( 'Project\'s color', 'gemboards' ),
 							],
 							'created_at'     => [
 								'type'        => 'string',
-								'description' => __( 'Project\'s created date', 'zenboards' ),
+								'description' => __( 'Project\'s created date', 'gemboards' ),
 							],
 							'updated_at'     => [
 								'type'        => 'string',
-								'description' => __( 'Project\'s updated date', 'zenboards' ),
+								'description' => __( 'Project\'s updated date', 'gemboards' ),
 							],
 						],
 					],
@@ -454,22 +454,22 @@ class Users extends WP_REST_Controller {
 		$permissions = $request->get_param( 'permissions' );
 
 		if ( empty( $permissions ) || ! is_array( $permissions ) ) {
-			return new WP_Error( 'permissions_required', __( 'Permissions required.', 'zenboards' ) );
+			return new WP_Error( 'permissions_required', __( 'Permissions required.', 'gemboards' ) );
 		}
 
 		foreach ( $permissions as $permission ) {
 			if ( ! isset( $permission['role'], $permission['permission_id'] ) ) {
-				return new WP_Error( 'invalid_permission', __( 'Invalid permissions data provided.', 'zenboards' ) );
+				return new WP_Error( 'invalid_permission', __( 'Invalid permissions data provided.', 'gemboards' ) );
 			}
 
 			if ( ! in_array( $permission['role'], [ 'admin', 'member', 'manager', 'guest' ], true ) ) {
-				return new WP_Error( 'invalid-role', __( 'Invalid role provided.', 'zenboards' ) );
+				return new WP_Error( 'invalid-role', __( 'Invalid role provided.', 'gemboards' ) );
 			}
 		}
 
 		$user = get_user( $user_id );
 		if ( ! $user ) {
-			return new WP_Error( 'invalid-user', __( 'Invalid user.', 'zenboards' ) );
+			return new WP_Error( 'invalid-user', __( 'Invalid user.', 'gemboards' ) );
 		}
 
 		$case_sql = '';
@@ -486,7 +486,7 @@ class Users extends WP_REST_Controller {
 		$ids_formatter = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 
 		global $wpdb;
-		$sql = "UPDATE {$wpdb->prefix}zenboards_roles
+		$sql = "UPDATE {$wpdb->prefix}gemboards_roles
 			    SET role = CASE id
 			        {$case_sql}
 			    END
@@ -504,7 +504,7 @@ class Users extends WP_REST_Controller {
 	private function get_user( int $user_id ) {
 		$user = get_user( $user_id );
 		if ( ! $user ) {
-			return new WP_Error( 'invalid-user', __( 'Invalid user.', 'zenboards' ) );
+			return new WP_Error( 'invalid-user', __( 'Invalid user.', 'gemboards' ) );
 		}
 
 		$user_data = [
@@ -521,7 +521,7 @@ class Users extends WP_REST_Controller {
 		];
 
 		$cache_key   = 'projects_with_roles_for_user_' . $user_id;
-		$cache_group = 'zenboards_roles';
+		$cache_group = 'gemboards_roles';
 		$projects    = wp_cache_get( $cache_key, $cache_group );
 
 		if ( false === $projects ) {
@@ -546,8 +546,8 @@ class Users extends WP_REST_Controller {
 						pr.created_at,
 						pr.updated_at
 					FROM
-						{$wpdb->prefix}zenboards_roles p
-						INNER JOIN {$wpdb->prefix}zenboards_projects pr ON p.object_id = pr.id
+						{$wpdb->prefix}gemboards_roles p
+						INNER JOIN {$wpdb->prefix}gemboards_projects pr ON p.object_id = pr.id
 					WHERE
 						p.object_type = 'project' AND p.user_id = %d", $user->ID
 				)

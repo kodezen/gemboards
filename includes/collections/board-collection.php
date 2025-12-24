@@ -1,16 +1,16 @@
 <?php
 
-namespace ZenBoards\Collections;
+namespace ZemBoards\Collections;
 
-use ZenBoards\Classes\AbstractCollection;
-use ZenBoards\Classes\Exception\ZenboardsException;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Entities\Board;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\AbstractCollection;
+use ZemBoards\Classes\Exception\ZenboardsException;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Entities\Board;
+use ZemBoards\Utils\Helper;
 
 class BoardCollection extends AbstractCollection {
 
-	protected string $table = 'zenboards_boards';
+	protected string $table = 'gemboards_boards';
 
 	protected string $object_type = 'board';
 
@@ -34,7 +34,7 @@ class BoardCollection extends AbstractCollection {
 			return [];
 		}
 
-		if ( current_user_can( 'manage_zenboards' ) ) {
+		if ( current_user_can( 'manage_gemboards' ) ) {
 			try {
 				return ( new self( [
 					'per_page' => - 1,
@@ -45,8 +45,8 @@ class BoardCollection extends AbstractCollection {
 			}
 		}
 
-		$cache_key   = "zenboards_boards_for_user_{$user_id}";
-		$cache_group = 'zenboards_boards';
+		$cache_key   = "gemboards_boards_for_user_{$user_id}";
+		$cache_group = 'gemboards_boards';
 		$has_cache   = wp_cache_get( $cache_key, $cache_group );
 		if ( $has_cache ) {
 			$results = $has_cache;
@@ -54,7 +54,7 @@ class BoardCollection extends AbstractCollection {
 			global $wpdb;
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 			$results = $wpdb->get_results(
-				$wpdb->prepare( "SELECT board.id from {$wpdb->prefix}zenboards_boards board INNER JOIN {$wpdb->prefix}zenboards_roles role ON role.object_id = board.project_id AND role.object_type = 'project' AND role.user_id = %d GROUP BY board.id", $user_id )
+				$wpdb->prepare( "SELECT board.id from {$wpdb->prefix}gemboards_boards board INNER JOIN {$wpdb->prefix}gemboards_roles role ON role.object_id = board.project_id AND role.object_type = 'project' AND role.user_id = %d GROUP BY board.id", $user_id )
 			);
 			// phpcs:enable
 		}

@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards\API;
+namespace ZemBoards\API;
 
 use stdClass;
 
@@ -9,9 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use WP_REST_Server;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Collections\BoardCollection;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Collections\BoardCollection;
+use ZemBoards\Utils\Helper;
 
 class Dashboard {
 
@@ -31,7 +31,7 @@ class Dashboard {
 
 	public static function init() {
 		$self            = new self();
-		$self->namespace = 'zenboards/v1';
+		$self->namespace = 'gemboards/v1';
 		$self->rest_base = 'dashboard';
 		add_action( 'rest_api_init', [ $self, 'register_routes' ] );
 	}
@@ -67,7 +67,7 @@ class Dashboard {
 				'args'                => [],
 				'schema'              => [
 					'$schema' => 'http://json-schema.org/draft-04/schema#',
-					'title'   => __( 'Dashboard Status Overview', 'zenboards' ),
+					'title'   => __( 'Dashboard Status Overview', 'gemboards' ),
 					'type'    => 'array',
 					'items'   => [
 						'type'       => 'object',
@@ -110,7 +110,7 @@ class Dashboard {
 				'args'                => [],
 				'schema'              => [
 					'$schema' => 'http://json-schema.org/draft-04/schema#',
-					'title'   => __( 'Dashboard Status Overview', 'zenboards' ),
+					'title'   => __( 'Dashboard Status Overview', 'gemboards' ),
 					'type'    => 'array',
 					'items'   => [
 						'type'       => 'object',
@@ -132,7 +132,7 @@ class Dashboard {
 
 	public function get_stats() {
 		$cache_key   = 'dashboard_stats_' . get_current_user_id();
-		$cache_group = 'zenboards_dashboard_stats';
+		$cache_group = 'gemboards_dashboard_stats';
 		$has_cache   = wp_cache_get( $cache_key, $cache_group );
 		if ( $has_cache ) {
 			return rest_ensure_response( $has_cache );
@@ -150,7 +150,7 @@ class Dashboard {
 	private function get_overview_data() {
 		global $wpdb;
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Implemented caching on upper level.
-		if ( current_user_can( 'manage_zenboards' ) ) {
+		if ( current_user_can( 'manage_gemboards' ) ) {
 			$result = $wpdb->get_row(
 				"SELECT
 						  SUM(IF(cnt > 0, 1, 0)) AS assigned_count,
@@ -159,8 +159,8 @@ class Dashboard {
 						  SUM(IF(t.is_completed = 1, 1, 0)) AS completed_count
 						FROM (
 						  SELECT c.is_completed, COUNT(ca.card_id) AS cnt
-						  FROM {$wpdb->prefix}zenboards_cards c
-						  LEFT JOIN {$wpdb->prefix}zenboards_card_assignees ca
+						  FROM {$wpdb->prefix}gemboards_cards c
+						  LEFT JOIN {$wpdb->prefix}gemboards_card_assignees ca
 						    ON c.id = ca.card_id
 						  WHERE c.updated_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
 						  GROUP BY c.id
@@ -180,10 +180,10 @@ class Dashboard {
 								c.is_completed,
 								COUNT(ca.card_id) AS cnt
 							FROM
-								{$wpdb->prefix}zenboards_cards c
-								LEFT JOIN {$wpdb->prefix}zenboards_card_assignees ca ON c.id = ca.card_id
-								INNER JOIN {$wpdb->prefix}zenboards_boards board ON board.project_id = c.board_id
-								INNER JOIN {$wpdb->prefix}zenboards_roles rl ON rl.object_type = 'project'
+								{$wpdb->prefix}gemboards_cards c
+								LEFT JOIN {$wpdb->prefix}gemboards_card_assignees ca ON c.id = ca.card_id
+								INNER JOIN {$wpdb->prefix}gemboards_boards board ON board.project_id = c.board_id
+								INNER JOIN {$wpdb->prefix}gemboards_roles rl ON rl.object_type = 'project'
 								AND rl.object_id = board.project_id
 								AND rl.user_id = %d
 							WHERE
@@ -217,14 +217,14 @@ class Dashboard {
 		global $wpdb;
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Implemented caching on upper level.
-		if ( current_user_can( 'manage_zenboards' ) ) {
+		if ( current_user_can( 'manage_gemboards' ) ) {
 			return $wpdb->get_results( "SELECT
 				col.title,
 				col.slug,
 				COUNT(c.id) AS card_count
 			FROM
-				{$wpdb->prefix}zenboards_columns col
-				INNER JOIN {$wpdb->prefix}zenboards_cards c ON c.column_id = col.id
+				{$wpdb->prefix}gemboards_columns col
+				INNER JOIN {$wpdb->prefix}gemboards_cards c ON c.column_id = col.id
 				GROUP BY col.title, col.slug" );
 		} else {
 			return $wpdb->get_results(
@@ -233,15 +233,15 @@ class Dashboard {
 						col.slug,
 						COUNT(c.id) AS card_count
 					FROM
-						{$wpdb->prefix}zenboards_columns AS col
-						LEFT JOIN {$wpdb->prefix}zenboards_cards AS c ON c.column_id = col.id
+						{$wpdb->prefix}gemboards_columns AS col
+						LEFT JOIN {$wpdb->prefix}gemboards_cards AS c ON c.column_id = col.id
 					WHERE
 						col.board_id IN (
 							SELECT
 								board.id
 							FROM
-								{$wpdb->prefix}zenboards_boards AS board
-								INNER JOIN {$wpdb->prefix}zenboards_roles AS role ON role.object_id = board.project_id
+								{$wpdb->prefix}gemboards_boards AS board
+								INNER JOIN {$wpdb->prefix}gemboards_roles AS role ON role.object_id = board.project_id
 								AND role.object_type = 'project'
 								AND role.user_id = %d
 						)
@@ -280,9 +280,9 @@ class Dashboard {
 							c.sort_order as sort_order
 						FROM
 							$wpdb->posts p
-							INNER JOIN {$wpdb->prefix}zenboards_cards c ON c.task_id = p.ID
+							INNER JOIN {$wpdb->prefix}gemboards_cards c ON c.task_id = p.ID
 						WHERE
-							p.post_type = 'zenboards_task'
+							p.post_type = 'gemboards_task'
 							AND p.post_date >= %s ORDER BY p.ID DESC LIMIT 5", gmdate( 'Y-m-d H:i:s', $weekend['start'] )
 			)
 		);
@@ -298,8 +298,8 @@ class Dashboard {
 			}
 
 			$task_description = apply_filters( 'the_content', $task->post_content );
-			$priority         = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
-			$labels           = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
+			$priority         = get_the_terms( $task_id, GEMBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
+			$labels           = get_the_terms( $task_id, GEMBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
 
 			$priority_data = $this->normalize_terms( $priority );
 			$priority_data = reset( $priority_data ) ?? null;
@@ -419,10 +419,10 @@ class Dashboard {
                 p.post_date as task_created_date
             FROM
                 $wpdb->posts p
-                INNER JOIN {$wpdb->prefix}zenboards_cards c ON c.task_id = p.ID
-                INNER JOIN {$wpdb->prefix}zenboards_card_assignees a ON a.card_id = c.id
+                INNER JOIN {$wpdb->prefix}gemboards_cards c ON c.task_id = p.ID
+                INNER JOIN {$wpdb->prefix}gemboards_card_assignees a ON a.card_id = c.id
             WHERE
-                p.post_type = 'zenboards_task'
+                p.post_type = 'gemboards_task'
                 AND a.user_id = %d
             ORDER BY 
                 task_created_date DESC, 
@@ -446,8 +446,8 @@ class Dashboard {
 			}
 
 			$task_description = apply_filters( 'the_content', $task->post_content );
-			$priority         = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
-			$labels           = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
+			$priority         = get_the_terms( $task_id, GEMBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
+			$labels           = get_the_terms( $task_id, GEMBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
 
 			$priority_data = $this->normalize_terms( $priority );
 			$priority_data = reset( $priority_data ) ?? null;
@@ -534,7 +534,7 @@ class Dashboard {
 
 	public function get_recently_open() {
 		$user_id       = get_current_user_id();
-		$recently_open = get_user_meta( $user_id, 'zenboards_recently_open', true );
+		$recently_open = get_user_meta( $user_id, 'gemboards_recently_open', true );
 		if ( empty( $recently_open ) ) {
 			wp_send_json( [] );
 		}

@@ -1,23 +1,23 @@
 <?php
 
-namespace ZenBoards\Ajax;
+namespace ZemBoards\Ajax;
 
-use ZenBoards\Classes\AbstractAjaxHandler;
-use ZenBoards\Classes\Exception\ZenboardsException;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Classes\PermissionResolver;
-use ZenBoards\Collections\BoardCollection;
-use ZenBoards\Collections\CardCollection;
-use ZenBoards\Collections\ProjectCollection;
-use ZenBoards\Collections\RoleCollection;
-use ZenBoards\Entities\CardAssignee;
-use ZenBoards\Entities\Column;
-use ZenBoards\Entities\Notification;
-use ZenBoards\Entities\Role;
-use ZenBoards\Entities\TaskAttachment;
-use ZenBoards\Utils\Helper;
-use ZenBoardsPro\Entities\TaskChecklist;
-use ZenBoardsPro\Entities\TaskChecklistGroup;
+use ZemBoards\Classes\AbstractAjaxHandler;
+use ZemBoards\Classes\Exception\ZenboardsException;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Classes\PermissionResolver;
+use ZemBoards\Collections\BoardCollection;
+use ZemBoards\Collections\CardCollection;
+use ZemBoards\Collections\ProjectCollection;
+use ZemBoards\Collections\RoleCollection;
+use ZemBoards\Entities\CardAssignee;
+use ZemBoards\Entities\Column;
+use ZemBoards\Entities\Notification;
+use ZemBoards\Entities\Role;
+use ZemBoards\Entities\TaskAttachment;
+use ZemBoards\Utils\Helper;
+use ZemBoardsPro\Entities\TaskChecklist;
+use ZemBoardsPro\Entities\TaskChecklistGroup;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -41,7 +41,7 @@ class Project extends AbstractAjaxHandler {
 			],
 			'get_project'           => [
 				'callback'   => [ $this, 'get_project' ],
-				'capability' => 'manage_zenboards',
+				'capability' => 'manage_gemboards',
 				'fields'     => [ 'id' => 'integer' ],
 			],
 			'get_projects'          => [
@@ -70,7 +70,7 @@ class Project extends AbstractAjaxHandler {
 			],
 			'delete_project'        => [
 				'callback'   => [ $this, 'delete_project' ],
-				'capability' => 'manage_zenboards',
+				'capability' => 'manage_gemboards',
 				'fields'     => [ 'id' => 'integer' ],
 			],
 		];
@@ -78,7 +78,7 @@ class Project extends AbstractAjaxHandler {
 
 	public function create_project( $request ) {
 		if ( ! isset( $request['title'] ) ) {
-			wp_send_json_error( [ 'message' => __( 'Project title is required.', 'zenboards' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Project title is required.', 'gemboards' ) ] );
 		}
 
 		$id    = $request['id'] ?? 0;
@@ -94,13 +94,13 @@ class Project extends AbstractAjaxHandler {
 				'id' => $id,
 			] ) ) {
 				wp_send_json_error( [
-					'message' => __( 'You do not have permission to update projects.', 'zenboards' ),
+					'message' => __( 'You do not have permission to update projects.', 'gemboards' ),
 				] );
 			}
 		} else {
-			if ( ! current_user_can( 'manage_zenboards' ) ) {
+			if ( ! current_user_can( 'manage_gemboards' ) ) {
 				wp_send_json_error( [
-					'message' => __( 'You do not have permission to create projects.', 'zenboards' ),
+					'message' => __( 'You do not have permission to create projects.', 'gemboards' ),
 				] );
 			}
 		}
@@ -109,11 +109,11 @@ class Project extends AbstractAjaxHandler {
 			$project = Helper::get_project( $id );
 			if ( ! $project ) {
 				wp_send_json_error( [
-					'message' => __( 'Invalid project id.', 'zenboards' ),
+					'message' => __( 'Invalid project id.', 'gemboards' ),
 				] );
 			}
 		} else {
-			$project = new \ZenBoards\Entities\Project();
+			$project = new \ZemBoards\Entities\Project();
 		}
 		$project->set_title( $title );
 		$project->set_slug( $slug );
@@ -128,7 +128,7 @@ class Project extends AbstractAjaxHandler {
 			] );
 		}
 
-		if ( ! current_user_can( 'manage_zenboards' ) ) {
+		if ( ! current_user_can( 'manage_gemboards' ) ) {
 			$role = new Role();
 			$role->set_object_id( $project->get_id() );
 			$role->set_user_id( $owner );
@@ -142,13 +142,13 @@ class Project extends AbstractAjaxHandler {
 	public function get_project( $request ) {
 		$id = $request['id'] ?? 0;
 		if ( empty( $id ) ) {
-			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'zenboards' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'gemboards' ) ] );
 		}
 
 		$project = Helper::get_project( $id );
 		if ( ! $project ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid project id.', 'zenboards' ),
+				'message' => __( 'Invalid project id.', 'gemboards' ),
 			] );
 		}
 
@@ -162,7 +162,7 @@ class Project extends AbstractAjaxHandler {
 			$args = [
 				'per_page' => - 1,
 			];
-			if ( ! current_user_can( 'manage_zenboards' ) ) {
+			if ( ! current_user_can( 'manage_gemboards' ) ) {
 				$roles = Helper::get_user_roles( $user_id );
 				if ( empty( $roles ) ) {
 					wp_send_json_success( [] );
@@ -196,7 +196,7 @@ class Project extends AbstractAjaxHandler {
 	public function get_project_members( array $payload ) {
 		$project_id = $payload['project_id'] ?? 0;
 		if ( empty( $project_id ) ) {
-			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'zenboards' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'gemboards' ) ] );
 		}
 
 		try {
@@ -250,7 +250,7 @@ class Project extends AbstractAjaxHandler {
 					'avatar'       => get_avatar_url( $user->ID ),
 				]
 			], get_users( [
-				'role__in' => [ 'administrator', 'zenboards_admin' ],
+				'role__in' => [ 'administrator', 'gemboards_admin' ],
 			] ) );
 
 			$user_ids = [];
@@ -278,22 +278,22 @@ class Project extends AbstractAjaxHandler {
 
 	public function add_member( array $payload ) {
 		if ( ! isset( $payload['id'] ) ) {
-			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'zenboards' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'gemboards' ) ] );
 		}
 
 		if ( ! isset( $payload['user_id'] ) ) {
-			wp_send_json_error( [ 'message' => __( 'User ID is required.', 'zenboards' ) ] );
+			wp_send_json_error( [ 'message' => __( 'User ID is required.', 'gemboards' ) ] );
 		}
 
 		$project_id = absint( $payload['id'] );
 		$user       = get_user( $payload['user_id'] );
 		if ( ! $user ) {
-			wp_send_json_error( [ 'message' => __( 'User not found.', 'zenboards' ) ] );
+			wp_send_json_error( [ 'message' => __( 'User not found.', 'gemboards' ) ] );
 		}
 
 		$has_permission = Helper::get_user_project_role( $project_id, $user->ID );
 		if ( $has_permission ) {
-			wp_send_json_error( [ 'message' => __( 'Permission already exists.', 'zenboards' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Permission already exists.', 'gemboards' ) ] );
 		}
 
 		$role = new Role();
@@ -307,25 +307,25 @@ class Project extends AbstractAjaxHandler {
 			] );
 		}
 
-		( new \ZenBoards\Entities\Board() )->clear_cache();
+		( new \ZemBoards\Entities\Board() )->clear_cache();
 		wp_send_json_success( $role->get_data() );
 	}
 
 	public function remove_member( array $payload ) {
 		if ( ! isset( $payload['id'] ) ) {
-			wp_send_json_error( [ 'message' => __( 'Role ID is required.', 'zenboards' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Role ID is required.', 'gemboards' ) ] );
 		}
 
 		$role = Helper::get_role( $payload['id'] );
 		if ( ! $role ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid role id.', 'zenboards' ),
+				'message' => __( 'Invalid role id.', 'gemboards' ),
 			] );
 		}
 
 		try {
 			$role->delete();
-			( new \ZenBoards\Entities\Board() )->clear_cache();
+			( new \ZemBoards\Entities\Board() )->clear_cache();
 			wp_send_json_success();
 		} catch ( ZenboardsException $e ) {
 			wp_send_json_error( [
@@ -337,13 +337,13 @@ class Project extends AbstractAjaxHandler {
 	public function delete_project( $request ) {
 		$id = $request['id'] ?? 0;
 		if ( empty( $id ) ) {
-			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'zenboards' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'gemboards' ) ] );
 		}
 
 		$project = Helper::get_project( $id );
 		if ( ! $project ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid project id.', 'zenboards' ),
+				'message' => __( 'Invalid project id.', 'gemboards' ),
 			] );
 		}
 
@@ -354,7 +354,7 @@ class Project extends AbstractAjaxHandler {
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clearing cach through entity class's `clear_cache` method.
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$wpdb->prefix}zenboards_roles WHERE object_id = %d AND object_type = 'project'", $id
+					"DELETE FROM {$wpdb->prefix}gemboards_roles WHERE object_id = %d AND object_type = 'project'", $id
 				)
 			);
 			( new Role() )->clear_cache();
@@ -389,47 +389,47 @@ class Project extends AbstractAjaxHandler {
 
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$wpdb->prefix}zenboards_boards WHERE project_id = %d", $id
+					"DELETE FROM {$wpdb->prefix}gemboards_boards WHERE project_id = %d", $id
 				)
 			);
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$wpdb->prefix}zenboards_folders WHERE project_id = %d", $id
+					"DELETE FROM {$wpdb->prefix}gemboards_folders WHERE project_id = %d", $id
 				)
 			);
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$wpdb->prefix}zenboards_columns WHERE board_id IN ($board_ids_formatter)", ...$board_ids
+					"DELETE FROM {$wpdb->prefix}gemboards_columns WHERE board_id IN ($board_ids_formatter)", ...$board_ids
 				)
 			);
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$wpdb->prefix}zenboards_cards WHERE board_id IN ($board_ids_formatter)", ...$board_ids
+					"DELETE FROM {$wpdb->prefix}gemboards_cards WHERE board_id IN ($board_ids_formatter)", ...$board_ids
 				)
 			);
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$wpdb->prefix}zenboards_card_assignees WHERE card_id IN ($card_ids_formatter)", ...$card_ids
+					"DELETE FROM {$wpdb->prefix}gemboards_card_assignees WHERE card_id IN ($card_ids_formatter)", ...$card_ids
 				)
 			);
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$wpdb->prefix}zenboards_task_checklists WHERE card_id IN ($card_ids_formatter)", ...$card_ids
+					"DELETE FROM {$wpdb->prefix}gemboards_task_checklists WHERE card_id IN ($card_ids_formatter)", ...$card_ids
 				)
 			);
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$wpdb->prefix}zenboards_task_checklist_groups WHERE card_id IN ($card_ids_formatter)", ...$card_ids
+					"DELETE FROM {$wpdb->prefix}gemboards_task_checklist_groups WHERE card_id IN ($card_ids_formatter)", ...$card_ids
 				)
 			);
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$wpdb->prefix}zenboards_task_attachments WHERE task_id IN ($task_ids_formatter)", ...$task_ids
+					"DELETE FROM {$wpdb->prefix}gemboards_task_attachments WHERE task_id IN ($task_ids_formatter)", ...$task_ids
 				)
 			);
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$wpdb->prefix}zenboards_notifications WHERE object_type = 'task' AND object_id IN ($task_ids_formatter)", ...$task_ids
+					"DELETE FROM {$wpdb->prefix}gemboards_notifications WHERE object_type = 'task' AND object_id IN ($task_ids_formatter)", ...$task_ids
 				)
 			);
 			foreach ( $task_ids as $task_id ) {
@@ -437,10 +437,10 @@ class Project extends AbstractAjaxHandler {
 			}
 			// phpcs:enable
 			( new Role() )->clear_cache();
-			( new \ZenBoards\Entities\Board() )->clear_cache();
-			( new \ZenBoards\Entities\Folder() )->clear_cache();
+			( new \ZemBoards\Entities\Board() )->clear_cache();
+			( new \ZemBoards\Entities\Folder() )->clear_cache();
 			( new Column() )->clear_cache();
-			( new \ZenBoards\Entities\Card() )->clear_cache();
+			( new \ZemBoards\Entities\Card() )->clear_cache();
 			( new CardAssignee() )->clear_cache();
 			( new TaskChecklistGroup() )->clear_cache();
 			( new TaskChecklist() )->clear_cache();
@@ -448,13 +448,13 @@ class Project extends AbstractAjaxHandler {
 			( new Notification() )->clear_cache();
 
 
-			wp_send_json_success( [ 'message' => __( 'Project deleted successfully.', 'zenboards' ) ] );
+			wp_send_json_success( [ 'message' => __( 'Project deleted successfully.', 'gemboards' ) ] );
 		} catch ( ZenboardsException $e ) {
 			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
 		}
 	}
 
-	private function get_project_data( \ZenBoards\Entities\Project $project ): array {
+	private function get_project_data( \ZemBoards\Entities\Project $project ): array {
 		return array_merge( $project->get_data(), [
 			'id'         => $project->get_id(),
 			'created_at' => $project->get_date_created() ? $project->get_date_created()->format( 'Y-m-d H:i:s' ) : null,

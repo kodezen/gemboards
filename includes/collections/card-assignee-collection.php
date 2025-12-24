@@ -1,14 +1,14 @@
 <?php
 
-namespace ZenBoards\Collections;
+namespace ZemBoards\Collections;
 
-use ZenBoards\Classes\AbstractCollection;
-use ZenBoards\Entities\Board;
-use ZenBoards\entities\CardAssignee;
+use ZemBoards\Classes\AbstractCollection;
+use ZemBoards\Entities\Board;
+use ZemBoards\entities\CardAssignee;
 
 class CardAssigneeCollection extends AbstractCollection {
 
-	protected string $table = 'zenboards_card_assignees';
+	protected string $table = 'gemboards_card_assignees';
 
 	protected string $object_type = 'card_assignees';
 

@@ -1,13 +1,13 @@
 <?php
 
-namespace ZenBoards\Entities;
+namespace ZemBoards\Entities;
 
-use ZenBoards\Classes\AbstractEntity;
+use ZemBoards\Classes\AbstractEntity;
 
 
 class Role extends AbstractEntity {
 
-	protected string $table       = 'zenboards_roles';
+	protected string $table       = 'gemboards_roles';
 	protected string $object_type = 'role';
 
 	protected array $data = [

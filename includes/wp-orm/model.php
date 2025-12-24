@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards\WpOrm;
+namespace ZemBoards\WpOrm;
 
-use ZenBoards\WpOrm\Exception\Exceptions;
+use ZemBoards\WpOrm\Exception\Exceptions;
 
 if ( ! defined('ABSPATH') ) {
 	exit;

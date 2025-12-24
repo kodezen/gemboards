@@ -1,13 +1,13 @@
 <?php
 
-namespace ZenBoards\Collections;
+namespace ZemBoards\Collections;
 
-use ZenBoards\Classes\AbstractCollection;
-use ZenBoards\Entities\Column;
+use ZemBoards\Classes\AbstractCollection;
+use ZemBoards\Entities\Column;
 
 class ColumnCollection extends AbstractCollection {
 
-	protected string $table = 'zenboards_columns';
+	protected string $table = 'gemboards_columns';
 
 	protected string $object_type = 'column';
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards;
+namespace ZemBoards;
 
-use ZenBoards\Utils\Helper;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -39,8 +39,8 @@ class Database {
 
 	public static function add_role() {
 			add_role(
-			'zenboards_admin',
-			__( 'ZenBoards Admin', 'zenboards' ),
+			'gemboards_admin',
+			__( 'ZemBoards Admin', 'gemboards' ),
 			array(
 				'read' => true,
 			)
@@ -48,7 +48,7 @@ class Database {
 	}
 
 	public function register_post_type() {
-		$post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
+		$post_type = GEMBOARDS_PLUGIN_SLUG . '_task';
 		register_post_type( $post_type, [
 			'label'                 => 'Task',
 			'public'                => true,
@@ -61,45 +61,45 @@ class Database {
 			'supports'              => array( 'title', 'editor', 'author', 'excerpt', 'custom-fields', 'comments' ),
 			'show_in_rest'          => true,
 			'rest_base'             => $post_type,
-			'rest_namespace'        => ZENBOARDS_PLUGIN_SLUG . '/v1',
+			'rest_namespace'        => GEMBOARDS_PLUGIN_SLUG . '/v1',
 			'rest_controller_class' => 'WP_REST_Posts_Controller',
 			'capability_type'       => 'post',
 			'capabilities'          => array(
-				'edit_post'          => 'edit_zenboards_task',
-				'read_post'          => 'read_zenboards_task',
-				'delete_post'        => 'delete_zenboards_task',
-				'delete_posts'       => 'delete_zenboards_tasks',
-				'edit_posts'         => 'edit_zenboards_tasks',
-				'edit_others_posts'  => 'edit_others_zenboards_tasks',
-				'publish_posts'      => 'publish_zenboards_tasks',
-				'read_private_posts' => 'read_private_zenboards_tasks',
-				'create_posts'       => 'edit_zenboards_tasks',
+				'edit_post'          => 'edit_gemboards_task',
+				'read_post'          => 'read_gemboards_task',
+				'delete_post'        => 'delete_gemboards_task',
+				'delete_posts'       => 'delete_gemboards_tasks',
+				'edit_posts'         => 'edit_gemboards_tasks',
+				'edit_others_posts'  => 'edit_others_gemboards_tasks',
+				'publish_posts'      => 'publish_gemboards_tasks',
+				'read_private_posts' => 'read_private_gemboards_tasks',
+				'create_posts'       => 'edit_gemboards_tasks',
 			),
 		] );
 	}
 
 	public function register_taxonomy() {
-		$post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
+		$post_type = GEMBOARDS_PLUGIN_SLUG . '_task';
 
-		register_taxonomy( ZENBOARDS_PLUGIN_SLUG . '_priority', $post_type, [
+		register_taxonomy( GEMBOARDS_PLUGIN_SLUG . '_priority', $post_type, [
 			'label'          => 'Priority',
 			'public'         => true,
 			'hierarchical'   => false,
-			'rest_namespace' => ZENBOARDS_PLUGIN_SLUG . '/v1',
+			'rest_namespace' => GEMBOARDS_PLUGIN_SLUG . '/v1',
 			'show_in_rest'   => true,
 		] );
 
-		register_taxonomy( ZENBOARDS_PLUGIN_SLUG . '_label', $post_type, [
+		register_taxonomy( GEMBOARDS_PLUGIN_SLUG . '_label', $post_type, [
 			'label'          => 'Labels',
 			'public'         => true,
 			'hierarchical'   => false,
-			'rest_namespace' => ZENBOARDS_PLUGIN_SLUG . '/v1',
+			'rest_namespace' => GEMBOARDS_PLUGIN_SLUG . '/v1',
 			'show_in_rest'   => true,
 		] );
 	}
 
 	public function register_taxonomy_meta() {
-		$taxonomy = ZENBOARDS_PLUGIN_SLUG . '_label';
+		$taxonomy = GEMBOARDS_PLUGIN_SLUG . '_label';
 
 		register_term_meta( $taxonomy, 'bg_color', [
 			'type'              => 'string',
@@ -119,17 +119,17 @@ class Database {
 	}
 
 	public function create_initial_labels() {
-		$is_created = get_option( 'zenboards_initial_labels_created', false );
+		$is_created = get_option( 'gemboards_initial_labels_created', false );
 
 		if ( $is_created ) {
 			return;
 		}
 
-		$taxonomy = ZENBOARDS_PLUGIN_SLUG . '_label';
+		$taxonomy = GEMBOARDS_PLUGIN_SLUG . '_label';
 		$labels   = Helper::config( 'default_labels' );
 
 		if ( empty( $labels ) ) {
-			update_option( 'zenboards_initial_labels_created', true );
+			update_option( 'gemboards_initial_labels_created', true );
 
 			return;
 		}
@@ -154,21 +154,21 @@ class Database {
 		}
 
 		if ( $all_created_successfully ) {
-			update_option( 'zenboards_initial_labels_created', true );
+			update_option( 'gemboards_initial_labels_created', true );
 		}
 	}
 
 	public function register_user_meta() {
-		register_meta( 'user', 'zenboards_avatar', [
+		register_meta( 'user', 'gemboards_avatar', [
 			'type'          => 'string',
-			'description'   => __( 'Zenboards user avatar for the user', 'zenboards' ),
+			'description'   => __( 'Zenboards user avatar for the user', 'gemboards' ),
 			'single'        => true,
 			'show_in_rest'  => true,
 			'auth_callback' => fn() => current_user_can( 'edit_user', get_current_user_id() ),
 		] );
-		register_meta( 'user', 'zenboards_recently_open', [
+		register_meta( 'user', 'gemboards_recently_open', [
 			'type'          => 'array',
-			'description'   => __( 'Zenboards user recently opened boards', 'zenboards' ),
+			'description'   => __( 'Zenboards user recently opened boards', 'gemboards' ),
 			'single'        => true,
 			'show_in_rest'  => [
 				'type'   => 'array',
@@ -178,11 +178,11 @@ class Database {
 						'properties' => [
 							'board_id'   => [
 								'type'        => 'integer',
-								'description' => __( 'Board ID', 'zenboards' ),
+								'description' => __( 'Board ID', 'gemboards' ),
 							],
 							'board_type' => [
 								'type'        => 'string',
-								'description' => __( 'Board type', 'zenboards' ),
+								'description' => __( 'Board type', 'gemboards' ),
 							],
 						],
 					],

@@ -1,0 +1,20 @@
+.gemboards-avatar {
+    position: relative;
+    display: inline-block;
+}
+
+.gemboards-avatar .gemboards-avatar-btn {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 160ms;
+    pointer-events: none;
+}
+
+.gemboards-avatar:hover .gemboards-avatar-btn {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 0ms;
+    pointer-events: auto;
+}

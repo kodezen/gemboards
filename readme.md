@@ -1,4 +1,4 @@
-# ZenBoards
+# ZemBoards
 
 **Install Dependencies**
 ```shell
@@ -7,7 +7,7 @@ composer install
 
 **WP CLI Generation**
 ```shell
-wp zenboards generate --projects=1 --boards=1 --cards=2000 --users=2
+wp gemboards generate --projects=1 --boards=1 --cards=2000 --users=2
 ```
 
 **Testing**

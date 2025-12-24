@@ -1,14 +1,14 @@
 <?php
 
-namespace ZenBoards\Ajax;
+namespace ZemBoards\Ajax;
 
-use ZenBoards\Classes\AbstractAjaxHandler;
-use ZenBoards\Classes\Exception\ZenboardsException;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Collections\BoardCollection;
-use ZenBoards\Entities\Card;
-use ZenBoards\Entities\Column;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\AbstractAjaxHandler;
+use ZemBoards\Classes\Exception\ZenboardsException;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Collections\BoardCollection;
+use ZemBoards\Entities\Card;
+use ZemBoards\Entities\Column;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -76,13 +76,13 @@ class Board extends AbstractAjaxHandler {
 	public function create_board( array $payload ) {
 		if ( ! isset( $payload['board_title'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Board title is required', 'zenboards' ),
+				'message' => __( 'Board title is required', 'gemboards' ),
 			] );
 		}
 
 		if ( ! isset( $payload['project_id'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Project id is required', 'zenboards' ),
+				'message' => __( 'Project id is required', 'gemboards' ),
 			] );
 		}
 
@@ -94,7 +94,7 @@ class Board extends AbstractAjaxHandler {
 		$project    = Helper::get_project( $project_id );
 		if ( ! $project ) {
 			wp_send_json_error( [
-				'message' => __( 'Project not found', 'zenboards' ),
+				'message' => __( 'Project not found', 'gemboards' ),
 			] );
 		}
 
@@ -103,7 +103,7 @@ class Board extends AbstractAjaxHandler {
 			$folder = Helper::get_folder( $folder_id );
 			if ( ! $folder ) {
 				wp_send_json_error( [
-					'message' => __( 'Folder not found', 'zenboards' ),
+					'message' => __( 'Folder not found', 'gemboards' ),
 				] );
 			}
 		}
@@ -111,7 +111,7 @@ class Board extends AbstractAjaxHandler {
 		$icon_color = $payload['board_icon_color'] ?? '';
 		$is_private = $payload['is_private'] ?? false;
 
-		$board = new \ZenBoards\Entities\Board();
+		$board = new \ZemBoards\Entities\Board();
 		$board->set_title( $title );
 		$board->set_board_type( $board_type );
 		$board->set_owner_id( $owner_id );
@@ -172,13 +172,13 @@ class Board extends AbstractAjaxHandler {
 	public function update_board( array $payload ) {
 		if ( ! isset( $payload['id'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Board ID is required.', 'zenboards' ),
+				'message' => __( 'Board ID is required.', 'gemboards' ),
 			] );
 		}
 
 		if ( ! isset( $payload['board_title'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Board Title is required.', 'zenboards' ),
+				'message' => __( 'Board Title is required.', 'gemboards' ),
 			] );
 		}
 
@@ -196,7 +196,7 @@ class Board extends AbstractAjaxHandler {
 			$project = Helper::get_project( $project_id );
 			if ( ! $project ) {
 				wp_send_json_error( [
-					'message' => __( 'Invalid project.', 'zenboards' ),
+					'message' => __( 'Invalid project.', 'gemboards' ),
 				] );
 			}
 		}
@@ -205,7 +205,7 @@ class Board extends AbstractAjaxHandler {
 			$column = Helper::get_column( $done_column_id );
 			if ( ! $column ) {
 				wp_send_json_error( [
-					'message' => __( 'Column does not exist.', 'zenboards' ),
+					'message' => __( 'Column does not exist.', 'gemboards' ),
 				] );
 			}
 		}
@@ -214,7 +214,7 @@ class Board extends AbstractAjaxHandler {
 			$folder = Helper::get_folder( $folder_id );
 			if ( ! $folder ) {
 				wp_send_json_error( [
-					'message' => __( 'Invalid folder.', 'zenboards' ),
+					'message' => __( 'Invalid folder.', 'gemboards' ),
 				] );
 			}
 		}
@@ -222,7 +222,7 @@ class Board extends AbstractAjaxHandler {
 		$board = Helper::get_board( $id );
 		if ( ! $board ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid board id', 'zenboards' ),
+				'message' => __( 'Invalid board id', 'gemboards' ),
 			] );
 		}
 
@@ -268,7 +268,7 @@ class Board extends AbstractAjaxHandler {
 			// update completed cards
 			$wpdb->query(
 				$wpdb->prepare(
-					"UPDATE {$wpdb->prefix}zenboards_cards
+					"UPDATE {$wpdb->prefix}gemboards_cards
 					SET
 						is_completed = 1
 					WHERE
@@ -287,14 +287,14 @@ class Board extends AbstractAjaxHandler {
 
 		if ( empty( $id ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Board ID is required.', 'zenboards' ),
+				'message' => __( 'Board ID is required.', 'gemboards' ),
 			] );
 		}
 
 		$board = Helper::get_board( $id );
 		if ( ! $board ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid board id', 'zenboards' ),
+				'message' => __( 'Invalid board id', 'gemboards' ),
 			] );
 		}
 
@@ -327,7 +327,7 @@ class Board extends AbstractAjaxHandler {
 		$board = Helper::get_board( $id );
 		if ( ! $board ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid board id', 'zenboards' ),
+				'message' => __( 'Invalid board id', 'gemboards' ),
 			] );
 		}
 
@@ -339,7 +339,7 @@ class Board extends AbstractAjaxHandler {
 			] );
 		}
 
-		wp_send_json_success( [ 'message' => __( 'Board closed successfully.', 'zenboards' ) ] );
+		wp_send_json_success( [ 'message' => __( 'Board closed successfully.', 'gemboards' ) ] );
 	}
 
 	public function delete_board( $request ) {
@@ -354,7 +354,7 @@ class Board extends AbstractAjaxHandler {
 		$board = Helper::get_board( $id );
 		if ( ! $board ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid board id', 'zenboards' ),
+				'message' => __( 'Invalid board id', 'gemboards' ),
 			] );
 		}
 		try {
@@ -365,7 +365,7 @@ class Board extends AbstractAjaxHandler {
 		}
 	}
 
-	private function get_board_array( \ZenBoards\Entities\Board $board ): array {
+	private function get_board_array( \ZemBoards\Entities\Board $board ): array {
 		return array_merge( $board->get_data(), [
 			'id'                  => $board->get_id(),
 			'completed_column_id' => $board->get_completed_column_id(),

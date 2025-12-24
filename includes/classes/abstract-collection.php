@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards\Classes;
+namespace ZemBoards\Classes;
 
 use ArrayIterator;
 use Countable;
@@ -8,7 +8,7 @@ use IteratorAggregate;
 use stdClass;
 use WP_Meta_Query;
 use wpdb;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 
 #[\AllowDynamicProperties]
 abstract class AbstractCollection implements IteratorAggregate, Countable {
@@ -155,8 +155,8 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 		], true ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
 		$this->return_type   = ! $this->return_native ? $this->return_type : strtoupper( $this->return_type ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
 		$table               = str_replace( $wpdb->prefix, '', $this->table );
-		$this->object_type   = $this->object_type ?: trim( str_replace( 'zenboards_', '', $table ) );
-		$this->hook_prefix   = 'zenboards/collection/' . str_replace( '_', '/', $table );
+		$this->object_type   = $this->object_type ?: trim( str_replace( 'gemboards_', '', $table ) );
+		$this->hook_prefix   = 'gemboards/collection/' . str_replace( '_', '/', $table );
 		$this->table         = $wpdb->prefix . $table;
 
 		if ( ! $this->cache_group ) {
@@ -239,7 +239,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 	}
 
 	protected function get_default_per_page(): int {
-		return absint( apply_filters( "zenboards/$this->object_type/collection/per_page", get_option( 'posts_per_page', 10 ) ) );
+		return absint( apply_filters( "gemboards/$this->object_type/collection/per_page", get_option( 'posts_per_page', 10 ) ) );
 	}
 
 	protected function parse_query( $query = '' ) {
@@ -1558,23 +1558,23 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 					'current'            => max( 1, $paged ?? get_query_var( 'paged' ) ),
 					'total'              => $this->get_max_num_pages(),
 					'prev_text'          => sprintf(
-						'<span class="screen-reader-text">%1$s</span> <i class="zenboards-icon zenboards-icon--%2$s" aria-hidden="true"></i>',
-						_x( 'Previous', 'Pagination previous set of items', 'zenboards' ),
+						'<span class="screen-reader-text">%1$s</span> <i class="gemboards-icon gemboards-icon--%2$s" aria-hidden="true"></i>',
+						_x( 'Previous', 'Pagination previous set of items', 'gemboards' ),
 						is_rtl() ? 'arrow-right' : 'arrow-left'
 					),
 					'next_text'          => sprintf(
-						'<i class="zenboards-icon zenboards-icon--%2$s" aria-hidden="true"></i> <span class="screen-reader-text">%1$s</span>',
-						_x( 'Next', 'Pagination next set of items', 'zenboards' ),
+						'<i class="gemboards-icon gemboards-icon--%2$s" aria-hidden="true"></i> <span class="screen-reader-text">%1$s</span>',
+						_x( 'Next', 'Pagination next set of items', 'gemboards' ),
 						is_rtl() ? 'arrow-left' : 'arrow-right'
 					),
 					'screen_reader_text' => sprintf(
 					/* translators: Hidden accessibility text. %s. Pagination label. */
-						_x( '%s pagination', 'Pagination nav header', 'zenboards' ),
+						_x( '%s pagination', 'Pagination nav header', 'gemboards' ),
 						$label
 					),
 					'aria_label'         => sprintf(
 					/* translators: %s. Pagination label. */
-						_x( '%s pagination', 'Pagination nave aria-label', 'zenboards' ),
+						_x( '%s pagination', 'Pagination nave aria-label', 'gemboards' ),
 						$label
 					),
 					'class'              => 'pagination',
@@ -1628,19 +1628,19 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 				 * @param string $css_class The class passed by the calling function.
 				 */
 				$template   = apply_filters( "{$this->hook_prefix}/navigation_markup_template", $template, $args['class'] );
-				$classes    = trim( 'navigation zenboards-pagination ' . sanitize_html_class( $args['class'] ) );
+				$classes    = trim( 'navigation gemboards-pagination ' . sanitize_html_class( $args['class'] ) );
 				$navigation = sprintf( $template, $classes, esc_html( $args['screen_reader_text'] ), $links, esc_attr( $args['aria_label'] ) );
 			}
 
 			if ( $args['show_total'] ) {
 				$navigation = sprintf(
 					/* translators: 1: Starting number of items on the current page, 2: Ending number of items, 3: Total number of items. */
-					'<div class="displaying-num">' . esc_html_x( 'Displaying %1$s&#8211;%2$s of %3$s', 'Displaying total item before pagination. E.g. Displaying 10 of 30', 'zenboards' ) . '</div>',
+					'<div class="displaying-num">' . esc_html_x( 'Displaying %1$s&#8211;%2$s of %3$s', 'Displaying total item before pagination. E.g. Displaying 10 of 30', 'gemboards' ) . '</div>',
 					number_format_i18n( ( $this->page - 1 ) * $this->per_page + 1 ),
 					number_format_i18n( min( $this->page * $this->per_page, $this->get_found_results() ) ),
 					number_format_i18n( $this->get_found_results() ) ) . PHP_EOL . $navigation;
 
-				$navigation = '<div class="zenboards-width-full zenboards-flex zenboards-flex-align-center zenboards-flex-justify-between">' . $navigation . '</div>';
+				$navigation = '<div class="gemboards-width-full gemboards-flex gemboards-flex-align-center gemboards-flex-justify-between">' . $navigation . '</div>';
 			}
 		}
 

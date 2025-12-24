@@ -1,15 +1,15 @@
 <?php
 
-namespace ZenBoards\Ajax;
+namespace ZemBoards\Ajax;
 
-use ZenBoards\Classes\AbstractAjaxHandler;
-use ZenBoards\Classes\Exception\ZenboardsException;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Collections\ColumnCollection;
-use ZenBoards\Entities\Column;
-use ZenBoards\WpOrm\DB;
-use ZenBoards\Schemas\ColumnSchema;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\AbstractAjaxHandler;
+use ZemBoards\Classes\Exception\ZenboardsException;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Collections\ColumnCollection;
+use ZemBoards\Entities\Column;
+use ZemBoards\WpOrm\DB;
+use ZemBoards\Schemas\ColumnSchema;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -65,7 +65,7 @@ class Columns extends AbstractAjaxHandler {
 	public function create_column( $request ) {
 		if ( ! isset( $request['column_title'], $request['board_id'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Column title and board ID are required.', 'zenboards' ),
+				'message' => __( 'Column title and board ID are required.', 'gemboards' ),
 			] );
 		}
 
@@ -80,7 +80,7 @@ class Columns extends AbstractAjaxHandler {
 			$column = Helper::get_column( $id );
 			if ( ! $column ) {
 				wp_send_json_error( [
-					'message' => __( 'Invalid column id.', 'zenboards' ),
+					'message' => __( 'Invalid column id.', 'gemboards' ),
 				] );
 			}
 		} else {
@@ -115,7 +115,7 @@ class Columns extends AbstractAjaxHandler {
 		$column = Helper::get_column( $column_id );
 		if ( ! $column ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid column id.', 'zenboards' ),
+				'message' => __( 'Invalid column id.', 'gemboards' ),
 			] );
 		}
 		$column->set_sort_order( $sort_order );
@@ -142,7 +142,7 @@ class Columns extends AbstractAjaxHandler {
 		$column    = Helper::get_column( $column_id );
 		if ( ! $column ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid column id.', 'zenboards' ),
+				'message' => __( 'Invalid column id.', 'gemboards' ),
 			] );
 		}
 
@@ -180,7 +180,7 @@ class Columns extends AbstractAjaxHandler {
 	public function delete_column( $request ) {
 		if ( ! isset( $request['column_id'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Column ID is required.', 'zenboards' ),
+				'message' => __( 'Column ID is required.', 'gemboards' ),
 			] );
 		}
 
@@ -188,12 +188,12 @@ class Columns extends AbstractAjaxHandler {
 		$column = Helper::get_column( $id );
 		if ( ! $column ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid column id.', 'zenboards' ),
+				'message' => __( 'Invalid column id.', 'gemboards' ),
 			] );
 		}
 		try {
 			$column->delete();
-			wp_send_json_success( [ 'message' => __( 'Column deleted successfully.', 'zenboards' ) ] );
+			wp_send_json_success( [ 'message' => __( 'Column deleted successfully.', 'gemboards' ) ] );
 		} catch ( ZenboardsException $e ) {
 			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
 		}

@@ -1,8 +1,8 @@
 <?php
 
-use ZenBoards\Entities\Board;
-use ZenBoards\Entities\Card;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Entities\Board;
+use ZemBoards\Entities\Card;
+use ZemBoards\Utils\Helper;
 
 /**
  * @testdox ajax/card.php - move_card Ajax.

@@ -1,5 +1,5 @@
 <?php
-namespace ZenBoards\Classes\Mention;
+namespace ZemBoards\Classes\Mention;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -10,7 +10,7 @@ class Task extends  Base\Mention {
 	protected string $type = 'task';
 
 	public static function init() : void {
-		$post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
+		$post_type = GEMBOARDS_PLUGIN_SLUG . '_task';
 		add_filter( "rest_prepare_{$post_type}", function ( $response, $post, $request ) {
 			$ins                                   = new static( '', $post->ID );
 			$response->data['content']['rendered'] = $ins->rendered();

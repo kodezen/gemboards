@@ -4,7 +4,7 @@ trait Zenboards_Test_Helper {
 
 	protected function create_and_set_admin_user() {
 		$role = get_role( 'administrator' );
-		$role->add_cap( 'manage_zenboards' );
+		$role->add_cap( 'manage_gemboards' );
 
 		/** @var WP_UnitTestCase $this */
 		$user_id = $this->factory()->user->create( [

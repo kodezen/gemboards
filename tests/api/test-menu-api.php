@@ -1,9 +1,9 @@
 <?php
 
-use ZenBoards\Entities\Board;
-use ZenBoards\Entities\Folder;
-use ZenBoards\Entities\Project;
-use ZenBoards\Entities\Role;
+use ZemBoards\Entities\Board;
+use ZemBoards\Entities\Folder;
+use ZemBoards\Entities\Project;
+use ZemBoards\Entities\Role;
 
 /**
  * @testdox Menu API
@@ -23,18 +23,18 @@ class Test_Menu_Api extends Zenboards_REST_Api_TestCase {
 					'object_id'          => [
 						'type'        => 'integer',
 						'required'    => true,
-						'description' => __( 'Object ID', 'zenboards' ),
+						'description' => __( 'Object ID', 'gemboards' ),
 					],
 					'target_object_id'   => [
 						'type'        => 'integer',
 						'required'    => true,
-						'description' => __( 'Target Object ID', 'zenboards' ),
+						'description' => __( 'Target Object ID', 'gemboards' ),
 					],
 					'target_object_type' => [
 						'type'        => 'string',
 						'required'    => true,
 						'enum'        => [ 'project', 'folder' ],
-						'description' => __( 'Target Object Type', 'zenboards' ),
+						'description' => __( 'Target Object Type', 'gemboards' ),
 					],
 				],
 			],

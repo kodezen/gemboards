@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards\Ajax;
+namespace ZemBoards\Ajax;
 
-use ZenBoards\Classes\AbstractAjaxHandler;
+use ZemBoards\Classes\AbstractAjaxHandler;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -41,35 +41,35 @@ class Auth extends AbstractAjaxHandler {
 	public function user_registration( array $payload ) {
 		if ( ! isset( $payload['first_name'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'First name is required.', 'zenboards' ),
+				'message' => __( 'First name is required.', 'gemboards' ),
 			] );
 		}
 		if ( ! isset( $payload['last_name'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Last name is required.', 'zenboards' ),
+				'message' => __( 'Last name is required.', 'gemboards' ),
 			] );
 		}
 		if ( ! isset( $payload['email'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Email is required.', 'zenboards' ),
+				'message' => __( 'Email is required.', 'gemboards' ),
 			] );
 		}
 		if ( ! isset( $payload['password'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Password is required.', 'zenboards' ),
+				'message' => __( 'Password is required.', 'gemboards' ),
 			] );
 		}
 
 		$email = sanitize_email( $payload['email'] );
 		if ( ! is_email( $email ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid email address.', 'zenboards' ),
+				'message' => __( 'Invalid email address.', 'gemboards' ),
 			] );
 		}
 
 		if ( email_exists( $email ) ) {
 			wp_send_json_error( [
-				'message' => __( 'A user with this email already exists.', 'zenboards' ),
+				'message' => __( 'A user with this email already exists.', 'gemboards' ),
 			] );
 		}
 
@@ -97,7 +97,7 @@ class Auth extends AbstractAjaxHandler {
 		wp_set_auth_cookie( $user_id );
 
 		wp_send_json_success( [
-			'message' => __( 'Registration successful.', 'zenboards' ),
+			'message' => __( 'Registration successful.', 'gemboards' ),
 			'user_id' => $user_id,
 		] );
 	}
@@ -105,26 +105,26 @@ class Auth extends AbstractAjaxHandler {
 	public function user_login( array $payload ) {
 		if ( ! isset( $payload['email'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Email is required.', 'zenboards' ),
+				'message' => __( 'Email is required.', 'gemboards' ),
 			] );
 		}
 		if ( ! isset( $payload['password'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Password is required.', 'zenboards' ),
+				'message' => __( 'Password is required.', 'gemboards' ),
 			] );
 		}
 
 		$email = sanitize_email( $payload['email'] );
 		if ( ! is_email( $email ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid email address.', 'zenboards' ),
+				'message' => __( 'Invalid email address.', 'gemboards' ),
 			] );
 		}
 
 		$user = get_user_by( 'email', $email );
 		if ( ! $user ) {
 			wp_send_json_error( [
-				'message' => __( 'No account found with this email.', 'zenboards' ),
+				'message' => __( 'No account found with this email.', 'gemboards' ),
 			] );
 		}
 
@@ -137,7 +137,7 @@ class Auth extends AbstractAjaxHandler {
 		$user = wp_signon( $credentials, is_ssl() );
 		if ( is_wp_error( $user ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid credentials provided.', 'zenboards' ),
+				'message' => __( 'Invalid credentials provided.', 'gemboards' ),
 			] );
 		}
 

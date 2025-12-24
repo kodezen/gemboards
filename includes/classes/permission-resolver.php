@@ -1,9 +1,9 @@
 <?php
 
-namespace ZenBoards\Classes;
+namespace ZemBoards\Classes;
 
-use ZenBoards\Settings\Base;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Settings\Base;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,7 +17,7 @@ class PermissionResolver {
 			return false;
 		}
 
-		if ( current_user_can( 'manage_zenboards' ) ) {
+		if ( current_user_can( 'manage_gemboards' ) ) {
 			return true;
 		}
 
@@ -34,7 +34,7 @@ class PermissionResolver {
 			global $wpdb;
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 			$role = $wpdb->get_var( $wpdb->prepare(
-				"SELECT role FROM {$wpdb->prefix}zenboards_roles WHERE user_id = %d AND object_id = %d AND object_type = 'project' LIMIT 1",
+				"SELECT role FROM {$wpdb->prefix}gemboards_roles WHERE user_id = %d AND object_id = %d AND object_type = 'project' LIMIT 1",
 				$user_id,
 				$project_id
 			) );
@@ -66,7 +66,7 @@ class PermissionResolver {
 			if ( false === $project_id ) {
 				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 				$project_id = $wpdb->get_var(
-					$wpdb->prepare( "SELECT project_id FROM {$wpdb->prefix}zenboards_boards WHERE id = %d LIMIT 1", (int) $request['board_id'] )
+					$wpdb->prepare( "SELECT project_id FROM {$wpdb->prefix}gemboards_boards WHERE id = %d LIMIT 1", (int) $request['board_id'] )
 				);
 				// phpcs:enable
 				if ( $project_id ) {
@@ -89,8 +89,8 @@ class PermissionResolver {
 				$project_id = $wpdb->get_var(
 					$wpdb->prepare( "
                     SELECT b.project_id
-                    FROM {$wpdb->prefix}zenboards_columns c
-                    INNER JOIN {$wpdb->prefix}zenboards_boards b ON b.id = c.board_id
+                    FROM {$wpdb->prefix}gemboards_columns c
+                    INNER JOIN {$wpdb->prefix}gemboards_boards b ON b.id = c.board_id
                     WHERE c.id = %d
                     LIMIT 1
                 ", (int) $request['column_id'] )
@@ -116,8 +116,8 @@ class PermissionResolver {
 				$project_id = $wpdb->get_var(
 					$wpdb->prepare( "
                     SELECT b.project_id
-                    FROM {$wpdb->prefix}zenboards_cards c
-                    INNER JOIN {$wpdb->prefix}zenboards_boards b ON b.id = c.board_id
+                    FROM {$wpdb->prefix}gemboards_cards c
+                    INNER JOIN {$wpdb->prefix}gemboards_boards b ON b.id = c.board_id
                     WHERE c.id = %d
                     LIMIT 1
                 ", (int) $request['card_id'] )
@@ -144,8 +144,8 @@ class PermissionResolver {
 				$project_id = $wpdb->get_var(
 					$wpdb->prepare( "
                     SELECT b.project_id
-                    FROM {$wpdb->prefix}zenboards_cards c
-                    INNER JOIN {$wpdb->prefix}zenboards_boards b ON b.id = c.board_id
+                    FROM {$wpdb->prefix}gemboards_cards c
+                    INNER JOIN {$wpdb->prefix}gemboards_boards b ON b.id = c.board_id
                     WHERE c.sprint_id = %d
                     LIMIT 1
                 ", (int) $request['sprint_id'] )
@@ -170,7 +170,7 @@ class PermissionResolver {
 			if ( false === $project_id ) {
 				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 				$project_id = $wpdb->get_var(
-					$wpdb->prepare( "SELECT project_id FROM {$wpdb->prefix}zenboards_folders WHERE id = %d LIMIT 1", (int) $request['folder_id'] )
+					$wpdb->prepare( "SELECT project_id FROM {$wpdb->prefix}gemboards_folders WHERE id = %d LIMIT 1", (int) $request['folder_id'] )
 				);
 				// phpcs:enable
 				if ( $project_id ) {
@@ -193,8 +193,8 @@ class PermissionResolver {
 				$project_id = $wpdb->get_var(
 					$wpdb->prepare( "
                     SELECT b.project_id
-                    FROM {$wpdb->prefix}zenboards_cards c
-                    INNER JOIN {$wpdb->prefix}zenboards_boards b ON b.id = c.board_id
+                    FROM {$wpdb->prefix}gemboards_cards c
+                    INNER JOIN {$wpdb->prefix}gemboards_boards b ON b.id = c.board_id
                     WHERE c.task_id = %d
                     LIMIT 1
                 ", (int) $request['task_id'] )

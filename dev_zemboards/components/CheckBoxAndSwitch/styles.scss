@@ -1,0 +1,4 @@
+.gemboards-checkbox-switch__control:is(:checked, [data-checked], [aria-checked=true], [data-state=checked]) {
+    background: var(--gemboards-primary-color);
+    border: 0;
+}

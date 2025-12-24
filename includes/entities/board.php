@@ -1,17 +1,17 @@
 <?php
 
-namespace ZenBoards\Entities;
+namespace ZemBoards\Entities;
 
-use ZenBoards\Classes\AbstractEntity;
-use ZenBoards\Classes\Datetime;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Collections\ColumnCollection;
-use ZenBoards\factories\BoardFactory;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\AbstractEntity;
+use ZemBoards\Classes\Datetime;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Collections\ColumnCollection;
+use ZemBoards\factories\BoardFactory;
+use ZemBoards\Utils\Helper;
 
 class Board extends AbstractEntity {
 
-	protected string $table = 'zenboards_boards';
+	protected string $table = 'gemboards_boards';
 	protected string $object_type = 'board';
 
 	protected array $data = [
@@ -263,7 +263,7 @@ class Board extends AbstractEntity {
 		// Not using any filter for handling format.
 		// If necessary update format for column in $wpdb::$field_types.
 		return [
-			'data'   => apply_filters( 'zenboards/' . $this->object_type . '/db/' . $context, $data, $this ),
+			'data'   => apply_filters( 'gemboards/' . $this->object_type . '/db/' . $context, $data, $this ),
 			'format' => $format,
 		];
 	}

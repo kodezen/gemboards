@@ -29,7 +29,7 @@ require_once "{$_tests_dir}/includes/functions.php";
  * Manually load the plugin being tested.
  */
 function _manually_load_plugin() {
-	require dirname( __FILE__, 2 ) . '/zenboards.php';
+	require dirname( __FILE__, 2 ) . '/gemboards.php';
 }
 
 tests_add_filter( 'muplugins_loaded', '_manually_load_plugin' );
@@ -38,6 +38,6 @@ tests_add_filter( 'muplugins_loaded', '_manually_load_plugin' );
 require "{$_tests_dir}/includes/bootstrap.php";
 
 // custom abstract classes
-require_once dirname( __FILE__, 2 ) . '/tests/zenboards-test-helper.php';
-require_once dirname( __FILE__, 2 ) . '/tests/zenboards-rest-api-testcase.php';
-require_once dirname( __FILE__, 2 ) . '/tests/zenboards-ajax-testcase.php';
+require_once dirname( __FILE__, 2 ) . '/tests/gemboards-test-helper.php';
+require_once dirname( __FILE__, 2 ) . '/tests/gemboards-rest-api-testcase.php';
+require_once dirname( __FILE__, 2 ) . '/tests/gemboards-ajax-testcase.php';

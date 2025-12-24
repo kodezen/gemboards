@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards\Classes\Exception;
+namespace ZemBoards\Classes\Exception;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	die();

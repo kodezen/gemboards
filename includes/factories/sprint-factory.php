@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards\factories;
+namespace ZemBoards\factories;
 
-use ZenBoardsPro\Entities\Sprint;
+use ZemBoardsPro\Entities\Sprint;
 
 class SprintFactory extends ZenboardsFactory {
 

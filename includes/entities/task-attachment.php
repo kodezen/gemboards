@@ -1,13 +1,13 @@
 <?php
 
-namespace ZenBoards\Entities;
+namespace ZemBoards\Entities;
 
-use ZenBoards\Classes\AbstractEntity;
-use ZenBoards\Classes\Datetime;
+use ZemBoards\Classes\AbstractEntity;
+use ZemBoards\Classes\Datetime;
 
 class TaskAttachment extends AbstractEntity {
 
-	protected string $table       = 'zenboards_task_attachments';
+	protected string $table       = 'gemboards_task_attachments';
 	protected string $object_type = 'task_attachment';
 
 	protected array $data = [
@@ -79,13 +79,13 @@ class TaskAttachment extends AbstractEntity {
 
 	public function create() {
 		parent::create();
-		do_action( 'zenboards/task/attachment/created', $this->get_id(), $this->get_task_id() );
+		do_action( 'gemboards/task/attachment/created', $this->get_id(), $this->get_task_id() );
 	}
 
 	public function delete( bool $force_delete = false ): bool {
 		$data = $this->get_data();
 		if ( parent::delete( $force_delete ) ) {
-			do_action( 'zenboards/task/attachment/deleted', $this->get_id(), $this->get_task_id(), $data );
+			do_action( 'gemboards/task/attachment/deleted', $this->get_id(), $this->get_task_id(), $data );
 			return true;
 		}
 

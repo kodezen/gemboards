@@ -1,13 +1,13 @@
 <?php
 
-namespace ZenBoards\Collections;
+namespace ZemBoards\Collections;
 
-use ZenBoards\Classes\AbstractCollection;
-use ZenBoards\Entities\Folder;
+use ZemBoards\Classes\AbstractCollection;
+use ZemBoards\Entities\Folder;
 
 class FolderCollection extends AbstractCollection {
 
-	protected string $table = 'zenboards_folders';
+	protected string $table = 'gemboards_folders';
 
 	protected string $object_type = 'folder';
 

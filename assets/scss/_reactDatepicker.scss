@@ -21,17 +21,17 @@
         font-weight: 500;
     }
     &__day--selected {
-        background: var(--zenboards-primary-color);
+        background: var(--gemboards-primary-color);
         &:hover {
-            background: var(--zenboards-primary-color) !important;
+            background: var(--gemboards-primary-color) !important;
         }
     }
     &__day--keyboard-selected {
-        background: var(--zenboards-primary-color);
+        background: var(--gemboards-primary-color);
         color: #fff;
         &:hover {
             color: #fff;
-            background: var(--zenboards-primary-color) !important;
+            background: var(--gemboards-primary-color) !important;
         }
     }
 

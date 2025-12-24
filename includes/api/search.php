@@ -1,11 +1,11 @@
 <?php
 
-namespace ZenBoards\API;
+namespace ZemBoards\API;
 
 use WP_REST_Controller;
 use WP_REST_Server;
 use stdClass;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Utils\Helper;
 
 
 if ( ! defined('ABSPATH') ) {
@@ -15,7 +15,7 @@ class Search extends WP_REST_Controller {
 
 	public static function init() {
 		$self            = new self();
-		$self->namespace = 'zenboards/v1';
+		$self->namespace = 'gemboards/v1';
 		$self->rest_base = 'search';
 		add_action('rest_api_init', [ $self, 'register_routes' ]);
 	}
@@ -33,7 +33,7 @@ class Search extends WP_REST_Controller {
 						'q' => [
 							'type'        => 'string',
 							'required'    => false,
-							'description' => __('Search query parameter', 'zenboards'),
+							'description' => __('Search query parameter', 'gemboards'),
 						],
 					],
 				],

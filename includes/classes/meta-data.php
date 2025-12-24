@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards\Classes;
+namespace ZemBoards\Classes;
 
 use JsonSerializable;
 

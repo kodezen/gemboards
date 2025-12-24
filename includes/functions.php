@@ -3,12 +3,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use ZenBoards\Entities\Notification;
-use ZenBoards\Entities\NotifiedUser;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Entities\Notification;
+use ZemBoards\Entities\NotifiedUser;
+use ZemBoards\Utils\Helper;
 
-if ( ! function_exists( 'zenboards_task_comment_query' ) ) {
-	function zenboards_task_comment_query( $args, $request ) {
+if ( ! function_exists( 'gemboards_task_comment_query' ) ) {
+	function gemboards_task_comment_query( $args, $request ) {
 		if ( empty( $request['type'] ) ) {
 			return $args;
 		}
@@ -19,7 +19,7 @@ if ( ! function_exists( 'zenboards_task_comment_query' ) ) {
 
 		$post_id          = (int) $request['post'];
 		$target_post_type = get_post_type( $post_id );
-		$post_type        = ZENBOARDS_PLUGIN_SLUG . '_task';
+		$post_type        = GEMBOARDS_PLUGIN_SLUG . '_task';
 
 		if ( $target_post_type === $post_type ) {
 			$args['type'] = sanitize_text_field( $request['type'] );
@@ -29,10 +29,10 @@ if ( ! function_exists( 'zenboards_task_comment_query' ) ) {
 	}
 }
 
-if ( ! function_exists( 'zenboards_task_comment_query_params' ) ) {
-	function zenboards_task_comment_query_params( $params ) {
+if ( ! function_exists( 'gemboards_task_comment_query_params' ) ) {
+	function gemboards_task_comment_query_params( $params ) {
 		$params['type'] = [
-			'description'       => __( 'Filter comments by comment type', 'zenboards' ),
+			'description'       => __( 'Filter comments by comment type', 'gemboards' ),
 			'type'              => 'string',
 			'sanitize_callback' => 'sanitize_text_field',
 		];
@@ -41,8 +41,8 @@ if ( ! function_exists( 'zenboards_task_comment_query_params' ) ) {
 	}
 }
 
-if ( ! function_exists( 'zenboards_task_mention_notification' ) ) {
-	function zenboards_task_mention_notification( ?int $task_id, ?array $usernames ): void {
+if ( ! function_exists( 'gemboards_task_mention_notification' ) ) {
+	function gemboards_task_mention_notification( ?int $task_id, ?array $usernames ): void {
 		$current_user = wp_get_current_user();
 		if ( is_array( $usernames ) && ! empty( $current_user->user_login ) ) {
 			$usernames = array_diff( $usernames, [ $current_user->user_login ] );
@@ -62,15 +62,15 @@ if ( ! function_exists( 'zenboards_task_mention_notification' ) ) {
 		$notification->set_from_user_id( get_current_user_id() );
 		$notification->set_message(
 		// translators: %s is the task title.
-			sprintf( __( 'You are mentioned in %s', 'zenboards' ), $task->post_title
+			sprintf( __( 'You are mentioned in %s', 'gemboards' ), $task->post_title
 			) );
 		$notification->set_meta( wp_json_encode( $task ) );
 		$notification->save();
 	}
 }
 
-if ( ! function_exists( 'zenboards_task_comment_mention_notification' ) ) {
-	function zenboards_task_comment_mention_notification( ?int $task_comment_id, ?array $usernames ): void {
+if ( ! function_exists( 'gemboards_task_comment_mention_notification' ) ) {
+	function gemboards_task_comment_mention_notification( ?int $task_comment_id, ?array $usernames ): void {
 		$current_user = wp_get_current_user();
 		if ( is_array( $usernames ) && ! empty( $current_user->user_login ) ) {
 			$usernames = array_diff( $usernames, [ $current_user->user_login ] );
@@ -90,7 +90,7 @@ if ( ! function_exists( 'zenboards_task_comment_mention_notification' ) ) {
 		$notification->set_notification_object_type( 'task' );
 		$notification->set_message(
 		// translators: %s is the comment author name.
-			sprintf( __( 'You are mentioned in comment of %s', 'zenboards' ), $task_comment->comment_author )
+			sprintf( __( 'You are mentioned in comment of %s', 'gemboards' ), $task_comment->comment_author )
 		);
 		$notification->set_meta( wp_json_encode( $task_comment ) );
 		$notification->set_from_user_id( get_current_user_id() );
@@ -111,14 +111,14 @@ if ( ! function_exists( 'zenboards_task_comment_mention_notification' ) ) {
 	}
 }
 
-if ( ! function_exists( 'zenboards_board_member_assigned' ) ) {
-	function zenboards_board_member_assigned( int $board_id, int $user_id ): void {
+if ( ! function_exists( 'gemboards_board_member_assigned' ) ) {
+	function gemboards_board_member_assigned( int $board_id, int $user_id ): void {
 		try {
 			$current_user = wp_get_current_user();
 			$user         = get_userdata( $user_id );
 			$comment      = sprintf(
 			/* translators: 1: Name of an assigned user 2: Name of by-assigned user */
-				__( '%1$s is assigned by %2$s', 'zenboards' ),
+				__( '%1$s is assigned by %2$s', 'gemboards' ),
 				$user->display_name,
 				$current_user->display_name ?? 'System'
 			);
@@ -159,14 +159,14 @@ if ( ! function_exists( 'zenboards_board_member_assigned' ) ) {
 }
 
 
-if ( ! function_exists( 'zenboards_board_member_removed' ) ) {
-	function zenboards_board_member_removed( int $board_id, int $user_id ): void {
+if ( ! function_exists( 'gemboards_board_member_removed' ) ) {
+	function gemboards_board_member_removed( int $board_id, int $user_id ): void {
 		try {
 			$current_user = wp_get_current_user();
 			$user         = get_userdata( $user_id );
 			$comment      = sprintf(
 			/* translators: 1: Name of a removed user 2: Name of by-removed user */
-				__( '%1$s is removed by %2$s', 'zenboards' ),
+				__( '%1$s is removed by %2$s', 'gemboards' ),
 				$user->display_name,
 				$current_user->display_name ?? 'System'
 			);
@@ -206,15 +206,15 @@ if ( ! function_exists( 'zenboards_board_member_removed' ) ) {
 	}
 }
 
-if ( ! function_exists( 'zenboards_top_bar_link' ) ) {
-	function zenboards_top_bar_link( $wp_admin_bar ): void {
+if ( ! function_exists( 'gemboards_top_bar_link' ) ) {
+	function gemboards_top_bar_link( $wp_admin_bar ): void {
 		if ( ! is_admin() && ! is_user_logged_in() ) {
 			return;
 		}
 
 		$wp_admin_bar->add_node( [
 			'id'     => 'visit_workspace',
-			'title'  => __( 'Visit Workspace', 'zenboards' ),
+			'title'  => __( 'Visit Workspace', 'gemboards' ),
 			'href'   => home_url( Helper::get_settings( 'path', '' ) ),
 			'meta'   => [
 				'target' => '_blank',

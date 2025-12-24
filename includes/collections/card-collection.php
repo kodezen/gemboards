@@ -1,15 +1,15 @@
 <?php
 
-namespace ZenBoards\Collections;
+namespace ZemBoards\Collections;
 
-use ZenBoards\Classes\AbstractCollection;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Entities\Card;
-use ZenBoards\entities\CardAssignee;
+use ZemBoards\Classes\AbstractCollection;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Entities\Card;
+use ZemBoards\entities\CardAssignee;
 
 class CardCollection extends AbstractCollection {
 
-	protected string $table = 'zenboards_cards';
+	protected string $table = 'gemboards_cards';
 
 	protected string $object_type = 'card';
 
@@ -67,7 +67,7 @@ class CardCollection extends AbstractCollection {
 	 */
 	public static function get_cards_no_assignee( int $board_id, int $column_id ): array {
 		$cache_key   = "get_cards_no_assignee_{$board_id}_$column_id";
-		$cache_group = 'zenboards_card_assignees';
+		$cache_group = 'gemboards_card_assignees';
 		$card_ids    = wp_cache_get( $cache_key, $cache_group );
 
 		if ( false === $card_ids ) {
@@ -78,8 +78,8 @@ class CardCollection extends AbstractCollection {
 					"SELECT
 							c.id
 						FROM
-							{$wpdb->prefix}zenboards_cards AS c
-							LEFT JOIN {$wpdb->prefix}zenboards_card_assignees AS ca ON ca.card_id = c.id
+							{$wpdb->prefix}gemboards_cards AS c
+							LEFT JOIN {$wpdb->prefix}gemboards_card_assignees AS ca ON ca.card_id = c.id
 						WHERE
 							ca.card_id IS NULL AND c.column_id = %d AND c.board_id = %d AND c.archived = 0", $column_id, $board_id
 				)
@@ -117,8 +117,8 @@ class CardCollection extends AbstractCollection {
 			return [];
 		}
 
-		$cache_key   = 'zenboards_card_ids_for_board_' . $board_id . '_' . $search;
-		$cache_group = 'zenboards_cards';
+		$cache_key   = 'gemboards_card_ids_for_board_' . $board_id . '_' . $search;
+		$cache_group = 'gemboards_cards';
 		$has_cache   = wp_cache_get( $cache_key, $cache_group );
 
 		$card_ids = [];
@@ -139,7 +139,7 @@ class CardCollection extends AbstractCollection {
 							card.id
 						FROM
 							wp_posts AS post
-							INNER JOIN wp_zenboards_cards card ON post.ID = card.task_id AND card.board_id = %d AND card.archived = 0
+							INNER JOIN wp_gemboards_cards card ON post.ID = card.task_id AND card.board_id = %d AND card.archived = 0
 						WHERE
 							post.post_title LIKE %s
 							OR post.post_content LIKE %s',

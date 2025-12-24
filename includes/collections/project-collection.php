@@ -1,13 +1,13 @@
 <?php
 
-namespace ZenBoards\Collections;
+namespace ZemBoards\Collections;
 
-use ZenBoards\Classes\AbstractCollection;
-use ZenBoards\Entities\Project;
+use ZemBoards\Classes\AbstractCollection;
+use ZemBoards\Entities\Project;
 
 class ProjectCollection extends AbstractCollection {
 
-	protected string $table = 'zenboards_projects';
+	protected string $table = 'gemboards_projects';
 
 	protected string $object_type = 'project';
 

@@ -1,13 +1,13 @@
 <?php
 
-namespace ZenBoards\Collections;
+namespace ZemBoards\Collections;
 
-use ZenBoards\Classes\AbstractCollection;
-use ZenBoards\Entities\Role;
+use ZemBoards\Classes\AbstractCollection;
+use ZemBoards\Entities\Role;
 
 class RoleCollection extends AbstractCollection {
 
-	protected string $table = 'zenboards_roles';
+	protected string $table = 'gemboards_roles';
 
 	protected string $object_type = 'role';
 

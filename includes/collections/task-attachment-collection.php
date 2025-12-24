@@ -1,13 +1,13 @@
 <?php
 
-namespace ZenBoards\Collections;
+namespace ZemBoards\Collections;
 
-use ZenBoards\Classes\AbstractCollection;
-use ZenBoards\Entities\TaskAttachment;
+use ZemBoards\Classes\AbstractCollection;
+use ZemBoards\Entities\TaskAttachment;
 
 class TaskAttachmentCollection extends AbstractCollection {
 
-	protected string $table = 'zenboards_task_attachments';
+	protected string $table = 'gemboards_task_attachments';
 
 	protected string $object_type = 'task_attachment';
 

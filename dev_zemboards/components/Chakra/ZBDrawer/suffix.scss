@@ -1,0 +1,12 @@
+.gemboards-drawer {
+    &--sidebar {
+        .gemboards-drawer__panel {
+            border-right: 1px solid var(--gemboards-border-color);
+            width: 264px !important;
+        }
+        .gemboards-drawer__body {
+            padding: 0;
+            height: calc(100vh - 55px);
+        }
+    }
+}

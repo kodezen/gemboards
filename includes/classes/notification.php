@@ -1,12 +1,12 @@
 <?php
-namespace ZenBoards\Classes;
+namespace ZemBoards\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 use Exception;
-use ZenBoards\WpOrm\DB;
-use ZenBoards\Utils\Helper;
+use ZemBoards\WpOrm\DB;
+use ZemBoards\Utils\Helper;
 class Notification {
 	private ?int $notification_id = null;
 	private ?int $board_id        = null;
@@ -62,7 +62,7 @@ class Notification {
 
 	public function to_users( array $ids ) : self {
 		if ( empty( $ids ) ) {
-			throw new Exception( esc_html__( 'To user id[s] is empty', 'zenboards' ) );
+			throw new Exception( esc_html__( 'To user id[s] is empty', 'gemboards' ) );
 		}
 		$this->to_users = array_column(
 			( new DB( 'users' ) )
@@ -74,14 +74,14 @@ class Notification {
 		);
 
 		if ( empty( $this->to_users ) ) {
-			throw new Exception( esc_html__( 'Invalid to user id[s]', 'zenboards' ) );
+			throw new Exception( esc_html__( 'Invalid to user id[s]', 'gemboards' ) );
 		}
 		return $this;
 	}
 
 	public function to_users_by_username( array $usernames ) : self {
 		if ( empty( $usernames ) ) {
-			throw new Exception( esc_html__( 'To user id[s] is empty', 'zenboards' ) );
+			throw new Exception( esc_html__( 'To user id[s] is empty', 'gemboards' ) );
 		}
 		$this->to_users = array_column(
 			( new DB( 'users' ) )
@@ -93,7 +93,7 @@ class Notification {
 		);
 
 		if ( empty( $this->to_users ) ) {
-			throw new Exception( esc_html__( 'Invalid to user id[s]', 'zenboards' ) );
+			throw new Exception( esc_html__( 'Invalid to user id[s]', 'gemboards' ) );
 		}
 		return $this;
 	}
@@ -144,7 +144,7 @@ class Notification {
 				->first()
 				->toArray();
 		if ( empty( $data ) ) {
-			throw new Exception( esc_html__( 'Invalid notification  id', 'zenboards' ) );
+			throw new Exception( esc_html__( 'Invalid notification  id', 'gemboards' ) );
 		}
 
 		$ins                  = new static( $data['event_type'], $data['object_type'], $data['message'] );
@@ -157,7 +157,7 @@ class Notification {
 
 	public function exclude_users( array $ids ) : bool {
 		if ( empty( $this->notification_id  ) ) {
-			throw new Exception( esc_html__( 'Invalid notification  id', 'zenboards' ) );
+			throw new Exception( esc_html__( 'Invalid notification  id', 'gemboards' ) );
 		}
 		return ( new DB( Helper::BOARDS_NOTIFIED_USER_TABLE ) )
 			->where( 'notification_id', '=', $this->notification_id )
@@ -167,7 +167,7 @@ class Notification {
 
 	public function delete() : bool {
 		if ( empty( $this->notification_id  ) ) {
-			throw new Exception( esc_html__( 'Invalid notification  id', 'zenboards' ) );
+			throw new Exception( esc_html__( 'Invalid notification  id', 'gemboards' ) );
 		}
 		$is_deleted = ( new DB( Helper::BOARDS_NOTIFICATION_TABLE ) )
 				->where( 'id', '=', $this->notification_id )

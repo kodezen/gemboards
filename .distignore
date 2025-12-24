@@ -16,7 +16,7 @@ prepros.config
 .prettierignore
 .prettierrc.json
 .prettierrc.js
-dev_zenboards
+dev_gemboards
 src
 .DS_Store
 .eslintignore

@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards;
+namespace ZemBoards;
 
-use ZenBoards\Utils\Helper;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -19,7 +19,7 @@ class Assets {
 	}
 
 	public function frontend_scripts() {
-		$route = get_query_var( 'zenboards_app_route' );
+		$route = get_query_var( 'gemboards_app_route' );
 		if ( empty( $route ) && ! Helper::get_settings( 'load_on_entire_site', false ) ) {
 			return;
 		}
@@ -30,32 +30,32 @@ class Assets {
 
 		// phpcs:disable WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		wp_enqueue_style(
-			'zenboards-web-font',
+			'gemboards-web-font',
 			'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap',
 			[],
 			null
 		);
 		// phpcs:enable
 
-		wp_enqueue_style( 'zenboards-app-style', ZENBOARDS_ASSETS_URI . 'build/app.css', array( 'wp-components' ), filemtime( ZENBOARDS_ASSETS_DIR_PATH . 'build/app.css' ) );
+		wp_enqueue_style( 'gemboards-app-style', GEMBOARDS_ASSETS_URI . 'build/app.css', array( 'wp-components' ), filemtime( GEMBOARDS_ASSETS_DIR_PATH . 'build/app.css' ) );
 
-		$dependencies = include ZENBOARDS_ASSETS_DIR_PATH . sprintf( 'build/app.%s.asset.php', ZENBOARDS_VERSION );
+		$dependencies = include GEMBOARDS_ASSETS_DIR_PATH . sprintf( 'build/app.%s.asset.php', GEMBOARDS_VERSION );
 
 		wp_enqueue_script(
-			'zenboards-app-scripts',
-			ZENBOARDS_ASSETS_URI . sprintf( 'build/app.%s.js', ZENBOARDS_VERSION ),
+			'gemboards-app-scripts',
+			GEMBOARDS_ASSETS_URI . sprintf( 'build/app.%s.js', GEMBOARDS_VERSION ),
 			$dependencies['dependencies'],
 			$dependencies['version'],
 			true
 		);
-		wp_localize_script( 'zenboards-app-scripts', 'ZenBoardsGlobal', $this->get_scripts_data() );
-		wp_set_script_translations( 'zenboards-app-scripts', 'zenboards', ZENBOARDS_ROOT_DIR_PATH . 'languages' );
+		wp_localize_script( 'gemboards-app-scripts', 'ZemBoardsGlobal', $this->get_scripts_data() );
+		wp_set_script_translations( 'gemboards-app-scripts', 'gemboards', GEMBOARDS_ROOT_DIR_PATH . 'languages' );
 	}
 
 	public function get_scripts_data(): array {
-		global $zenboards_settings;
+		global $gemboards_settings;
 
-		$permissions        = (array) $zenboards_settings->permissions;
+		$permissions        = (array) $gemboards_settings->permissions;
 		$object_permissions = array_map( function ( $role ) use ( $permissions ) {
 			$filtered_permissions = array_filter( $permissions, fn( $permission ) => $permission->{$role->get_role()} );
 
@@ -64,13 +64,13 @@ class Assets {
 			] );
 		}, Helper::get_user_roles( get_current_user_id() ) );
 
-		return apply_filters( 'zenboards/frontend_scripts_data', [
+		return apply_filters( 'gemboards/frontend_scripts_data', [
 			'nonce'                 => wp_create_nonce( 'wp_rest' ),
-			'zenboards_nonce'       => wp_create_nonce( 'zenboards_nonce' ),
+			'gemboards_nonce'       => wp_create_nonce( 'gemboards_nonce' ),
 			'rest_url'              => esc_url_raw( rest_url() ),
-			'namespace'             => ZENBOARDS_PLUGIN_SLUG . '/v1/',
-			'plugin_root_url'       => ZENBOARDS_PLUGIN_ROOT_URI,
-			'plugin_root_path'      => ZENBOARDS_ROOT_DIR_PATH,
+			'namespace'             => GEMBOARDS_PLUGIN_SLUG . '/v1/',
+			'plugin_root_url'       => GEMBOARDS_PLUGIN_ROOT_URI,
+			'plugin_root_path'      => GEMBOARDS_ROOT_DIR_PATH,
 			'ajax_url'              => esc_url( admin_url( 'admin-ajax.php' ) ),
 			'admin_url'             => admin_url(),
 			'site_url'              => site_url(),
@@ -78,17 +78,17 @@ class Assets {
 			'current_user_id'       => get_current_user_id(),
 			'is_rtl'                => is_rtl(),
 			'is_admin'              => is_admin(),
-			'title'                 => $zenboards_settings->title,
-			'path'                  => $zenboards_settings->path,
-			'logo'                  => $zenboards_settings->logo,
-			'logo_url'              => ! empty( $zenboards_settings->logo ) ? wp_get_attachment_image_url( $zenboards_settings->logo, 'full' ) : str_replace( rtrim( site_url(), '/' ), '', plugins_url( '/assets/images/logo.svg', ZENBOARDS_PLUGIN_FILE ) ),
-			'notification_position' => $zenboards_settings->notification_position,
+			'title'                 => $gemboards_settings->title,
+			'path'                  => $gemboards_settings->path,
+			'logo'                  => $gemboards_settings->logo,
+			'logo_url'              => ! empty( $gemboards_settings->logo ) ? wp_get_attachment_image_url( $gemboards_settings->logo, 'full' ) : str_replace( rtrim( site_url(), '/' ), '', plugins_url( '/assets/images/logo.svg', GEMBOARDS_PLUGIN_FILE ) ),
+			'notification_position' => $gemboards_settings->notification_position,
 			'is_pro'                => Helper::has_pro(),
 			'current_user_can'      => [
 				'manage_options'   => current_user_can( 'manage_options' ),
-				'manage_zenboards' => current_user_can( 'manage_zenboards' ),
+				'manage_gemboards' => current_user_can( 'manage_gemboards' ),
 				'app_route'        => [
-					'route'      => get_query_var( 'zenboards_app_route' ),
+					'route'      => get_query_var( 'gemboards_app_route' ),
 					'board_id'   => get_query_var( 'board_id' ),
 					'project_id' => get_query_var( 'project_id' ),
 					'sprint_id'  => get_query_var( 'sprint_id' ),
@@ -101,7 +101,7 @@ class Assets {
 
 	public function enqueue_admin_assets(): void {
 		$screen = get_current_screen();
-		if ( 'toplevel_page_zenboards-settings' !== $screen->id ) {
+		if ( 'toplevel_page_gemboards-settings' !== $screen->id ) {
 			return;
 		}
 
@@ -109,26 +109,26 @@ class Assets {
 			wp_enqueue_media();
 		}
 
-		wp_enqueue_style( 'zenboards-app-style', ZENBOARDS_ASSETS_URI . 'build/admin.css', array(), filemtime( ZENBOARDS_ASSETS_DIR_PATH . 'build/admin.css' ) );
+		wp_enqueue_style( 'gemboards-app-style', GEMBOARDS_ASSETS_URI . 'build/admin.css', array(), filemtime( GEMBOARDS_ASSETS_DIR_PATH . 'build/admin.css' ) );
 
-		wp_enqueue_style( 'zenboards-settings-style', ZENBOARDS_ASSETS_URI . 'build/admin.css', array( 'wp-components' ), filemtime( ZENBOARDS_ASSETS_DIR_PATH . 'build/admin.css' ) );
+		wp_enqueue_style( 'gemboards-settings-style', GEMBOARDS_ASSETS_URI . 'build/admin.css', array( 'wp-components' ), filemtime( GEMBOARDS_ASSETS_DIR_PATH . 'build/admin.css' ) );
 
-		$dependencies = include ZENBOARDS_ASSETS_DIR_PATH . sprintf( 'build/admin.%s.asset.php', ZENBOARDS_VERSION );
+		$dependencies = include GEMBOARDS_ASSETS_DIR_PATH . sprintf( 'build/admin.%s.asset.php', GEMBOARDS_VERSION );
 
 		wp_enqueue_script(
-			'zenboards-settings-scripts',
-			ZENBOARDS_ASSETS_URI . sprintf( 'build/admin.%s.js', ZENBOARDS_VERSION ),
+			'gemboards-settings-scripts',
+			GEMBOARDS_ASSETS_URI . sprintf( 'build/admin.%s.js', GEMBOARDS_VERSION ),
 			$dependencies['dependencies'],
 			$dependencies['version'],
 			true
 		);
 
-		wp_localize_script( 'zenboards-settings-scripts', 'ZenBoardsGlobal', $this->get_scripts_data() );
+		wp_localize_script( 'gemboards-settings-scripts', 'ZemBoardsGlobal', $this->get_scripts_data() );
 	}
 
 	public function remove_theme_styles(): void {
 		$load_on_entire_site = (bool) Helper::get_settings( 'load_on_entire_site', false );
-		if ( ! $load_on_entire_site && empty( 'zenboards_app_route' ) ) {
+		if ( ! $load_on_entire_site && empty( 'gemboards_app_route' ) ) {
 			return;
 		}
 
@@ -155,7 +155,7 @@ class Assets {
 
 	public static function remove_theme_scripts(): void {
 		$load_on_entire_site = (bool) Helper::get_settings( 'load_on_entire_site', false );
-		if ( ! $load_on_entire_site && empty( 'zenboards_app_route' ) ) {
+		if ( ! $load_on_entire_site && empty( 'gemboards_app_route' ) ) {
 			return;
 		}
 

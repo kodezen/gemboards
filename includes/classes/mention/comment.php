@@ -1,5 +1,5 @@
 <?php
-namespace ZenBoards\Classes\Mention;
+namespace ZemBoards\Classes\Mention;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -15,7 +15,7 @@ class Comment extends  Base\Mention {
 			$post_id          = $comment->comment_post_ID;
 			$target_post_type = get_post_type($post_id);
 
-			$post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
+			$post_type = GEMBOARDS_PLUGIN_SLUG . '_task';
 			if ( $post_type === $target_post_type ) {
 				$content = $response->data['content']['rendered'] ?? '';
 				$ins     = new static( $content, $comment->comment_ID );
@@ -36,7 +36,7 @@ class Comment extends  Base\Mention {
 		add_filter( 'rest_after_insert_comment', function ( WP_Comment $comment, WP_REST_Request $request, bool $creating ) {
 			$post_id          = $comment->comment_post_ID;
 			$target_post_type = get_post_type( $post_id );
-			$post_type        = ZENBOARDS_PLUGIN_SLUG . '_task';
+			$post_type        = GEMBOARDS_PLUGIN_SLUG . '_task';
 			if ( $post_type === $target_post_type ) {
 				$ins = new static( $comment->comment_content, $comment->comment_ID );
 				$ins->rendered( true );

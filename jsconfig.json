@@ -1,6 +1,6 @@
 {
     "compilerOptions": {
-      "baseUrl": "dev_zenboards",
+      "baseUrl": "dev_gemboards",
       "paths": {
         "@ZBComponents/*": ["components/*"],
         "@ZBContainers/*": ["containers/*"],
@@ -9,5 +9,5 @@
         "@ZBHooks/*": ["hooks/*"],
       }
     },
-    "include": ["dev_zenboards"]
+    "include": ["dev_gemboards"]
   }

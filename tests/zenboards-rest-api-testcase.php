@@ -4,7 +4,7 @@ abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
 
 	use Zenboards_Test_Helper;
 
-	protected string $namespace = '/zenboards/v1';
+	protected string $namespace = '/gemboards/v1';
 
 	public const REST_MISSING_CALLBACK_PARAM = 'rest_missing_callback_param';
 	public const REST_INVALID_PARAM = 'rest_invalid_param';
@@ -12,7 +12,7 @@ abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
 	public function setUp(): void {
 		parent::setUp();
 
-		\ZenBoards\Database::create_initial_custom_table();
+		\ZemBoards\Database::create_initial_custom_table();
 
 		global $wp_rest_server;
 		$wp_rest_server = new WP_REST_Server();

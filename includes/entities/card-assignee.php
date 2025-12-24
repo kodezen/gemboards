@@ -1,12 +1,12 @@
 <?php
 
-namespace ZenBoards\entities;
+namespace ZemBoards\entities;
 
-use ZenBoards\Classes\AbstractEntity;
+use ZemBoards\Classes\AbstractEntity;
 
 class CardAssignee extends AbstractEntity {
 
-	protected string $table       = 'zenboards_card_assignees';
+	protected string $table       = 'gemboards_card_assignees';
 	protected string $object_type = 'assignee';
 
 	protected array $data = [
@@ -38,13 +38,13 @@ class CardAssignee extends AbstractEntity {
 	public function create() {
 		parent::create();
 		if ( $this->get_id() ) {
-			do_action( 'zenboards/card/user_assigned', $this->get_card_id(), $this->get_user_id(), $this->get_id() );
+			do_action( 'gemboards/card/user_assigned', $this->get_card_id(), $this->get_user_id(), $this->get_id() );
 		}
 	}
 
 	public function delete( bool $force_delete = false ): bool {
 		if ( parent::delete( $force_delete ) ) {
-			do_action( 'zenboards/card/user_removed', $this->get_card_id(), $this->get_user_id(), $this->get_id() );
+			do_action( 'gemboards/card/user_removed', $this->get_card_id(), $this->get_user_id(), $this->get_id() );
 			return true;
 		}
 

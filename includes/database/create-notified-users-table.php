@@ -1,12 +1,12 @@
 <?php
 
-namespace ZenBoards\Database;
+namespace ZemBoards\Database;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use ZenBoards\Utils\Helper;
+use ZemBoards\Utils\Helper;
 
 class CreateNotifiedUsersTable {
 	public static function up( $prefix, $charset_collate ) {

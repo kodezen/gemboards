@@ -1,14 +1,14 @@
 <?php
 
-namespace ZenBoards\factories;
+namespace ZemBoards\factories;
 
 use Faker\Factory;
 use Faker\Generator;
 use stdClass;
-use ZenBoards\Classes\AbstractEntity;
+use ZemBoards\Classes\AbstractEntity;
 
 if ( ! class_exists( Factory::class ) ) {
-	require_once ZENBOARDS_ROOT_DIR_PATH . '/vendor/autoload.php';
+	require_once GEMBOARDS_ROOT_DIR_PATH . '/vendor/autoload.php';
 }
 
 abstract class ZenboardsFactory {

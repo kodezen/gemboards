@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards\hooks;
+namespace ZemBoards\hooks;
 
 class Dashboard {
 
@@ -14,12 +14,12 @@ class Dashboard {
 			'assignee',
 		];
 		foreach ( $objects as $object_type ) {
-			add_action( "zenboards/$object_type/after/object_save", [ $self, 'clear_cache' ] );
-			add_action( "zenboards/$object_type/deleted", [ $self, 'clear_cache' ] );
+			add_action( "gemboards/$object_type/after/object_save", [ $self, 'clear_cache' ] );
+			add_action( "gemboards/$object_type/deleted", [ $self, 'clear_cache' ] );
 		}
 	}
 
 	public function clear_cache() {
-		wp_cache_flush_group( 'zenboards_dashboard_stats' );
+		wp_cache_flush_group( 'gemboards_dashboard_stats' );
 	}
 }

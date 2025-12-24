@@ -1,13 +1,13 @@
 <?php
 
-namespace ZenBoards\Collections;
+namespace ZemBoards\Collections;
 
-use ZenBoards\Classes\AbstractCollection;
-use ZenBoards\Entities\Notification;
+use ZemBoards\Classes\AbstractCollection;
+use ZemBoards\Entities\Notification;
 
 class NotificationCollection extends AbstractCollection {
 
-	protected string $table = 'zenboards_notifications';
+	protected string $table = 'gemboards_notifications';
 
 	protected string $object_type = 'notification';
 

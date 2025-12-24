@@ -1,15 +1,15 @@
 <?php
 
-namespace ZenBoards\Classes;
+namespace ZemBoards\Classes;
 
 use Exception;
 use stdClass;
 use Throwable;
 use WP_Error;
-use ZenBoards\Classes\Exception\ZenboardsException;
-use ZenBoards\classes\exception\ZenboardsNotFoundException;
-use ZenBoards\Utils\Caching;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\Exception\ZenboardsException;
+use ZemBoards\classes\exception\ZenboardsNotFoundException;
+use ZemBoards\Utils\Caching;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -298,7 +298,7 @@ abstract class AbstractEntity {
 			 * @param AbstractEntity $this The object being saved.
 			 * @param bool $create If the object is being creating/updating.
 			 */
-			do_action( 'zenboards/' . $this->object_type . '/before/object_save', $this, $create );
+			do_action( 'gemboards/' . $this->object_type . '/before/object_save', $this, $create );
 
 			if ( ! $this->get_id() ) {
 				$this->create();
@@ -312,7 +312,7 @@ abstract class AbstractEntity {
 			 * @param AbstractEntity $this The object being saved.
 			 * @param bool $create If the object is being created/updated.
 			 */
-			do_action( 'zenboards/' . $this->object_type . '/after/object_save', $this, $create );
+			do_action( 'gemboards/' . $this->object_type . '/after/object_save', $this, $create );
 
 			return $this->get_id();
 		} catch ( ZenboardsException $e ) {
@@ -395,7 +395,7 @@ abstract class AbstractEntity {
 			$table = $wpdb->prefix;
 			// If we are dealing with a type of metadata that is not a core type, the table should be prefixed.
 			if ( ! in_array( $this->meta_type, [ 'post', 'user', 'comment', 'term' ], true ) ) {
-				$table .= 'zenboards_';
+				$table .= 'gemboards_';
 			}
 
 			$table .= $this->meta_type . '_meta';
@@ -410,7 +410,7 @@ abstract class AbstractEntity {
 		}
 		if ( 'order' === $this->meta_type ) {
 			$object_id_field = 'order_id';
-			$table           = $wpdb->prefix . 'zenboards_orders_meta';
+			$table           = $wpdb->prefix . 'gemboards_orders_meta';
 		}
 
 		if ( ! empty( $this->object_id_field_for_meta ) ) {
@@ -490,7 +490,7 @@ abstract class AbstractEntity {
 		);
 		$meta_data                = array_filter( $raw_meta_data, [ $this, 'exclude_internal_meta_keys' ] );
 
-		return apply_filters( "zenboards/{$this->meta_type}_read_meta", $meta_data, $this );
+		return apply_filters( "gemboards/{$this->meta_type}_read_meta", $meta_data, $this );
 	}
 
 	/**
@@ -578,7 +578,7 @@ abstract class AbstractEntity {
 			throw new ZenboardsException(
 				sprintf(
 				/* translators: %s: Data object type. */
-					__( 'ID is not set for %s.', 'zenboards' ),
+					__( 'ID is not set for %s.', 'gemboards' ),
 					$this->object_type
 				),
 				'read-error-no-id',
@@ -616,7 +616,7 @@ abstract class AbstractEntity {
 		 * @param int $id The Object ID.
 		 * @param self $this Object instance.
 		 */
-		do_action( "zenboards/$this->object_type/read", $this->get_id(), $this );
+		do_action( "gemboards/$this->object_type/read", $this->get_id(), $this );
 	}
 
 	/**
@@ -635,11 +635,11 @@ abstract class AbstractEntity {
 		if ( ! $data ) {
 			if ( $this->wpdb->last_error ) {
 				/* translators: %s: Error message. */
-				throw new ZenboardsException( sprintf( __( 'Error reading data from database. Error: %s', 'zenboards' ), $this->wpdb->last_error ), 'db-read-error', [ 'id' => $this->get_id() ], 500 );
+				throw new ZenboardsException( sprintf( __( 'Error reading data from database. Error: %s', 'gemboards' ), $this->wpdb->last_error ), 'db-read-error', [ 'id' => $this->get_id() ], 500 );
 			}
 
 			/* translators: %s: Data object type. */
-			throw new ZenboardsNotFoundException( sprintf( __( 'Data (%s) not found.', 'zenboards' ), $this->object_type ), [ 'id' => $this->get_id() ] );
+			throw new ZenboardsNotFoundException( sprintf( __( 'Data (%s) not found.', 'gemboards' ), $this->object_type ), [ 'id' => $this->get_id() ] );
 		}
 
 		return $data;
@@ -677,7 +677,7 @@ abstract class AbstractEntity {
 		 * @param int $id The Object ID.
 		 * @param self $this Object instance.
 		 */
-		do_action( "zenboards/$this->object_type/updated", $this->get_id(), $this );
+		do_action( "gemboards/$this->object_type/updated", $this->get_id(), $this );
 	}
 
 	protected function save_item_data() {
@@ -719,7 +719,7 @@ abstract class AbstractEntity {
 			 * @param self $this Object instance.
 			 * @param bool $force_delete The Object ID.
 			 */
-			do_action( "zenboards/$this->object_type/deleted", $id, $this, $force_delete );
+			do_action( "gemboards/$this->object_type/deleted", $id, $this, $force_delete );
 
 			return true;
 		} else {
@@ -752,7 +752,7 @@ abstract class AbstractEntity {
 			$this->delete_meta_data( '_trash_time' );
 			$this->save();
 
-			do_action( "zenboards/$this->object_type/untrashed", $this, $previous_status );
+			do_action( "gemboards/$this->object_type/untrashed", $this, $previous_status );
 
 			return 'trash' !== $this->get_status( 'edit' );
 		}
@@ -943,7 +943,7 @@ abstract class AbstractEntity {
 					 * @param string $meta_key Metadata key.
 					 * @param mixed $meta_value Metadata value (will be empty for delete).
 					 */
-					do_action( "zenboards/deleted_{$this->object_type}_meta", $meta->id, $this->get_id(), $meta->key, $meta->value );
+					do_action( "gemboards/deleted_{$this->object_type}_meta", $meta->id, $this->get_id(), $meta->key, $meta->value );
 
 					unset( $this->meta_data[ $array_key ] );
 				}
@@ -957,7 +957,7 @@ abstract class AbstractEntity {
 				 * @param string $meta_key Metadata key.
 				 * @param mixed $meta_value Metadata value.
 				 */
-				do_action( "zenboards/added_{$this->object_type}_meta", $meta->id, $this->get_id(), $meta->key, $meta->value );
+				do_action( "gemboards/added_{$this->object_type}_meta", $meta->id, $this->get_id(), $meta->key, $meta->value );
 
 				$meta->apply_changes();
 			} else {
@@ -971,7 +971,7 @@ abstract class AbstractEntity {
 					 * @param string $meta_key Metadata key.
 					 * @param mixed $meta_value Metadata value.
 					 */
-					do_action( "zenboards/updated_{$this->object_type}_meta", $meta->id, $this->get_id(), $meta->key, $meta->value );
+					do_action( "gemboards/updated_{$this->object_type}_meta", $meta->id, $this->get_id(), $meta->key, $meta->value );
 
 					$meta->apply_changes();
 				}
@@ -1181,7 +1181,7 @@ abstract class AbstractEntity {
 		// If necessary update format for column in $wpdb::$field_types.
 
 		return [
-			'data'   => apply_filters( 'zenboards/' . $this->object_type . '/db/' . $context, $data, $this ),
+			'data'   => apply_filters( 'gemboards/' . $this->object_type . '/db/' . $context, $data, $this ),
 			'format' => $format,
 		];
 	}
@@ -1470,7 +1470,7 @@ abstract class AbstractEntity {
 
 
 		/* translators: %s: $key Key to check */
-		_doing_it_wrong( __FUNCTION__, sprintf( esc_html__( 'Generic add/update/get meta methods should not be used for internal meta data, including "%s". Use getters and setters.', 'zenboards' ), esc_html( $key ) ), '1.0.0' );
+		_doing_it_wrong( __FUNCTION__, sprintf( esc_html__( 'Generic add/update/get meta methods should not be used for internal meta data, including "%s". Use getters and setters.', 'gemboards' ), esc_html( $key ) ), '1.0.0' );
 
 		return true;
 	}
@@ -1746,7 +1746,7 @@ abstract class AbstractEntity {
 	 * @return string
 	 */
 	protected function get_hook_prefix( string $prop ): string {
-		return 'zenboards/' . $this->object_type . '/get/' . $prop;
+		return 'gemboards/' . $this->object_type . '/get/' . $prop;
 	}
 
 	/**
@@ -1827,7 +1827,7 @@ abstract class AbstractEntity {
 	 * @return bool
 	 */
 	public function has_status( $status ): bool {
-		return apply_filters( "zenboards/$this->object_type/has_status", ( is_array( $status ) && in_array( $this->get_status(), $status, true ) ) || $this->get_status() === $status, $this, $status );
+		return apply_filters( "gemboards/$this->object_type/has_status", ( is_array( $status ) && in_array( $this->get_status(), $status, true ) ) || $this->get_status() === $status, $this, $status );
 	}
 
 	/**

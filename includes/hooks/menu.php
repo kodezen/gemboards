@@ -1,15 +1,15 @@
 <?php
 
-namespace ZenBoards\hooks;
+namespace ZemBoards\hooks;
 
-use ZenBoards\Classes\AbstractEntity;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Collections\RoleCollection;
-use ZenBoards\Entities\Board;
-use ZenBoards\Entities\Folder;
-use ZenBoards\Entities\Project;
-use ZenBoards\Entities\Role;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\AbstractEntity;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Collections\RoleCollection;
+use ZemBoards\Entities\Board;
+use ZemBoards\Entities\Folder;
+use ZemBoards\Entities\Project;
+use ZemBoards\Entities\Role;
+use ZemBoards\Utils\Helper;
 
 class Menu {
 
@@ -22,13 +22,13 @@ class Menu {
 			'role',
 		];
 		foreach ( $objects as $object_type ) {
-			add_action( "zenboards/$object_type/after/object_save", [ $self, 'clear_cache' ] );
-			add_action( "zenboards/$object_type/deleted", [ $self, 'clear_cache_after_deleted' ], 10, 2 );
+			add_action( "gemboards/$object_type/after/object_save", [ $self, 'clear_cache' ] );
+			add_action( "gemboards/$object_type/deleted", [ $self, 'clear_cache_after_deleted' ], 10, 2 );
 		}
 	}
 
 	public function clear_cache( AbstractEntity $entity ) {
-		$cache_group = 'zenboards_workspace_user_menu';
+		$cache_group = 'gemboards_workspace_user_menu';
 		$project_id  = null;
 
 		if ( $entity instanceof Project ) {
@@ -70,7 +70,7 @@ class Menu {
 			Helper::error_log( $e->getMessage() );
 		}
 
-		if ( current_user_can( 'manage_zenboards' ) ) {
+		if ( current_user_can( 'manage_gemboards' ) ) {
 			$cache_key = 'menu_for_user_' . get_current_user_id();
 			wp_cache_delete( $cache_key, $cache_group );
 		}

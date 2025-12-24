@@ -1,8 +1,8 @@
 <?php
 
-use ZenBoards\Entities\Board;
-use ZenBoards\Entities\Card;
-use ZenBoards\Entities\Project;
+use ZemBoards\Entities\Board;
+use ZemBoards\Entities\Card;
+use ZemBoards\Entities\Project;
 
 /**
  * @testdox Dashboard API

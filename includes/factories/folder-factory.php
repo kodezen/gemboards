@@ -1,9 +1,9 @@
 <?php
 
-namespace ZenBoards\factories;
+namespace ZemBoards\factories;
 
-use ZenBoards\Classes\AbstractEntity;
-use ZenBoards\Entities\Folder;
+use ZemBoards\Classes\AbstractEntity;
+use ZemBoards\Entities\Folder;
 
 class FolderFactory extends ZenboardsFactory {
 

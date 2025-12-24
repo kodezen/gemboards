@@ -2,8 +2,8 @@
 # This file is distributed under the GPL-3.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: ZenBoards - Project Management, Task Management, Goal Tracking, Kanban Board, and, Team Collaboration 0.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/zenboards\n"
+"Project-Id-Version: ZemBoards - Project Management, Task Management, Goal Tracking, Kanban Board, and, Team Collaboration 0.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gemboards\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -12,36 +12,36 @@ msgstr ""
 "POT-Creation-Date: 2025-11-27T16:42:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
-"X-Domain: zenboards\n"
+"X-Domain: gemboards\n"
 
 #. Plugin Name of the plugin
-#: zenboards.php
-msgid "ZenBoards - Project Management, Task Management, Goal Tracking, Kanban Board, and, Team Collaboration"
+#: gemboards.php
+msgid "ZemBoards - Project Management, Task Management, Goal Tracking, Kanban Board, and, Team Collaboration"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: zenboards.php
-msgid "https://zenboards.pro"
+#: gemboards.php
+msgid "https://gemboards.pro"
 msgstr ""
 
 #. Description of the plugin
-#: zenboards.php
+#: gemboards.php
 msgid "Project management software"
 msgstr ""
 
 #. Author of the plugin
-#: zenboards.php
+#: gemboards.php
 msgid "Kodezen Limited"
 msgstr ""
 
 #. Author URI of the plugin
-#: zenboards.php
+#: gemboards.php
 msgid "https://kodezen.com"
 msgstr ""
 
 #: includes/admin.php:19
 #: assets/build/app.0.0.1.js:1
-msgid "ZenBoards"
+msgid "ZemBoards"
 msgstr ""
 
 #: includes/ajax/auth.php:44
@@ -829,13 +829,13 @@ msgstr ""
 msgid "Insufficient permission!"
 msgstr ""
 
-#: includes/classes/exception/zenboards-exception.php:177
+#: includes/classes/exception/gemboards-exception.php:177
 msgid "Something went wrong."
 msgstr ""
 
 #: includes/database.php:45
 #: includes/installer.php:51
-msgid "ZenBoards Admin"
+msgid "ZemBoards Admin"
 msgstr ""
 
 #: includes/database.php:166

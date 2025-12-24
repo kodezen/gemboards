@@ -1,6 +1,6 @@
 <?php
 
-use ZenBoards\Entities\Card;
+use ZemBoards\Entities\Card;
 
 /**
  * @testdox Card API
@@ -16,7 +16,7 @@ class Test_Card_Api extends Zenboards_REST_Api_TestCase {
 					'id' => [
 						'type'        => 'integer',
 						'required'    => true,
-						'description' => __( 'Card ID', 'zenboards' ),
+						'description' => __( 'Card ID', 'gemboards' ),
 					],
 				],
 			]
@@ -62,7 +62,7 @@ class Test_Card_Api extends Zenboards_REST_Api_TestCase {
 		$request  = new WP_REST_Request( 'GET', $this->get_full_endpoint( "cards/{$card->get_id()}" ) );
 		$response = $wp_rest_server->dispatch( $request );
 		$this->assertEquals( 400, $response->get_status() );
-		$this->assert_invalid_params_from_response( $response, 'zenboards_task_deleted', [ 'id' ] );
+		$this->assert_invalid_params_from_response( $response, 'gemboards_task_deleted', [ 'id' ] );
 	}
 
 }

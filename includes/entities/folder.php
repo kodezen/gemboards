@@ -1,14 +1,14 @@
 <?php
 
-namespace ZenBoards\Entities;
+namespace ZemBoards\Entities;
 
-use ZenBoards\Classes\AbstractEntity;
-use ZenBoards\factories\FolderFactory;
+use ZemBoards\Classes\AbstractEntity;
+use ZemBoards\factories\FolderFactory;
 
 
 class Folder extends AbstractEntity {
 
-	protected string $table = 'zenboards_folders';
+	protected string $table = 'gemboards_folders';
 	protected string $object_type = 'folder';
 
 	protected array $data = [

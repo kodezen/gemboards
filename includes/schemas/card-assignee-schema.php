@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards\Schemas;
+namespace ZemBoards\Schemas;
 
 class CardAssigneeSchema {
 	public static array $casts = [

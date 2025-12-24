@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards\Utils;
+namespace ZemBoards\Utils;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -50,14 +50,14 @@ class Caching {
 	 * @return string Prefix.
 	 */
 	public static function get_cache_prefix( string $group ): string {
-		$prefix = wp_cache_get( 'zenboards_' . $group . '_cache_prefix', $group );
+		$prefix = wp_cache_get( 'gemboards_' . $group . '_cache_prefix', $group );
 
 		if ( false === $prefix ) {
 			$prefix = microtime();
-			wp_cache_set( 'zenboards_' . $group . '_cache_prefix', $prefix, $group );
+			wp_cache_set( 'gemboards_' . $group . '_cache_prefix', $prefix, $group );
 		}
 
-		return 'zenboards_cache_' . $prefix . '_';
+		return 'gemboards_cache_' . $prefix . '_';
 	}
 
 }

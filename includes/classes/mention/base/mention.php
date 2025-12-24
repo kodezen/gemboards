@@ -1,10 +1,10 @@
 <?php
-namespace ZenBoards\Classes\Mention\Base;
+namespace ZemBoards\Classes\Mention\Base;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
-use ZenBoards\WpOrm\DB;
+use ZemBoards\WpOrm\DB;
 
 abstract class Mention {
 	protected string $type;
@@ -56,13 +56,13 @@ return [];
 		$newly_mentioned = array_diff( $usernames, $this->get_mentioned() );
 		// fire this action when new  username is available, which is not mentioned yet
 		if ( $this->dispatch_hooks && ! empty( $newly_mentioned ) ) {
-			do_action( "zenboards/$this->type/mentioned", $this->id, $newly_mentioned );
+			do_action( "gemboards/$this->type/mentioned", $this->id, $newly_mentioned );
 		}
 
 		$removed = array_diff( $this->get_mentioned(), $usernames );
 		// fire this action when remove user[s] fropm mention on edit
 		if ( $this->dispatch_hooks && ! empty( $removed ) ) {
-			do_action( "zenboards/$this->type/mention/remove", $this->id, $removed );
+			do_action( "gemboards/$this->type/mention/remove", $this->id, $removed );
 		}
 
 		// Sort usernames by length (descending) to avoid partial matches

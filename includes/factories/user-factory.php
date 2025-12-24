@@ -1,9 +1,9 @@
 <?php
 
-namespace ZenBoards\factories;
+namespace ZemBoards\factories;
 
-use ZenBoards\Entities\Role;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Entities\Role;
+use ZemBoards\Utils\Helper;
 
 class UserFactory extends ZenboardsFactory {
 
@@ -31,7 +31,7 @@ class UserFactory extends ZenboardsFactory {
 			return (object) [];
 		}
 		if ( $data['is_admin'] ?? false ) {
-			$user->add_cap( 'manage_zenboards' );
+			$user->add_cap( 'manage_gemboards' );
 		}
 
 		if ( ! empty( $data['projects'] ) ) {

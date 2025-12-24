@@ -1,16 +1,16 @@
 <?php
 
-namespace ZenBoards\Utils;
+namespace ZemBoards\Utils;
 
-use ZenBoards\Classes\Config;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Collections\RoleCollection;
-use ZenBoards\Entities\Role;
-use ZenBoards\utils\traits\Board;
-use ZenBoards\utils\traits\Card;
-use ZenBoards\Utils\Traits\DatetimeHelper;
-use ZenBoards\utils\traits\Notification;
-use ZenBoards\utils\traits\Project;
+use ZemBoards\Classes\Config;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Collections\RoleCollection;
+use ZemBoards\Entities\Role;
+use ZemBoards\utils\traits\Board;
+use ZemBoards\utils\traits\Card;
+use ZemBoards\Utils\Traits\DatetimeHelper;
+use ZemBoards\utils\traits\Notification;
+use ZemBoards\utils\traits\Project;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -20,20 +20,20 @@ class Helper {
 
 	use DatetimeHelper, Card, Board, Project, Notification;
 
-	const BOARDS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_boards';
-	const BOARD_CARD_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_cards';
-	const CARD_ASSIGNEES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_card_assignees';
-	const BOARD_COLUMN_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_columns';
-	const BOARD_ATTACHMENTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_attachments';
-	const BOARD_CHECKLISTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_checklists';
-	const BOARDS_NOTIFICATION_TABLE = ZENBOARDS_PLUGIN_SLUG . '_notifications';
-	const BOARDS_NOTIFIED_USER_TABLE = ZENBOARDS_PLUGIN_SLUG . '_notified_users';
-	const USER_BOARD_IDS_META_KEY = 'zenboards_user_board_ids';
-	const BOARD_TASK_POST_TYPE = 'zenboards_task';
-	const PROJECTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_projects';
-	const FOLDERS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_folders';
+	const BOARDS_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_boards';
+	const BOARD_CARD_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_cards';
+	const CARD_ASSIGNEES_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_card_assignees';
+	const BOARD_COLUMN_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_columns';
+	const BOARD_ATTACHMENTS_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_task_attachments';
+	const BOARD_CHECKLISTS_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_task_checklists';
+	const BOARDS_NOTIFICATION_TABLE = GEMBOARDS_PLUGIN_SLUG . '_notifications';
+	const BOARDS_NOTIFIED_USER_TABLE = GEMBOARDS_PLUGIN_SLUG . '_notified_users';
+	const USER_BOARD_IDS_META_KEY = 'gemboards_user_board_ids';
+	const BOARD_TASK_POST_TYPE = 'gemboards_task';
+	const PROJECTS_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_projects';
+	const FOLDERS_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_folders';
 
-	const ROLES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_roles';
+	const ROLES_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_roles';
 
 	public static function is_valid_site_url( string $url ): bool {
 		return str_starts_with( $url, get_option( 'siteurl' ) );
@@ -50,16 +50,16 @@ class Helper {
 	}
 
 	public static function get_settings( $key, $default = null ) {
-		global $zenboards_settings;
+		global $gemboards_settings;
 
-		$value = $zenboards_settings->{$key} ?? $default;
-		$value = apply_filters( "zenboards/get_{$key}_settings", $value, $key );
+		$value = $gemboards_settings->{$key} ?? $default;
+		$value = apply_filters( "gemboards/get_{$key}_settings", $value, $key );
 
-		return apply_filters( 'zenboards/get_settings', $value, $key );
+		return apply_filters( 'gemboards/get_settings', $value, $key );
 	}
 
 	public static function has_pro() {
-		return class_exists( 'ZenBoardsPro' );
+		return class_exists( 'ZemBoardsPro' );
 	}
 
 	public static function move_array_item_by_key( $items, $key, $value, $new_position ) {
@@ -161,7 +161,7 @@ class Helper {
 		$count = count( $items );
 
 		if ( '' === $conjunction ) {
-			$conjunction = __( 'or', 'zenboards' );
+			$conjunction = __( 'or', 'gemboards' );
 		}
 
 		if ( 0 === $count ) {

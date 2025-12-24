@@ -1,23 +1,23 @@
 <?php
 
-namespace ZenBoards\Entities;
+namespace ZemBoards\Entities;
 
-use ZenBoards\Classes\AbstractEntity;
-use ZenBoards\Classes\Datetime;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Collections\CardAssigneeCollection;
-use ZenBoards\Collections\TaskAttachmentCollection;
-use ZenBoardsPro\Collections\TaskChecklistCollection;
-use ZenBoardsPro\Collections\TaskChecklistGroupCollection;
-use ZenBoards\factories\CardFactory;
-use ZenBoards\Utils\Helper;
-use ZenBoardsPro\Entities\TaskChecklist;
-use ZenBoardsPro\Entities\TaskChecklistGroup;
+use ZemBoards\Classes\AbstractEntity;
+use ZemBoards\Classes\Datetime;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Collections\CardAssigneeCollection;
+use ZemBoards\Collections\TaskAttachmentCollection;
+use ZemBoardsPro\Collections\TaskChecklistCollection;
+use ZemBoardsPro\Collections\TaskChecklistGroupCollection;
+use ZemBoards\factories\CardFactory;
+use ZemBoards\Utils\Helper;
+use ZemBoardsPro\Entities\TaskChecklist;
+use ZemBoardsPro\Entities\TaskChecklistGroup;
 
 
 class Card extends AbstractEntity {
 
-	protected string $table = 'zenboards_cards';
+	protected string $table = 'gemboards_cards';
 	protected string $object_type = 'card';
 
 	protected array $data = [
@@ -305,7 +305,7 @@ class Card extends AbstractEntity {
 
 	public function create() {
 		parent::create();
-		do_action( 'zenboards/card/created', $this->get_id() );
+		do_action( 'gemboards/card/created', $this->get_id() );
 	}
 
 	public function update() {
@@ -316,7 +316,7 @@ class Card extends AbstractEntity {
 		}
 		parent::update();
 		foreach ( $changes as $key => $value ) {
-			do_action( "zenboards/card/{$key}_updated", $this->get_id(), $value, $old_values[ $key ] );
+			do_action( "gemboards/card/{$key}_updated", $this->get_id(), $value, $old_values[ $key ] );
 		}
 	}
 

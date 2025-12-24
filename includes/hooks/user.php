@@ -1,9 +1,9 @@
 <?php
 
-namespace ZenBoards\Hooks;
+namespace ZemBoards\Hooks;
 
 use WP_User;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -35,7 +35,7 @@ class User {
 		}
 
 		if ( $user ) {
-			$custom_avatar = get_user_meta( $user->ID, 'zenboards_avatar', true );
+			$custom_avatar = get_user_meta( $user->ID, 'gemboards_avatar', true );
 			if ( ! empty( $custom_avatar ) ) {
 				$avatar_url = wp_get_attachment_image_url( absint( $custom_avatar ) );
 				if ( ! empty( $avatar_url ) ) {
@@ -53,7 +53,7 @@ class User {
 		if ( $this->has_avatar ) {
 			return sprintf(
 			/* translators: %s: Zenboards settings URL. */
-				__( '<a href="%s">You can change your profile picture on Zenboards settings</a>.', 'zenboards' ),
+				__( '<a href="%s">You can change your profile picture on Zenboards settings</a>.', 'gemboards' ),
 				Helper::get_settings_url()
 			);
 		}

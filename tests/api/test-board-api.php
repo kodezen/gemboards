@@ -1,6 +1,6 @@
 <?php
 
-use ZenBoards\Entities\Board;
+use ZemBoards\Entities\Board;
 
 /**
  * @testdox Board API
@@ -20,23 +20,23 @@ class Test_Board_Api extends Zenboards_REST_Api_TestCase {
 					'id'           => [
 						'type'        => 'integer',
 						'required'    => true,
-						'description' => __( 'Board ID', 'zenboards' ),
+						'description' => __( 'Board ID', 'gemboards' ),
 					],
 					'search'       => [
 						'type'        => 'string',
 						'required'    => false,
 						'default'     => '',
-						'description' => __( 'Search query.', 'zenboards' ),
+						'description' => __( 'Search query.', 'gemboards' ),
 					],
 					'assignee_ids' => [
 						'type'        => 'string',
 						'required'    => false,
-						'description' => __( 'card assignee filter', 'zenboards' ),
+						'description' => __( 'card assignee filter', 'gemboards' ),
 					],
 					'page'         => [
 						'type'        => 'integer',
 						'required'    => false,
-						'description' => __( 'Current page', 'zenboards' ),
+						'description' => __( 'Current page', 'gemboards' ),
 					],
 				],
 			]

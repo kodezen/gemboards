@@ -1,9 +1,9 @@
 <?php
 
-namespace ZenBoards\factories;
+namespace ZemBoards\factories;
 
-use ZenBoards\Classes\AbstractEntity;
-use ZenBoards\ZenboardsCLI;
+use ZemBoards\Classes\AbstractEntity;
+use ZemBoards\ZenboardsCLI;
 
 trait HasCliProgressbar {
 
@@ -13,13 +13,13 @@ trait HasCliProgressbar {
 	 * @return AbstractEntity[]|AbstractEntity
 	 */
 	public function create( int $count = 1 ) {
-		global $zenboards_generating;
+		global $gemboards_generating;
 
 		if ( 1 === $count ) {
 			/** @var ZenboardsFactory $this */
 			$object = $this->create_object( $this->data );
 
-			if ( $zenboards_generating ) {
+			if ( $gemboards_generating ) {
 				ZenboardsCLI::$progress->tick();
 			}
 
@@ -30,7 +30,7 @@ trait HasCliProgressbar {
 		for ( $i = 0; $i < $count; $i ++ ) {
 			/** @var ZenboardsFactory $this */
 			$objects[] = $this->create_object( $this->data );
-			if ( $zenboards_generating ) {
+			if ( $gemboards_generating ) {
 				ZenboardsCLI::$progress->tick();
 			}
 		}

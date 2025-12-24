@@ -1,0 +1,9 @@
+.gemboards-tab-trigger{
+    &--active{
+        color: var(--gemboards-primary-color);
+        font-weight: 600;
+        &::before{
+            background: var(--gemboards-primary-color);
+        }
+    }
+}

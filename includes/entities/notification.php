@@ -1,14 +1,14 @@
 <?php
 
-namespace ZenBoards\Entities;
+namespace ZemBoards\Entities;
 
-use ZenBoards\Classes\AbstractEntity;
-use ZenBoards\Classes\Exception\ZenboardsException;
+use ZemBoards\Classes\AbstractEntity;
+use ZemBoards\Classes\Exception\ZenboardsException;
 
 
 class Notification extends AbstractEntity {
 
-	protected string $table       = 'zenboards_notifications';
+	protected string $table       = 'gemboards_notifications';
 	protected string $object_type = 'notification';
 
 	protected array $data = [

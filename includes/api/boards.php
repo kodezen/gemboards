@@ -1,14 +1,14 @@
 <?php
 
-namespace ZenBoards\API;
+namespace ZemBoards\API;
 
 use WP_REST_Request;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Classes\PermissionResolver;
-use ZenBoards\Collections\BoardCollection;
-use ZenBoards\Collections\RoleCollection;
-use ZenBoards\Entities\Board;
-use ZenBoards\Entities\Column;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Classes\PermissionResolver;
+use ZemBoards\Collections\BoardCollection;
+use ZemBoards\Collections\RoleCollection;
+use ZemBoards\Entities\Board;
+use ZemBoards\Entities\Column;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,14 +17,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WP_REST_Controller;
 use WP_REST_Server;
 use WP_Error;
-use ZenBoards\Utils\Helper;
-use ZenBoardsPro\Collections\SprintCollection;
+use ZemBoards\Utils\Helper;
+use ZemBoardsPro\Collections\SprintCollection;
 
 class Boards extends WP_REST_Controller {
 
 	public static function init() {
 		$self            = new self();
-		$self->namespace = 'zenboards/v1';
+		$self->namespace = 'gemboards/v1';
 		$self->rest_base = 'boards';
 		add_action( 'rest_api_init', [ $self, 'register_routes' ] );
 	}
@@ -55,23 +55,23 @@ class Boards extends WP_REST_Controller {
 						'id'           => [
 							'type'        => 'integer',
 							'required'    => true,
-							'description' => __( 'Board ID', 'zenboards' ),
+							'description' => __( 'Board ID', 'gemboards' ),
 						],
 						'search'       => [
 							'type'        => 'string',
 							'required'    => false,
 							'default'     => '',
-							'description' => __( 'Search query.', 'zenboards' ),
+							'description' => __( 'Search query.', 'gemboards' ),
 						],
 						'assignee_ids' => [
 							'type'        => 'string',
 							'required'    => false,
-							'description' => __( 'card assignee filter', 'zenboards' ),
+							'description' => __( 'card assignee filter', 'gemboards' ),
 						],
 						'page'         => [
 							'type'        => 'integer',
 							'required'    => false,
-							'description' => __( 'Current page', 'zenboards' ),
+							'description' => __( 'Current page', 'gemboards' ),
 						],
 					],
 				],
@@ -101,12 +101,12 @@ class Boards extends WP_REST_Controller {
 		$board_id = (int) $request->get_param( 'id' );
 		$board    = Helper::get_board( $board_id );
 		if ( ! $board ) {
-			return new WP_Error( 'not_found', __( 'Board not found', 'zenboards' ), [ 'status' => 404 ] );
+			return new WP_Error( 'not_found', __( 'Board not found', 'gemboards' ), [ 'status' => 404 ] );
 		}
 
 		$user_id = get_current_user_id();
 		if ( $user_id ) {
-			$recently_open = get_user_meta( $user_id, 'zenboards_recently_open', true );
+			$recently_open = get_user_meta( $user_id, 'gemboards_recently_open', true );
 			$recently_open = is_array( $recently_open ) ? $recently_open : [];
 
 			if ( ! empty( $recently_open ) ) {
@@ -132,7 +132,7 @@ class Boards extends WP_REST_Controller {
 				];
 			}
 
-			update_user_meta( $user_id, 'zenboards_recently_open', $recently_open );
+			update_user_meta( $user_id, 'gemboards_recently_open', $recently_open );
 		}
 
 		$current_page = $request->get_param( 'page' ) ?? 1;
@@ -142,7 +142,7 @@ class Boards extends WP_REST_Controller {
 			'assignee_ids' => $request->get_param( 'assignee_ids' ),
 			'page'         => $current_page,
 		] ) );
-		$cache_group  = "zenboards_single_board_api";
+		$cache_group  = "gemboards_single_board_api";
 
 		/** @var Column[] $columns */
 		$columns = $board->get_columns();
@@ -151,7 +151,7 @@ class Boards extends WP_REST_Controller {
 		$labels   = [];
 		foreach (
 			get_terms( [
-				'taxonomy'   => ZENBOARDS_PLUGIN_SLUG . '_label',
+				'taxonomy'   => GEMBOARDS_PLUGIN_SLUG . '_label',
 				'hide_empty' => false,
 			] ) as $term
 		) {
@@ -168,7 +168,7 @@ class Boards extends WP_REST_Controller {
 		$priorities = [];
 		foreach (
 			get_terms( [
-				'taxonomy'   => ZENBOARDS_PLUGIN_SLUG . '_priority',
+				'taxonomy'   => GEMBOARDS_PLUGIN_SLUG . '_priority',
 				'hide_empty' => false,
 			] ) as $term
 		) {
@@ -208,7 +208,7 @@ class Boards extends WP_REST_Controller {
 		if ( ! is_array( $card_objects ) || ! isset( $response['pagination'] ) || false === $columns_cards_count_list ) {
 			$card_query = $wpdb->prepare( "
 			SELECT card.*, post.post_title, post.post_content 
-				FROM {$wpdb->prefix}zenboards_cards card
+				FROM {$wpdb->prefix}gemboards_cards card
 				    INNER JOIN $wpdb->posts post ON card.task_id = post.ID
 				WHERE archived = 0 AND board_id = %d", $board_id );
 
@@ -233,7 +233,7 @@ class Boards extends WP_REST_Controller {
 						SELECT
 							1
 						FROM
-							{$wpdb->prefix}zenboards_card_assignees AS ca
+							{$wpdb->prefix}gemboards_card_assignees AS ca
 						WHERE
 							ca.card_id = card.id
 							AND ca.user_id IN ($assignee_ids_formatter)
@@ -243,7 +243,7 @@ class Boards extends WP_REST_Controller {
 						SELECT
 							1
 						FROM
-							{$wpdb->prefix}zenboards_card_assignees AS ca2
+							{$wpdb->prefix}gemboards_card_assignees AS ca2
 						WHERE
 							ca2.card_id = card.id
 						LIMIT 1
@@ -255,7 +255,7 @@ class Boards extends WP_REST_Controller {
 						SELECT
 							1
 						FROM
-							{$wpdb->prefix}zenboards_card_assignees AS ca
+							{$wpdb->prefix}gemboards_card_assignees AS ca
 						WHERE
 							ca.card_id = card.id
 							AND ca.user_id IN ($assignee_ids_formatter)
@@ -324,7 +324,7 @@ class Boards extends WP_REST_Controller {
 			$card_ids_cache_key = md5( wp_json_encode( $all_card_ids ) );
 			$terms              = wp_get_object_terms(
 				$all_task_ids,
-				'zenboards_priority',
+				'gemboards_priority',
 				[
 					'fields' => 'all_with_object_id',
 				]
@@ -344,7 +344,7 @@ class Boards extends WP_REST_Controller {
 							user.display_name,
 							user.user_email
 						FROM
-							{$wpdb->prefix}zenboards_card_assignees assignee
+							{$wpdb->prefix}gemboards_card_assignees assignee
 							INNER JOIN $wpdb->users user ON user.ID = assignee.user_id
 						WHERE
 							assignee.card_id IN ($all_card_ids_formatter)
@@ -401,12 +401,12 @@ class Boards extends WP_REST_Controller {
 
 			$response['backlog_cards'] = $backlog_cards;
 			$sprint_cache_key          = "board_sprints_$board_id";
-			$sprint_cache_group        = "zenboards_pro_sprints";
+			$sprint_cache_group        = "gemboards_pro_sprints";
 			$sprints                   = wp_cache_get( $sprint_cache_key, $sprint_cache_group );
 			if ( false === $sprints ) {
 				$sprints = $wpdb->get_results(
 					$wpdb->prepare( "
-					SELECT * FROM {$wpdb->prefix}zenboards_pro_sprints WHERE is_completed = 0 AND board_id = %d
+					SELECT * FROM {$wpdb->prefix}gemboards_pro_sprints WHERE is_completed = 0 AND board_id = %d
 				", $board_id )
 				);
 				wp_cache_set( $sprint_cache_key, $sprints, $sprint_cache_group );

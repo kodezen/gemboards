@@ -1,9 +1,9 @@
 <?php
 
-use ZenBoards\Entities\Board;
-use ZenBoards\Entities\Folder;
-use ZenBoards\Entities\Project;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Entities\Board;
+use ZemBoards\Entities\Folder;
+use ZemBoards\Entities\Project;
+use ZemBoards\Utils\Helper;
 
 /**
  * @testdox ajax/board.php - create_board Ajax.

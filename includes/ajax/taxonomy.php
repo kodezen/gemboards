@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards\Ajax;
+namespace ZemBoards\Ajax;
 
-use ZenBoards\Classes\AbstractAjaxHandler;
+use ZemBoards\Classes\AbstractAjaxHandler;
 
 class Taxonomy extends AbstractAjaxHandler {
 
@@ -38,7 +38,7 @@ class Taxonomy extends AbstractAjaxHandler {
 
 	public function get_all_priorities() {
 		$terms = get_terms([
-			'taxonomy'   => ZENBOARDS_PLUGIN_SLUG . '_priority',
+			'taxonomy'   => GEMBOARDS_PLUGIN_SLUG . '_priority',
 			'hide_empty' => false,
 		]);
 
@@ -48,7 +48,7 @@ class Taxonomy extends AbstractAjaxHandler {
 	public function get_task_labels( $request ) {
 		$task_id = intval($request['task_id']);
 
-		$terms = wp_get_object_terms($task_id, ZENBOARDS_PLUGIN_SLUG . '_label');
+		$terms = wp_get_object_terms($task_id, GEMBOARDS_PLUGIN_SLUG . '_label');
 
 		if ( is_wp_error($terms) ) {
 			wp_send_json_error([ 'message' => 'Failed to fetch labels.' ]);
@@ -72,7 +72,7 @@ class Taxonomy extends AbstractAjaxHandler {
 		$task_id  = intval($request['task_id']);
 		$priority = sanitize_text_field($request['priority']);
 
-		wp_set_object_terms($task_id, [ $priority ], ZENBOARDS_PLUGIN_SLUG . '_priority');
+		wp_set_object_terms($task_id, [ $priority ], GEMBOARDS_PLUGIN_SLUG . '_priority');
 
 		wp_send_json_success([ 'message' => 'Priority assigned.' ]);
 	}
@@ -95,7 +95,7 @@ class Taxonomy extends AbstractAjaxHandler {
 			$board_id   = intval($request['board_id']);
 
 			if ( 0 === $id ) {
-				$result = wp_insert_term($title, ZENBOARDS_PLUGIN_SLUG . '_label');
+				$result = wp_insert_term($title, GEMBOARDS_PLUGIN_SLUG . '_label');
 				if ( is_wp_error($result) ) {
 					continue;
 				}
@@ -109,7 +109,7 @@ class Taxonomy extends AbstractAjaxHandler {
 			$term_ids[] = $id;
 		}
 
-		wp_set_object_terms($task_id, $term_ids, ZENBOARDS_PLUGIN_SLUG . '_label');
+		wp_set_object_terms($task_id, $term_ids, GEMBOARDS_PLUGIN_SLUG . '_label');
 
 		wp_send_json_success([
 			'message'  => 'Labels assigned and updated.',

@@ -1,10 +1,10 @@
 <?php
 
-namespace ZenBoards\Classes;
+namespace ZemBoards\Classes;
 
-use ZenBoards\WpOrm\DB;
-use ZenBoards\Settings\Base;
-use ZenBoards\Utils\Helper;
+use ZemBoards\WpOrm\DB;
+use ZemBoards\Settings\Base;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -14,7 +14,7 @@ class AccessGate {
 
 	public static function can( $user_id, $permission_key, $project_id = null ) {
 		$user = get_userdata( $user_id );
-		if ( user_can( $user_id, 'manage_options' ) || in_array( 'zenboards_admin', (array) $user->roles, true ) ) {
+		if ( user_can( $user_id, 'manage_options' ) || in_array( 'gemboards_admin', (array) $user->roles, true ) ) {
 			return true;
 		}
 

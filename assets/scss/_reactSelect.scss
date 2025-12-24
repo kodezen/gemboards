@@ -1,5 +1,5 @@
 // ⚠️ React Select default UI modifier
-.zenboards-select {
+.gemboards-select {
     &--width-full {
         width: 100%;
     }
@@ -32,15 +32,15 @@
     }
     font-size: 14px;
     
-    .zenboards-select {
+    .gemboards-select {
         font-size: 14px;
         &__control {
-            border: 1px solid var(--zenboards-border-color);
+            border: 1px solid var(--gemboards-border-color);
             background: #FFF;
             border-radius: 4px;
             box-shadow: none;
-            .zenboards-select__input-container {
-                .zenboards-select__input {
+            .gemboards-select__input-container {
+                .gemboards-select__input {
                     box-shadow: none;
                     height: 100%;
                     min-height: unset;
@@ -57,40 +57,40 @@
         }
 
         &__option {
-            color: var(--zenboards-font-color);
+            color: var(--gemboards-font-color);
             cursor: pointer;
             white-space: nowrap;
             width: calc(100% - 16px);
             margin: 8px auto;
             border-radius: 4px;
             &:hover {
-                background: var(--zenboards-border-color) !important;
-                color: var(--zenboards-font-black);
+                background: var(--gemboards-border-color) !important;
+                color: var(--gemboards-font-black);
                 -webkit-tap-highlight-color: none !important;
             }
             &:active {
-                background: var(--zenboards-primary-color) !important;
+                background: var(--gemboards-primary-color) !important;
                 -webkit-tap-highlight-color: none !important;
             }
         }
 
         &__option--is-focused {
-            background: var(--zenboards-border-color) !important;
-            color: var(--zenboards-font-black);
+            background: var(--gemboards-border-color) !important;
+            color: var(--gemboards-font-black);
             span {
-                color: var(--zenboards-font-black) !important;
+                color: var(--gemboards-font-black) !important;
             }
         }
 
         &__option--is-selected {
-            background: var(--zenboards-primary-color) !important;
+            background: var(--gemboards-primary-color) !important;
             color: #fff !important;
             span {
                 color: #fff !important;
             }
 
             &:hover {
-                background: var(--zenboards-primary-color) !important;
+                background: var(--gemboards-primary-color) !important;
                 -webkit-tap-highlight-color: none !important;
                 span {
                     color: #fff !important;
@@ -99,7 +99,7 @@
         }
         
         &__multi-value {
-            background: var(--zenboards-primary-color) !important;
+            background: var(--gemboards-primary-color) !important;
         }
 
         &__multi-value__label {
@@ -111,22 +111,22 @@
         }
 
         &__single-value {
-            color: var(--zenboards-font-black);
+            color: var(--gemboards-font-black);
         }
     }
 }
 
 // suffixs
-.zenboards-select {
+.gemboards-select {
     &--transparent {
-        .zenboards-select {
+        .gemboards-select {
             &__control {
                 border: none;
             }
 
             &__placeholder {
                 font-size: 14px;
-                color: var(--zenboards-font-color);
+                color: var(--gemboards-font-color);
                 font-weight: 500;
             }
 
@@ -136,7 +136,7 @@
 
             &__dropdown-indicator {
                 padding: 8px 8px 8px 0;
-                color: var(--zenboards-font-color);
+                color: var(--gemboards-font-color);
                 font-weight: 500;
             }
         }
@@ -147,9 +147,9 @@
         font-size: 12px;
         font-weight: 500;
         line-height: 16px;
-        .zenboards-select {
+        .gemboards-select {
             &__control {
-                color: var(--zenboards-font-black);
+                color: var(--gemboards-font-black);
                 border: none;
                 min-height: auto;
                 padding: 0px;
@@ -183,7 +183,7 @@
 
             &__dropdown-indicator {
                 padding: 0;
-                color: var(--zenboards-font-color);
+                color: var(--gemboards-font-color);
                 font-weight: 500;
             }
             &__option {
@@ -206,9 +206,9 @@
         font-size: 12px;
         font-weight: 400;
         line-height: 16px;
-        .zenboards-select {
+        .gemboards-select {
             &__control {
-                color: var(--zenboards-font-black);
+                color: var(--gemboards-font-black);
                 border: none;
                 min-height: auto;
                 padding: 0px;
@@ -235,7 +235,7 @@
                     font-weight: 500;
                     line-height: 16px;
                     padding: 0px;
-                    color: var(--zenboards-font-black);
+                    color: var(--gemboards-font-black);
                 }
             }
 
@@ -246,7 +246,7 @@
 
             &__dropdown-indicator {
                 padding: 0;
-                color: var(--zenboards-font-color);
+                color: var(--gemboards-font-color);
                 font-weight: 500;
             }
             &__option {
@@ -265,7 +265,7 @@
     }
 
     &--task-column-priority-grid {
-        .zenboards-select {
+        .gemboards-select {
             &__single-value {
                 margin: 0;
                 span {
@@ -273,9 +273,9 @@
                     font-weight: 500;
                     line-height: 16px;
                     padding: 4px;
-                    border: 1px solid var(--zenboards-border-color);
+                    border: 1px solid var(--gemboards-border-color);
                     border-radius: 4px;
-                    color: var(--zenboards-font-black);
+                    color: var(--gemboards-font-black);
                 }
             }
         }
@@ -286,10 +286,10 @@
         font-size: 12px;
         font-weight: 500;
         line-height: 16px;
-        .zenboards-select {
+        .gemboards-select {
             &__control {
-                background: var(--zenboards-border-color);
-                color: var(--zenboards-font-black);
+                background: var(--gemboards-border-color);
+                color: var(--gemboards-font-black);
                 border: none;
                 min-height: auto;
                 padding: 4px 8px;
@@ -309,13 +309,13 @@
                 padding: 0;
                 margin: 0;
                 font-size: 12px;
-                color: var(--zenboards-font-color);
+                color: var(--gemboards-font-color);
                 font-weight: 500;
                 line-height: 16px;
             }
             &__input {
                 font-size: 12px;
-                color: var(--zenboards-font-color);
+                color: var(--gemboards-font-color);
                 font-weight: 500;
                 line-height: 16px;
             }
@@ -325,14 +325,14 @@
 
             &__placeholder {
                 font-size: 12px;
-                color: var(--zenboards-font-color);
+                color: var(--gemboards-font-color);
                 font-weight: 500;
                 line-height: 16px;
             }
 
             &__dropdown-indicator {
                 padding: 0;
-                color: var(--zenboards-font-color);
+                color: var(--gemboards-font-color);
                 font-weight: 500;
             }
             &__option {
@@ -355,10 +355,10 @@
         font-size: 12px;
         font-weight: 500;
         line-height: 16px;
-        .zenboards-select {
+        .gemboards-select {
             &__control {
                 background: transparent;
-                color: var(--zenboards-font-black);
+                color: var(--gemboards-font-black);
                 border: none;
                 min-height: auto;
                 padding: 4px 8px;
@@ -384,13 +384,13 @@
 
             &__placeholder {
                 font-size: 14px;
-                color: var(--zenboards-font-color);
+                color: var(--gemboards-font-color);
                 font-weight: 500;
             }
 
             &__dropdown-indicator {
                 padding: 0;
-                color: var(--zenboards-font-color);
+                color: var(--gemboards-font-color);
                 font-weight: 500;
             }
             &__option {

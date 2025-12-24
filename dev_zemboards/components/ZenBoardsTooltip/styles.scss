@@ -1,0 +1,256 @@
+.gemboards-tooltip {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+
+    &__box {
+        position: absolute;
+        color: #fff;
+        background: var(--gemboards-font-black);
+        padding: 4px 8px;
+        box-shadow: var(--gemboards-box-shadow);
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 16px;
+        border-radius: 4px;
+        z-index: 100;
+        white-space: nowrap;
+        // background: var(--tooltip-bg);
+        // color: var(--tooltip-color);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        opacity: 0;
+        pointer-events: none;
+
+        &.gemboards-tooltip__box--visible {
+            opacity: 1;
+        }
+
+        &--top {
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 8px;
+
+            &.gemboards-tooltip__box--visible {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        &--bottom {
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 8px;
+
+            &.gemboards-tooltip__box--visible {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        &--right {
+            top: 50%;
+            left: 100%;
+            transform: translateY(-50%);
+            margin-left: 8px;
+
+            &.gemboards-tooltip__box--visible {
+                transform: translateY(-50%);
+            }
+        }
+
+        &--left {
+            top: 50%;
+            right: 100%;
+            transform: translateY(-50%);
+            margin-right: 8px;
+
+            &.gemboards-tooltip__box--visible {
+                transform: translateY(-50%);
+            }
+        }
+
+        &--custom-1 {
+            bottom: 90%;
+            left: 90%;
+            transform: translateX(-90%);
+        }
+
+        &--bottom-left {
+            top: 100%;
+            left: 0;
+            transform: translateY(8px); 
+            margin-top: 8px;
+            &.gemboards-tooltip__box--visible {
+                transform: translateY(0);
+            }
+        }
+
+        &--top-left {
+            bottom: 100%;
+            left: 0;
+            transform: translateY(-8px);
+            margin-bottom: 8px;
+        }
+    }
+
+    &__arrow {
+        width: 0;
+        height: 0;
+        position: absolute;
+        border-style: solid;
+
+        &--top {
+            top: 100%;
+            left: 50%;
+            border-width: 5px 5px 0 5px;
+            border-color: var(--tooltip-bg) transparent transparent transparent;
+            transform: translateX(-50%);
+        }
+
+        &--right {
+            top: 50%;
+            left: -5px;
+            border-width: 5px 5px 5px 0;
+            border-color: transparent var(--tooltip-bg) transparent transparent;
+            transform: translateY(-50%);
+        }
+
+        &--bottom {
+            bottom: 100%;
+            left: 50%;
+            border-width: 0 5px 5px 5px;
+            border-color: transparent transparent var(--tooltip-bg) transparent;
+            transform: translateX(-50%);
+        }
+
+        &--left {
+            top: 50%;
+            right: -5px;
+            border-width: 5px 0 5px 5px;
+            border-color: transparent transparent transparent var(--tooltip-bg);
+            transform: translateY(-50%);
+        }
+
+        &--bottom-left {
+            bottom: 100%;
+            left: 10px;
+            border-width: 0 5px 5px 5px;
+            border-color: transparent transparent var(--gemboards-font-black) transparent;
+        }
+
+        &--top-left {
+            bottom: 100%;
+            left: 0;
+            border-width: 0 5px 5px 5px;
+            border-color: var(--gemboards-font-black) transparent transparent transparent;
+        }
+    }
+
+    &__variant {
+        &--light-blue {
+            --tooltip-bg: var(--gemboards-primary-color);
+            --tooltip-color: #fff;
+        }
+
+        &--white {
+            --tooltip-bg: #fff;
+            --tooltip-color: var(--gemboards-font-black);
+        }
+
+        &--black {
+            --tooltip-bg: var(--gemboards-font-black);
+            --tooltip-color: #fff;
+        }
+    }
+}
+
+/* suffix's */
+.gemboards-tooltip {
+    &--board-title {
+        .gemboards-tooltip__box {
+            width: 256px;
+            white-space: wrap;
+            word-break: break-all;
+
+            &--top {
+                left: 58%;
+            }
+        }
+    }
+
+    &--sprint-goal {
+        .gemboards-tooltip__box {
+            width: 100%;
+            white-space: wrap;
+            word-break: break-all;
+
+            &--top {
+                left: 50%;
+            }
+        }
+    }
+
+    &--board-header {
+        .gemboards-tooltip__box {
+            color: #fff;
+            background: var(--gemboards-font-black);
+            padding: 2px 8px;
+            box-shadow: var(--gemboards-box-shadow);
+            font-size: 10px;
+            font-weight: 400;
+            line-height: 14px;
+        }
+        .gemboards-tooltip__arrow--bottom {
+            border-color: transparent transparent var(--gemboards-font-black) transparent;
+        }
+    }
+
+    &--topbar, &--mark-complete {
+        cursor: pointer;
+        .gemboards-tooltip__box {
+            color: #fff;
+            background: var(--gemboards-font-black);
+            padding: 4px 8px;
+            box-shadow: var(--gemboards-box-shadow);
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 16px;
+        }
+        .gemboards-tooltip__arrow--bottom {
+            border-color: transparent  var(--gemboards-font-black) transparent transparent;
+        }
+    }
+
+    &--mark-complete-collapsed {
+        cursor: pointer;
+        transform: rotate(270deg);
+        .gemboards-tooltip__box {
+            color: #fff;
+            background: var(--gemboards-font-black);
+            padding: 4px 8px;
+            box-shadow: var(--gemboards-box-shadow);
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 16px;
+        }
+        .gemboards-tooltip__arrow--bottom {
+            border-color: transparent  var(--gemboards-font-black) transparent transparent;
+        }
+    }
+
+    &--disable {
+        .gemboards-tooltip__box {
+            color: #fff;
+            background: var(--gemboards-font-black);
+            padding: 4px 8px;
+            box-shadow: var(--gemboards-box-shadow);
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 20px;
+        }
+        .gemboards-tooltip__arrow--top {
+            border-color: var(--gemboards-font-black) transparent transparent transparent;
+        }
+    }
+}

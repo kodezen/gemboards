@@ -1,14 +1,14 @@
 <?php
 
-namespace ZenBoards\Entities;
+namespace ZemBoards\Entities;
 
-use ZenBoards\Classes\AbstractEntity;
-use ZenBoards\factories\ColumnFactory;
+use ZemBoards\Classes\AbstractEntity;
+use ZemBoards\factories\ColumnFactory;
 
 
 class Column extends AbstractEntity {
 
-	protected string $table = 'zenboards_columns';
+	protected string $table = 'gemboards_columns';
 	protected string $object_type = 'column';
 
 	protected array $data = [

@@ -1,17 +1,17 @@
 <?php
 
-namespace ZenBoards\Entities;
+namespace ZemBoards\Entities;
 
-use ZenBoards\Classes\AbstractEntity;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Collections\FolderCollection;
-use ZenBoards\factories\ProjectFactory;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\AbstractEntity;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Collections\FolderCollection;
+use ZemBoards\factories\ProjectFactory;
+use ZemBoards\Utils\Helper;
 
 
 class Project extends AbstractEntity {
 
-	protected string $table       = 'zenboards_projects';
+	protected string $table       = 'gemboards_projects';
 	protected string $object_type = 'project';
 
 	protected array $data = [

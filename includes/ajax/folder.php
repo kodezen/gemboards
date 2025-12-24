@@ -1,12 +1,12 @@
 <?php
 
-namespace ZenBoards\Ajax;
+namespace ZemBoards\Ajax;
 
-use ZenBoards\Classes\AbstractAjaxHandler;
-use ZenBoards\Classes\Exception\ZenboardsException;
-use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Collections\FolderCollection;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\AbstractAjaxHandler;
+use ZemBoards\Classes\Exception\ZenboardsException;
+use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZemBoards\Collections\FolderCollection;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,7 +17,7 @@ class Folder extends AbstractAjaxHandler {
 		$this->actions = [
 			'create_folder' => [
 				'callback'   => [ $this, 'create_folder' ],
-				'capability' => 'manage_zenboards',
+				'capability' => 'manage_gemboards',
 				'fields'     => [
 					'id'           => 'integer',
 					'project_id'   => 'integer',
@@ -28,7 +28,7 @@ class Folder extends AbstractAjaxHandler {
 			],
 			'get_folder'    => [
 				'callback'   => [ $this, 'get_folder' ],
-				'capability' => 'manage_zenboards',
+				'capability' => 'manage_gemboards',
 				'fields'     => [ 'id' => 'integer' ],
 			],
 			'get_folders'   => [
@@ -36,7 +36,7 @@ class Folder extends AbstractAjaxHandler {
 			],
 			'delete_folder' => [
 				'callback'   => [ $this, 'delete_folder' ],
-				'capability' => 'manage_zenboards',
+				'capability' => 'manage_gemboards',
 				'fields'     => [ 'id' => 'integer' ],
 			],
 		];
@@ -45,7 +45,7 @@ class Folder extends AbstractAjaxHandler {
 	public function create_folder( $request ) {
 		if ( ! isset( $request['project_id'], $request['folder_title'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Project ID and Folder title are required.', 'zenboards' ),
+				'message' => __( 'Project ID and Folder title are required.', 'gemboards' ),
 			] );
 		}
 
@@ -60,11 +60,11 @@ class Folder extends AbstractAjaxHandler {
 			$folder = Helper::get_folder( $id );
 			if ( ! $folder ) {
 				wp_send_json_error( [
-					'message' => __( 'Invalid folder id.', 'zenboards' ),
+					'message' => __( 'Invalid folder id.', 'gemboards' ),
 				] );
 			}
 		} else {
-			$folder = new \ZenBoards\Entities\Folder();
+			$folder = new \ZemBoards\Entities\Folder();
 		}
 
 		$folder->set_project_id( $project );
@@ -84,13 +84,13 @@ class Folder extends AbstractAjaxHandler {
 	public function get_folder( $request ) {
 		$id = $request['id'] ?? 0;
 		if ( empty( $id ) ) {
-			wp_send_json_error( [ 'message' => __( 'Folder ID is required.', 'zenboards' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Folder ID is required.', 'gemboards' ) ] );
 		}
 
 		$folder = Helper::get_folder( $id );
 		if ( ! $folder ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid folder id.', 'zenboards' ),
+				'message' => __( 'Invalid folder id.', 'gemboards' ),
 			] );
 		}
 
@@ -104,7 +104,7 @@ class Folder extends AbstractAjaxHandler {
 			$args = [
 				'per_page' => - 1,
 			];
-			if ( ! current_user_can( 'manage_zenboards' ) ) {
+			if ( ! current_user_can( 'manage_gemboards' ) ) {
 				$roles       = Helper::get_user_roles( $user_id );
 				$project_ids = array_map( fn( $project ) => $project->get_object_id(), $roles );
 				if ( empty( $project_ids ) ) {
@@ -138,24 +138,24 @@ class Folder extends AbstractAjaxHandler {
 	public function delete_folder( $request ) {
 		$id = $request['id'] ?? 0;
 		if ( empty( $id ) ) {
-			wp_send_json_error( [ 'message' => __( 'Folder ID is required.', 'zenboards' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Folder ID is required.', 'gemboards' ) ] );
 		}
 
 		$folder = Helper::get_folder( $id );
 		if ( ! $folder ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid folder id.', 'zenboards' ),
+				'message' => __( 'Invalid folder id.', 'gemboards' ),
 			] );
 		}
 		try {
 			$folder->delete();
-			wp_send_json_success( [ 'message' => __( 'Folder deleted successfully.', 'zenboards' ) ] );
+			wp_send_json_success( [ 'message' => __( 'Folder deleted successfully.', 'gemboards' ) ] );
 		} catch ( ZenboardsException $e ) {
 			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
 		}
 	}
 
-	private function get_folder_data( \ZenBoards\Entities\Folder $folder ): array {
+	private function get_folder_data( \ZemBoards\Entities\Folder $folder ): array {
 		return array_merge( $folder->get_data(), [
 			'id'         => $folder->get_id(),
 			'created_at' => $folder->get_date_created() ? $folder->get_date_created()->format( 'Y-m-d' ) : null,

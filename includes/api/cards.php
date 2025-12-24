@@ -1,13 +1,13 @@
 <?php
 
-namespace ZenBoards\API;
+namespace ZemBoards\API;
 
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
@@ -17,7 +17,7 @@ class Cards extends WP_REST_Controller {
 
 	public static function init() {
 		$self            = new self();
-		$self->namespace = 'zenboards/v1';
+		$self->namespace = 'gemboards/v1';
 		$self->rest_base = 'cards';
 		add_action( 'rest_api_init', [ $self, 'register_routes' ] );
 	}
@@ -34,7 +34,7 @@ class Cards extends WP_REST_Controller {
 					'id' => [
 						'type'        => 'integer',
 						'required'    => true,
-						'description' => __( 'Card ID', 'zenboards' ),
+						'description' => __( 'Card ID', 'gemboards' ),
 					],
 				],
 			]
@@ -46,13 +46,13 @@ class Cards extends WP_REST_Controller {
 			return false;
 		}
 
-		if ( current_user_can( 'manage_zenboards' ) ) {
+		if ( current_user_can( 'manage_gemboards' ) ) {
 			return true;
 		}
 
 		$user_id      = get_current_user_id();
 		$card_id      = $request->get_param( 'id' );
-		$cache_group  = 'zenboards_roles';
+		$cache_group  = 'gemboards_roles';
 		$last_changed = wp_cache_get_last_changed( $cache_group );
 		$cache_key    = "role_by_user_{$user_id}_card_$card_id:$last_changed";
 
@@ -68,9 +68,9 @@ class Cards extends WP_REST_Controller {
 				"SELECT
 							card.id as card_id
 						FROM
-							{$wpdb->prefix}zenboards_cards card
-							INNER JOIN {$wpdb->prefix}zenboards_boards board ON board.id = card.board_id
-							INNER JOIN {$wpdb->prefix}zenboards_roles role ON role.object_id = board.project_id
+							{$wpdb->prefix}gemboards_cards card
+							INNER JOIN {$wpdb->prefix}gemboards_boards board ON board.id = card.board_id
+							INNER JOIN {$wpdb->prefix}gemboards_roles role ON role.object_id = board.project_id
 							AND role.object_type = 'project'
 							AND role.user_id = %d
 						WHERE
@@ -96,7 +96,7 @@ class Cards extends WP_REST_Controller {
 		if ( ! $id ) {
 			return new WP_Error(
 				'rest_invalid_param',
-				__( 'Invalid Card ID.', 'zenboards' ),
+				__( 'Invalid Card ID.', 'gemboards' ),
 				[ 'status' => 400, 'params' => [ 'id' ] ]
 			);
 		}
@@ -105,7 +105,7 @@ class Cards extends WP_REST_Controller {
 		if ( ! $card ) {
 			return new WP_Error(
 				'rest_invalid_param',
-				__( 'Invalid Card ID.', 'zenboards' ),
+				__( 'Invalid Card ID.', 'gemboards' ),
 				[ 'status' => 400, 'params' => [ 'id' ] ]
 			);
 		}
@@ -113,7 +113,7 @@ class Cards extends WP_REST_Controller {
 		$task_id = $card->get_task_id();
 		$task    = $card->get_task();
 		if ( ! $task ) {
-			return new WP_Error( 'zenboards_task_deleted', __( 'Task not found.', 'zenboards' ), [
+			return new WP_Error( 'gemboards_task_deleted', __( 'Task not found.', 'gemboards' ), [
 				'status' => 400,
 				'params' => [ 'id' ]
 			] );
@@ -124,10 +124,10 @@ class Cards extends WP_REST_Controller {
 
 		$terms = wp_get_object_terms(
 			$task_id,
-			[ 'zenboards_label', 'zenboards_priority' ],
+			[ 'gemboards_label', 'gemboards_priority' ],
 		);
 		foreach ( $terms as $term ) {
-			if ( 'zenboards_label' === $term->taxonomy ) {
+			if ( 'gemboards_label' === $term->taxonomy ) {
 				$labels[] = [
 					'id'         => $term->term_id,
 					'name'       => $term->name,

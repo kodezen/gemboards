@@ -1,12 +1,12 @@
 <?php
 
-namespace ZenBoards\hooks;
+namespace ZemBoards\hooks;
 
 use Throwable;
-use ZenBoards\Classes\Mention\Comment;
-use ZenBoards\Entities\Notification;
-use ZenBoards\Entities\NotifiedUser;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\Mention\Comment;
+use ZemBoards\Entities\Notification;
+use ZemBoards\Entities\NotifiedUser;
+use ZemBoards\Utils\Helper;
 
 class Activity {
 
@@ -14,11 +14,11 @@ class Activity {
 		$self = new self();
 
 		// Card activity
-		add_action( 'zenboards/card/created', [ $self, 'create_card_created_activity' ] );
-		add_action( 'zenboards/card/title_updated', [ $self, 'create_card_title_activity' ] );
-		add_action( 'zenboards/card/description_updated', [ $self, 'create_card_description_activity' ] );
-		add_action( 'zenboards/card/column_id_updated', [ $self, 'create_card_move_column_activity' ], 10, 3 );
-		add_action( 'zenboards/card/due_date_updated', [ $self, 'create_card_due_date_activity' ], 10, 3 );
+		add_action( 'gemboards/card/created', [ $self, 'create_card_created_activity' ] );
+		add_action( 'gemboards/card/title_updated', [ $self, 'create_card_title_activity' ] );
+		add_action( 'gemboards/card/description_updated', [ $self, 'create_card_description_activity' ] );
+		add_action( 'gemboards/card/column_id_updated', [ $self, 'create_card_move_column_activity' ], 10, 3 );
+		add_action( 'gemboards/card/due_date_updated', [ $self, 'create_card_due_date_activity' ], 10, 3 );
 
 		// card label and priority activity
 		add_action( 'set_object_terms', [ $self, 'create_card_priority_activity' ], 10, 6 );
@@ -26,12 +26,12 @@ class Activity {
 		add_action( 'deleted_term_relationships', [ $self, 'create_card_label_removed_activity' ], 10, 3 );
 
 		// Card user assignment activity
-		add_action( 'zenboards/card/user_assigned', [ $self, 'add_card_users_activity' ], 10, 2 );
-		add_action( 'zenboards/card/user_removed', [ $self, 'remove_card_users_activity' ], 10, 2 );
+		add_action( 'gemboards/card/user_assigned', [ $self, 'add_card_users_activity' ], 10, 2 );
+		add_action( 'gemboards/card/user_removed', [ $self, 'remove_card_users_activity' ], 10, 2 );
 
 		// Card attachment activity
-		add_action( 'zenboards/task/attachment/created', [ $self, 'create_card_attachment_added_activity' ], 10, 2 );
-		add_action( 'zenboards/task/attachment/deleted', [ $self, 'create_card_attachment_deleted_activity' ], 10, 3 );
+		add_action( 'gemboards/task/attachment/created', [ $self, 'create_card_attachment_added_activity' ], 10, 2 );
+		add_action( 'gemboards/task/attachment/deleted', [ $self, 'create_card_attachment_deleted_activity' ], 10, 3 );
 	}
 
 	public function add_card_users_activity( int $card_id, int $user_id ) {
@@ -47,14 +47,14 @@ class Activity {
 			if ( $user->ID !== $current_user->ID ) {
 				$comment = sprintf(
 					// translators: $1 is the username of assigned user and $2 is the username of assigned-by user.
-					__( '@%1$s is assigned by @%2$s', 'zenboards' ),
+					__( '@%1$s is assigned by @%2$s', 'gemboards' ),
 					$user->user_login,
 					$current_user->user_login ?? 'System'
 				);
 			} else {
 				$comment = sprintf(
 				// translators: $1 is the username of joined user.
-					__( '@%1$s joined task.', 'zenboards' ),
+					__( '@%1$s joined task.', 'gemboards' ),
 					$user->user_login,
 				);
 			}
@@ -98,13 +98,13 @@ class Activity {
 			if ( $user->ID !== $current_user->ID ) {
 				$comment = sprintf(
 				// translators: $1 is the username of user.
-					__( '@%1$s left task.', 'zenboards' ),
+					__( '@%1$s left task.', 'gemboards' ),
 					$user->user_login,
 				);
 			} else {
 				$comment = sprintf(
 				// translators: $1 is the username of removed user and $2 is the username of removed-by user.
-					__( '@%1$s is removed by @%2$s', 'zenboards' ),
+					__( '@%1$s is removed by @%2$s', 'gemboards' ),
 					$user->user_login,
 					$current_user->user_login ?? 'System'
 				);
@@ -145,7 +145,7 @@ class Activity {
 
 			$comment = sprintf(
 			// translators: $1 is the username of card creation user and $2 is the card/task title.
-				__( '@%1$s created task %2$s', 'zenboards' ),
+				__( '@%1$s created task %2$s', 'gemboards' ),
 				wp_get_current_user()->user_login,
 				'<strong>' . $card->get_task()->post_title . '</strong>'
 			);
@@ -165,7 +165,7 @@ class Activity {
 
 			$comment = sprintf(
 			// translators: $1 is the username of card updated user.
-				__( '@%1$s updated title.', 'zenboards' ),
+				__( '@%1$s updated title.', 'gemboards' ),
 				wp_get_current_user()->user_login,
 			);
 
@@ -183,7 +183,7 @@ class Activity {
 
 		$comment = sprintf(
 		// translators: $1 is the username of card updated user.
-			__( '@%1$s updated description.', 'zenboards' ),
+			__( '@%1$s updated description.', 'gemboards' ),
 			wp_get_current_user()->user_login,
 		);
 
@@ -210,7 +210,7 @@ class Activity {
 
 		$comment = sprintf(
 		// translators: $1 is the username of card updated user, $2 is the recent stage, $3 is the current stage.
-			__( '@%1$s changed stage from %2$s to %3$s', 'zenboards' ),
+			__( '@%1$s changed stage from %2$s to %3$s', 'gemboards' ),
 			wp_get_current_user()->user_login,
 			'<del><strong>' . $old_column->get_title() . '</strong></del>',
 			'<strong>' . $new_column->get_title() . '</strong>'
@@ -228,13 +228,13 @@ class Activity {
 		if ( empty( $new_value ) ) {
 			$comment = sprintf(
 			// translators: $1 is the username of card updated user.
-				__( '@%1$s removed Due Date.', 'zenboards' ),
+				__( '@%1$s removed Due Date.', 'gemboards' ),
 				wp_get_current_user()->user_login,
 			);
 		} else {
 			$comment = sprintf(
 			// translators: $1 is the username of card updated user and $2 is the due-date.
-				__( '@%1$s added Due Date %2$s', 'zenboards' ),
+				__( '@%1$s added Due Date %2$s', 'gemboards' ),
 				wp_get_current_user()->user_login,
 				'<strong>' . $new_value->format( 'Y-m-d' ) . '</strong>',
 			);
@@ -244,7 +244,7 @@ class Activity {
 	}
 
 	public function create_card_priority_activity( $object_id, $terms, $tt_ids, $taxonomy, $append, $old_tt_ids ) {
-		if ( 'zenboards_priority' !== $taxonomy ) {
+		if ( 'gemboards_priority' !== $taxonomy ) {
 			return;
 		}
 
@@ -272,7 +272,7 @@ class Activity {
 
 		$comment = sprintf(
 		// translators: $1 is the username of card updated user, $2 is the old priority and $3 is the new priority.
-			__( '@%1$s changed priority from %2$s to %3$s', 'zenboards' ),
+			__( '@%1$s changed priority from %2$s to %3$s', 'gemboards' ),
 			wp_get_current_user()->user_login,
 			'<del><strong>' . $old_term->name . '</strong></del>',
 			'<strong>' . $new_term->name . '</strong>'
@@ -282,7 +282,7 @@ class Activity {
 	}
 
 	public function create_card_label_added_activity( $object_id, $tt_id, $taxonomy ) {
-		if ( 'zenboards_label' !== $taxonomy ) {
+		if ( 'gemboards_label' !== $taxonomy ) {
 			return;
 		}
 
@@ -293,7 +293,7 @@ class Activity {
 
 		$comment = sprintf(
 		// translators: $1 is the username of card updated user and $2 is the newly added label.
-			__( '@%1$s added label %2$s', 'zenboards' ),
+			__( '@%1$s added label %2$s', 'gemboards' ),
 			wp_get_current_user()->user_login,
 			'<strong>' . $term->name . '</strong>',
 		);
@@ -302,7 +302,7 @@ class Activity {
 	}
 
 	public function create_card_label_removed_activity( $object_id, $tt_ids, $taxonomy ) {
-		if ( 'zenboards_label' !== $taxonomy ) {
+		if ( 'gemboards_label' !== $taxonomy ) {
 			return;
 		}
 
@@ -317,7 +317,7 @@ class Activity {
 
 		$comment = sprintf(
 		// translators: $1 is the username of card updated user and $2 is the removed label.
-			__( '@%1$s removed label %2$s', 'zenboards' ),
+			__( '@%1$s removed label %2$s', 'gemboards' ),
 			wp_get_current_user()->user_login,
 			'<strong>' . $term->name . '</strong>',
 		);
@@ -333,7 +333,7 @@ class Activity {
 
 		$comment = sprintf(
 		// translators: $1 is the username of card updated user and $2 is the link-html of newly added attachment.
-			__( '@%1$s added attachment %2$s', 'zenboards' ),
+			__( '@%1$s added attachment %2$s', 'gemboards' ),
 			wp_get_current_user()->user_login,
 			'<a href="' . esc_attr( $task_attachment->get_file_url() ) . '" target="_blank">' . esc_html( $task_attachment->get_file_name() ?? $task_attachment->get_file_url() ) . '</a>'
 		);
@@ -344,7 +344,7 @@ class Activity {
 	public function create_card_attachment_deleted_activity( int $id, int $task_id, array $data ) {
 		$comment = sprintf(
 		// translators: $1 is the username of card updated user and $2 is the link-html of removed attachment.
-			__( '@%1$s removed attachment %2$s', 'zenboards' ),
+			__( '@%1$s removed attachment %2$s', 'gemboards' ),
 			wp_get_current_user()->user_login,
 			'<a href="' . esc_attr( $data['file_url'] ) . '" target="_blank">' . esc_html( $data['file_name'] ?? $data['file_url'] ) . '</a>'
 		);

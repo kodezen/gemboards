@@ -1,11 +1,11 @@
 <?php
 
-namespace ZenBoards\Ajax;
+namespace ZemBoards\Ajax;
 
-use ZenBoards\Classes\AbstractAjaxHandler;
-use ZenBoards\RewriteRules;
-use ZenBoards\Settings\Base;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\AbstractAjaxHandler;
+use ZemBoards\RewriteRules;
+use ZemBoards\Settings\Base;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -82,19 +82,19 @@ class Setting extends AbstractAjaxHandler {
 					],
 					'notifications'         => [
 						'assign_tasks'   => [
-							'zenboards' => 'boolean',
+							'gemboards' => 'boolean',
 							'email'     => 'boolean',
 						],
 						'unassign_tasks' => [
-							'zenboards' => 'boolean',
+							'gemboards' => 'boolean',
 							'email'     => 'boolean',
 						],
 						'status_changes' => [
-							'zenboards' => 'boolean',
+							'gemboards' => 'boolean',
 							'email'     => 'boolean',
 						],
 						'new_comment'    => [
-							'zenboards' => 'boolean',
+							'gemboards' => 'boolean',
 							'email'     => 'boolean',
 						],
 					],
@@ -105,7 +105,7 @@ class Setting extends AbstractAjaxHandler {
 
 	public function get_profile_settings() {
 		$user   = wp_get_current_user();
-		$avatar = get_user_meta( $user->ID, 'zenboards_avatar', true );
+		$avatar = get_user_meta( $user->ID, 'gemboards_avatar', true );
 		if ( empty( $avatar ) ) {
 			$avatar_url = get_avatar_url( $user->ID );
 		} else {
@@ -130,7 +130,7 @@ class Setting extends AbstractAjaxHandler {
 		$existing_user = get_user_by( 'email', $payload['email'] );
 		if ( $existing_user && $existing_user->ID !== $user->ID ) {
 			wp_send_json_error( [
-				'message' => __( 'This email is already registered.', 'zenboards' ),
+				'message' => __( 'This email is already registered.', 'gemboards' ),
 			] );
 		}
 
@@ -139,12 +139,12 @@ class Setting extends AbstractAjaxHandler {
 			$attachment_url = wp_get_attachment_url( $attachment_id );
 			if ( ! $attachment_url ) {
 				wp_send_json_error( [
-					'message' => __( 'Invalid profile image selected!', 'zenboards' ),
+					'message' => __( 'Invalid profile image selected!', 'gemboards' ),
 				] );
 			}
-			update_user_meta( $user->ID, 'zenboards_avatar', $attachment_id );
+			update_user_meta( $user->ID, 'gemboards_avatar', $attachment_id );
 		} else {
-			delete_user_meta( $user->ID, 'zenboards_avatar' );
+			delete_user_meta( $user->ID, 'gemboards_avatar' );
 		}
 
 		$result = wp_update_user( [
@@ -173,9 +173,9 @@ class Setting extends AbstractAjaxHandler {
 			wp_send_json_error( [ 'message' => 'User not found.' ] );
 		}
 
-		$user->set_role( 'zenboards_admin' );
+		$user->set_role( 'gemboards_admin' );
 
-		wp_send_json_success( [ 'message' => 'User promoted to ZenBoards Admin successfully.' ] );
+		wp_send_json_success( [ 'message' => 'User promoted to ZemBoards Admin successfully.' ] );
 	}
 
 	public function revoke_admin_access( array $payload ) {
@@ -189,7 +189,7 @@ class Setting extends AbstractAjaxHandler {
 			wp_send_json_error( [ 'message' => 'User not found.' ] );
 		}
 
-		$user->remove_role( 'zenboards_admin' );
+		$user->remove_role( 'gemboards_admin' );
 
 		wp_send_json_success( [ 'message' => 'Admin access revoked successfully.' ] );
 	}
@@ -200,7 +200,7 @@ class Setting extends AbstractAjaxHandler {
 		$settings_data = wp_parse_args( $saved_data, $default_data );
 
 		if ( empty( $settings_data['logo'] ) ) {
-			$settings_data['logo'] = str_replace( rtrim( site_url(), '/' ), '', plugins_url( '/assets/images/logo.svg', ZENBOARDS_PLUGIN_FILE ) );
+			$settings_data['logo'] = str_replace( rtrim( site_url(), '/' ), '', plugins_url( '/assets/images/logo.svg', GEMBOARDS_PLUGIN_FILE ) );
 		}
 
 		wp_send_json_success( $settings_data );
@@ -208,7 +208,7 @@ class Setting extends AbstractAjaxHandler {
 
 	public function update_settings( array $payload ) {
 		Base::save_settings( $payload );
-		$GLOBALS['zenboards_settings'] = json_decode( get_option( ZENBOARDS_SETTINGS_NAME, '{}' ) );
+		$GLOBALS['gemboards_settings'] = json_decode( get_option( GEMBOARDS_SETTINGS_NAME, '{}' ) );
 		( new RewriteRules() )->add_rewrite_rules();
 		flush_rewrite_rules();
 		wp_send_json_success( $this->get_settings() );

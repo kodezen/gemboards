@@ -5,8 +5,8 @@ abstract class Zenboards_Ajax_TestCase extends WP_Ajax_UnitTestCase {
 	use Zenboards_Test_Helper;
 
 	protected string $action = '';
-	protected string $nonce = 'zenboards_nonce';
-	protected string $namespace = 'zenboards';
+	protected string $nonce = 'gemboards_nonce';
+	protected string $namespace = 'gemboards';
 
 	/**
 	 * @testdox without nonce.
@@ -33,7 +33,7 @@ abstract class Zenboards_Ajax_TestCase extends WP_Ajax_UnitTestCase {
 	 */
 	public function invalid_nonce() {
 		$_POST['action']   = $this->get_ajax_action();
-		$_POST['security'] = wp_create_nonce( 'zenboards_invalid_nonce' );
+		$_POST['security'] = wp_create_nonce( 'gemboards_invalid_nonce' );
 
 		try {
 			$this->_handleAjax( $_POST['action'] );

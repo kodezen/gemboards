@@ -1,0 +1,10 @@
+.gemboards-modal {
+    &--create-board, &--create-projects, &--set-sprint, &--complete-sprint, &--create-sprint, &--start-sprint {
+        .gemboards-modal__content {
+            overflow-y: visible;
+            .gemboards-select--create-board {
+                z-index: 9;
+            }
+        }
+    }
+}

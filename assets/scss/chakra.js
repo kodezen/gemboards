@@ -7,7 +7,7 @@ export const settingsContent = {
 };
 
 export const settingsInner = {
-    bg: "#FFF", p: 6, boxShadow: "var(--zenboards-box-shadow)"
+    bg: "#FFF", p: 6, boxShadow: "var(--gemboards-box-shadow)"
 }
 
 export const primaryBtn = {
@@ -15,7 +15,7 @@ export const primaryBtn = {
 }
 
 export const clearBtn = {
-    size: "sm", bg: "transparent", color: "var( --zenboards-blue-2)", _hover: { color: "blue.400" }
+    size: "sm", bg: "transparent", color: "var( --gemboards-blue-2)", _hover: { color: "blue.400" }
 }
 
 export const secondaryBtn = {
@@ -77,7 +77,7 @@ export const commonBtn = {
 }
 
 export const saveSm = {
-    bg: "var(--zenboards-primary-color)",
+    bg: "var(--gemboards-primary-color)",
     color: "#FFF",
     lineHeight: "16px",
     fontSize: "12px",
@@ -93,8 +93,8 @@ export const saveSm = {
 }
 
 export const cancelSm = {
-    bg: "var(--zenboards-border-color)",
-    color: "var(--zenboards-font-black)",
+    bg: "var(--gemboards-border-color)",
+    color: "var(--gemboards-font-black)",
     lineHeight: "16px",
     fontSize: "12px",
     fontWeight: "500",
@@ -110,7 +110,7 @@ export const cancelSm = {
 }
 
 export const createBtn = {
-    bg: "var(--zenboards-primary-color)",
+    bg: "var(--gemboards-primary-color)",
     lineHeight: "20px",
     fontSize: "14px",
     fontWeight: "400",
@@ -122,8 +122,8 @@ export const createBtn = {
 
 export const cancelBtn = {
     bg: "transparent",
-    color: "var(--zenboards-font-black)",
-    border: "1px solid var(--zenboards-border-color)",
+    color: "var(--gemboards-font-black)",
+    border: "1px solid var(--gemboards-border-color)",
     lineHeight: "20px",
     fontSize: "14px",
     fontWeight: "400",
@@ -134,30 +134,30 @@ export const cancelBtn = {
 }
 
 export const commonInput = {
-    color: "var(--zenboards-font-black) !important" ,
-    borderColor: "var(--zenboards-border-color)" ,
-    outline: "var(--zenboards-primary-color)" ,
-    _active: "var(--zenboards-primary-color)" ,
-    _focus: { borderColor: "var(--zenboards-primary-color)"}
+    color: "var(--gemboards-font-black) !important" ,
+    borderColor: "var(--gemboards-border-color)" ,
+    outline: "var(--gemboards-primary-color)" ,
+    _active: "var(--gemboards-primary-color)" ,
+    _focus: { borderColor: "var(--gemboards-primary-color)"}
 }
 
 export const xCloseBtn = {
     size: "xs" ,
-    color: "var(--zenboards-font-color)" ,
+    color: "var(--gemboards-font-color)" ,
     bg: "transparent" ,
-    border: "1px solid var(--zenboards-border-color)" ,
-    _hover: {bg: "var(--zenboards-secondary-color)"},
+    border: "1px solid var(--gemboards-border-color)" ,
+    _hover: {bg: "var(--gemboards-secondary-color)"},
 }
 
 export const fontBold = {
-    color: "var(--zenboards-font-black)",
+    color: "var(--gemboards-font-black)",
     fontSize: "14px",
     lineHeight: "20px",
     fontWeight: "500",
 }
 
 export const smPlainBtn = {
-    _hover: {bg: "var(--zenboards-secondary-color)" },
+    _hover: {bg: "var(--gemboards-secondary-color)" },
     size: "sm",
     fontSize: "14px",
     lineHeight: "20px",
@@ -166,5 +166,5 @@ export const smPlainBtn = {
     display: "flex",
     justifyContent: "flex-start",
     gap: "8px",
-    color: "var(--zenboards-font-black)",
+    color: "var(--gemboards-font-black)",
 }

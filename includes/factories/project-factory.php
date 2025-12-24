@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards\factories;
+namespace ZemBoards\factories;
 
-use ZenBoards\Entities\Project;
+use ZemBoards\Entities\Project;
 
 class ProjectFactory extends ZenboardsFactory {
 

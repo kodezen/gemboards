@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards\factories;
+namespace ZemBoards\factories;
 
-use ZenBoards\Entities\Column;
+use ZemBoards\Entities\Column;
 
 class ColumnFactory extends ZenboardsFactory {
 

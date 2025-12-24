@@ -1,11 +1,11 @@
 <?php
 
-namespace ZenBoards\Classes;
+namespace ZemBoards\Classes;
 
 use Exception;
 use stdClass;
-use ZenBoards\Classes\Exception\ZenboardsException;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\Exception\ZenboardsException;
+use ZemBoards\Utils\Helper;
 use WP_Error;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,14 +18,14 @@ abstract class AbstractRequestHandler {
 	 *
 	 * @var string
 	 */
-	protected string $nonce_action = 'zenboards_nonce';
+	protected string $nonce_action = 'gemboards_nonce';
 
 	/**
 	 * Request namespace.
 	 *
 	 * @var string
 	 */
-	protected string $namespace = ZENBOARDS_PLUGIN_SLUG;
+	protected string $namespace = GEMBOARDS_PLUGIN_SLUG;
 
 	/**
 	 * Actions to handle.
@@ -89,7 +89,7 @@ abstract class AbstractRequestHandler {
 		} else {
 			wp_die(
 				esc_html( $response->get_error_message() ),
-				esc_html( $data['title'] ?? __( 'Something went wrong!', 'zenboards' ) ),
+				esc_html( $data['title'] ?? __( 'Something went wrong!', 'gemboards' ) ),
 				[ 'response' => absint( $data['code'] ?? 400 ) ]
 			);
 		}
@@ -135,10 +135,10 @@ abstract class AbstractRequestHandler {
 		if ( ! isset( $this->actions[ $action ] ) ) {
 			return new WP_Error(
 				'invalid_action',
-				__( 'Invalid action.', 'zenboards' ),
+				__( 'Invalid action.', 'gemboards' ),
 				[
 					'status' => 400,
-					'title'  => __( 'Invalid action.', 'zenboards' ),
+					'title'  => __( 'Invalid action.', 'gemboards' ),
 				]
 			);
 		}
@@ -153,10 +153,10 @@ abstract class AbstractRequestHandler {
 		if ( ! $nonce || ! wp_verify_nonce( $nonce, $this->nonce_action ) ) {
 			return new WP_Error(
 				'invalid_nonce',
-				__( 'Invalid nonce.', 'zenboards' ),
+				__( 'Invalid nonce.', 'gemboards' ),
 				[
 					'status' => rest_authorization_required_code(),
-					'title'  => __( 'Invalid nonce.', 'zenboards' ),
+					'title'  => __( 'Invalid nonce.', 'gemboards' ),
 				]
 			);
 		}
@@ -176,13 +176,13 @@ abstract class AbstractRequestHandler {
 		$permissionKey = ! empty( $details['permission'] ) ? $details['permission'] : ( $details['capability'] ?? '' );
 		if ( $permissionKey && ! PermissionResolver::can( $permissionKey, $_REQUEST ) ) {
 			wp_send_json_error( [
-				'message' => __( 'You do not have permission to perform this action.', 'zenboards' ),
+				'message' => __( 'You do not have permission to perform this action.', 'gemboards' ),
 			] );
 		}
 
 		if ( empty( $details['callback'] ) || ! is_callable( $details['callback'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Requested method not implemented.', 'zenboards' ),
+				'message' => __( 'Requested method not implemented.', 'gemboards' ),
 			] );
 		}
 
@@ -457,10 +457,10 @@ abstract class AbstractRequestHandler {
 		if ( ( ! is_user_logged_in() && ! $allow_visitors ) || ( is_user_logged_in() && $capability && ! current_user_can( $capability ) ) ) {
 			return new WP_Error(
 				'forbidden_action',
-				__( 'You do not have permission to access this page.', 'zenboards' ),
+				__( 'You do not have permission to access this page.', 'gemboards' ),
 				[
 					'status' => rest_authorization_required_code(),
-					'title'  => __( 'Insufficient permission!', 'zenboards' ),
+					'title'  => __( 'Insufficient permission!', 'gemboards' ),
 				]
 			);
 		}
@@ -477,10 +477,10 @@ abstract class AbstractRequestHandler {
 		if ( ! is_user_logged_in() || ! current_user_can( $capability ) ) {
 			return new WP_Error(
 				'forbidden_action',
-				__( 'You do not have permission to access this page.', 'zenboards' ),
+				__( 'You do not have permission to access this page.', 'gemboards' ),
 				[
 					'status' => rest_authorization_required_code(),
-					'title'  => __( 'Insufficient permission!', 'zenboards' ),
+					'title'  => __( 'Insufficient permission!', 'gemboards' ),
 				]
 			);
 		}

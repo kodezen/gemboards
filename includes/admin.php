@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards;
+namespace ZemBoards;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -15,12 +15,12 @@ class Admin {
 	}
 
 	public function register_menu() {
-		$icon_url = ZENBOARDS_PLUGIN_ROOT_URI . 'assets/images/logo.svg';
+		$icon_url = GEMBOARDS_PLUGIN_ROOT_URI . 'assets/images/logo.svg';
 		add_menu_page(
-			__( 'ZenBoards', 'zenboards' ),
-			'ZenBoards',
+			__( 'ZemBoards', 'gemboards' ),
+			'ZemBoards',
 			'manage_options',
-			'zenboards-settings',
+			'gemboards-settings',
 			[ $this, 'render_dashboard' ],
 			$icon_url,
 			95
@@ -32,19 +32,19 @@ class Admin {
 			return;
 		}
 
-		echo '<div id="zenboards-admin-settings"></div>';
+		echo '<div id="gemboards-admin-settings"></div>';
 	}
 
 	public function configuration_check() : void {
 		if ( empty( get_option( 'permalink_structure' ) ) ) {
-			echo '<div class="notice notice-error"><p><strong>ZenBoards: Please select a permalink structure other than "Plain" in <a href="' . esc_url(  admin_url( 'options-permalink.php' ) ) . '">Permalink Settings</a>.</strong></p></div>';
+			echo '<div class="notice notice-error"><p><strong>ZemBoards: Please select a permalink structure other than "Plain" in <a href="' . esc_url(  admin_url( 'options-permalink.php' ) ) . '">Permalink Settings</a>.</strong></p></div>';
 		}
 
-		if ( empty( get_option( ZENBOARDS_SETTINGS_NAME ) ) ) {
-			$settings_url = admin_url( 'admin.php?page=zenboards-settings' );
+		if ( empty( get_option( GEMBOARDS_SETTINGS_NAME ) ) ) {
+			$settings_url = admin_url( 'admin.php?page=gemboards-settings' );
 			echo '<div class="notice notice-error"><p>';
-			echo '<strong>ZenBoards is not properly configured.</strong> ';
-			echo 'Please configure it from here: <a href="' . esc_url( $settings_url ) . '">ZenBoards Settings</a>.';
+			echo '<strong>ZemBoards is not properly configured.</strong> ';
+			echo 'Please configure it from here: <a href="' . esc_url( $settings_url ) . '">ZemBoards Settings</a>.';
 			echo '</p></div>';
 		}
 	}

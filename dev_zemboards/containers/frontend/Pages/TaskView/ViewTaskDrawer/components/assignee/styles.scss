@@ -1,0 +1,10 @@
+.gemboards-avatar {
+    .gemboards-avatar-btn {
+        visibility: hidden;
+    }
+    &:hover {
+        .gemboards-avatar-btn {
+            visibility: visible;
+        }
+    }
+}

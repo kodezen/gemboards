@@ -1,16 +1,16 @@
 :root {
-    --zenboards-primary-font: "Inter", sans-serif;
-    --zenboards-primary-color: #388BFF;
-    --zenboards-primary-light: #E9F2FF;
-    --zenboards-text-color: #161A1D;
-    --zenboards-border-color: #E0E4E8;
-    --zenboards-blue-2: #1123DE;
-    --zenboards-secondary-color: #F6F7F8;
-    --zenboards-gray-color: #738496;
-    --zenboards-font-black: #141A24;
-    --zenboards-font-color: #586774;
-    --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
+    --gemboards-primary-font: "Inter", sans-serif;
+    --gemboards-primary-color: #388BFF;
+    --gemboards-primary-light: #E9F2FF;
+    --gemboards-text-color: #161A1D;
+    --gemboards-border-color: #E0E4E8;
+    --gemboards-blue-2: #1123DE;
+    --gemboards-secondary-color: #F6F7F8;
+    --gemboards-gray-color: #738496;
+    --gemboards-font-black: #141A24;
+    --gemboards-font-color: #586774;
+    --gemboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
     h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea {
-        font-family: var(--zenboards-primary-font);
+        font-family: var(--gemboards-primary-font);
     }
 }

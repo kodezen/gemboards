@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards\Classes;
+namespace ZemBoards\Classes;
 
 if ( ! defined('ABSPATH') ) {
 	exit;
@@ -20,7 +20,7 @@ return $default;
 		}
 
 		if ( ! isset(self::$loaded[ $file ]) ) {
-			$path = ZENBOARDS_ROOT_DIR_PATH . 'configs/' . $file . '.php';
+			$path = GEMBOARDS_ROOT_DIR_PATH . 'configs/' . $file . '.php';
 
 			if ( ! file_exists($path) ) {
 				return $default;

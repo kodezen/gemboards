@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards;
+namespace ZemBoards;
 
-use ZenBoards\Utils\Helper;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -21,7 +21,7 @@ class Frontend {
 			return $show;
 		}
 
-		$route = get_query_var( 'zenboards_app_route' );
+		$route = get_query_var( 'gemboards_app_route' );
 		if ( Helper::get_settings( 'load_on_entire_site', false ) || ! empty( $route ) ) {
 			return false;
 		}

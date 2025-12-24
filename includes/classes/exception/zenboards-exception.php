@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards\Classes\Exception;
+namespace ZemBoards\Classes\Exception;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	die();
@@ -167,7 +167,7 @@ class ZenboardsException extends Exception {
 		$data = $data ?? [];
 		return new self(
 			$exception->getMessage(),
-			$error_code ?: __( 'Something went wrong.', 'zenboards' ),
+			$error_code ?: __( 'Something went wrong.', 'gemboards' ),
 			$data,
 			$exception->getCode(),
 			$exception

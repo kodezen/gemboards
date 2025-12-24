@@ -1,14 +1,14 @@
 <?php
 
-namespace ZenBoards\Entities;
+namespace ZemBoards\Entities;
 
-use ZenBoards\Classes\AbstractEntity;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\AbstractEntity;
+use ZemBoards\Utils\Helper;
 
 
 class NotifiedUser extends AbstractEntity {
 
-	protected string $table       = 'zenboards_notified_users';
+	protected string $table       = 'gemboards_notified_users';
 	protected string $object_type = 'notified_user';
 
 	protected array $data = [

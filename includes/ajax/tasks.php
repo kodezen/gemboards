@@ -1,12 +1,12 @@
 <?php
 
-namespace ZenBoards\Ajax;
+namespace ZemBoards\Ajax;
 
-use ZenBoards\Classes\AbstractAjaxHandler;
-use ZenBoards\Classes\Exception\ZenboardsException;
-use ZenBoards\Entities\TaskAttachment;
-use ZenBoards\WpOrm\DB;
-use ZenBoards\Utils\Helper;
+use ZemBoards\Classes\AbstractAjaxHandler;
+use ZemBoards\Classes\Exception\ZenboardsException;
+use ZemBoards\Entities\TaskAttachment;
+use ZemBoards\WpOrm\DB;
+use ZemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -110,10 +110,10 @@ class Tasks extends AbstractAjaxHandler {
 			->where( 'a.user_id', '=', $user_id )
 			->get()
 			->withSchemaMap( [
-				'c'   => \ZenBoards\Schemas\CardSchema::class,
-				'a'   => \ZenBoards\Schemas\CardAssigneeSchema::class,
-				'b'   => \ZenBoards\Schemas\BoardSchema::class,
-				'col' => \ZenBoards\Schemas\ColumnSchema::class,
+				'c'   => \ZemBoards\Schemas\CardSchema::class,
+				'a'   => \ZemBoards\Schemas\CardAssigneeSchema::class,
+				'b'   => \ZemBoards\Schemas\BoardSchema::class,
+				'col' => \ZemBoards\Schemas\ColumnSchema::class,
 			] );
 
 		$upcoming    = [];
@@ -154,15 +154,15 @@ class Tasks extends AbstractAjaxHandler {
 		$task_comment_type    = 'task_comment';
 
 		if ( ! $task_comment_post_id || empty( $task_comment_content ) ) {
-			wp_send_json_error( [ 'message' => __( 'task_id & comment required', 'zenboards' ) ], 400 );
+			wp_send_json_error( [ 'message' => __( 'task_id & comment required', 'gemboards' ) ], 400 );
 		}
 
 		if ( ! get_post( $task_comment_post_id ) ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid task_id', 'zenboards' ) ], 404 );
+			wp_send_json_error( [ 'message' => __( 'Invalid task_id', 'gemboards' ) ], 404 );
 		}
 
 		if ( ! comments_open( $task_comment_post_id ) ) {
-			wp_send_json_error( [ 'message' => __( 'Comments closed', 'zenboards' ) ], 403 );
+			wp_send_json_error( [ 'message' => __( 'Comments closed', 'gemboards' ) ], 403 );
 		}
 
 		$task_comment_user = get_userdata( $task_comment_user_id );
@@ -181,7 +181,7 @@ class Tasks extends AbstractAjaxHandler {
 			'comment_author_IP'    => isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '',
 		] );
 		if ( ! $task_comment_id ) {
-			wp_send_json_error( [ 'message' => __( 'Failed to save', 'zenboards' ) ], 500 );
+			wp_send_json_error( [ 'message' => __( 'Failed to save', 'gemboards' ) ], 500 );
 		}
 
 		$obj = get_comment( $task_comment_id );
@@ -202,16 +202,16 @@ class Tasks extends AbstractAjaxHandler {
 		$user_id    = get_current_user_id();
 		$comment_id = $request['comment_id'] ?? 0;
 		if ( ! $comment_id ) {
-			wp_send_json_error( [ 'message' => __( 'Comment ID is required.', 'zenboards' ) ], 400 );
+			wp_send_json_error( [ 'message' => __( 'Comment ID is required.', 'gemboards' ) ], 400 );
 		}
 		$comment = $request['comment'] ?? '';
 		if ( empty( $comment ) ) {
-			wp_send_json_error( [ 'message' => __( 'Comment content is required.', 'zenboards' ) ], 400 );
+			wp_send_json_error( [ 'message' => __( 'Comment content is required.', 'gemboards' ) ], 400 );
 		}
 
 		$existing = get_comment( $comment_id );
 		if ( ! $existing || absint($existing->user_id) !== $user_id ) {
-			wp_send_json_error( [ 'message' => __( 'Unauthorized to edit this comment.', 'zenboards' ) ], 403 );
+			wp_send_json_error( [ 'message' => __( 'Unauthorized to edit this comment.', 'gemboards' ) ], 403 );
 		}
 
 		$updated = wp_update_comment( [
@@ -219,7 +219,7 @@ class Tasks extends AbstractAjaxHandler {
 			'comment_content' => $comment,
 		] );
 		if ( ! $updated ) {
-			wp_send_json_error( [ 'message' => __( 'Failed to update comment.', 'zenboards' ) ], 500 );
+			wp_send_json_error( [ 'message' => __( 'Failed to update comment.', 'gemboards' ) ], 500 );
 		} elseif ( is_wp_error( $updated ) ) {
 			wp_send_json_error( [ 'message' => $updated->get_error_message() ], 500 );
 		}
@@ -279,28 +279,28 @@ class Tasks extends AbstractAjaxHandler {
 
 	public function delete_task_attachment( $request ) {
 		if ( ! isset( $request['id'] ) ) {
-			wp_send_json_error( [ 'message' => __( 'Task Attachment ID is required.', 'zenboards' ) ], 400 );
+			wp_send_json_error( [ 'message' => __( 'Task Attachment ID is required.', 'gemboards' ) ], 400 );
 		}
 
 		if ( ! isset( $request['task_id'] ) ) {
-			wp_send_json_error( [ 'message' => __( 'Task ID is required.', 'zenboards' ) ], 400 );
+			wp_send_json_error( [ 'message' => __( 'Task ID is required.', 'gemboards' ) ], 400 );
 		}
 
 		$task_attachment = Helper::get_task_attachment( $request['id'] );
 		if ( ! $task_attachment ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid Task Attachment ID.', 'zenboards' ),
+				'message' => __( 'Invalid Task Attachment ID.', 'gemboards' ),
 			] );
 		}
 
 		try {
 			$result = $task_attachment->delete();
 			if ( ! $result ) {
-				wp_send_json_error( [ 'message' => __( 'Failed to delete attachment.', 'zenboards' ) ] );
+				wp_send_json_error( [ 'message' => __( 'Failed to delete attachment.', 'gemboards' ) ] );
 			}
 
 			wp_send_json_success( [
-				'message' => __( 'Task Attachment successfully deleted.', 'zenboards' ),
+				'message' => __( 'Task Attachment successfully deleted.', 'gemboards' ),
 			] );
 		} catch ( ZenboardsException $e ) {
 			wp_send_json_error( [ 'message' => $e->getMessage() ] );
@@ -312,20 +312,20 @@ class Tasks extends AbstractAjaxHandler {
 		$comment_id = $request['comment_id'] ?? 0;
 
 		if ( ! $comment_id ) {
-			wp_send_json_error( [ 'message' => __( 'Comment ID is required.', 'zenboards' ) ], 400 );
+			wp_send_json_error( [ 'message' => __( 'Comment ID is required.', 'gemboards' ) ], 400 );
 		}
 
 		$existing = get_comment( $comment_id );
 		if ( ! $existing || absint($existing->user_id) !== $user_id ) {
-			wp_send_json_error( [ 'message' => __( 'Unauthorized to delete this comment.', 'zenboards' ) ], 403 );
+			wp_send_json_error( [ 'message' => __( 'Unauthorized to delete this comment.', 'gemboards' ) ], 403 );
 		}
 
 		$deleted = wp_delete_comment( $comment_id, true );
 		if ( $deleted ) {
-			wp_send_json_success( [ 'message' => __( 'Comment deleted successfully.', 'zenboards' ) ] );
+			wp_send_json_success( [ 'message' => __( 'Comment deleted successfully.', 'gemboards' ) ] );
 		}
 
-		wp_send_json_error( [ 'message' => __( 'Failed to delete comment.', 'zenboards' ) ], 500 );
+		wp_send_json_error( [ 'message' => __( 'Failed to delete comment.', 'gemboards' ) ], 500 );
 	}
 
 	public function update_task_title( $request ) {
@@ -333,7 +333,7 @@ class Tasks extends AbstractAjaxHandler {
 		$title   = $request['title'];
 
 		if ( ! $task_id || empty( $title ) ) {
-			wp_send_json_error( [ 'message' => __( 'Task ID and title are required.', 'zenboards' ) ], 400 );
+			wp_send_json_error( [ 'message' => __( 'Task ID and title are required.', 'gemboards' ) ], 400 );
 		}
 
 		try {
@@ -343,9 +343,9 @@ class Tasks extends AbstractAjaxHandler {
 			] );
 
 			if ( $updated ) {
-				wp_send_json_success( [ 'message' => __( 'Task title updated successfully.', 'zenboards' ) ] );
+				wp_send_json_success( [ 'message' => __( 'Task title updated successfully.', 'gemboards' ) ] );
 			}
-			wp_send_json_error( [ 'message' => __( 'Failed to update task title.', 'zenboards' ) ], 500 );
+			wp_send_json_error( [ 'message' => __( 'Failed to update task title.', 'gemboards' ) ], 500 );
 		} catch ( \Exception $e ) {
 			wp_send_json_error( [ 'message' => 'Failed to update task title: ' . $e->getMessage() ] );
 		}

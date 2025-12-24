@@ -1,12 +1,12 @@
 <?php
 
-namespace ZenBoards\factories;
+namespace ZemBoards\factories;
 
-use ZenBoards\Entities\Card;
-use ZenBoards\entities\CardAssignee;
-use ZenBoards\Utils\Helper;
-use ZenBoardsPro\Entities\TaskChecklist;
-use ZenBoardsPro\Entities\TaskChecklistGroup;
+use ZemBoards\Entities\Card;
+use ZemBoards\entities\CardAssignee;
+use ZemBoards\Utils\Helper;
+use ZemBoardsPro\Entities\TaskChecklist;
+use ZemBoardsPro\Entities\TaskChecklistGroup;
 
 class CardFactory extends ZenboardsFactory {
 
@@ -45,19 +45,19 @@ class CardFactory extends ZenboardsFactory {
 		$card->set_task_id( $task_id );
 
 		$priorities = [ 'low', 'medium', 'high' ];
-		wp_set_object_terms( $card->get_task_id(), $priorities[ array_rand( $priorities ) ], 'zenboards_priority' );
+		wp_set_object_terms( $card->get_task_id(), $priorities[ array_rand( $priorities ) ], 'gemboards_priority' );
 
 		$labels = get_terms( [
-			'taxonomy'   => 'zenboards_label',
+			'taxonomy'   => 'gemboards_label',
 			'hide_empty' => false,
 		] );
 		$labels = array_map( fn( $label ) => $label->slug, $labels );
 		if ( 1 === count( $labels ) ) {
-			wp_set_object_terms( $card->get_task_id(), $labels[0], 'zenboards_label' );
+			wp_set_object_terms( $card->get_task_id(), $labels[0], 'gemboards_label' );
 		} else if ( 1 < count( $labels ) ) {
 			$random_slugs = array_rand( $labels, 2 );
 			$selected     = [ $labels[ $random_slugs[0] ], $labels[ $random_slugs[1] ] ];
-			wp_set_object_terms( $card->get_task_id(), $selected, 'zenboards_label' );
+			wp_set_object_terms( $card->get_task_id(), $selected, 'gemboards_label' );
 		}
 
 		$card->save();

@@ -1,23 +1,23 @@
 <?php
 
-namespace ZenBoards;
+namespace ZemBoards;
 
 use cli\progress\Bar;
 use WP_CLI;
 use WP_CLI\ExitException;
 use WP_CLI\NoOp;
 use WP_User;
-use ZenBoards\Entities\Board;
-use ZenBoards\Entities\Card;
-use ZenBoards\Entities\Project;
-use ZenBoards\factories\BoardFactory;
-use ZenBoards\factories\CardFactory;
-use ZenBoards\factories\FolderFactory;
-use ZenBoards\factories\ProjectFactory;
-use ZenBoards\factories\SprintFactory;
-use ZenBoards\factories\UserFactory;
-use ZenBoards\Utils\Helper;
-use ZenBoardsPro\Entities\Sprint;
+use ZemBoards\Entities\Board;
+use ZemBoards\Entities\Card;
+use ZemBoards\Entities\Project;
+use ZemBoards\factories\BoardFactory;
+use ZemBoards\factories\CardFactory;
+use ZemBoards\factories\FolderFactory;
+use ZemBoards\factories\ProjectFactory;
+use ZemBoards\factories\SprintFactory;
+use ZemBoards\factories\UserFactory;
+use ZemBoards\Utils\Helper;
+use ZemBoardsPro\Entities\Sprint;
 use function WP_CLI\Utils\make_progress_bar;
 
 class ZenboardsCLI {
@@ -51,23 +51,23 @@ class ZenboardsCLI {
 		$projects_count = absint($assoc_args['projects'] ?? 1);
 		$boards_count   = absint($assoc_args['boards'] ?? 1);
 		if ( ! isset( $assoc_args['cards'] ) ) {
-			WP_CLI::error( __( 'Please specify cards count.', 'zenboards' ) );
+			WP_CLI::error( __( 'Please specify cards count.', 'gemboards' ) );
 		}
 		$cards_count = absint( $assoc_args['cards'] );
 
-		WP_CLI::line( __( 'Generating projects......', 'zenboards' ) );
+		WP_CLI::line( __( 'Generating projects......', 'gemboards' ) );
 		$projects = Project::factory()->create( $projects_count );
 		if ( ! is_array( $projects ) ) {
 			$projects = [ $projects ];
 		}
 		$project_ids = array_map( fn( $project ) => $project->get_id(), $projects );
-		WP_CLI::line( sprintf( __( 'Generated projects: (%d)', 'zenboards' ), $projects_count ) );
+		WP_CLI::line( sprintf( __( 'Generated projects: (%d)', 'gemboards' ), $projects_count ) );
 		WP_CLI::line();
 
 		$assignees   = [];
 		$users_count = absint( $assoc_args['users'] ?? 0 );
 		if ( $users_count ) {
-			WP_CLI::line( __( 'Generating users......', 'zenboards' ) );
+			WP_CLI::line( __( 'Generating users......', 'gemboards' ) );
 			$users = UserFactory::init()->with( [
 				'projects' => $project_ids,
 			] )->create( $users_count );
@@ -76,11 +76,11 @@ class ZenboardsCLI {
 			} else {
 				$assignees = array_map( fn( WP_User $user ) => $user->ID, $users );
 			}
-			WP_CLI::line( sprintf( __( 'Generated users: (%d)', 'zenboards' ), $users_count ) );
+			WP_CLI::line( sprintf( __( 'Generated users: (%d)', 'gemboards' ), $users_count ) );
 			WP_CLI::line();
 		}
 
-		$GLOBALS['zenboards_generating'] = true;
+		$GLOBALS['gemboards_generating'] = true;
 		$total_items                     = ( $projects_count * $boards_count * $cards_count ) + ( $projects_count * max( $boards_count - 1, 1 ) ) + max( absint( ( $projects_count * $boards_count * $cards_count ) / 4 ), 1 );
 		self::$progress                  = make_progress_bar( 'Generating boards, cards, and more for each project', $total_items );
 		foreach ( $projects as $project ) {
@@ -129,7 +129,7 @@ class ZenboardsCLI {
 			}
 		}
 
-		$GLOBALS['zenboards_generating'] = false;
+		$GLOBALS['gemboards_generating'] = false;
 		self::$progress->finish();
 		WP_CLI::line();
 		WP_CLI::success( "Total Generated Items: \nProjects count: $projects_count\nBoards count: " . ( $projects_count * $boards_count ) . "\nCards count: " . ( $projects_count * $boards_count * $cards_count ) );
