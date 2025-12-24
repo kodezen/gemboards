@@ -42,7 +42,7 @@ const UserRow = ({ item, index, onManagePermission }) => {
         )}
       </Table.Cell>
 
-      <Table.Cell padding="10px 14px" fontWeight="medium" color="#38414A">
+      {/* <Table.Cell padding="10px 14px" fontWeight="medium" color="#38414A">
         <Menu.Root>
           <Menu.Trigger display="flex" gap={2} alignItems="center" background="#F6F7F8" padding="10px" borderRadius="md" cursor="pointer">
             <HiDotsHorizontal />
@@ -53,15 +53,11 @@ const UserRow = ({ item, index, onManagePermission }) => {
                 <Menu.Item color="#586774" cursor="pointer" onClick={onManagePermission} display="flex" alignItems="center" gap={2}>
                   <RiUserSettingsLine /> Manage permission
                 </Menu.Item>
-                {/* <Menu.Item color="#E2483D" 
-                cursor="not-allowed" >
-                  <RiDeleteBinLine /> {'Remove'}
-                </Menu.Item> */}
               </Menu.Content>
             </Menu.Positioner>
           </Portal>
         </Menu.Root>
-      </Table.Cell>
+      </Table.Cell> */}
     </Table.Row>
   );
 };

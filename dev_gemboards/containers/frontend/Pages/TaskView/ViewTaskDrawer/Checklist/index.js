@@ -6,7 +6,7 @@ import {
     Text,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
-import { makeRequestPro } from "@ZBUtils/helper";
+import { is_pro, makeRequestPro } from "@ZBUtils/helper";
 import { useFormikContext } from "formik";
 import GemBoardsTooltip from "@ZBComponents/GemBoardsTooltip/index.js";
 import { GoPlus } from "react-icons/go";
@@ -46,8 +46,10 @@ const Checklist = ({ isOpenChecklistPopover, setOpenChecklistPopover }) => {
     }
 
     useEffect(() => {
-        fetchCheckListGroup();
-    }, [])
+        if (is_pro) {
+            fetchCheckListGroup();
+        }
+    }, [is_pro])
 
     return (
         <>
