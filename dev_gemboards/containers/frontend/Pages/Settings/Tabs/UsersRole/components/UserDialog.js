@@ -141,7 +141,7 @@ const UserDialog = ({
                       background="#2A3BEE"
                       disabled={user?.zenboard_admin || isUserManageEverything}
                     >
-                      {__('Promote to ZenBoard admin', 'gemboards')}
+                      {__('Promote to Gemboards admin', 'gemboards')}
                     </Button>
                   </Flex>
 

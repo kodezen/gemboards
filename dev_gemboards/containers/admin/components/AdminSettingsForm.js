@@ -41,7 +41,7 @@ const AdminSettingsForm = () => {
                 <Flex justifyContent="space-between" alignItems="center" width="100%">
                     <Flex flexDirection="column" gap="4px" alignItems="flex-start">
                         <Text fontSize="14px" fontWeight="500" color="#141A24" margin='0'>
-                            {__("Zenboard title", "gemboards")}
+                            {__("Gemboards title", "gemboards")}
                         </Text>
                         <Text fontSize="14px" fontWeight="400" color="#586774" margin='0'>
                             {__("This title will appear in meta tags and email notifications.", "gemboards")}
@@ -53,7 +53,7 @@ const AdminSettingsForm = () => {
                         padding="10px"
                         border="1px solid #E0E4E8"
                         borderRadius="4px"
-                        placeholder={__("Zenboard title", "gemboards")}
+                        placeholder={__("Gemboards title", "gemboards")}
                         value={values?.title || title || ""}
                         onChange={(e) => {
                             const newTitle = e.target.value;
@@ -66,7 +66,7 @@ const AdminSettingsForm = () => {
                 <Flex justifyContent="space-between" alignItems="center" width="100%">
                     <Flex flexDirection="column" gap="4px" alignItems="flex-start">
                         <Text fontSize="14px" fontWeight="500" color="#141A24" margin='0'>
-                            {__("Zenboard path", "gemboards")}
+                            {__("Gemboards path", "gemboards")}
                         </Text>
                         <Text fontSize="14px" fontWeight="400" color="#586774" margin='0'>
                             {__("This title will appear in meta tags and email notifications.", "gemboards")}
@@ -82,7 +82,7 @@ const AdminSettingsForm = () => {
                             padding="10px"
                             border="none"
                             outline="none"
-                            placeholder={__("Zenboard path", "gemboards")}
+                            placeholder={__("Gemboards path", "gemboards")}
                             value={values?.path || path || ""}
                             onChange={(e) => {
                                 const newPath = e.target.value;

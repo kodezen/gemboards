@@ -34,7 +34,7 @@ const ZBSidebar = ({ toggleOpen, setToggleOpen }) => {
         suffix="sidebar"
       >
         <Flex justifyContent="space-between" alignItems="center" p="12px 16px" borderBottom="1px solid var(--gemboards-border-color)">
-          {toggleOpen && <Image src={plugin_root_url + "/assets/images/logo.svg"} />}
+          {toggleOpen && <Image src={plugin_root_url + "/assets/images/logo.svg"} width="24px" />}
           <GemBoardsTooltip content={__("Collapse sidebar", 'gemboards')} delay={0} showDelay={0} position="bottom-left" suffix="topbar">
             <Button p={1} minW="auto" height="auto" variant="plain" onClick={() => setToggleOpen(!toggleOpen)}>
               {toggleOpen ? <TbLayoutSidebarLeftExpand /> : <TbLayoutSidebarRightExpand />}
@@ -126,7 +126,7 @@ const ZBSidebar = ({ toggleOpen, setToggleOpen }) => {
               <Button
                 onClick={() =>
                   window.open(
-                    'https://gemboards.pro/pricing/',
+                    'https://gemboards.com/pricing/',
                     '_blank'
                   )
                 }

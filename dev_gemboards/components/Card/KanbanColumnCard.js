@@ -5,9 +5,9 @@ import ColumnCardTitle from './Components/ColumnCardTitle';
 import ColumnCardPriority from './Components/ColumnCardPriority';
 import ColumnCardAddMember from './Components/ColumnCardAddMember';
 import ColumnCardDate from './Components/ColumnCardDate';
+import { useSelector } from 'react-redux';
 
 import "./styles.scss";
-import { useSelector } from 'react-redux';
 
 const KanbanColumnCard = ({
     cardData,

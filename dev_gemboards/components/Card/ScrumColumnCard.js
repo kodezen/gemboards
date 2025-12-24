@@ -1,6 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Flex, Table, Box } from '@chakra-ui/react';
+import { Flex, Table, Box, Input } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
 import ColumnCardTitle from './Components/ColumnCardTitle';
 import ColumnCardPriority from './Components/ColumnCardPriority';
@@ -9,6 +9,7 @@ import ColumnCardDate from './Components/ColumnCardDate';
 import Select from 'react-select';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 import { moveCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { commonInput } from '../../../assets/scss/chakra';
 
 import "./styles.scss";
 
@@ -70,7 +71,8 @@ const ScrumColumnCard = ({
             label: col.title,
         }));
     }
-    const defaultStage =() => {
+    
+    const defaultStage = () => {
         if (tabView === "Backlog") {
             if (cardData.sprint_id) {
                 const sprint = currentBoard?.sprints?.find(
@@ -92,6 +94,7 @@ const ScrumColumnCard = ({
             label: col?.title
         };
     }
+
     return (
         <>
             {isListTab ? (
@@ -125,7 +128,7 @@ const ScrumColumnCard = ({
                                     />
                                 </Table.Cell>
 
-                                <Table.Cell htmlWidth="12%" padding="4px 12px">
+                                <Table.Cell htmlWidth="10%" padding="4px 12px">
                                     <ColumnCardAddMember
                                         hasAssignees={hasAssignees}
                                         disableAssigneeEdit={disableAssigneeEdit}
@@ -137,7 +140,7 @@ const ScrumColumnCard = ({
                                     />
                                 </Table.Cell>
 
-                                <Table.Cell htmlWidth="12%" padding="8px 12px">
+                                <Table.Cell htmlWidth="10%" padding="8px 12px">
                                     <ColumnCardDate
                                         dueDate={dueDate}
                                         setOpenAddDate={setOpenAddDate}
@@ -149,7 +152,7 @@ const ScrumColumnCard = ({
                                     />
                                 </Table.Cell>
 
-                                <Table.Cell htmlWidth="12%" padding="8px 12px">
+                                <Table.Cell htmlWidth="10%" padding="8px 12px">
                                     <ColumnCardPriority
                                         priorityOptions={priorityOptions}
                                         priorityValue={priorityValue}
@@ -157,11 +160,12 @@ const ScrumColumnCard = ({
                                     />
                                 </Table.Cell>
 
-                                <Table.Cell htmlWidth="12%" padding="4px 12px">
+                                <Table.Cell htmlWidth="10%" padding="4px 12px">
                                     <Select
+                                        classNamePrefix="gemboards-select"
+                                        className="gemboards-select gemboards-select--task-column-priority"
                                         options={stageOptions()}
                                         value={defaultStage()}
-
                                         placeholder={
                                             tabView === "Backlog"
                                                 ? cardData.sprint_id
@@ -169,15 +173,6 @@ const ScrumColumnCard = ({
                                                     : "Backlog"
                                                 : currentBoard?.columns?.find((c) => Number(c.id) === Number(cardData.column_id))?.title
                                         }
-
-                                        classNamePrefix="gemboards-select"
-                                        className="gemboards-select gemboards-select--task-column-priority"
-                                        components={{
-                                            Option: CustomOption,
-                                            SingleValue: CustomSingleValue,
-                                            Placeholder: PriorityPlaceholder
-                                        }}
-
                                         onChange={(option) => {
                                             const isBacklogTab = tabView === "Backlog";
                                             const moveToBacklog = isBacklogTab && option.value === 'backlog';
@@ -185,7 +180,7 @@ const ScrumColumnCard = ({
 
                                             if (moveToBacklog ? (cardData.sprint_id === 0 || cardData.sprint_id === '0') : Number(columnId) === Number(newVal)) return;
 
-                                            setColumns(prev => 
+                                            setColumns(prev =>
                                                 prev.map(item => {
                                                     if (!moveToBacklog && Number(item.id) === Number(newVal)) {
                                                         const updatedCard = {
@@ -220,8 +215,28 @@ const ScrumColumnCard = ({
 
                                             dispatch(moveCard(movePayload));
                                         }}
+                                        components={{
+                                            Option: CustomOption,
+                                            SingleValue: CustomSingleValue,
+                                            Placeholder: PriorityPlaceholder
+                                        }}
                                     />
                                 </Table.Cell>
+
+                                {/* <Table.Cell htmlWidth="8%" padding="4px 12px">
+                                    <Input
+                                        color="var(--gemboards-font-black) !important"
+                                        borderColor="transparent"
+                                        outline="transparent"
+                                        _active="transparent"
+                                        _focus={{ borderColor: "transparent" }}
+                                        p={0}
+                                        placeholder={__('0', 'gemboards')}
+                                        onBlur={() => {
+                                            
+                                        }}
+                                    />
+                                </Table.Cell> */}
                             </Table.Row>
                         </Table.Body>
                     </Table.Root>

@@ -103,7 +103,7 @@ const MySettings = () => {
 								value={values?.avatar_attachment_id}
 								saveValueHandler={(img) => setFieldValue('avatar_attachment_id', img)}
 								title={__("Profile image", "gemboards")}
-								subtitle={__("Upload logo with recommended 180x180px size", "gemboards")}
+								subtitle={__("Upload image with recommended 180x180px size", "gemboards")}
 							/>
 
 							<Flex direction="column" width="100%" gap="20px">

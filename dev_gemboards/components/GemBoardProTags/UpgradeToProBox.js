@@ -56,7 +56,7 @@ const UpgradeToProBox = ({ height = "calc(100vh - 112px)" }) => {
                     <Button
                         onClick={() =>
                             window.open(
-                                'https://gemboards.pro/pricing/',
+                                'https://gemboards.com/pricing/',
                                 '_blank'
                             )
                         }

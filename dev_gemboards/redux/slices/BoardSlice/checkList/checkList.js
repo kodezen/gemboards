@@ -4,9 +4,8 @@ import { makeRequest } from "@ZBUtils/helper";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
 export const addCheckListInCard = createAsyncThunk('zenBoards/addCheckListItem', (checklistData, thunkAPI) => {
-
     try {
-        return makeRequest('add_checklist_item', { task_id: checklistData.task_id, label: checklistData.label })
+        return makeRequestPro('add_checklist_item', { task_id: checklistData.task_id, label: checklistData.label })
             .then((res) => {
                 thunkAPI.dispatch(
                     showNotification({

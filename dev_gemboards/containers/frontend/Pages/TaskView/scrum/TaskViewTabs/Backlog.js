@@ -78,7 +78,7 @@ export default function Backlog() {
             setColumns(incoming);
             // Todo: call fetch project member
             // dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
-                // })
+            // })
             setIsLoading(false);
         });
     }, [urlBoardId]);
@@ -255,10 +255,11 @@ export default function Backlog() {
                                             <Table.Header>
                                                 <Table.Row bg="var(--gemboards-secondary-color)" borderBottom="1px solid var(--gemboards-border-color)">
                                                     <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="52%">{__("Task Name", "gemboards")}</Table.ColumnHeader>
-                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="12%">{__("Assignees", "gemboards")}</Table.ColumnHeader>
-                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="12%">{__("Date", "gemboards")}</Table.ColumnHeader>
-                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="12%">{__("Priority", "gemboards")}</Table.ColumnHeader>
-                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="12%">{__("Stage", "gemboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="10%">{__("Assignees", "gemboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="10%">{__("Date", "gemboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="10%">{__("Priority", "gemboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="10%">{__("Stage", "gemboards")}</Table.ColumnHeader>
+                                                    {/* <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="8%">{__("Point", "gemboards")}</Table.ColumnHeader> */}
                                                 </Table.Row>
                                             </Table.Header>
                                         </Table.Root>

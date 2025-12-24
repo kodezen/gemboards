@@ -17,7 +17,7 @@ const ZenBoardSettings = () => {
             <Flex {...settingsContent} boxShadow="var(--gemboards-shadow)">
                 <ZenTopBar
                     isStickyScroll={true}
-                    title={__("Zenboard Settings", "gemboards")}
+                    title={__("Gemboards Settings", "gemboards")}
                     subtitle={__("Main settings overview and configuration hub", "gemboards")}
                     rightContent={
                         <Button {...primaryBtn} loading={isSubmitting} disabled={isSubmitting || !dirty} onClick={handleSubmit}>
@@ -58,14 +58,14 @@ const ZenBoardSettings = () => {
 
                         <Flex justifyContent="space-between" alignItems="center" width="100%">
                             <Flex flexDirection="column" gap="4px" alignItems="flex-start">
-                                <Text fontSize="14px" fontWeight="500" color="var(--gemboards-font-black)">{__('Zenboard title', 'gemboards')}</Text>
+                                <Text fontSize="14px" fontWeight="500" color="var(--gemboards-font-black)">{__('Gemboards title', 'gemboards')}</Text>
                                 <Text fontSize="14px" fontWeight="400" color="var(--gemboards-gray-color)">{__('This title will appear in meta tags and email notifications.', 'gemboards')}</Text>
                             </Flex>
                             <Input
                                 width="224px"
                                 padding="10px"
                                 borderRadius="4px"
-                                placeholder={__("Zenboard title", "gemboards")}
+                                placeholder={__("Gemboards title", "gemboards")}
                                 value={values.title || ""}
                                 onChange={(e) => setFieldValue("title", e.target.value)}
                                 {...commonInput}
@@ -74,14 +74,14 @@ const ZenBoardSettings = () => {
 
                         <Flex justifyContent="space-between" alignItems="center" width="100%">
                             <Flex flexDirection="column" gap="4px" alignItems="flex-start">
-                                <Text fontSize="14px" fontWeight="500" color="var(--gemboards-font-black)">{__('Zenboard path', 'gemboards')}</Text>
+                                <Text fontSize="14px" fontWeight="500" color="var(--gemboards-font-black)">{__('Gemboards path', 'gemboards')}</Text>
                                 <Text fontSize="14px" fontWeight="400" color="var(--gemboards-gray-color)">{__('This title will appear in meta tags and email notifications.', 'gemboards')}</Text>
                             </Flex>
 
                             <Input
                                 width="224px" padding="10px"
                                 borderRadius="4px"
-                                placeholder={__("Zenboard path", "gemboards")}
+                                placeholder={__("Gemboards path", "gemboards")}
                                 value={values.path || ""}
                                 onChange={(e) => {
                                     const newPath = e.target.value;

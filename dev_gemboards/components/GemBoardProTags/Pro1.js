@@ -58,7 +58,7 @@ const Pro1 = ({
                     m="16px 0 40px 0"
                     onClick={() =>
                         window.open(
-                            'https://gemboards.pro/pricing/',
+                            'https://gemboards.com/pricing/',
                             '_blank'
                         )
                     }
@@ -93,7 +93,7 @@ const Pro1 = ({
                     m="16px 0 40px 0"
                     onClick={() =>
                         window.open(
-                            'https://gemboards.pro/pricing/',
+                            'https://gemboards.com/pricing/',
                             '_blank'
                         )
                     }
