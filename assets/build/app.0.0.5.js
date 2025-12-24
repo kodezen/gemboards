@@ -12987,9 +12987,7 @@ const UserNotification = () => {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         justifyContent: 'space-between',
         alignItems: 'center',
-        borderStyle: "solid",
-        borderColor: "gray.400",
-        borderBottomWidth: '1px',
+        borderBottom: "1px solid var(--gemboards-border-color)",
         padding: '12px',
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_ZBComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_19__["default"], {
           type: "bold",
@@ -13002,16 +13000,7 @@ const UserNotification = () => {
           width: "auto",
           height: "auto",
           padding: "0",
-          onClick: handlerMarkAllAsRead,
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_ZBComponents_GemBoardsTooltip__WEBPACK_IMPORTED_MODULE_15__["default"], {
-            position: "left",
-            variant: "black",
-            content: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)("Mark all as read", "gemboards"),
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
-              size: "sm",
-              children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_14__.checkDouble
-            })
-          })
+          onClick: handlerMarkAllAsRead
         })]
       }), loading ? Array.from({
         length: 5

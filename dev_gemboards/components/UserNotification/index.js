@@ -125,9 +125,7 @@ const UserNotification = () => {
                     <Flex
                         justifyContent={'space-between'}
                         alignItems={'center'}
-                        borderStyle={"solid"}
-                        borderColor={"gray.400"}
-                        borderBottomWidth={'1px'}
+                        borderBottom="1px solid var(--gemboards-border-color)"
                         padding={'12px'}
                     >
                         <ZBLabel type='bold' fontSize="14px" label={__("Notifications", "gemboards")} />
@@ -140,9 +138,9 @@ const UserNotification = () => {
                             padding="0"
                             onClick={handlerMarkAllAsRead}
                         >
-                            <GemBoardsTooltip position="left" variant='black' content={__("Mark all as read", "gemboards")} >
+                            {/* <GemBoardsTooltip position="left" variant='black' content={__("Mark all as read", "gemboards")} >
                                 <Icon size="sm">{checkDouble}</Icon>
-                            </GemBoardsTooltip>
+                            </GemBoardsTooltip> */}
                         </Button>
                     </Flex>
 
