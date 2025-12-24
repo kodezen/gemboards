@@ -28,8 +28,10 @@ class Card extends AbstractEntity {
 		'sort_order'   => 1,
 		'is_completed' => false,
 		'archived'     => false,
+		'story_point'  => 0,
 		'due_date'     => null,
 		'updated_at'   => '',
+		'completed_at' => '',
 	];
 
 	protected array $assignees = [];
@@ -76,6 +78,10 @@ class Card extends AbstractEntity {
 		return $this->get_prop( 'updated_at', $context );
 	}
 
+	public function get_date_completed( string $context = 'view' ) {
+		return $this->get_prop( 'completed_at', $context );
+	}
+
 	public function is_completed( string $context = 'view' ): bool {
 		return (bool) $this->get_prop( 'is_completed', $context );
 	}
@@ -90,6 +96,10 @@ class Card extends AbstractEntity {
 
 	protected function get_archived( string $context = 'view' ): bool {
 		return (bool) $this->get_prop( 'archived', $context );
+	}
+
+	public function get_story_point( string $context = 'view' ): int {
+		return (int) $this->get_prop( 'story_point', $context );
 	}
 
 	/**
@@ -281,8 +291,16 @@ class Card extends AbstractEntity {
 		$this->set_prop( 'archived', $value );
 	}
 
+	public function set_story_point( int $value ) {
+		$this->set_prop( 'story_point', $value );
+	}
+
 	public function set_due_date( ?string $value ) {
 		$this->set_date_prop( 'due_date', $value );
+	}
+
+	public function set_completed_at( ?string $value ) {
+		$this->set_date_prop( 'completed_at', $value );
 	}
 
 	public function create() {

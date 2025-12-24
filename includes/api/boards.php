@@ -104,31 +104,6 @@ class Boards extends WP_REST_Controller {
 			return new WP_Error( 'not_found', __( 'Board not found', 'zenboards' ), [ 'status' => 404 ] );
 		}
 
-		if ( ! current_user_can( 'manage_zenboards' ) ) {
-			try {
-				$roles = new RoleCollection( [
-					'object_type' => 'project',
-					'object_id'   => $board->get_project_id(),
-					'user_id'     => get_current_user_id(),
-					'fields'      => 'ids'
-				] );
-				$roles = $roles->get_results();
-			} catch ( ZenboardsInvalidArgumentException $e ) {
-				$roles = [];
-			}
-			$role = reset( $roles );
-			if ( ! $role ) {
-				return new WP_Error(
-					'forbidden_action',
-					__( 'You do not have permission to perform this action.', 'zenboards' ),
-					[
-						'status' => 403,
-						'title'  => __( 'Access denied', 'zenboards' ),
-					]
-				);
-			}
-		}
-
 		$user_id = get_current_user_id();
 		if ( $user_id ) {
 			$recently_open = get_user_meta( $user_id, 'zenboards_recently_open', true );
@@ -332,16 +307,16 @@ class Boards extends WP_REST_Controller {
 			$all_task_ids[]            = $task_id;
 			$task_card_map[ $task_id ] = $card_id;
 			$all_card_data[ $card_id ] = [
-				'id'          => $card_id,
-				'column_id'   => absint( $card_object->column_id ),
-				'board_id'    => absint( $card_object->board_id ),
-				'task_id'     => $task_id,
-				'sprint_id'   => absint( $card_object->sprint_id ),
-				'title'       => $card_object->post_title,
-				'sort_order'  => absint( $card_object->sort_order ),
-				'due_date'    => ! empty( $card_object->due_date ) ? get_date_from_gmt( $card_object->due_date, 'Y-m-d' ) : null,
-				'assignees'   => [],
-				'priority'    => null,
+				'id'         => $card_id,
+				'column_id'  => absint( $card_object->column_id ),
+				'board_id'   => absint( $card_object->board_id ),
+				'task_id'    => $task_id,
+				'sprint_id'  => absint( $card_object->sprint_id ),
+				'title'      => $card_object->post_title,
+				'sort_order' => absint( $card_object->sort_order ),
+				'due_date'   => ! empty( $card_object->due_date ) ? get_date_from_gmt( $card_object->due_date, 'Y-m-d' ) : null,
+				'assignees'  => [],
+				'priority'   => null,
 			];
 		}
 
@@ -359,8 +334,8 @@ class Boards extends WP_REST_Controller {
 			}
 
 			$all_card_ids_formatter = implode( ',', array_fill( 0, count( $all_card_ids ), '%d' ) );
-			$assignees_cache_key = "card_assignees_$card_ids_cache_key";
-			$assignees           = wp_cache_get( $assignees_cache_key, $cache_group );
+			$assignees_cache_key    = "card_assignees_$card_ids_cache_key";
+			$assignees              = wp_cache_get( $assignees_cache_key, $cache_group );
 			if ( false === $assignees ) {
 				$assignees = $wpdb->get_results(
 					$wpdb->prepare( "

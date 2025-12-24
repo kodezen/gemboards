@@ -4,7 +4,7 @@ Tags: boards, project management, kanban board, sprint board
 Requires at least: 6.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.0.2
+Stable tag: 0.0.5
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
