@@ -27,7 +27,7 @@ class Card extends AbstractAjaxHandler {
 					'column_id'   => 'integer',
 					'board_id'    => 'integer',
 					'sprint_id'   => 'integer',
-					'description' => 'string',
+					'description' => 'post',
 					'labels'      => 'string',
 					'sort_order'  => 'integer',
 					'story_point' => 'integer',
@@ -244,7 +244,7 @@ class Card extends AbstractAjaxHandler {
 				'avatar' => get_avatar_url( $assignee->get_user_id(), [ 'size' => 96 ] ),
 			];
 		}, $card->get_assignees( true ) );
-		$activity = array_map( function ( $comment ) {
+		$activity      = array_map( function ( $comment ) {
 			return [
 				'id'        => (int) $comment->comment_ID,
 				'content'   => $comment->comment_content,
@@ -255,7 +255,7 @@ class Card extends AbstractAjaxHandler {
 		}, Helper::get_card_activities( $card->get_task_id() ) );
 		wp_send_json_success( array_merge( $this->get_card_data( $card ), [
 			'assignees' => $assignee_list,
-			'activity' => $activity
+			'activity'  => $activity
 		] ) );
 	}
 
