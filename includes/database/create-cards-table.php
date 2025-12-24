@@ -1,11 +1,11 @@
 <?php
-namespace ZemBoards\Database;
+namespace GemBoards\Database;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use ZemBoards\Utils\Helper;
+use GemBoards\Utils\Helper;
 
 class CreateCardsTable {
 

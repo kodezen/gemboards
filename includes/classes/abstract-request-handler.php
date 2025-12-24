@@ -1,11 +1,11 @@
 <?php
 
-namespace ZemBoards\Classes;
+namespace GemBoards\Classes;
 
 use Exception;
 use stdClass;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Utils\Helper;
 use WP_Error;
 
 if ( ! defined( 'ABSPATH' ) ) {

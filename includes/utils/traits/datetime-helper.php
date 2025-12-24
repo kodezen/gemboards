@@ -1,11 +1,11 @@
 <?php
 
-namespace ZemBoards\Utils\Traits;
+namespace GemBoards\Utils\Traits;
 
 use DateTimeZone;
 use Exception;
-use ZemBoards\Classes\Datetime;
-use ZemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Datetime;
+use GemBoards\Classes\Exception\ZenboardsException;
 
 trait DatetimeHelper {
 

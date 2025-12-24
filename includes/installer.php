@@ -1,14 +1,14 @@
 <?php
 
-namespace ZemBoards;
+namespace GemBoards;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 use Exception;
-use ZemBoards\Settings\Base;
-use ZemBoards\Utils\Helper;
+use GemBoards\Settings\Base;
+use GemBoards\Utils\Helper;
 
 class Installer {
 
@@ -108,7 +108,7 @@ class Installer {
 	private function add_admin_role() {
 		remove_role( 'gemboards_admin' );
 
-		add_role( 'gemboards_admin', esc_html__( 'ZemBoards Admin', 'gemboards' ), [
+		add_role( 'gemboards_admin', esc_html__( 'GemBoards Admin', 'gemboards' ), [
 			'edit_gemboards_task',
 			'read_gemboards_task',
 			'delete_gemboards_task',

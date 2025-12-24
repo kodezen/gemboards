@@ -1,8 +1,8 @@
 <?php
 
-namespace ZemBoards\Classes\Exception;
+namespace GemBoards\Classes\Exception;
 
-use ZemBoards\Utils\Helper;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	die();

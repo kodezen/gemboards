@@ -1,10 +1,10 @@
 <?php
 
-namespace ZemBoards\factories;
+namespace GemBoards\factories;
 
-use ZemBoards\Entities\Board;
-use ZemBoards\Entities\Column;
-use ZemBoards\Entities\Project;
+use GemBoards\Entities\Board;
+use GemBoards\Entities\Column;
+use GemBoards\Entities\Project;
 
 class BoardFactory extends ZenboardsFactory {
 

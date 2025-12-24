@@ -1,5 +1,5 @@
 <?php
-namespace ZemBoards\Classes\Mention;
+namespace GemBoards\Classes\Mention;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.

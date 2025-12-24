@@ -1,12 +1,12 @@
 <?php
 
-namespace ZemBoards\factories;
+namespace GemBoards\factories;
 
-use ZemBoards\Entities\Card;
-use ZemBoards\entities\CardAssignee;
-use ZemBoards\Utils\Helper;
-use ZemBoardsPro\Entities\TaskChecklist;
-use ZemBoardsPro\Entities\TaskChecklistGroup;
+use GemBoards\Entities\Card;
+use GemBoards\entities\CardAssignee;
+use GemBoards\Utils\Helper;
+use GemBoardsPro\Entities\TaskChecklist;
+use GemBoardsPro\Entities\TaskChecklistGroup;
 
 class CardFactory extends ZenboardsFactory {
 

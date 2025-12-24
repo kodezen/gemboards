@@ -1,9 +1,9 @@
 <?php
 
-namespace ZemBoards\Classes;
+namespace GemBoards\Classes;
 
-use ZemBoards\Settings\Base;
-use ZemBoards\Utils\Helper;
+use GemBoards\Settings\Base;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

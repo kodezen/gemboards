@@ -1,6 +1,6 @@
 <?php
 /*
- * Plugin Name:		ZemBoards
+ * Plugin Name:		GemBoards
  * Plugin URI:		https://gemboards.com
  * Description:		Project management software
  * Version:			0.0.5
@@ -12,20 +12,20 @@
  * Domain Path:		/languages/
  */
 
-use ZemBoards\API;
-use ZemBoards\hooks\Activity;
-use ZemBoards\hooks\Board;
-use ZemBoards\hooks\Dashboard;
-use ZemBoards\hooks\Menu;
-use ZemBoards\Installer;
-use ZemBoards\Utils\Helper;
-use ZemBoards\ZenboardsCLI;
+use GemBoards\API;
+use GemBoards\hooks\Activity;
+use GemBoards\hooks\Board;
+use GemBoards\hooks\Dashboard;
+use GemBoards\hooks\Menu;
+use GemBoards\Installer;
+use GemBoards\Utils\Helper;
+use GemBoards\ZenboardsCLI;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-final class ZemBoards {
+final class GemBoards {
 
 	private function __construct() {
 		$this->define_constants();
@@ -103,13 +103,13 @@ final class ZemBoards {
 	}
 
 	public function dispatch_hooks() {
-		ZemBoards\RewriteRules::init();
-		ZemBoards\Frontend::init();
-		ZemBoards\Assets::init();
-		ZemBoards\Ajax::init();
+		GemBoards\RewriteRules::init();
+		GemBoards\Frontend::init();
+		GemBoards\Assets::init();
+		GemBoards\Ajax::init();
 		API::init();
-		ZemBoards\Database::init();
-		ZemBoards\Admin::init();
+		GemBoards\Database::init();
+		GemBoards\Admin::init();
 
 		// @TODO: make Hooks class and move this to it.
 		Activity::init();
@@ -129,7 +129,7 @@ final class ZemBoards {
 	}
 
 	public function activate() {
-		ZemBoards\Installer::install();
+		GemBoards\Installer::install();
 	}
 
 	public function deactivate() {
@@ -140,10 +140,10 @@ final class ZemBoards {
 /**
  * Initializes the main plugin
  *
- * @return ZemBoards
+ * @return GemBoards
  */
 function gemboards_start() {
-	return ZemBoards::init();
+	return GemBoards::init();
 }
 
 // Plugin Start

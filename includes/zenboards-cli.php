@@ -1,23 +1,23 @@
 <?php
 
-namespace ZemBoards;
+namespace GemBoards;
 
 use cli\progress\Bar;
 use WP_CLI;
 use WP_CLI\ExitException;
 use WP_CLI\NoOp;
 use WP_User;
-use ZemBoards\Entities\Board;
-use ZemBoards\Entities\Card;
-use ZemBoards\Entities\Project;
-use ZemBoards\factories\BoardFactory;
-use ZemBoards\factories\CardFactory;
-use ZemBoards\factories\FolderFactory;
-use ZemBoards\factories\ProjectFactory;
-use ZemBoards\factories\SprintFactory;
-use ZemBoards\factories\UserFactory;
-use ZemBoards\Utils\Helper;
-use ZemBoardsPro\Entities\Sprint;
+use GemBoards\Entities\Board;
+use GemBoards\Entities\Card;
+use GemBoards\Entities\Project;
+use GemBoards\factories\BoardFactory;
+use GemBoards\factories\CardFactory;
+use GemBoards\factories\FolderFactory;
+use GemBoards\factories\ProjectFactory;
+use GemBoards\factories\SprintFactory;
+use GemBoards\factories\UserFactory;
+use GemBoards\Utils\Helper;
+use GemBoardsPro\Entities\Sprint;
 use function WP_CLI\Utils\make_progress_bar;
 
 class ZenboardsCLI {

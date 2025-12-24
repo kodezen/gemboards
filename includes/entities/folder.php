@@ -1,9 +1,9 @@
 <?php
 
-namespace ZemBoards\Entities;
+namespace GemBoards\Entities;
 
-use ZemBoards\Classes\AbstractEntity;
-use ZemBoards\factories\FolderFactory;
+use GemBoards\Classes\AbstractEntity;
+use GemBoards\factories\FolderFactory;
 
 
 class Folder extends AbstractEntity {

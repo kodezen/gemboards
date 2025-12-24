@@ -1,13 +1,13 @@
 <?php
 
-namespace ZemBoards\API;
+namespace GemBoards\API;
 
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use ZemBoards\Utils\Helper;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly

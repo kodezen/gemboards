@@ -1,9 +1,9 @@
 <?php
 
-namespace ZemBoards\factories;
+namespace GemBoards\factories;
 
-use ZemBoards\Classes\AbstractEntity;
-use ZemBoards\ZenboardsCLI;
+use GemBoards\Classes\AbstractEntity;
+use GemBoards\ZenboardsCLI;
 
 trait HasCliProgressbar {
 

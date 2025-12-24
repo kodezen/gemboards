@@ -1,11 +1,11 @@
 <?php
 
-namespace ZemBoards\Ajax;
+namespace GemBoards\Ajax;
 
-use ZemBoards\Classes\AbstractAjaxHandler;
-use ZemBoards\RewriteRules;
-use ZemBoards\Settings\Base;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\AbstractAjaxHandler;
+use GemBoards\RewriteRules;
+use GemBoards\Settings\Base;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -175,7 +175,7 @@ class Setting extends AbstractAjaxHandler {
 
 		$user->set_role( 'gemboards_admin' );
 
-		wp_send_json_success( [ 'message' => 'User promoted to ZemBoards Admin successfully.' ] );
+		wp_send_json_success( [ 'message' => 'User promoted to GemBoards Admin successfully.' ] );
 	}
 
 	public function revoke_admin_access( array $payload ) {

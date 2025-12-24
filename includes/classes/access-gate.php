@@ -1,10 +1,10 @@
 <?php
 
-namespace ZemBoards\Classes;
+namespace GemBoards\Classes;
 
-use ZemBoards\WpOrm\DB;
-use ZemBoards\Settings\Base;
-use ZemBoards\Utils\Helper;
+use GemBoards\WpOrm\DB;
+use GemBoards\Settings\Base;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

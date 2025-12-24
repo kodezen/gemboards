@@ -1,12 +1,12 @@
 <?php
 
-namespace ZemBoards\hooks;
+namespace GemBoards\hooks;
 
 use Throwable;
-use ZemBoards\Classes\Mention\Comment;
-use ZemBoards\Entities\Notification;
-use ZemBoards\Entities\NotifiedUser;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\Mention\Comment;
+use GemBoards\Entities\Notification;
+use GemBoards\Entities\NotifiedUser;
+use GemBoards\Utils\Helper;
 
 class Activity {
 

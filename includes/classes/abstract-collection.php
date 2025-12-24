@@ -1,6 +1,6 @@
 <?php
 
-namespace ZemBoards\Classes;
+namespace GemBoards\Classes;
 
 use ArrayIterator;
 use Countable;
@@ -8,7 +8,7 @@ use IteratorAggregate;
 use stdClass;
 use WP_Meta_Query;
 use wpdb;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 
 #[\AllowDynamicProperties]
 abstract class AbstractCollection implements IteratorAggregate, Countable {

@@ -1,15 +1,15 @@
 <?php
 
-namespace ZemBoards\hooks;
+namespace GemBoards\hooks;
 
-use ZemBoards\Classes\AbstractEntity;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Collections\RoleCollection;
-use ZemBoards\Entities\Board;
-use ZemBoards\Entities\Folder;
-use ZemBoards\Entities\Project;
-use ZemBoards\Entities\Role;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\AbstractEntity;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Collections\RoleCollection;
+use GemBoards\Entities\Board;
+use GemBoards\Entities\Folder;
+use GemBoards\Entities\Project;
+use GemBoards\Entities\Role;
+use GemBoards\Utils\Helper;
 
 class Menu {
 

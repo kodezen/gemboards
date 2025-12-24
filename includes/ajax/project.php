@@ -1,23 +1,23 @@
 <?php
 
-namespace ZemBoards\Ajax;
+namespace GemBoards\Ajax;
 
-use ZemBoards\Classes\AbstractAjaxHandler;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Classes\PermissionResolver;
-use ZemBoards\Collections\BoardCollection;
-use ZemBoards\Collections\CardCollection;
-use ZemBoards\Collections\ProjectCollection;
-use ZemBoards\Collections\RoleCollection;
-use ZemBoards\Entities\CardAssignee;
-use ZemBoards\Entities\Column;
-use ZemBoards\Entities\Notification;
-use ZemBoards\Entities\Role;
-use ZemBoards\Entities\TaskAttachment;
-use ZemBoards\Utils\Helper;
-use ZemBoardsPro\Entities\TaskChecklist;
-use ZemBoardsPro\Entities\TaskChecklistGroup;
+use GemBoards\Classes\AbstractAjaxHandler;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\PermissionResolver;
+use GemBoards\Collections\BoardCollection;
+use GemBoards\Collections\CardCollection;
+use GemBoards\Collections\ProjectCollection;
+use GemBoards\Collections\RoleCollection;
+use GemBoards\Entities\CardAssignee;
+use GemBoards\Entities\Column;
+use GemBoards\Entities\Notification;
+use GemBoards\Entities\Role;
+use GemBoards\Entities\TaskAttachment;
+use GemBoards\Utils\Helper;
+use GemBoardsPro\Entities\TaskChecklist;
+use GemBoardsPro\Entities\TaskChecklistGroup;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -113,7 +113,7 @@ class Project extends AbstractAjaxHandler {
 				] );
 			}
 		} else {
-			$project = new \ZemBoards\Entities\Project();
+			$project = new \GemBoards\Entities\Project();
 		}
 		$project->set_title( $title );
 		$project->set_slug( $slug );
@@ -307,7 +307,7 @@ class Project extends AbstractAjaxHandler {
 			] );
 		}
 
-		( new \ZemBoards\Entities\Board() )->clear_cache();
+		( new \GemBoards\Entities\Board() )->clear_cache();
 		wp_send_json_success( $role->get_data() );
 	}
 
@@ -325,7 +325,7 @@ class Project extends AbstractAjaxHandler {
 
 		try {
 			$role->delete();
-			( new \ZemBoards\Entities\Board() )->clear_cache();
+			( new \GemBoards\Entities\Board() )->clear_cache();
 			wp_send_json_success();
 		} catch ( ZenboardsException $e ) {
 			wp_send_json_error( [
@@ -437,10 +437,10 @@ class Project extends AbstractAjaxHandler {
 			}
 			// phpcs:enable
 			( new Role() )->clear_cache();
-			( new \ZemBoards\Entities\Board() )->clear_cache();
-			( new \ZemBoards\Entities\Folder() )->clear_cache();
+			( new \GemBoards\Entities\Board() )->clear_cache();
+			( new \GemBoards\Entities\Folder() )->clear_cache();
 			( new Column() )->clear_cache();
-			( new \ZemBoards\Entities\Card() )->clear_cache();
+			( new \GemBoards\Entities\Card() )->clear_cache();
 			( new CardAssignee() )->clear_cache();
 			( new TaskChecklistGroup() )->clear_cache();
 			( new TaskChecklist() )->clear_cache();
@@ -454,7 +454,7 @@ class Project extends AbstractAjaxHandler {
 		}
 	}
 
-	private function get_project_data( \ZemBoards\Entities\Project $project ): array {
+	private function get_project_data( \GemBoards\Entities\Project $project ): array {
 		return array_merge( $project->get_data(), [
 			'id'         => $project->get_id(),
 			'created_at' => $project->get_date_created() ? $project->get_date_created()->format( 'Y-m-d H:i:s' ) : null,

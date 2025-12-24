@@ -1,9 +1,9 @@
 <?php
 
-namespace ZemBoards\Entities;
+namespace GemBoards\Entities;
 
-use ZemBoards\Classes\AbstractEntity;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\AbstractEntity;
+use GemBoards\Utils\Helper;
 
 
 class NotifiedUser extends AbstractEntity {

@@ -1,6 +1,6 @@
 <?php
 
-namespace ZemBoards\Settings;
+namespace GemBoards\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

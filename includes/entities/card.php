@@ -1,18 +1,18 @@
 <?php
 
-namespace ZemBoards\Entities;
+namespace GemBoards\Entities;
 
-use ZemBoards\Classes\AbstractEntity;
-use ZemBoards\Classes\Datetime;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Collections\CardAssigneeCollection;
-use ZemBoards\Collections\TaskAttachmentCollection;
-use ZemBoardsPro\Collections\TaskChecklistCollection;
-use ZemBoardsPro\Collections\TaskChecklistGroupCollection;
-use ZemBoards\factories\CardFactory;
-use ZemBoards\Utils\Helper;
-use ZemBoardsPro\Entities\TaskChecklist;
-use ZemBoardsPro\Entities\TaskChecklistGroup;
+use GemBoards\Classes\AbstractEntity;
+use GemBoards\Classes\Datetime;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Collections\CardAssigneeCollection;
+use GemBoards\Collections\TaskAttachmentCollection;
+use GemBoardsPro\Collections\TaskChecklistCollection;
+use GemBoardsPro\Collections\TaskChecklistGroupCollection;
+use GemBoards\factories\CardFactory;
+use GemBoards\Utils\Helper;
+use GemBoardsPro\Entities\TaskChecklist;
+use GemBoardsPro\Entities\TaskChecklistGroup;
 
 
 class Card extends AbstractEntity {

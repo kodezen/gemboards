@@ -1,12 +1,12 @@
 <?php
 
-namespace ZemBoards\API;
+namespace GemBoards\API;
 
 use WP_REST_Controller;
 use WP_REST_Server;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Collections\NotificationCollection;
-use ZemBoards\Entities\NotifiedUser;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Collections\NotificationCollection;
+use GemBoards\Entities\NotifiedUser;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -94,7 +94,7 @@ class Notification extends WP_REST_Controller {
 					'per_page' => $request->get_param( 'per_page' ),
 					'page'     => $request->get_param( 'page' ),
 				],
-				'data'       => array_map( fn( \ZemBoards\Entities\Notification $notification ) => array_merge( $notification->get_data(), [
+				'data'       => array_map( fn( \GemBoards\Entities\Notification $notification ) => array_merge( $notification->get_data(), [
 					'id'         => $notification->get_id(),
 					'created_at' => $notification->get_date_created() ? $notification->get_date_created()->format( 'Y-m-d H:i:s' ) : null,
 				] ), $notifications->get_results() ),

@@ -1,9 +1,9 @@
 <?php
 
-use ZemBoards\Entities\Board;
-use ZemBoards\Entities\Folder;
-use ZemBoards\Entities\Project;
-use ZemBoards\Entities\Role;
+use GemBoards\Entities\Board;
+use GemBoards\Entities\Folder;
+use GemBoards\Entities\Project;
+use GemBoards\Entities\Role;
 
 /**
  * @testdox Menu API

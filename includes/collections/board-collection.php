@@ -1,12 +1,12 @@
 <?php
 
-namespace ZemBoards\Collections;
+namespace GemBoards\Collections;
 
-use ZemBoards\Classes\AbstractCollection;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Entities\Board;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\AbstractCollection;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Entities\Board;
+use GemBoards\Utils\Helper;
 
 class BoardCollection extends AbstractCollection {
 

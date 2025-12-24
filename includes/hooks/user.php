@@ -1,9 +1,9 @@
 <?php
 
-namespace ZemBoards\Hooks;
+namespace GemBoards\Hooks;
 
 use WP_User;
-use ZemBoards\Utils\Helper;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

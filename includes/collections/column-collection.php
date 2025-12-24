@@ -1,9 +1,9 @@
 <?php
 
-namespace ZemBoards\Collections;
+namespace GemBoards\Collections;
 
-use ZemBoards\Classes\AbstractCollection;
-use ZemBoards\Entities\Column;
+use GemBoards\Classes\AbstractCollection;
+use GemBoards\Entities\Column;
 
 class ColumnCollection extends AbstractCollection {
 

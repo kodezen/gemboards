@@ -1,6 +1,6 @@
 <?php
 
-namespace ZemBoards\API;
+namespace GemBoards\API;
 
 use WP_REST_Response;
 use WP_User_Query;
@@ -13,7 +13,7 @@ use WP_REST_Controller;
 use WP_REST_Server;
 use WP_REST_Request;
 use WP_Error;
-use ZemBoards\Entities\Role;
+use GemBoards\Entities\Role;
 
 class Users extends WP_REST_Controller {
 

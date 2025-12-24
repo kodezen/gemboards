@@ -1,18 +1,18 @@
 <?php
 
-namespace ZemBoards\utils\traits;
+namespace GemBoards\utils\traits;
 
 use Exception;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\Entities\Folder;
-use ZemBoards\Entities\Role;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Entities\Folder;
+use GemBoards\Entities\Role;
 
 trait Project {
 
 	public static function get_project( int $id ) {
 		try {
-			return new \ZemBoards\Entities\Project( $id );
-		} catch ( ZemBoardsException | Exception $e ) {
+			return new \GemBoards\Entities\Project( $id );
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}
@@ -20,7 +20,7 @@ trait Project {
 	public static function get_folder( int $id ) {
 		try {
 			return new Folder( $id );
-		} catch ( ZemBoardsException | Exception $e ) {
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}
@@ -28,7 +28,7 @@ trait Project {
 	public static function get_role( int $id ) {
 		try {
 			return new Role( $id );
-		} catch ( ZemBoardsException | Exception $e ) {
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}
@@ -59,7 +59,7 @@ trait Project {
 
 		try {
 			return new Role( $id );
-		} catch ( ZemBoardsException | Exception $e ) {
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}

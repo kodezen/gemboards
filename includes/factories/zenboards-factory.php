@@ -1,11 +1,11 @@
 <?php
 
-namespace ZemBoards\factories;
+namespace GemBoards\factories;
 
 use Faker\Factory;
 use Faker\Generator;
 use stdClass;
-use ZemBoards\Classes\AbstractEntity;
+use GemBoards\Classes\AbstractEntity;
 
 if ( ! class_exists( Factory::class ) ) {
 	require_once GEMBOARDS_ROOT_DIR_PATH . '/vendor/autoload.php';

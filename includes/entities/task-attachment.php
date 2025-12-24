@@ -1,9 +1,9 @@
 <?php
 
-namespace ZemBoards\Entities;
+namespace GemBoards\Entities;
 
-use ZemBoards\Classes\AbstractEntity;
-use ZemBoards\Classes\Datetime;
+use GemBoards\Classes\AbstractEntity;
+use GemBoards\Classes\Datetime;
 
 class TaskAttachment extends AbstractEntity {
 

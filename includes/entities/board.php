@@ -1,13 +1,13 @@
 <?php
 
-namespace ZemBoards\Entities;
+namespace GemBoards\Entities;
 
-use ZemBoards\Classes\AbstractEntity;
-use ZemBoards\Classes\Datetime;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Collections\ColumnCollection;
-use ZemBoards\factories\BoardFactory;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\AbstractEntity;
+use GemBoards\Classes\Datetime;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Collections\ColumnCollection;
+use GemBoards\factories\BoardFactory;
+use GemBoards\Utils\Helper;
 
 class Board extends AbstractEntity {
 

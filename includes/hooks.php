@@ -1,8 +1,8 @@
 <?php
 
-namespace ZemBoards;
+namespace GemBoards;
 
-use ZemBoards\Hooks\User;
+use GemBoards\Hooks\User;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

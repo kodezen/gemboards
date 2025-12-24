@@ -1,8 +1,8 @@
 <?php
 
-namespace ZemBoards\Entities;
+namespace GemBoards\Entities;
 
-use ZemBoards\Classes\AbstractEntity;
+use GemBoards\Classes\AbstractEntity;
 
 
 class Role extends AbstractEntity {

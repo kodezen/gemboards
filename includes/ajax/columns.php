@@ -1,15 +1,15 @@
 <?php
 
-namespace ZemBoards\Ajax;
+namespace GemBoards\Ajax;
 
-use ZemBoards\Classes\AbstractAjaxHandler;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Collections\ColumnCollection;
-use ZemBoards\Entities\Column;
-use ZemBoards\WpOrm\DB;
-use ZemBoards\Schemas\ColumnSchema;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\AbstractAjaxHandler;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Collections\ColumnCollection;
+use GemBoards\Entities\Column;
+use GemBoards\WpOrm\DB;
+use GemBoards\Schemas\ColumnSchema;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

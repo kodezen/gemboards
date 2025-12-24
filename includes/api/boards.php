@@ -1,14 +1,14 @@
 <?php
 
-namespace ZemBoards\API;
+namespace GemBoards\API;
 
 use WP_REST_Request;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Classes\PermissionResolver;
-use ZemBoards\Collections\BoardCollection;
-use ZemBoards\Collections\RoleCollection;
-use ZemBoards\Entities\Board;
-use ZemBoards\Entities\Column;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\PermissionResolver;
+use GemBoards\Collections\BoardCollection;
+use GemBoards\Collections\RoleCollection;
+use GemBoards\Entities\Board;
+use GemBoards\Entities\Column;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WP_REST_Controller;
 use WP_REST_Server;
 use WP_Error;
-use ZemBoards\Utils\Helper;
-use ZemBoardsPro\Collections\SprintCollection;
+use GemBoards\Utils\Helper;
+use GemBoardsPro\Collections\SprintCollection;
 
 class Boards extends WP_REST_Controller {
 

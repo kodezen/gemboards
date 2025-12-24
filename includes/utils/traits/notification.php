@@ -1,17 +1,17 @@
 <?php
 
-namespace ZemBoards\utils\traits;
+namespace GemBoards\utils\traits;
 
 use Exception;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\Entities\NotifiedUser;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Entities\NotifiedUser;
 
 trait Notification {
 
 	public static function get_notification( int $id ) {
 		try {
-			return new \ZemBoards\Entities\Notification( $id );
-		} catch ( ZemBoardsException | Exception $e ) {
+			return new \GemBoards\Entities\Notification( $id );
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}
@@ -19,7 +19,7 @@ trait Notification {
 	public static function get_notified_user( int $id ) {
 		try {
 			return new NotifiedUser( $id );
-		} catch ( ZemBoardsException | Exception $e ) {
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}

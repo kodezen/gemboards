@@ -1,14 +1,14 @@
 <?php
 
-namespace ZemBoards\utils\traits;
+namespace GemBoards\utils\traits;
 
 use Exception;
 use WP_Error;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\entities\CardAssignee as AssigneeEntity;
-use ZemBoards\Entities\TaskAttachment;
-use ZemBoardsPro\Entities\TaskChecklist;
-use ZemBoardsPro\Entities\TaskChecklistGroup;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\entities\CardAssignee as AssigneeEntity;
+use GemBoards\Entities\TaskAttachment;
+use GemBoardsPro\Entities\TaskChecklist;
+use GemBoardsPro\Entities\TaskChecklistGroup;
 
 trait Card {
 
@@ -33,7 +33,7 @@ trait Card {
 			return false;
 		}
 
-		$card = new \ZemBoards\Entities\Card();
+		$card = new \GemBoards\Entities\Card();
 		$card->set_props( $data );
 
 		return $card;
@@ -41,7 +41,7 @@ trait Card {
 
 	public static function get_card( int $id ) {
 		try {
-			return ( new \ZemBoards\Entities\Card( $id ) );
+			return ( new \GemBoards\Entities\Card( $id ) );
 		} catch ( ZenboardsException $e ) {
 			return false;
 		}

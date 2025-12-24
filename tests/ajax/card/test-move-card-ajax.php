@@ -1,8 +1,8 @@
 <?php
 
-use ZemBoards\Entities\Board;
-use ZemBoards\Entities\Card;
-use ZemBoards\Utils\Helper;
+use GemBoards\Entities\Board;
+use GemBoards\Entities\Card;
+use GemBoards\Utils\Helper;
 
 /**
  * @testdox ajax/card.php - move_card Ajax.

@@ -1,9 +1,9 @@
 <?php
 
-namespace ZemBoards\Collections;
+namespace GemBoards\Collections;
 
-use ZemBoards\Classes\AbstractCollection;
-use ZemBoards\Entities\Project;
+use GemBoards\Classes\AbstractCollection;
+use GemBoards\Entities\Project;
 
 class ProjectCollection extends AbstractCollection {
 

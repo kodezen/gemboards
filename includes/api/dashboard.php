@@ -1,6 +1,6 @@
 <?php
 
-namespace ZemBoards\API;
+namespace GemBoards\API;
 
 use stdClass;
 
@@ -9,9 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use WP_REST_Server;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Collections\BoardCollection;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Collections\BoardCollection;
+use GemBoards\Utils\Helper;
 
 class Dashboard {
 

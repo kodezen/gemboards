@@ -1,8 +1,8 @@
 <?php
 
-namespace ZemBoards;
+namespace GemBoards;
 
-use ZemBoards\Utils\Helper;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -48,7 +48,7 @@ class Assets {
 			$dependencies['version'],
 			true
 		);
-		wp_localize_script( 'gemboards-app-scripts', 'ZemBoardsGlobal', $this->get_scripts_data() );
+		wp_localize_script( 'gemboards-app-scripts', 'GemBoardsGlobal', $this->get_scripts_data() );
 		wp_set_script_translations( 'gemboards-app-scripts', 'gemboards', GEMBOARDS_ROOT_DIR_PATH . 'languages' );
 	}
 
@@ -123,7 +123,7 @@ class Assets {
 			true
 		);
 
-		wp_localize_script( 'gemboards-settings-scripts', 'ZemBoardsGlobal', $this->get_scripts_data() );
+		wp_localize_script( 'gemboards-settings-scripts', 'GemBoardsGlobal', $this->get_scripts_data() );
 	}
 
 	public function remove_theme_styles(): void {

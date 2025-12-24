@@ -1,17 +1,17 @@
 <?php
 
-namespace ZemBoards;
+namespace GemBoards;
 
-use ZemBoards\Ajax\Auth;
-use ZemBoards\Ajax\Board;
-use ZemBoards\Ajax\BoardMembers;
-use ZemBoards\Ajax\Card;
-use ZemBoards\Ajax\Columns;
-use ZemBoards\Ajax\Folder;
-use ZemBoards\Ajax\Project;
-use ZemBoards\Ajax\Setting;
-use ZemBoards\Ajax\Tasks;
-use ZemBoards\Ajax\Taxonomy;
+use GemBoards\Ajax\Auth;
+use GemBoards\Ajax\Board;
+use GemBoards\Ajax\BoardMembers;
+use GemBoards\Ajax\Card;
+use GemBoards\Ajax\Columns;
+use GemBoards\Ajax\Folder;
+use GemBoards\Ajax\Project;
+use GemBoards\Ajax\Setting;
+use GemBoards\Ajax\Tasks;
+use GemBoards\Ajax\Taxonomy;
 
 if ( ! defined('ABSPATH') ) {
 	exit; // Exit if accessed directly.

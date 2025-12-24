@@ -1,14 +1,14 @@
 <?php
 
-namespace ZemBoards\Ajax;
+namespace GemBoards\Ajax;
 
-use ZemBoards\Classes\AbstractAjaxHandler;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Collections\BoardCollection;
-use ZemBoards\Entities\Card;
-use ZemBoards\Entities\Column;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\AbstractAjaxHandler;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Collections\BoardCollection;
+use GemBoards\Entities\Card;
+use GemBoards\Entities\Column;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -111,7 +111,7 @@ class Board extends AbstractAjaxHandler {
 		$icon_color = $payload['board_icon_color'] ?? '';
 		$is_private = $payload['is_private'] ?? false;
 
-		$board = new \ZemBoards\Entities\Board();
+		$board = new \GemBoards\Entities\Board();
 		$board->set_title( $title );
 		$board->set_board_type( $board_type );
 		$board->set_owner_id( $owner_id );
@@ -365,7 +365,7 @@ class Board extends AbstractAjaxHandler {
 		}
 	}
 
-	private function get_board_array( \ZemBoards\Entities\Board $board ): array {
+	private function get_board_array( \GemBoards\Entities\Board $board ): array {
 		return array_merge( $board->get_data(), [
 			'id'                  => $board->get_id(),
 			'completed_column_id' => $board->get_completed_column_id(),

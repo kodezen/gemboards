@@ -1,17 +1,17 @@
 <?php
 
-namespace ZemBoards\utils\traits;
+namespace GemBoards\utils\traits;
 
 use Exception;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\Entities\Column;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Entities\Column;
 
 trait Board {
 
 	public static function get_board( int $id ) {
 		try {
-			return new \ZemBoards\Entities\Board( $id );
-		} catch ( ZemBoardsException | Exception $e ) {
+			return new \GemBoards\Entities\Board( $id );
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}
@@ -19,7 +19,7 @@ trait Board {
 	public static function get_column( int $id ) {
 		try {
 			return new Column( $id );
-		} catch ( ZemBoardsException | Exception $e ) {
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}

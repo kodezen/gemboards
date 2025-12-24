@@ -1,4 +1,4 @@
-# ZemBoards
+# GemBoards
 
 **Install Dependencies**
 ```shell

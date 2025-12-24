@@ -1,10 +1,10 @@
 <?php
 
-namespace ZemBoards\Collections;
+namespace GemBoards\Collections;
 
-use ZemBoards\Classes\AbstractCollection;
-use ZemBoards\Entities\Board;
-use ZemBoards\entities\CardAssignee;
+use GemBoards\Classes\AbstractCollection;
+use GemBoards\Entities\Board;
+use GemBoards\entities\CardAssignee;
 
 class CardAssigneeCollection extends AbstractCollection {
 

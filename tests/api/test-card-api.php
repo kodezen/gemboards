@@ -1,6 +1,6 @@
 <?php
 
-use ZemBoards\Entities\Card;
+use GemBoards\Entities\Card;
 
 /**
  * @testdox Card API

@@ -1,9 +1,9 @@
 <?php
 
-namespace ZemBoards\Collections;
+namespace GemBoards\Collections;
 
-use ZemBoards\Classes\AbstractCollection;
-use ZemBoards\Entities\Folder;
+use GemBoards\Classes\AbstractCollection;
+use GemBoards\Entities\Folder;
 
 class FolderCollection extends AbstractCollection {
 

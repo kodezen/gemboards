@@ -1,12 +1,12 @@
 <?php
 
-namespace ZemBoards\Ajax;
+namespace GemBoards\Ajax;
 
-use ZemBoards\Classes\AbstractAjaxHandler;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Collections\FolderCollection;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\AbstractAjaxHandler;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Collections\FolderCollection;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -64,7 +64,7 @@ class Folder extends AbstractAjaxHandler {
 				] );
 			}
 		} else {
-			$folder = new \ZemBoards\Entities\Folder();
+			$folder = new \GemBoards\Entities\Folder();
 		}
 
 		$folder->set_project_id( $project );
@@ -155,7 +155,7 @@ class Folder extends AbstractAjaxHandler {
 		}
 	}
 
-	private function get_folder_data( \ZemBoards\Entities\Folder $folder ): array {
+	private function get_folder_data( \GemBoards\Entities\Folder $folder ): array {
 		return array_merge( $folder->get_data(), [
 			'id'         => $folder->get_id(),
 			'created_at' => $folder->get_date_created() ? $folder->get_date_created()->format( 'Y-m-d' ) : null,

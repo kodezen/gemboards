@@ -1,6 +1,6 @@
 <?php
 
-namespace ZemBoards\Classes;
+namespace GemBoards\Classes;
 
 if ( ! defined('ABSPATH') ) {
 	exit;

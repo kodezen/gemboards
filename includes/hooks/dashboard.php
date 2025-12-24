@@ -1,6 +1,6 @@
 <?php
 
-namespace ZemBoards\hooks;
+namespace GemBoards\hooks;
 
 class Dashboard {
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace ZemBoards;
+namespace GemBoards;
 
-use ZemBoards\Utils\Helper;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -40,7 +40,7 @@ class Database {
 	public static function add_role() {
 			add_role(
 			'gemboards_admin',
-			__( 'ZemBoards Admin', 'gemboards' ),
+			__( 'GemBoards Admin', 'gemboards' ),
 			array(
 				'read' => true,
 			)

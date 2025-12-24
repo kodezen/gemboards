@@ -1,8 +1,8 @@
 <?php
 
-namespace ZemBoards\Frontend;
+namespace GemBoards\Frontend;
 
-use ZemBoards\Utils\Helper;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

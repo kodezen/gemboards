@@ -1,4 +1,4 @@
-=== ZemBoards - Project Management, Task Management, Goal Tracking, Kanban Board, and, Team Collaboration ===
+=== GemBoards - Project Management, Task Management, Goal Tracking, Kanban Board, and, Team Collaboration ===
 Contributors: kodezen, tusharimran
 Tags: boards, project management, kanban board, sprint board
 Requires at least: 6.8

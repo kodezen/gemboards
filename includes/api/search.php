@@ -1,11 +1,11 @@
 <?php
 
-namespace ZemBoards\API;
+namespace GemBoards\API;
 
 use WP_REST_Controller;
 use WP_REST_Server;
 use stdClass;
-use ZemBoards\Utils\Helper;
+use GemBoards\Utils\Helper;
 
 
 if ( ! defined('ABSPATH') ) {

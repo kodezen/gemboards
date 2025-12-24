@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-3.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: ZemBoards - Project Management, Task Management, Goal Tracking, Kanban Board, and, Team Collaboration 0.0.1\n"
+"Project-Id-Version: GemBoards - Project Management, Task Management, Goal Tracking, Kanban Board, and, Team Collaboration 0.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gemboards\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: gemboards.php
-msgid "ZemBoards - Project Management, Task Management, Goal Tracking, Kanban Board, and, Team Collaboration"
+msgid "GemBoards - Project Management, Task Management, Goal Tracking, Kanban Board, and, Team Collaboration"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -41,7 +41,7 @@ msgstr ""
 
 #: includes/admin.php:19
 #: assets/build/app.0.0.1.js:1
-msgid "ZemBoards"
+msgid "GemBoards"
 msgstr ""
 
 #: includes/ajax/auth.php:44
@@ -835,7 +835,7 @@ msgstr ""
 
 #: includes/database.php:45
 #: includes/installer.php:51
-msgid "ZemBoards Admin"
+msgid "GemBoards Admin"
 msgstr ""
 
 #: includes/database.php:166

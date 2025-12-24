@@ -1,10 +1,10 @@
 <?php
-namespace ZemBoards\Classes\Mention\Base;
+namespace GemBoards\Classes\Mention\Base;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
-use ZemBoards\WpOrm\DB;
+use GemBoards\WpOrm\DB;
 
 abstract class Mention {
 	protected string $type;

@@ -1,6 +1,6 @@
 <?php
 
-namespace ZemBoards\Schemas;
+namespace GemBoards\Schemas;
 
 class ColumnSchema {
 	public static array $casts = [

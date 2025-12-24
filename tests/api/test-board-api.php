@@ -1,6 +1,6 @@
 <?php
 
-use ZemBoards\Entities\Board;
+use GemBoards\Entities\Board;
 
 /**
  * @testdox Board API

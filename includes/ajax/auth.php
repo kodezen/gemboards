@@ -1,8 +1,8 @@
 <?php
 
-namespace ZemBoards\Ajax;
+namespace GemBoards\Ajax;
 
-use ZemBoards\Classes\AbstractAjaxHandler;
+use GemBoards\Classes\AbstractAjaxHandler;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

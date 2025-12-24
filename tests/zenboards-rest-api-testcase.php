@@ -12,7 +12,7 @@ abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
 	public function setUp(): void {
 		parent::setUp();
 
-		\ZemBoards\Database::create_initial_custom_table();
+		\GemBoards\Database::create_initial_custom_table();
 
 		global $wp_rest_server;
 		$wp_rest_server = new WP_REST_Server();

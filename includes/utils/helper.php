@@ -1,16 +1,16 @@
 <?php
 
-namespace ZemBoards\Utils;
+namespace GemBoards\Utils;
 
-use ZemBoards\Classes\Config;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Collections\RoleCollection;
-use ZemBoards\Entities\Role;
-use ZemBoards\utils\traits\Board;
-use ZemBoards\utils\traits\Card;
-use ZemBoards\Utils\Traits\DatetimeHelper;
-use ZemBoards\utils\traits\Notification;
-use ZemBoards\utils\traits\Project;
+use GemBoards\Classes\Config;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Collections\RoleCollection;
+use GemBoards\Entities\Role;
+use GemBoards\utils\traits\Board;
+use GemBoards\utils\traits\Card;
+use GemBoards\Utils\Traits\DatetimeHelper;
+use GemBoards\utils\traits\Notification;
+use GemBoards\utils\traits\Project;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -59,7 +59,7 @@ class Helper {
 	}
 
 	public static function has_pro() {
-		return class_exists( 'ZemBoardsPro' );
+		return class_exists( 'GemBoardsPro' );
 	}
 
 	public static function move_array_item_by_key( $items, $key, $value, $new_position ) {

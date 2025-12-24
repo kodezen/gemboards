@@ -1,12 +1,12 @@
 <?php
-namespace ZemBoards\Classes;
+namespace GemBoards\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 use Exception;
-use ZemBoards\WpOrm\DB;
-use ZemBoards\Utils\Helper;
+use GemBoards\WpOrm\DB;
+use GemBoards\Utils\Helper;
 class Notification {
 	private ?int $notification_id = null;
 	private ?int $board_id        = null;

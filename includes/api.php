@@ -1,14 +1,14 @@
 <?php
 
-namespace ZemBoards;
+namespace GemBoards;
 
-use ZemBoards\API\Boards;
-use ZemBoards\API\Cards;
-use ZemBoards\API\Dashboard;
-use ZemBoards\api\Menu;
-use ZemBoards\API\Notification;
-use ZemBoards\API\Search;
-use ZemBoards\API\Users;
+use GemBoards\API\Boards;
+use GemBoards\API\Cards;
+use GemBoards\API\Dashboard;
+use GemBoards\api\Menu;
+use GemBoards\API\Notification;
+use GemBoards\API\Search;
+use GemBoards\API\Users;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

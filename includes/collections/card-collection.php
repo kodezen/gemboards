@@ -1,11 +1,11 @@
 <?php
 
-namespace ZemBoards\Collections;
+namespace GemBoards\Collections;
 
-use ZemBoards\Classes\AbstractCollection;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Entities\Card;
-use ZemBoards\entities\CardAssignee;
+use GemBoards\Classes\AbstractCollection;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Entities\Card;
+use GemBoards\entities\CardAssignee;
 
 class CardCollection extends AbstractCollection {
 

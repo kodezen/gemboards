@@ -3,9 +3,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use ZemBoards\Entities\Notification;
-use ZemBoards\Entities\NotifiedUser;
-use ZemBoards\Utils\Helper;
+use GemBoards\Entities\Notification;
+use GemBoards\Entities\NotifiedUser;
+use GemBoards\Utils\Helper;
 
 if ( ! function_exists( 'gemboards_task_comment_query' ) ) {
 	function gemboards_task_comment_query( $args, $request ) {

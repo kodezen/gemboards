@@ -1,9 +1,9 @@
 <?php
 
-use ZemBoards\Entities\Board;
-use ZemBoards\Entities\Folder;
-use ZemBoards\Entities\Project;
-use ZemBoards\Utils\Helper;
+use GemBoards\Entities\Board;
+use GemBoards\Entities\Folder;
+use GemBoards\Entities\Project;
+use GemBoards\Utils\Helper;
 
 /**
  * @testdox ajax/board.php - update_board Ajax.

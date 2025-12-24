@@ -1,12 +1,12 @@
 <?php
 
-namespace ZemBoards\Ajax;
+namespace GemBoards\Ajax;
 
-use ZemBoards\Classes\AbstractAjaxHandler;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\Entities\TaskAttachment;
-use ZemBoards\WpOrm\DB;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\AbstractAjaxHandler;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Entities\TaskAttachment;
+use GemBoards\WpOrm\DB;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -110,10 +110,10 @@ class Tasks extends AbstractAjaxHandler {
 			->where( 'a.user_id', '=', $user_id )
 			->get()
 			->withSchemaMap( [
-				'c'   => \ZemBoards\Schemas\CardSchema::class,
-				'a'   => \ZemBoards\Schemas\CardAssigneeSchema::class,
-				'b'   => \ZemBoards\Schemas\BoardSchema::class,
-				'col' => \ZemBoards\Schemas\ColumnSchema::class,
+				'c'   => \GemBoards\Schemas\CardSchema::class,
+				'a'   => \GemBoards\Schemas\CardAssigneeSchema::class,
+				'b'   => \GemBoards\Schemas\BoardSchema::class,
+				'col' => \GemBoards\Schemas\ColumnSchema::class,
 			] );
 
 		$upcoming    = [];

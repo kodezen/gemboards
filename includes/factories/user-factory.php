@@ -1,9 +1,9 @@
 <?php
 
-namespace ZemBoards\factories;
+namespace GemBoards\factories;
 
-use ZemBoards\Entities\Role;
-use ZemBoards\Utils\Helper;
+use GemBoards\Entities\Role;
+use GemBoards\Utils\Helper;
 
 class UserFactory extends ZenboardsFactory {
 

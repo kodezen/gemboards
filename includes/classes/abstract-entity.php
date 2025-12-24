@@ -1,15 +1,15 @@
 <?php
 
-namespace ZemBoards\Classes;
+namespace GemBoards\Classes;
 
 use Exception;
 use stdClass;
 use Throwable;
 use WP_Error;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\classes\exception\ZenboardsNotFoundException;
-use ZemBoards\Utils\Caching;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\classes\exception\ZenboardsNotFoundException;
+use GemBoards\Utils\Caching;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

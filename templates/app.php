@@ -6,7 +6,7 @@
 </head>
 <body>
 
-	<div id="ZemBoardsAppElement" class="gemboards-app-element"></div>
+	<div id="GemBoardsAppElement" class="gemboards-app-element"></div>
 
 	<?php wp_footer(); ?>
 </body>

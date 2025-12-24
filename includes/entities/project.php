@@ -1,12 +1,12 @@
 <?php
 
-namespace ZemBoards\Entities;
+namespace GemBoards\Entities;
 
-use ZemBoards\Classes\AbstractEntity;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Collections\FolderCollection;
-use ZemBoards\factories\ProjectFactory;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\AbstractEntity;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Collections\FolderCollection;
+use GemBoards\factories\ProjectFactory;
+use GemBoards\Utils\Helper;
 
 
 class Project extends AbstractEntity {

@@ -1,8 +1,8 @@
 <?php
 
-namespace ZemBoards\entities;
+namespace GemBoards\entities;
 
-use ZemBoards\Classes\AbstractEntity;
+use GemBoards\Classes\AbstractEntity;
 
 class CardAssignee extends AbstractEntity {
 

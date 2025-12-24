@@ -1,11 +1,11 @@
 <?php
 
-namespace ZemBoards\api;
+namespace GemBoards\api;
 
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Server;
-use ZemBoards\Utils\Helper;
+use GemBoards\Utils\Helper;
 
 class Menu {
 	/**

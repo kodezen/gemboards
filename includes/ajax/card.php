@@ -1,14 +1,14 @@
 <?php
 
-namespace ZemBoards\Ajax;
+namespace GemBoards\Ajax;
 
 use WP_Error;
-use ZemBoards\Classes\AbstractAjaxHandler;
-use ZemBoards\Classes\Exception\ZenboardsException;
-use ZemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZemBoards\Collections\CardAssigneeCollection;
-use ZemBoards\entities\CardAssignee;
-use ZemBoards\Utils\Helper;
+use GemBoards\Classes\AbstractAjaxHandler;
+use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Collections\CardAssigneeCollection;
+use GemBoards\entities\CardAssignee;
+use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -141,7 +141,7 @@ class Card extends AbstractAjaxHandler {
 				do_action( 'gemboards/card/description_updated', $card->get_id(), $description );
 			}
 		} else {
-			$card    = new \ZemBoards\Entities\Card();
+			$card    = new \GemBoards\Entities\Card();
 			$task_id = wp_insert_post( [
 				'post_title'   => $title,
 				'post_content' => $description,
@@ -342,7 +342,7 @@ class Card extends AbstractAjaxHandler {
 		);
 		// phpcs:enable
 
-		( new \ZemBoards\Entities\Card() )->clear_cache();
+		( new \GemBoards\Entities\Card() )->clear_cache();
 		do_action( 'gemboards/card/sorted', $cards );
 		wp_send_json_success( [ 'message' => 'Cards sorted successfully.' ] );
 	}
@@ -510,7 +510,7 @@ class Card extends AbstractAjaxHandler {
 		}
 	}
 
-	private function get_card_data( \ZemBoards\Entities\Card $card ): array {
+	private function get_card_data( \GemBoards\Entities\Card $card ): array {
 		$attachments = array_map( function ( $attachment ) {
 			return [
 				'id'        => $attachment->get_id(),
