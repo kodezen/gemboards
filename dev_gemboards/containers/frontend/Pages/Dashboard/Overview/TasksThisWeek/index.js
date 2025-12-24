@@ -7,7 +7,7 @@ import { getDashboardWeekTasks } from '@ZBRedux/slices/dashboardSlice/dashboardS
 import moment from 'moment';
 import { IoFlagSharp } from 'react-icons/io5';
 import GemBoardsTooltip from '@ZBComponents/GemBoardsTooltip';
-import { sliceString } from '@ZBUtils/helper';
+import { is_pro, sliceString } from '@ZBUtils/helper';
 import NoData from '@ZBComponents/NoData';
 
 const tableHeaders = [
@@ -22,7 +22,7 @@ const TaskThisWeek = () => {
   const dashboard = useSelector((state) => state.dashboard.data);
   const dispatch = useDispatch();
   useEffect(() => {
-    if (!dashboard.weekTasks || (dashboard.weekTasks && !dashboard.weekTasks?.length <= 1)) {
+    if (is_pro && (!dashboard.weekTasks || (dashboard.weekTasks && !dashboard.weekTasks?.length <= 1))) {
       dispatch(getDashboardWeekTasks());
     }
   }, [])

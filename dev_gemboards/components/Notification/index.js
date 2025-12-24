@@ -32,14 +32,12 @@ const Notification = () => {
 	
 	useEffect(() => {
 		if (notification.isShow && targetElement) {
-			console.log("1");
 			notificationRef.current.style.position = 'fixed';
 			if (notification_position === 'top-left') {
 				notificationRef.current.style.left = '10%';
 				notificationRef.current.style.top = '8%';
 			}
 			if (notification_position === 'top-right') {
-				console.log("2");
 				notificationRef.current.style.right = '-6%';
 				notificationRef.current.style.top = '8%';
 			}

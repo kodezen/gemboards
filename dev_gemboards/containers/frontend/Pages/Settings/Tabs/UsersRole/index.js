@@ -76,9 +76,9 @@ const UserRole = () => {
               <Table.ColumnHeader w={'45%'} padding="10px 14px">
                 <ZBLabel label={'Project/Board'} color="#586774" />
               </Table.ColumnHeader>
-              <Table.ColumnHeader w={'5%'} padding="10px 14px">
+              {/* <Table.ColumnHeader w={'5%'} padding="10px 14px">
                 <ZBLabel label={'Action'} color="#586774" />
-              </Table.ColumnHeader>
+              </Table.ColumnHeader> */}
             </Table.Row>
           </Table.Header>
 
