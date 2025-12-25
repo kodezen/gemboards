@@ -217,7 +217,7 @@ const Full = (props) => {
                         </Flex>
 
                         {/* POINT */}
-                        {currentBoard?.board_type === "scrum" && isBacklog ? <SprintPoint cardData={cardData} setColumns={setColumns} /> : null}
+                        {currentBoard?.board_type === "scrum" ? <SprintPoint cardData={cardData} setColumns={setColumns} /> : null}
                     </Flex>
 
                     {/* DESCRIPTION */}

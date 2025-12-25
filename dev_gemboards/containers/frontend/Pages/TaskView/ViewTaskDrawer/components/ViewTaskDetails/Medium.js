@@ -180,7 +180,7 @@ const Medium = (props) => {
                         <Labels cardData={cardData} top='224px' right='8px' />
 
                         {/* POINT */}
-                        {currentBoard?.board_type === "scrum" && isBacklog ? <SprintPoint cardData={cardData} setColumns={setColumns} /> : null}
+                        {currentBoard?.board_type === "scrum" ? <SprintPoint cardData={cardData} setColumns={setColumns} /> : null}
                     </Flex>
                 </Flex>
 

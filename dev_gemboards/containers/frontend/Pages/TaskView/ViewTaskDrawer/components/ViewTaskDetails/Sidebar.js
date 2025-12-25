@@ -184,7 +184,7 @@ const Sidebar = (props) => {
                     <Labels cardData={cardData} top='25%' />
 
                     {/* POINT */}
-                    {currentBoard?.board_type === "scrum" && isBacklog ? <SprintPoint cardData={cardData} setColumns={setColumns} /> : null}
+                    {currentBoard?.board_type === "scrum" ? <SprintPoint cardData={cardData} setColumns={setColumns} /> : null}
 
                     {/* DESCRIPTION */}
                     <Flex alignItems={"flex-start"} direction={isEditingDesc || values?.description ? "column" : "row"} gap={isEditingDesc || values?.description ? "16px" : "0"} mt="4px">
