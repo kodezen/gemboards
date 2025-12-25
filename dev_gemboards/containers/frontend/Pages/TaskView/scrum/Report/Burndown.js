@@ -117,7 +117,7 @@ const Burndown = () => {
                                                 <Table.Cell>{card?.id}</Table.Cell>
                                                 <Table.Cell>{card?.card_title}</Table.Cell>
                                                 <Table.Cell>
-                                                    <Text fontSize="12px" lineHeight="16px" bg={card?.column_color} color="#fff" textAlign="center" borderRadius="4px">
+                                                    <Text fontSize="12px" lineHeight="16px" bg={card?.column_color} color="#fff" textAlign="center" borderRadius="4px" width="fit-content" p="1px 4px">
                                                         {card?.column_title}
                                                     </Text>
                                                 </Table.Cell>
