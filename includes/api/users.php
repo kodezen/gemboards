@@ -32,7 +32,7 @@ class Users extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_items' ],
-					'permission_callback' => [ $this, 'can_access_users' ],
+					'permission_callback' => 'is_user_logged_in',
 					'args'                => [
 						'paged'    => [
 							'type'    => 'integer',
@@ -59,7 +59,7 @@ class Users extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_item' ],
-					'permission_callback' => [ $this, 'can_access_users' ],
+					'permission_callback' => 'is_user_logged_in',
 					'args'                => [
 						'id' => [
 							'type'        => 'integer',
@@ -79,7 +79,7 @@ class Users extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_current_user' ],
-					'permission_callback' => [ $this, 'can_access_users' ],
+					'permission_callback' => 'is_user_logged_in',
 					'args'                => [],
 					'schema'              => [ $this, 'get_item_schema' ],
 				],
@@ -109,7 +109,7 @@ class Users extends WP_REST_Controller {
 	}
 
 	public function can_access_users(): bool {
-		return is_user_logged_in();
+		return current_user_can( 'genboards_admin' );
 	}
 
 	public function get_collection_schema(): array {
@@ -248,18 +248,18 @@ class Users extends WP_REST_Controller {
 		$users = [];
 		foreach ( $user_query->get_results() as $user ) {
 			$users[ $user->ID ] = [
-				'id'             => $user->ID,
-				'username'       => $user->user_login,
-				'first_name'     => get_user_meta( $user->ID, 'first_name', true ),
-				'last_name'      => get_user_meta( $user->ID, 'last_name', true ),
-				'name'           => $user->display_name,
-				'email'          => $user->user_email,
-				'url'            => $user->user_url,
+				'id'              => $user->ID,
+				'username'        => $user->user_login,
+				'first_name'      => get_user_meta( $user->ID, 'first_name', true ),
+				'last_name'       => get_user_meta( $user->ID, 'last_name', true ),
+				'name'            => $user->display_name,
+				'email'           => $user->user_email,
+				'url'             => $user->user_url,
 				'genboards_admin' => in_array( 'gemboards_admin', $user->roles, true ),
-				'description'    => get_user_meta( $user->ID, 'description', true ),
-				'avatar_url'     => get_avatar_url( $user->ID ),
-				'registered'     => $user->user_registered,
-				'projects'       => [],
+				'description'     => get_user_meta( $user->ID, 'description', true ),
+				'avatar_url'      => get_avatar_url( $user->ID ),
+				'registered'      => $user->user_registered,
+				'projects'        => [],
 			];
 		}
 
@@ -269,7 +269,7 @@ class Users extends WP_REST_Controller {
 		$user_ids           = array_map( fn( $user ) => $user['id'], $users );
 		$user_ids_formatter = implode( ',', array_fill( 0, count( $user_ids ), '%d' ) );
 
-		$cache_key   = 'projects_with_roles_for_users_' . md5(wp_json_encode( $user_ids_formatter ));
+		$cache_key   = 'projects_with_roles_for_users_' . md5( wp_json_encode( $user_ids_formatter ) );
 		$cache_group = 'gemboards_roles';
 		$projects    = wp_cache_get( $cache_key, $cache_group );
 		if ( false === $projects ) {
@@ -303,7 +303,6 @@ class Users extends WP_REST_Controller {
 
 			wp_cache_set( $cache_key, $projects, $cache_group );
 		}
-
 
 
 		foreach ( (array) $projects as $project ) {
@@ -496,6 +495,7 @@ class Users extends WP_REST_Controller {
 		// phpcs:enable
 
 		( new Role() )->clear_cache();
+
 		return rest_ensure_response( [
 			'success' => true,
 		] );

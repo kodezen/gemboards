@@ -8,6 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use GemBoards\Utils\Helper;
 
 class CreateProjectsTable {
+
 	public static function up( $prefix, $charset_collate ) {
 		$table_name = $prefix . Helper::PROJECTS_TABLE_NAME;
 		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
@@ -24,4 +25,5 @@ class CreateProjectsTable {
         ) $charset_collate;";
 		dbDelta( $sql );
 	}
+
 }
