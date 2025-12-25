@@ -18,8 +18,9 @@ import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
 import { areColumnsEqual } from '@ZBUtils/helper.js';
-import { activeIcon, scrumIcon } from '../../../../../assets/staticIcons/index.js';
+import { activeIcon, reportIcon, scrumIcon } from '../../../../../assets/staticIcons/index.js';
 import { getProjectMembers } from '@ZBRedux/slices/projectSlice/projectSlice.js';
+import Report from './scrum/Report/index.js';
 
 const TaskView = () => {
     const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
@@ -197,6 +198,12 @@ const TaskView = () => {
             label: "Active Sprint",
             icon: activeIcon,
             content: <ActiveSprint {...props} />
+        },
+        {
+            value: "Report",
+            label: "Report",
+            icon: reportIcon,
+            content: <Report {...props} />
         },
     ];
 
