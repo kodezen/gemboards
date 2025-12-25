@@ -11,6 +11,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class PermissionResolver {
 
+	public static function basic_api_permission_check() {
+		if ( ! current_user_can( 'read' ) ) {
+			return new \WP_Error(
+				'rest_forbidden_context',
+				esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+				array( 'status' => rest_authorization_required_code() )
+			);
+		}
+
+		return true;
+	}
+
 	public static function can( $permissionKey, array $request, $user_id = null ): bool {
 		$user_id = $user_id ?: get_current_user_id();
 		if ( ! $user_id ) {

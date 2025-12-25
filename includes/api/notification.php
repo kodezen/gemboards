@@ -2,6 +2,7 @@
 
 namespace GemBoards\API;
 
+use GemBoards\Classes\PermissionResolver;
 use WP_REST_Controller;
 use WP_REST_Server;
 use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
@@ -28,7 +29,7 @@ class Notification extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_items' ],
-					'permission_callback' => 'is_user_logged_in',
+					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
 					'args'                => [
 						'page'     => [
 							'type'        => 'integer',
@@ -54,7 +55,7 @@ class Notification extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::EDITABLE,
 					'callback'            => [ $this, 'mark_all_as_read' ],
-					'permission_callback' => 'is_user_logged_in',
+					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
 					'args'                => [],
 				],
 			]
@@ -67,7 +68,7 @@ class Notification extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::CREATABLE,
 					'callback'            => [ $this, 'mark_as_read' ],
-					'permission_callback' => 'is_user_logged_in',
+					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
 					'args'                => [
 						'id' => [
 							'type'        => 'integer',
