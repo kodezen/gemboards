@@ -2028,7 +2028,13 @@ const ScrumColumnCard = ({
   setColumns,
   columnId
 }) => {
+  var _cardData$story_point;
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useDispatch)();
+  const [storyPoint, setStoryPoint] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)((_cardData$story_point = cardData?.story_point) !== null && _cardData$story_point !== void 0 ? _cardData$story_point : '');
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var _cardData$story_point2;
+    return setStoryPoint((_cardData$story_point2 = cardData?.story_point) !== null && _cardData$story_point2 !== void 0 ? _cardData$story_point2 : '');
+  }, [cardData?.story_point]);
   const stageOptions = () => {
     if (tabView === "Backlog") {
       if (cardData.sprint_id) {
@@ -2207,6 +2213,8 @@ const ScrumColumnCard = ({
               htmlWidth: "8%",
               padding: "4px 12px",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Input, {
+                type: "number",
+                min: 0,
                 color: "var(--gemboards-font-black) !important",
                 borderColor: "transparent",
                 outline: "transparent",
@@ -2216,7 +2224,25 @@ const ScrumColumnCard = ({
                 },
                 p: 0,
                 placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('0', 'gemboards'),
-                onBlur: () => {}
+                value: storyPoint,
+                onChange: e => setStoryPoint(e.target.value),
+                onBlur: () => {
+                  const val = storyPoint === '' ? 0 : Number(storyPoint);
+                  if (Number(cardData?.story_point || 0) === val) return;
+                  if (typeof setColumns === 'function') {
+                    setColumns(prev => prev.map(item => ({
+                      ...item,
+                      cards: (item.cards || []).map(c => Number(c.id) === Number(cardData.id) ? {
+                        ...c,
+                        story_point: val
+                      } : c)
+                    })));
+                  }
+                  dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_13__.updateCard)({
+                    ...cardData,
+                    story_point: val
+                  }));
+                }
               })
             })]
           })
