@@ -5613,6 +5613,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   makeRequest: () => (/* binding */ makeRequest),
 /* harmony export */   makeRequestPro: () => (/* binding */ makeRequestPro),
 /* harmony export */   namespace: () => (/* binding */ namespace),
+/* harmony export */   namespace_pro: () => (/* binding */ namespace_pro),
 /* harmony export */   nonce: () => (/* binding */ nonce),
 /* harmony export */   notification: () => (/* binding */ notification),
 /* harmony export */   notificationPositions: () => (/* binding */ notificationPositions),
@@ -5661,7 +5662,8 @@ const {
   logo_url,
   title,
   notification_position,
-  gemboards_pro_nonce
+  gemboards_pro_nonce,
+  namespace_pro
 } = window.GemBoardsGlobal;
 const is_pro = Boolean(window.GemBoardsGlobal.is_pro);
 const API = axios__WEBPACK_IMPORTED_MODULE_2__["default"].create({

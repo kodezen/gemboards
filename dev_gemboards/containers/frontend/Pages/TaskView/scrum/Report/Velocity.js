@@ -1,9 +1,17 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import BoxView from '@ZBComponents/BoxView/BoxView';
 import { Flex, Table, Text } from '@chakra-ui/react';
+import { API, namespace_pro } from '@ZBUtils/helper';
+import { useParams } from 'react-router-dom';
 
 const Velocity = () => {
+    const { boardId } = useParams();
+    useEffect(() => {
+        const response = API.get(`${namespace_pro}boards/${boardId}/sprint-velocity-reports`);;
+        console.log({ response });
+    }, []);
+
     return (
         <Flex direction="column" gap="24px">
             <Text fontSize="24px" fontWeight="500" lineHeight="32px" color="var(--gemboards-font-black)">

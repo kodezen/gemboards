@@ -1,21 +1,39 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import BoxView from '@ZBComponents/BoxView/BoxView';
-import { Flex, Table } from '@chakra-ui/react';
-import { API, namespace } from '@ZBUtils/helper';
+import { Flex, Table, Text } from '@chakra-ui/react';
+import { API, namespace_pro } from '@ZBUtils/helper';
 import { useParams } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import TableLoading from '@ZBComponents/Skeletons/TableLoading';
+import NoData from '@ZBComponents/NoData';
+import { adjustOpacity } from '../../helper';
 
 const Burndown = () => {
     const { boardId } = useParams();
-    const { data: kanbanBoard, scrumBoards } = useSelector((state) => state.boards);
-    const boards = [...kanbanBoard, ...scrumBoards];
-    // console.log(boards);
-    // useEffect(() => {
-    //     // /wp-json/zenboards-pro/v1/boards/{sprint_id}/sprint-burndown-reports
-    //     const response = API.get(`${namespace}boards/${boardId}/sprint-burndown-reports`);;
-    //     console.log({ response });
-    // }, []);
+    const [data, setData] = useState();
+    const [load, setLoad] = useState(false);
+
+    useEffect(() => {
+        const fetch = async () => {
+            try {
+                setLoad(true);
+                const response = await API.get(`${namespace_pro}boards/${boardId}/sprint-burndown-reports`);;
+                setData(response?.data);
+            } catch (error) {
+                console.error(error)
+            } finally {
+                setLoad(false)
+            }
+        }
+
+        fetch();
+    }, []);
+
+    const completed = data?.completed_cards;
+    const incomplete = data?.incomplete_cards;
+    const scope = data?.scope_changelogs;
+
+    console.log({ incomplete });
 
     return (
         <Flex direction="column" gap="24px">
@@ -47,49 +65,119 @@ const Burndown = () => {
 
             <Flex gap="24px" flexWrap="wrap">
                 <BoxView title={__('Incomplete work items', 'zencommunity')} width="calc(50% - 12px)">
-                    <Table.Root size="sm">
-                        <Table.Header>
-                            <Table.Row>
-                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Key', 'zencommunity')}</Table.ColumnHeader>
-                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Summary', 'zencommunity')}</Table.ColumnHeader>
-                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('status', 'zencommunity')}</Table.ColumnHeader>
-                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Assignee', 'zencommunity')}</Table.ColumnHeader>
-                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Story Point', 'zencommunity')}</Table.ColumnHeader>
-                            </Table.Row>
-                        </Table.Header>
-                        <Table.Body>
-                            <Table.Row>
-                                <Table.Cell></Table.Cell>
-                                <Table.Cell></Table.Cell>
-                                <Table.Cell></Table.Cell>
-                                <Table.Cell></Table.Cell>
-                                <Table.Cell></Table.Cell>
-                            </Table.Row>
-                        </Table.Body>
-                    </Table.Root>
+                    {load ? (
+                        <TableLoading />
+                    ) : (
+                        <>
+                            {incomplete?.length > 0 ? (
+                                <Table.Root size="sm">
+                                    <Table.Header>
+                                        <Table.Row>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Key', 'zencommunity')}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Summary', 'zencommunity')}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('status', 'zencommunity')}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Assignee', 'zencommunity')}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Story Point', 'zencommunity')}</Table.ColumnHeader>
+                                        </Table.Row>
+                                    </Table.Header>
+                                    <Table.Body>
+                                        {incomplete.map((card) => (
+                                            <Table.Row key={card?.id}>
+                                                <Table.Cell>{card?.id}</Table.Cell>
+                                                <Table.Cell>{card?.card_title}</Table.Cell>
+                                                <Table.Cell>
+                                                    <Text fontSize="12px" lineHeight="16px" bg={card?.column_color} color="#fff" textAlign="center" borderRadius="4px">
+                                                        {card?.column_title}
+                                                    </Text>
+                                                </Table.Cell>
+                                                <Table.Cell>{card?.assignee || '-'}</Table.Cell>
+                                                <Table.Cell>{card?.story_point || 0}</Table.Cell>
+                                            </Table.Row>
+                                        ))}
+                                    </Table.Body>
+                                </Table.Root>
+                            ) : (
+                                <>
+                                    <Table.Root size="sm">
+                                        <Table.Header>
+                                            <Table.Row>
+                                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Key', 'zencommunity')}</Table.ColumnHeader>
+                                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Summary', 'zencommunity')}</Table.ColumnHeader>
+                                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('status', 'zencommunity')}</Table.ColumnHeader>
+                                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Assignee', 'zencommunity')}</Table.ColumnHeader>
+                                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Story Point', 'zencommunity')}</Table.ColumnHeader>
+                                            </Table.Row>
+                                        </Table.Header>
+                                    </Table.Root>
+                                    <Flex alignItems="center" justifyContent="center" height="60vh">
+                                        <NoData
+                                            title={__('No data found!', 'gemboards')}
+                                            subTitle={__('All tasks are completed or no task has added yet.', 'gemboards')}
+                                            nothingFound={true}
+                                        />
+                                    </Flex>
+                                </>
+                            )}
+                        </>
+                    )}
                 </BoxView>
 
                 <BoxView title={__('Completed work items', 'zencommunity')} width="calc(50% - 12px)">
-                    <Table.Root size="sm">
-                        <Table.Header>
-                            <Table.Row>
-                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Key', 'zencommunity')}</Table.ColumnHeader>
-                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Summary', 'zencommunity')}</Table.ColumnHeader>
-                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('status', 'zencommunity')}</Table.ColumnHeader>
-                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Assignee', 'zencommunity')}</Table.ColumnHeader>
-                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Story Point', 'zencommunity')}</Table.ColumnHeader>
-                            </Table.Row>
-                        </Table.Header>
-                        <Table.Body>
-                            <Table.Row>
-                                <Table.Cell></Table.Cell>
-                                <Table.Cell></Table.Cell>
-                                <Table.Cell></Table.Cell>
-                                <Table.Cell></Table.Cell>
-                                <Table.Cell></Table.Cell>
-                            </Table.Row>
-                        </Table.Body>
-                    </Table.Root>
+                    {load ? (
+                        <TableLoading />
+                    ) : (
+                        <>
+                            {completed?.length > 0 ? (
+                                <Table.Root size="sm">
+                                    <Table.Header>
+                                        <Table.Row>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Key', 'zencommunity')}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Summary', 'zencommunity')}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('status', 'zencommunity')}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Assignee', 'zencommunity')}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Story Point', 'zencommunity')}</Table.ColumnHeader>
+                                        </Table.Row>
+                                    </Table.Header>
+                                    <Table.Body>
+                                        {completed.map((card) => (
+                                            <Table.Row key={card?.id}>
+                                                <Table.Cell>{card?.id}</Table.Cell>
+                                                <Table.Cell>{card?.card_title}</Table.Cell>
+                                                <Table.Cell>
+                                                    <Text fontSize="12px" lineHeight="16px" bg={card?.column_color} color="#fff" textAlign="center" borderRadius="4px">
+                                                        {card?.column_title}
+                                                    </Text>
+                                                </Table.Cell>
+                                                <Table.Cell>{card?.assignee || '-'}</Table.Cell>
+                                                <Table.Cell>{card?.story_point || 0}</Table.Cell>
+                                            </Table.Row>
+                                        ))}
+                                    </Table.Body>
+                                </Table.Root>
+                            ) : (
+                                <>
+                                    <Table.Root size="sm">
+                                        <Table.Header>
+                                            <Table.Row>
+                                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Key', 'zencommunity')}</Table.ColumnHeader>
+                                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Summary', 'zencommunity')}</Table.ColumnHeader>
+                                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('status', 'zencommunity')}</Table.ColumnHeader>
+                                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Assignee', 'zencommunity')}</Table.ColumnHeader>
+                                                <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Story Point', 'zencommunity')}</Table.ColumnHeader>
+                                            </Table.Row>
+                                        </Table.Header>
+                                    </Table.Root>
+                                    <Flex alignItems="center" justifyContent="center" height="60vh">
+                                        <NoData
+                                            title={__('No data found!', 'gemboards')}
+                                            subTitle={__('Complete task to see the available list here.', 'gemboards')}
+                                            nothingFound={true}
+                                        />
+                                    </Flex>
+                                </>
+                            )}
+                        </>
+                    )}
                 </BoxView>
             </Flex>
         </Flex>
