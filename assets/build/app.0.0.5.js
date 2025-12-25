@@ -19613,22 +19613,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZBRedux_slices_BoardSlice_comments_comments__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/comments/comments */ "./dev_gemboards/redux/slices/BoardSlice/comments/comments.js");
-/* harmony import */ var _ZBComponents_ResizeAbleTextArea__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZBComponents/ResizeAbleTextArea */ "./dev_gemboards/components/ResizeAbleTextArea/index.js");
-/* harmony import */ var _ZBComponents_GemBoardProTags_Pro1__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZBComponents/GemBoardProTags/Pro1 */ "./dev_gemboards/components/GemBoardProTags/Pro1.js");
-/* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_gemboards/utils/helper.js");
-/* harmony import */ var _Header__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./Header */ "./dev_gemboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/CommentsAndActivity/Header.js");
-/* harmony import */ var _Full__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./Full */ "./dev_gemboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/CommentsAndActivity/Full.js");
-/* harmony import */ var _MediumSidebar__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./MediumSidebar */ "./dev_gemboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/CommentsAndActivity/MediumSidebar.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__);
-
-
-
-
-
-
-
-
+/* harmony import */ var _Full__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Full */ "./dev_gemboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/CommentsAndActivity/Full.js");
+/* harmony import */ var _MediumSidebar__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./MediumSidebar */ "./dev_gemboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/components/CommentsAndActivity/MediumSidebar.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
 
 
 
@@ -19696,10 +19684,10 @@ const CommentsAndActivity = ({
     inputValue,
     setInputValue
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
-    children: resizeCard === "full" ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Full__WEBPACK_IMPORTED_MODULE_9__["default"], {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.Fragment, {
+    children: resizeCard === "full" ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_Full__WEBPACK_IMPORTED_MODULE_5__["default"], {
       props: props
-    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_MediumSidebar__WEBPACK_IMPORTED_MODULE_10__["default"], {
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_MediumSidebar__WEBPACK_IMPORTED_MODULE_6__["default"], {
       props: props
     })
   });
@@ -19778,6 +19766,7 @@ const Full = ({
     width: "calc(35% - 0px)",
     height: "calc(100vh - 79px)",
     bg: "var(--gemboards-secondary-color)",
+    className: "gemboards-activity-&-comments",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_Header__WEBPACK_IMPORTED_MODULE_16__["default"], {
       resizeCard: resizeCard,
       show: show,
@@ -19807,7 +19796,7 @@ const Full = ({
           children: Boolean(values?.activity) && values?.activity.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
             gap: "8px",
             width: "100%",
-            alignItems: "center",
+            alignItems: "flex-start",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.AvatarRoot, {
               size: "xs",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.AvatarFallback, {
@@ -19817,7 +19806,6 @@ const Full = ({
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
               direction: "column",
-              p: "6px 12px 6px 0",
               borderRadius: "4px",
               width: "calc(100% - 39px)",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
@@ -20173,6 +20161,7 @@ const MediumSidebar = ({
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
     direction: "column",
     bg: "var(--gemboards-secondary-color)",
+    className: "gemboards-activity-&-comments",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_Header__WEBPACK_IMPORTED_MODULE_16__["default"], {
       resizeCard: resizeCard,
       show: show,
@@ -20187,7 +20176,7 @@ const MediumSidebar = ({
           children: Boolean(values?.activity) && values?.activity.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
             gap: "8px",
             width: "100%",
-            alignItems: "center",
+            alignItems: "flex-start",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.AvatarRoot, {
               size: "xs",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.AvatarFallback, {
@@ -20197,7 +20186,6 @@ const MediumSidebar = ({
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
               direction: "column",
-              p: "6px 12px 6px 0",
               borderRadius: "4px",
               width: "calc(100% - 39px)",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
