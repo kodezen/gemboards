@@ -12,10 +12,8 @@ class Assets {
 
 	public static function init() {
 		$self = new self();
-		add_action( 'wp_enqueue_scripts', [ $self, 'frontend_scripts' ] );
+		add_action( 'wp_enqueue_scripts', [ $self, 'frontend_scripts' ], 999 );
 		add_action( 'admin_enqueue_scripts', [ $self, 'enqueue_admin_assets' ] );
-		add_action( 'wp_print_styles', [ $self, 'remove_theme_styles' ], 1 );
-		add_action( 'wp_print_scripts', [ $self, 'remove_theme_scripts' ], 1 );
 	}
 
 	public function frontend_scripts() {
@@ -23,6 +21,8 @@ class Assets {
 		if ( empty( $route ) && ! Helper::get_settings( 'load_on_entire_site', false ) ) {
 			return;
 		}
+
+		$this->remove_other_assets();
 
 		if ( ! did_action( 'wp_enqueue_media' ) ) {
 			wp_enqueue_media();
@@ -99,7 +99,7 @@ class Assets {
 		] );
 	}
 
-	public function enqueue_admin_assets(): void {
+	public function enqueue_admin_assets() {
 		$screen = get_current_screen();
 		if ( 'toplevel_page_gemboards-settings' !== $screen->id ) {
 			return;
@@ -126,58 +126,18 @@ class Assets {
 		wp_localize_script( 'gemboards-settings-scripts', 'GemBoardsGlobal', $this->get_scripts_data() );
 	}
 
-	public function remove_theme_styles(): void {
-		$load_on_entire_site = (bool) Helper::get_settings( 'load_on_entire_site', false );
-		if ( ! $load_on_entire_site && empty( 'gemboards_app_route' ) ) {
-			return;
-		}
-
-		global $wp_styles;
-		$theme_uris = [
-			get_stylesheet_directory_uri(),
-			get_template_directory_uri(),
-		];
-
-		foreach ( $wp_styles->queue as $handle ) {
-			$style = wp_styles()->registered[ $handle ] ?? null;
-
-			if ( $style && isset( $style->src ) ) {
-				foreach ( $theme_uris as $theme_uri ) {
-					if ( strpos( $style->src, $theme_uri ) === 0 ) {
-						wp_dequeue_style( $handle );
-						wp_deregister_style( $handle );
-						break;
-					}
-				}
-			}
-		}
-	}
-
-	public static function remove_theme_scripts(): void {
-		$load_on_entire_site = (bool) Helper::get_settings( 'load_on_entire_site', false );
-		if ( ! $load_on_entire_site && empty( 'gemboards_app_route' ) ) {
-			return;
-		}
-
-		global $wp_scripts;
-
-		$theme_uris = [
-			get_stylesheet_directory_uri(), // child theme
-			get_template_directory_uri(),   // parent theme
-		];
-
+	public function remove_other_assets() {
+		global $wp_scripts, $wp_styles;
+		// Remove plugin scripts
 		foreach ( $wp_scripts->queue as $handle ) {
-			$script = wp_scripts()->registered[ $handle ] ?? null;
+			wp_dequeue_script( $handle );
+			wp_deregister_script( $handle );
+		}
 
-			if ( $script && isset( $script->src ) ) {
-				foreach ( $theme_uris as $theme_uri ) {
-					if ( strpos( $script->src, $theme_uri ) === 0 ) {
-						wp_dequeue_script( $handle );
-						wp_deregister_script( $handle );
-						break;
-					}
-				}
-			}
+		// Remove plugin styles
+		foreach ( $wp_styles->queue as $handle ) {
+			wp_dequeue_style( $handle );
+			wp_deregister_style( $handle );
 		}
 	}
 }
