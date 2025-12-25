@@ -20441,8 +20441,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
 /* harmony import */ var react_icons_md__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-icons/md */ "./node_modules/react-icons/md/index.mjs");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var _ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/cards/cards */ "./dev_gemboards/redux/slices/BoardSlice/cards/cards.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__);
+
+
+
 
 
 
@@ -20454,26 +20460,30 @@ const SprintPoint = ({
   setColumns
 }) => {
   var _cardData$story_point;
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
+  const {
+    setFieldValue
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_10__.useFormikContext)();
   const [storyPoint, setStoryPoint] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)((_cardData$story_point = cardData?.story_point) !== null && _cardData$story_point !== void 0 ? _cardData$story_point : '');
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var _cardData$story_point2;
     return setStoryPoint((_cardData$story_point2 = cardData?.story_point) !== null && _cardData$story_point2 !== void 0 ? _cardData$story_point2 : '');
   }, [cardData?.story_point]);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
     alignItems: "center",
     p: "6px 0",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
       gap: 2,
       alignItems: "center",
       minW: "140px",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
         boxSize: "16px",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_7__.MdOutlineNumbers, {})
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_7__.MdOutlineNumbers, {})
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
         ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_2__.fontBold,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Point', 'gemboards')
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Input, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Input, {
       type: "number",
       min: 0,
       color: "var(--gemboards-font-black) !important",
@@ -20500,10 +20510,12 @@ const SprintPoint = ({
             } : c)
           })));
         }
-        dispatch(updateCard({
+        dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_9__.updateCard)({
           ...cardData,
           story_point: val
-        }));
+        })).then(() => {
+          if (typeof setFieldValue === 'function') setFieldValue('story_point', val);
+        });
       }
     })]
   });
@@ -22307,20 +22319,22 @@ const ViewTask = ({
   }, []);
   const initialData = (cardItem = null) => {
     if (cardData && !loadingCard) {
-      if (currentBoard?.board_type === 'scrum') {
-        if (!Boolean(cardData.sprint_id)) {
-          const card = currentBoard?.backlog_cards.find(item => Number(item.id) === Number(cardItem.id));
-          return card;
-        } else {
-          const sprint = currentBoard?.sprints.find(item => Number(item.id) === Number(cardItem.sprint_id));
-          const card = sprint?.cards.find(item => Number(item.id) === Number(cardItem.id));
-          return card;
-        }
+      return cardData;
+    }
+    if (!cardItem) return {};
+    if (currentBoard?.board_type === 'scrum') {
+      if (!Boolean(cardItem.sprint_id)) {
+        const card = currentBoard?.backlog_cards.find(item => Number(item.id) === Number(cardItem.id));
+        return card;
       } else {
-        const currentItemColumn = currentBoard.columns.find(item => Number(item.id) === Number(cardItem?.column_id));
-        const card = currentItemColumn.cards.find(item => Number(item.id) === Number(cardItem.id));
+        const sprint = currentBoard?.sprints.find(item => Number(item.id) === Number(cardItem.sprint_id));
+        const card = sprint?.cards.find(item => Number(item.id) === Number(cardItem.id));
         return card;
       }
+    } else {
+      const currentItemColumn = currentBoard.columns.find(item => Number(item.id) === Number(cardItem?.column_id));
+      const card = currentItemColumn.cards.find(item => Number(item.id) === Number(cardItem.id));
+      return card;
     }
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.Fragment, {

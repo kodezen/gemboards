@@ -3,8 +3,13 @@ import { __ } from '@wordpress/i18n';
 import { fontBold } from '../../../../../../../assets/scss/chakra';
 import { Flex, Icon, Input, Text } from '@chakra-ui/react';
 import { MdOutlineNumbers } from 'react-icons/md';
+import { useDispatch } from 'react-redux';
+import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { useFormikContext } from 'formik';
 
 const SprintPoint = ({cardData, setColumns,}) => {
+    const dispatch = useDispatch();
+    const { setFieldValue } = useFormikContext();
     const [storyPoint, setStoryPoint] = useState(cardData?.story_point ?? '');
     useEffect(() => setStoryPoint(cardData?.story_point ?? ''), [cardData?.story_point]);
 
@@ -43,7 +48,9 @@ const SprintPoint = ({cardData, setColumns,}) => {
                         );
                     }
 
-                    dispatch(updateCard({ ...cardData, story_point: val }));
+                    dispatch(updateCard({ ...cardData, story_point: val })).then(() => {
+                        if (typeof setFieldValue === 'function') setFieldValue('story_point', val);
+                    });
                 }}
             />
         </Flex>
