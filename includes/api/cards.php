@@ -212,6 +212,7 @@ class Cards extends WP_REST_Controller {
 			'title'       => $task->post_title,
 			'description' => apply_filters( 'the_content', $task->post_content ),
 			'sort_order'  => $card->get_sort_order(),
+			'story_point' => $card->get_story_point(),
 			'due_date'    => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : null,
 			'assignees'   => $assignee_list,
 			'comments'    => $comment_data,

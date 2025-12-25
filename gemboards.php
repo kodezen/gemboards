@@ -3,7 +3,7 @@
  * Plugin Name:		GemBoards
  * Plugin URI:		https://gemboards.com
  * Description:		Project management software
- * Version:			0.0.5
+ * Version:			0.0.6
  * Author:			Kodezen Limited
  * Author URI:		https://kodezen.com
  * License:			GPL-3.0+
@@ -19,7 +19,7 @@ use GemBoards\hooks\Dashboard;
 use GemBoards\hooks\Menu;
 use GemBoards\Installer;
 use GemBoards\Utils\Helper;
-use GemBoards\ZenboardsCLI;
+use GemBoards\GemboardsCLI;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -52,7 +52,7 @@ final class GemBoards {
 		/**
 		 * Defines CONSTANTS for Whole plugins.
 		 */
-		define( 'GEMBOARDS_VERSION', '0.0.5' );
+		define( 'GEMBOARDS_VERSION', '0.0.6' );
 		define( 'GEMBOARDS_DB_VERSION', '0.0.1' );
 		define( 'GEMBOARDS_SETTINGS_NAME', 'gemboards_settings' );
 		define( 'GEMBOARDS_PLUGIN_FILE', __FILE__ );
@@ -91,7 +91,7 @@ final class GemBoards {
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			try {
-				WP_CLI::add_command( 'gemboards', ZenboardsCLI::class );
+				WP_CLI::add_command( 'gemboards', GemboardsCLI::class );
 			} catch ( Exception $e ) {
 				Helper::error_log( $e->getMessage() );
 			}

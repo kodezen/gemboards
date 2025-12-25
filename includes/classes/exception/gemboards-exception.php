@@ -13,14 +13,14 @@ use WP_Error;
 /**
  * WP_Error compatible exception.
  */
-class ZenboardsException extends Exception {
+class GemboardsException extends Exception {
 
 	protected string $wp_code = '';
 
 	protected $data = [];
 
 	/**
-	 * @var Throwable|ZenboardsException|null
+	 * @var Throwable|GemboardsException|null
 	 */
 	protected ?Throwable $previous = null;
 
@@ -54,7 +54,7 @@ class ZenboardsException extends Exception {
 	}
 
 	protected function get_class_code(): string {
-		$code = str_replace( [ __NAMESPACE__ . '\\', 'Zenboards', 'Exception' ], '', get_called_class() );
+		$code = str_replace( [ __NAMESPACE__ . '\\', 'Gemboards', 'Exception' ], '', get_called_class() );
 		if ( $code ) {
 			preg_match_all('/([A-Z][a-z]+|[A-Z]+(?![a-z]))/', $code, $matches);
 

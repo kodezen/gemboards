@@ -28,7 +28,7 @@ const priorityOptions = [
     { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#454F59" /> {__('Low', 'gemboards')}</Text> },
 ];
 
-const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = false, }) => {
+const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = false, setColumns }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const projects = useSelector(state => state.projects.data);
@@ -120,21 +120,25 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
     }, []);
 
     const initialData = (cardItem = null) => {
-        if(cardData && !loadingCard) {
-            if(currentBoard?.board_type === 'scrum') {
-                if(!Boolean(cardData.sprint_id)) {
-                    const card = currentBoard?.backlog_cards.find(item => Number(item.id) === Number(cardItem.id));
-                    return card;
-                } else {
-                    const sprint = currentBoard?.sprints.find(item => Number(item.id) === Number(cardItem.sprint_id));
-                    const card = sprint?.cards.find(item => Number(item.id) === Number(cardItem.id));
-                    return card;
-                }
+        if (cardData && !loadingCard) {
+            return cardData;
+        }
+
+        if (!cardItem) return {};
+
+        if (currentBoard?.board_type === 'scrum') {
+            if (!Boolean(cardItem.sprint_id)) {
+                const card = currentBoard?.backlog_cards.find(item => Number(item.id) === Number(cardItem.id));
+                return card;
             } else {
-                const currentItemColumn = currentBoard.columns.find(item => Number(item.id) === Number(cardItem?.column_id));
-                const card = currentItemColumn.cards.find(item => Number(item.id) === Number(cardItem.id))
+                const sprint = currentBoard?.sprints.find(item => Number(item.id) === Number(cardItem.sprint_id));
+                const card = sprint?.cards.find(item => Number(item.id) === Number(cardItem.id));
                 return card;
             }
+        } else {
+            const currentItemColumn = currentBoard.columns.find(item => Number(item.id) === Number(cardItem?.column_id));
+            const card = currentItemColumn.cards.find(item => Number(item.id) === Number(cardItem.id));
+            return card;
         }
     }
 
@@ -191,6 +195,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
                                             resizeCard,
                                             hasAssignees,
                                             handleResize,
+                                            setColumns,
                                         };
 
                                         return (
@@ -299,7 +304,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
     )
 };
 
-export const ViewTaskDetails = ({ isBacklog }) => {
+export const ViewTaskDetails = ({ isBacklog, setColumns }) => {
     const query = useQuery();
     const taskId = query.get("task_id");
 

@@ -3,7 +3,7 @@
 namespace GemBoards\Collections;
 
 use GemBoards\Classes\AbstractCollection;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Entities\Card;
 use GemBoards\entities\CardAssignee;
 
@@ -21,7 +21,7 @@ class CardCollection extends AbstractCollection {
 	protected string $return_type = Card::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
 	/**
-	 * @throws ZenboardsInvalidArgumentException
+	 * @throws GemboardsInvalidArgumentException
 	 */
 	public static function get_cards_by_assignee( array $user_ids = [], array $conditions = [] ): array {
 		$card_assignees = new CardAssigneeCollection( [
@@ -63,7 +63,7 @@ class CardCollection extends AbstractCollection {
 	}
 
 	/**
-	 * @throws ZenboardsInvalidArgumentException
+	 * @throws GemboardsInvalidArgumentException
 	 */
 	public static function get_cards_no_assignee( int $board_id, int $column_id ): array {
 		$cache_key   = "get_cards_no_assignee_{$board_id}_$column_id";

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Flex, Table, Box, Input } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
@@ -8,7 +8,7 @@ import ColumnCardAddMember from './Components/ColumnCardAddMember';
 import ColumnCardDate from './Components/ColumnCardDate';
 import Select from 'react-select';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
-import { moveCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { commonInput } from '../../../assets/scss/chakra';
 
 import "./styles.scss";
@@ -46,6 +46,9 @@ const ScrumColumnCard = ({
     columnId
 }) => {
     const dispatch = useDispatch();
+    const [storyPoint, setStoryPoint] = useState(cardData?.story_point ?? '');
+    useEffect(() => setStoryPoint(cardData?.story_point ?? ''), [cardData?.story_point]);
+
     const stageOptions = () => {
         if (tabView === "Backlog") {
             if (cardData.sprint_id) {
@@ -71,7 +74,7 @@ const ScrumColumnCard = ({
             label: col.title,
         }));
     }
-    
+
     const defaultStage = () => {
         if (tabView === "Backlog") {
             if (cardData.sprint_id) {
@@ -99,7 +102,7 @@ const ScrumColumnCard = ({
         <>
             {isListTab ? (
                 <>
-                    <Table.Root size="sm" margin={0}>
+                    <Table.Root size="sm" margin={0} className='gemboards-scrum-single-card-in-backlog-table'>
                         <Table.Body>
                             <Table.Row
                                 {...listeners}
@@ -223,8 +226,10 @@ const ScrumColumnCard = ({
                                     />
                                 </Table.Cell>
 
-                                {/* <Table.Cell htmlWidth="8%" padding="4px 12px">
+                                <Table.Cell htmlWidth="8%" padding="4px 12px">
                                     <Input
+                                        type="number"
+                                        min={0}
                                         color="var(--gemboards-font-black) !important"
                                         borderColor="transparent"
                                         outline="transparent"
@@ -232,11 +237,25 @@ const ScrumColumnCard = ({
                                         _focus={{ borderColor: "transparent" }}
                                         p={0}
                                         placeholder={__('0', 'gemboards')}
+                                        value={storyPoint}
+                                        onChange={(e) => setStoryPoint(e.target.value)}
                                         onBlur={() => {
-                                            
+                                            const val = storyPoint === '' ? 0 : Number(storyPoint);
+                                            if (Number(cardData?.story_point || 0) === val) return;
+
+                                            if (typeof setColumns === 'function') {
+                                                setColumns(prev =>
+                                                    prev.map(item => ({
+                                                        ...item,
+                                                        cards: (item.cards || []).map(c => Number(c.id) === Number(cardData.id) ? { ...c, story_point: val } : c)
+                                                    }))
+                                                );
+                                            }
+
+                                            dispatch(updateCard({ ...cardData, story_point: val }));
                                         }}
                                     />
-                                </Table.Cell> */}
+                                </Table.Cell>
                             </Table.Row>
                         </Table.Body>
                     </Table.Root>

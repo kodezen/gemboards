@@ -3,8 +3,8 @@
 namespace GemBoards\Collections;
 
 use GemBoards\Classes\AbstractCollection;
-use GemBoards\Classes\Exception\ZenboardsException;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Entities\Board;
 use GemBoards\Utils\Helper;
 
@@ -39,7 +39,7 @@ class BoardCollection extends AbstractCollection {
 				return ( new self( [
 					'per_page' => - 1,
 				] ) )->get_results();
-			} catch ( ZenboardsInvalidArgumentException $e ) {
+			} catch ( GemboardsInvalidArgumentException $e ) {
 				Helper::error_log( $e->getMessage() );
 				return [];
 			}
@@ -64,7 +64,7 @@ class BoardCollection extends AbstractCollection {
 			try {
 				$board    = new Board( absint( $result->id ) );
 				$boards[] = $board;
-			} catch ( ZenboardsException $e ) {
+			} catch ( GemboardsException $e ) {
 				continue;
 			}
 		}

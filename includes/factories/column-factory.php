@@ -4,7 +4,7 @@ namespace GemBoards\factories;
 
 use GemBoards\Entities\Column;
 
-class ColumnFactory extends ZenboardsFactory {
+class ColumnFactory extends GemboardsFactory {
 
 	protected function create_object( array $data ): Column {
 		$column = new Column();

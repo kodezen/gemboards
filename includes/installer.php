@@ -30,7 +30,7 @@ class Installer {
 			self::install();
 
 			/**
-			 * Run after Zenboards has been updated.
+			 * Run after Gemboards has been updated.
 			 *
 			 * @since 0.0.4
 			 */
@@ -70,7 +70,7 @@ class Installer {
 		}
 
 		/**
-		 * Run after Zenboards has been installed or updated.
+		 * Run after GemBoards has been installed or updated.
 		 *
 		 * @since 0.0.4
 		 */

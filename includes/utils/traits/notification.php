@@ -3,7 +3,7 @@
 namespace GemBoards\utils\traits;
 
 use Exception;
-use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\GemboardsException;
 use GemBoards\Entities\NotifiedUser;
 
 trait Notification {

@@ -8,7 +8,7 @@ use GemBoards\Utils\Helper;
 /**
  * @testdox ajax/board.php - update_board Ajax.
  */
-class Test_Update_Board_Ajax extends Zenboards_Ajax_TestCase {
+class Test_Update_Board_Ajax extends Gemboards_Ajax_TestCase {
 
 	protected string $action = 'update_board';
 

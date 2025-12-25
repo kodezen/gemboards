@@ -24,11 +24,13 @@ import Pro2 from '@ZBComponents/GemBoardProTags/Pro2';
 import { add, editPen, flag, label, user } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
 import PostTextWithMention from '@ZBComponents/PostTextWithMention';
+import SprintPoint from '../SprintPoint';
 
-const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
+const Sidebar = (props) => {
+    const { currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, setColumns, } = props;
     const { values, setFieldValue } = useFormikContext();
     const dispatch = useDispatch();
-    
+
     return (
         <Drawer.Body p={0} position="relative"
             css={{
@@ -181,8 +183,11 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                     {/* LABELS */}
                     <Labels cardData={cardData} top='25%' />
 
+                    {/* POINT */}
+                    {currentBoard?.board_type === "scrum" ? <SprintPoint cardData={cardData} setColumns={setColumns} /> : null}
+
                     {/* DESCRIPTION */}
-                    <Flex alignItems={"flex-start"} direction={isEditingDesc || values?.description ? "column" : "row"} gap={isEditingDesc || values?.description ? "16px" : "0"}>
+                    <Flex alignItems={"flex-start"} direction={isEditingDesc || values?.description ? "column" : "row"} gap={isEditingDesc || values?.description ? "16px" : "0"} mt="4px">
                         <Flex gap={2} alignItems="center" minWidth="140px">
                             <Icon boxSize="16px">{editPen}</Icon>
                             <Text {...fontBold}>

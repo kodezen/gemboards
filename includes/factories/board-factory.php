@@ -6,7 +6,7 @@ use GemBoards\Entities\Board;
 use GemBoards\Entities\Column;
 use GemBoards\Entities\Project;
 
-class BoardFactory extends ZenboardsFactory {
+class BoardFactory extends GemboardsFactory {
 
 	use HasCliProgressbar;
 

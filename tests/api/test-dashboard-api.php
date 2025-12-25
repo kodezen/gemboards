@@ -7,7 +7,7 @@ use GemBoards\Entities\Project;
 /**
  * @testdox Dashboard API
  */
-class Test_Dashboard_Api extends Zenboards_REST_Api_TestCase {
+class Test_Dashboard_Api extends Gemboards_REST_Api_TestCase {
 
 	public function test_register_routes() {
 		$this->_test_register_routes( [

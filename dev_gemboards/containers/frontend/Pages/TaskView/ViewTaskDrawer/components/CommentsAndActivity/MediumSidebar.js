@@ -37,7 +37,7 @@ const MediumSidebar = ({ props }) => {
     const { values } = useFormikContext();
 
     return (
-        <Flex direction="column" bg="var(--gemboards-secondary-color)">
+        <Flex direction="column" bg="var(--gemboards-secondary-color)" className='gemboards-activity-&-comments'>
             <Header resizeCard={resizeCard} show={show} setShow={setShow} />
 
             {show === "activity" && (
@@ -46,7 +46,7 @@ const MediumSidebar = ({ props }) => {
                         <Flex flexDirection="column" gap="12px">
                             <Box p="0 16px">
                                 {Boolean(values?.activity) && values?.activity.map((item) => (
-                                    <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
+                                    <Flex gap="8px" width="100%" alignItems="flex-start" key={item.id}>
                                         <AvatarRoot size="xs">
                                             <AvatarFallback name={item.name || item.author} />
                                             <AvatarImage src={item?.avatar} />
@@ -54,7 +54,6 @@ const MediumSidebar = ({ props }) => {
 
                                         <Flex
                                             direction="column"
-                                            p="6px 12px 6px 0"
                                             borderRadius="4px"
                                             width="calc(100% - 39px)"
                                         >

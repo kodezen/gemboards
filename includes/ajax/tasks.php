@@ -3,7 +3,7 @@
 namespace GemBoards\Ajax;
 
 use GemBoards\Classes\AbstractAjaxHandler;
-use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\GemboardsException;
 use GemBoards\Entities\TaskAttachment;
 use GemBoards\WpOrm\DB;
 use GemBoards\Utils\Helper;
@@ -177,8 +177,8 @@ class Tasks extends AbstractAjaxHandler {
 			'comment_approved'     => 1,
 			'comment_date'         => current_time( 'mysql' ),
 			'comment_date_gmt'     => current_time( 'mysql', true ),
-			'comment_agent'        => isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '',
-			'comment_author_IP'    => isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '',
+			'comment_agent'        => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '',
+			'comment_author_IP'    => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
 		] );
 		if ( ! $task_comment_id ) {
 			wp_send_json_error( [ 'message' => __( 'Failed to save', 'gemboards' ) ], 500 );
@@ -210,7 +210,7 @@ class Tasks extends AbstractAjaxHandler {
 		}
 
 		$existing = get_comment( $comment_id );
-		if ( ! $existing || absint($existing->user_id) !== $user_id ) {
+		if ( ! $existing || absint( $existing->user_id ) !== $user_id ) {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized to edit this comment.', 'gemboards' ) ], 403 );
 		}
 
@@ -236,12 +236,12 @@ class Tasks extends AbstractAjaxHandler {
 		$task_id = intval( $request['task_id'] );
 
 		if ( ! $task_id || empty( $_FILES['file'] ) ) {
-			wp_send_json_error( [ 'message' => 'Missing task ID or file.' ], 400 );
+			wp_send_json_error( [ 'message' => __( 'Missing task ID or file.', 'gemboards' ) ], 400 );
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 
-		$file     = wp_unslash($_FILES);
+		$file     = wp_unslash( $_FILES );
 		$uploaded = wp_handle_upload( $file['file'], [ 'test_form' => false ] );
 
 		if ( isset( $uploaded['error'] ) ) {
@@ -302,7 +302,7 @@ class Tasks extends AbstractAjaxHandler {
 			wp_send_json_success( [
 				'message' => __( 'Task Attachment successfully deleted.', 'gemboards' ),
 			] );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			wp_send_json_error( [ 'message' => $e->getMessage() ] );
 		}
 	}
@@ -316,7 +316,7 @@ class Tasks extends AbstractAjaxHandler {
 		}
 
 		$existing = get_comment( $comment_id );
-		if ( ! $existing || absint($existing->user_id) !== $user_id ) {
+		if ( ! $existing || absint( $existing->user_id ) !== $user_id ) {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized to delete this comment.', 'gemboards' ) ], 403 );
 		}
 

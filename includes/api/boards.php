@@ -3,7 +3,7 @@
 namespace GemBoards\API;
 
 use WP_REST_Request;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Classes\PermissionResolver;
 use GemBoards\Collections\BoardCollection;
 use GemBoards\Collections\RoleCollection;
@@ -214,7 +214,7 @@ class Boards extends WP_REST_Controller {
 
 			$search = $request->get_param( 'search' );
 			if ( ! empty( $search ) ) {
-				$card_query .= $wpdb->prepare( " AND (post.post_title LIKE '%s' AND post.post_content LIKE '%s')", "%$search%", "%$search%" );
+				$card_query .= $wpdb->prepare( " AND (post.post_title LIKE %s AND post.post_content LIKE %s)", "%$search%", "%$search%" );
 			}
 
 			$assignee_ids     = [];
@@ -317,6 +317,7 @@ class Boards extends WP_REST_Controller {
 				'due_date'   => ! empty( $card_object->due_date ) ? get_date_from_gmt( $card_object->due_date, 'Y-m-d' ) : null,
 				'assignees'  => [],
 				'priority'   => null,
+				'story_points' => absint( $card_object->story_points ),
 			];
 		}
 
@@ -379,7 +380,7 @@ class Boards extends WP_REST_Controller {
 						],
 					],
 				] ) )->get_results();
-			} catch ( ZenboardsInvalidArgumentException $e ) {
+			} catch ( GemboardsInvalidArgumentException $e ) {
 				Helper::error_log( $e->getMessage() );
 			}
 		}

@@ -1,8 +1,10 @@
 <?php
 
-abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
+use GemBoards\Database;
 
-	use Zenboards_Test_Helper;
+abstract class Gemboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
+
+	use Gemboards_Test_Helper;
 
 	protected string $namespace = '/gemboards/v1';
 
@@ -12,7 +14,7 @@ abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
 	public function setUp(): void {
 		parent::setUp();
 
-		\GemBoards\Database::create_initial_custom_table();
+		Database::create_initial_custom_table();
 
 		global $wp_rest_server;
 		$wp_rest_server = new WP_REST_Server();

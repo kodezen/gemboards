@@ -255,7 +255,7 @@ class Users extends WP_REST_Controller {
 				'name'           => $user->display_name,
 				'email'          => $user->user_email,
 				'url'            => $user->user_url,
-				'zenboard_admin' => in_array( 'gemboards_admin', $user->roles, true ),
+				'genboards_admin' => in_array( 'gemboards_admin', $user->roles, true ),
 				'description'    => get_user_meta( $user->ID, 'description', true ),
 				'avatar_url'     => get_avatar_url( $user->ID ),
 				'registered'     => $user->user_registered,

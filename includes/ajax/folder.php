@@ -3,8 +3,8 @@
 namespace GemBoards\Ajax;
 
 use GemBoards\Classes\AbstractAjaxHandler;
-use GemBoards\Classes\Exception\ZenboardsException;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\FolderCollection;
 use GemBoards\Utils\Helper;
 
@@ -127,7 +127,7 @@ class Folder extends AbstractAjaxHandler {
 					$folders->get_results()
 				)
 			);
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			wp_send_json_error( [
 				'message' => 'Error fetching folders: ' . $e->getMessage(),
 				'status'  => 500,
@@ -150,7 +150,7 @@ class Folder extends AbstractAjaxHandler {
 		try {
 			$folder->delete();
 			wp_send_json_success( [ 'message' => __( 'Folder deleted successfully.', 'gemboards' ) ] );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
 		}
 	}

@@ -3,7 +3,7 @@
 namespace GemBoards\factories;
 
 use GemBoards\Classes\AbstractEntity;
-use GemBoards\ZenboardsCLI;
+use GemBoards\GemboardsCLI;
 
 trait HasCliProgressbar {
 
@@ -16,11 +16,11 @@ trait HasCliProgressbar {
 		global $gemboards_generating;
 
 		if ( 1 === $count ) {
-			/** @var ZenboardsFactory $this */
+			/** @var GemboardsFactory $this */
 			$object = $this->create_object( $this->data );
 
 			if ( $gemboards_generating ) {
-				ZenboardsCLI::$progress->tick();
+				GemboardsCLI::$progress->tick();
 			}
 
 			return $object;
@@ -28,10 +28,10 @@ trait HasCliProgressbar {
 
 		$objects = [];
 		for ( $i = 0; $i < $count; $i ++ ) {
-			/** @var ZenboardsFactory $this */
+			/** @var GemboardsFactory $this */
 			$objects[] = $this->create_object( $this->data );
 			if ( $gemboards_generating ) {
-				ZenboardsCLI::$progress->tick();
+				GemboardsCLI::$progress->tick();
 			}
 		}
 

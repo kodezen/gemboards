@@ -24,6 +24,7 @@ export const {
 	title,
 	notification_position,
 	gemboards_pro_nonce,
+	namespace_pro,
 } = window.GemBoardsGlobal;
 
 export const is_pro = Boolean(window.GemBoardsGlobal.is_pro)

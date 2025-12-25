@@ -382,7 +382,7 @@ export default function BacklogSprint({
                                             <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="10%">{__("Date", "gemboards")}</Table.ColumnHeader>
                                             <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="10%">{__("Priority", "gemboards")}</Table.ColumnHeader>
                                             <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="10%">{__("Stage", "gemboards")}</Table.ColumnHeader>
-                                            {/* <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="8%">{__("Point", "gemboards")}</Table.ColumnHeader> */}
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)" p="8px 12px" htmlWidth="8%">{__("Point", "gemboards")}</Table.ColumnHeader>
                                         </Table.Row>
                                     </Table.Header>
                                 </Table.Root>
