@@ -11,7 +11,7 @@ use GemBoards\Utils\Helper;
 
 class Project extends AbstractEntity {
 
-	protected string $table       = 'gemboards_projects';
+	protected string $table = 'gemboards_projects';
 	protected string $object_type = 'project';
 
 	protected array $data = [
@@ -24,9 +24,13 @@ class Project extends AbstractEntity {
 		'color'          => '',
 		'created_at'     => '',
 		'updated_at'     => '',
+		'settings'       => [
+			'background_type' => 'none',
+			'background'      => null
+		]
 	];
 
-	protected array $folders     = [];
+	protected array $folders = [];
 	protected bool $read_folders = false;
 
 	public static function factory(): ProjectFactory {
@@ -102,6 +106,27 @@ class Project extends AbstractEntity {
 		}
 	}
 
+	public function get_settings( string $context = 'view' ): array {
+		return $this->get_prop( 'settings', $context );
+	}
+
+	public function get_project_settings( string $key = '', string $context = 'view' ) {
+		$settings = $this->get_settings( $context );
+		if ( empty( $key ) ) {
+			return $settings;
+		} else {
+			return array_key_exists( $key, $settings ) ? $settings[ $key ] : null;
+		}
+	}
+
+	public function get_background_type() {
+		return $this->get_project_settings( 'background_type' );
+	}
+
+	public function get_background() {
+		return $this->get_project_settings( 'background' );
+	}
+
 	public function set_owner_id( int $value ) {
 		$this->set_prop( 'owner_id', $value );
 	}
@@ -128,6 +153,21 @@ class Project extends AbstractEntity {
 
 	public function set_color( string $value ) {
 		$this->set_prop( 'color', $value );
+	}
+
+	public function set_project_settings( string $key, $value ) {
+		$settings         = $this->get_project_settings();
+		$settings[ $key ] = $value;
+
+		$this->set_prop( 'settings', $settings );
+	}
+
+	public function set_background_type( string $value ) {
+		$this->set_project_settings( 'background_type', $value );
+	}
+
+	public function set_background( ?string $value ) {
+		$this->set_project_settings( 'background', $value );
 	}
 
 }
