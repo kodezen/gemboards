@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: GemBoards 0.0.5\n"
+"Project-Id-Version: GemBoards 0.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gemboards\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-24T14:38:16+00:00\n"
+"POT-Creation-Date: 2025-12-25T14:26:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: gemboards\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: gemboards.php
 #: includes/admin.php:21
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "GemBoards"
 msgstr ""
 
@@ -182,22 +182,22 @@ msgstr ""
 msgid "Failed to delete card."
 msgstr ""
 
-#: includes/ajax/columns.php:68
+#: includes/ajax/columns.php:66
 msgid "Column title and board ID are required."
 msgstr ""
 
-#: includes/ajax/columns.php:83
-#: includes/ajax/columns.php:118
-#: includes/ajax/columns.php:145
-#: includes/ajax/columns.php:191
+#: includes/ajax/columns.php:81
+#: includes/ajax/columns.php:116
+#: includes/ajax/columns.php:143
+#: includes/ajax/columns.php:189
 msgid "Invalid column id."
 msgstr ""
 
-#: includes/ajax/columns.php:183
+#: includes/ajax/columns.php:181
 msgid "Column ID is required."
 msgstr ""
 
-#: includes/ajax/columns.php:196
+#: includes/ajax/columns.php:194
 msgid "Column deleted successfully."
 msgstr ""
 
@@ -308,6 +308,10 @@ msgstr ""
 
 #: includes/ajax/tasks.php:222
 msgid "Failed to update comment."
+msgstr ""
+
+#: includes/ajax/tasks.php:239
+msgid "Missing task ID or file."
 msgstr ""
 
 #: includes/ajax/tasks.php:282
@@ -642,7 +646,7 @@ msgstr ""
 msgid "Insufficient permission!"
 msgstr ""
 
-#: includes/classes/exception/zenboards-exception.php:170
+#: includes/classes/exception/gemboards-exception.php:170
 msgid "Something went wrong."
 msgstr ""
 
@@ -668,11 +672,11 @@ msgid "GemBoards Admin"
 msgstr ""
 
 #: includes/database.php:164
-msgid "Zenboards user avatar for the user"
+msgid "Gemboards user avatar for the user"
 msgstr ""
 
 #: includes/database.php:171
-msgid "Zenboards user recently opened boards"
+msgid "Gemboards user recently opened boards"
 msgstr ""
 
 #: includes/database.php:185
@@ -705,6 +709,28 @@ msgstr ""
 
 #: includes/functions.php:217
 msgid "Visit Workspace"
+msgstr ""
+
+#: includes/gemboards-cli.php:50
+msgid "Please specify cards count."
+msgstr ""
+
+#: includes/gemboards-cli.php:54
+msgid "Generating projects......"
+msgstr ""
+
+#. translators: %d is the count of generated projects.
+#: includes/gemboards-cli.php:61
+msgid "Generated projects: (%d)"
+msgstr ""
+
+#: includes/gemboards-cli.php:67
+msgid "Generating users......"
+msgstr ""
+
+#. translators: %d is the count of generated users.
+#: includes/gemboards-cli.php:77
+msgid "Generated users: (%d)"
 msgstr ""
 
 #. translators: $1 is the username of assigned user and $2 is the username of assigned-by user.
@@ -782,9 +808,9 @@ msgstr ""
 msgid "@%1$s removed attachment %2$s"
 msgstr ""
 
-#. translators: %s: Zenboards settings URL.
+#. translators: %s: Gemboards settings URL.
 #: includes/hooks/user.php:56
-msgid "<a href=\"%s\">You can change your profile picture on Zenboards settings</a>."
+msgid "<a href=\"%s\">You can change your profile picture on Gemboards settings</a>."
 msgstr ""
 
 #: includes/utils/helper.php:165
@@ -796,1584 +822,1584 @@ msgstr ""
 msgid "Assignee not found."
 msgstr ""
 
-#: includes/zenboards-cli.php:54
-msgid "Please specify cards count."
-msgstr ""
-
-#: includes/zenboards-cli.php:58
-msgid "Generating projects......"
-msgstr ""
-
-#: includes/zenboards-cli.php:64
-msgid "Generated projects: (%d)"
-msgstr ""
-
-#: includes/zenboards-cli.php:70
-msgid "Generating users......"
-msgstr ""
-
-#: includes/zenboards-cli.php:79
-msgid "Generated users: (%d)"
-msgstr ""
-
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Select or Upload Media"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Use this media"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Something went wrong. Please try again after sometime."
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Close"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Top Left"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Top Center"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Top Right"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Bottom Left"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Bottom Center"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Bottom Right"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Role updated successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Settings updated successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Column created successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Column updated successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Column deleted successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Column sorted successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Card created successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Card deleted successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Card archived successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Card moved successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Member added to board successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Member removed to board successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Member added to card successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Comment updated successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Comment deleted successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Priority updated successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Labels updated successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Label created successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Label removed successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Sprint created successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Sprint started"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Sprint updated"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Sprint deleted"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Board deleted successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Board created successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Board updated successfully"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "User Promoted as Admin"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "PRO"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Upload"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Site logo"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Upload logo with recommended 180x180px size."
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Gemboards title"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "This title will appear in meta tags and email notifications."
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Gemboards path"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
 msgid "Enable load on entire site"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Notification position"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Set your in app notification position"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Settings"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Save changes"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
 msgid "Settings saved successfully! Please reload the page to see the updated values."
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Cancel"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
 msgid "Reload"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
 msgid "Manage license "
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
 msgid "View and manage your license"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
 msgid "Manage license"
 msgstr ""
 
-#: assets/build/admin.0.0.5.js:1
-#: assets/build/app.0.0.5.js:1
+#: assets/build/admin.0.0.6.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Close notification"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Color"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Project members"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Add Members"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Search among the users of this WordPress site."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Type name to search..."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Select role"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No users found"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Selected Members"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Search members"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No members added yet. Search above to add members."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Admin"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Member"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Color & name "
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Ex. Dev Team"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Description"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "optional"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Add description..."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Manage permission"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Add new member"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Please create the project first, to add member"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Manage"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Share only with"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Only you and invited members have access"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Update"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Pro"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Coming Soon"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Name "
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Ex. Hello project"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Update Folder"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Create Folder"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Create"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Folder title is required"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Scrum"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Icon & name "
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Board Type "
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Select Board Type"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Update Board"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Create Board"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Board name is required"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Copy Link"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Favorite"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Duplicate"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Move"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Archive"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Delete"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "PROJECT"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Create project"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Project deleted successful."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Folder"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Organize tasks and files"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Kanban"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Manage workflow with boards"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Plan and track work in sprints"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Update Project"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Create Project"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Project name is required"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Drawer Title"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Dashboard"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Collapse sidebar"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "MAIN"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Upgrade"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Add"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "See Less"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "See More"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Notifications"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
-msgid "Mark all as read"
-msgstr ""
-
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No Notifications!"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Notifications will show up here."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Open sidebar"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Profile"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Logout"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Link copied to clipboard"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Share"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Board 1"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Column 1"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Card 1"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Low"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No item found!"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Add new item to get started"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "%s"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No tasks found"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "All task completed, add new task."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Please add task to see upcoming task data."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No date found"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Upcoming"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Over Due"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Completed"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Others"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Task"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "View, manage, and organize tasks by status to stay on top of your workflow."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Tasks"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Task Notification"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Subscribe for notifications for cards you create"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Watch created tasks"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Watch on commenting"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Removed from a task"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "You are removed from a task."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Task Archived"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Tasks you are watching are archived."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Activities"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No recent activities"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Unassigned"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "In last 7 days"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Assigned"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "In progress"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Total"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "In 7 days"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Started"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Coming soon"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "We will notify you once this feature is ready"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Sprint"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Status overview"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Total work items"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Nothing to show yet"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No items have been opened. Open an item to view its status here."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Name"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Assignees"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "End Date"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Priority"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Stage"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Tasks this week"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No data found!"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No newly created tasks have been logged in the project recently"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "N/A"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Recently open"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Board"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No recently opened items"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "You haven’t opened any items yet. Start by opening one to see it here."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Bookmark"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Gemboards Settings"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "My settings"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Users role"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Permission"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Back to home"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Menu"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Select Options"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Assigned to task"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Allow creating new posts."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Commenting"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Status changed"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enable post deletion."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Remove from task"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Allow banning of members."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Manage your personal details"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Customize notifications"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Configure the basic settings for your projects."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Items"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Email"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "My Settings"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Configure the basic settings for your profile."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Profile image"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Upload image with recommended 180x180px size"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "First Name"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Last Name"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Allow Comments"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Permit replying to card"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Update Projects"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Allow to update and modify projects."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "View Projects"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Allow viewing boards & tasks."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Manage Tasks"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Allow creating, updating and deleting tasks."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Permissions"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Manage Permissions"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "ACTION"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "GUEST"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "MEMBER"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "MANAGER"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "ADMIN"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Promote to Gemboards admin"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "User Role"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "User"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Configure the basic settings for your projects"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No data found"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Main settings overview and configuration hub"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Already have an account?"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Login"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Don't have an account?"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Signup"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Please fill in all required fields."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Password must be at least 6 characters."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Please enter username/email and password."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Invalid email format."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "%s to account"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter details to %s"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter First Name"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter Last Name"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter Email"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter Username or Email"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Password"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter password"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Keep me logged in"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Sign Up"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Rest Password"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter your email to reset your password"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter your email"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Send reset link"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Oops! Page not found"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Oops! The page you’re looking"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "for doesn’t exist."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Back to Home"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No folders or boards found for this project."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "List"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No direct boards found under this project"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No boards found for this folder."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Detailed Statistics"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Infinite Assignees"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Role Management"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Activity Tracking"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Scrum Management"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "logo"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Unlock all features"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Get unlimited access to all premium"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "features and elevate your creative"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Upgrade to pro to "
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "access sprint tasks"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Unlock Advanced Customization and"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "much more feature"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Choose your plan"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Folder not found."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Filter"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Search cards, members, and more..."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Assignee"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No assignee"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Assigned to me"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Comment..."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Select Priority"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Add member"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No members found"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Due Date"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No date added"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Remove"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Save"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Set Dates"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
+msgid "0"
+msgstr ""
+
+#: assets/build/app.0.0.6.js:1
 msgid "High"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Medium"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter task name"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Edit"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Title Missing!"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Add Task"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Task Name"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Date"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Task added to sprint %s"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Task added to"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Backlog"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Assign members"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Choose Due Date"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Set priority"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Without selecting sprint, the task will be added to the backlog."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Continue"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Expand column"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Marked as complete"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Collapse column"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Mark as complete"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter stage name"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Loading more cards..."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Add stage"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Download"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Checklist added successfully"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Checklist deleted successfully"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Checked successfully"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Add another item"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Checklist"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Add another checklist"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter Group Label"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Label"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Add label"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "No labels found"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Create New Label"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Edit Label"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Create Label"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Label preview"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Title"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter label name"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Colors"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Upgrade to unlock activity"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "That feature isn't available on your current plan"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Upgrade to premium"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Comments and activity"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Activity"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Comments"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Write a comment..."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Move card to backlog"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
+msgid "Point"
+msgstr ""
+
+#: assets/build/app.0.0.6.js:1
 msgid "Add a description..."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Attachments"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Upload attachments"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Project"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Open in new tab"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Sidebar"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Medium Screen"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Full Screen"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Full screen"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Small screen"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Medium screen"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "1 Week"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "2 Weeks"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "3 Weeks"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "4 Weeks"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Custom"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Create Sprint"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Sprint title is required"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Start and end date is required"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Sprint name "
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter sprint name"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Duration "
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Start date "
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "End date "
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Goal"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Enter goal"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Start Sprint"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Start"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Sprint must have at least one card"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Move open work items to"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Complete Sprint"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Complete"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Please select where to move cards"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "All work items in this sprint are already completed. Click \"Complete\" to finish the sprint."
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "New Sprint"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Complete sprint"
 msgstr ""
 
-#: assets/build/app.0.0.5.js:1
+#: assets/build/app.0.0.6.js:1
 msgid "Start sprint"
+msgstr ""
+
+#: assets/build/app.0.0.6.js:1
+msgid "Please add data in the sprint to see available list here."
+msgstr ""
+
+#: assets/build/app.0.0.6.js:1
+msgid "All tasks are completed or no task has added yet."
+msgstr ""
+
+#: assets/build/app.0.0.6.js:1
+msgid "Complete task to see the available list here."
+msgstr ""
+
+#: assets/build/app.0.0.6.js:1
+msgid "Complete sprints to see velocity data."
 msgstr ""
