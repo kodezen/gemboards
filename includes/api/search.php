@@ -2,6 +2,7 @@
 
 namespace GemBoards\API;
 
+use GemBoards\Classes\PermissionResolver;
 use WP_REST_Controller;
 use WP_REST_Server;
 use stdClass;
@@ -28,7 +29,7 @@ class Search extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_items' ],
-					'permission_callback' => 'is_user_logged_in',
+					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
 					'args'                => [
 						'q' => [
 							'type'        => 'string',

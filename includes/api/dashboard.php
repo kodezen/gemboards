@@ -2,6 +2,7 @@
 
 namespace GemBoards\API;
 
+use GemBoards\Classes\PermissionResolver;
 use stdClass;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -43,7 +44,7 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_stats' ],
-				'permission_callback' => 'is_user_logged_in',
+				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
 				'args'                => [],
 			],
 		);
@@ -53,7 +54,7 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_overview' ],
-				'permission_callback' => 'is_user_logged_in',
+				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
 				'args'                => [],
 			],
 		);
@@ -63,7 +64,7 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_status_overview' ],
-				'permission_callback' => [ $this, 'can_view_overview' ],
+				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
 				'args'                => [],
 				'schema'              => [
 					'$schema' => 'http://json-schema.org/draft-04/schema#',
@@ -86,7 +87,7 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_current_week_tasks' ],
-				'permission_callback' => [ $this, 'can_view_overview' ],
+				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
 				'args'                => [],
 			],
 		);
@@ -96,7 +97,7 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_assigned_tasks' ],
-				'permission_callback' => [ $this, 'can_view_overview' ],
+				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
 				'args'                => [],
 			],
 		);
@@ -106,7 +107,7 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_recently_open' ],
-				'permission_callback' => [ $this, 'can_view_overview' ],
+				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
 				'args'                => [],
 				'schema'              => [
 					'$schema' => 'http://json-schema.org/draft-04/schema#',
@@ -123,11 +124,6 @@ class Dashboard {
 				],
 			],
 		);
-	}
-
-	public function can_view_overview(): bool {
-		// @TODO - Check current user's role
-		return is_user_logged_in();
 	}
 
 	public function get_stats() {

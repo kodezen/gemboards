@@ -37,7 +37,7 @@ class Boards extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_items' ],
-					'permission_callback' => 'is_user_logged_in',
+					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
 					'args'                => [],
 				],
 			]
@@ -79,6 +79,7 @@ class Boards extends WP_REST_Controller {
 		);
 	}
 
+
 	// phpcs:disable Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClass
 	public function get_items( $request ) {
 		$boards = BoardCollection::get_boards_for_user();
@@ -92,7 +93,7 @@ class Boards extends WP_REST_Controller {
 	} //phpcs:enable
 
 	public function check_board_permissions( WP_REST_Request $request ): bool {
-		return is_user_logged_in() && PermissionResolver::can( 'view_projects', [
+		return current_user_can( 'read' ) && PermissionResolver::can( 'view_projects', [
 				'board_id' => $request->get_param( 'id' ),
 			] );
 	}
@@ -289,7 +290,7 @@ class Boards extends WP_REST_Controller {
 
 		foreach ( ( $columns_cards_count_list ?? [] ) as $columns_cards_count_item ) {
 			$column_id = absint( $columns_cards_count_item->column_id );
-			if ( 0 === $column_id) {
+			if ( 0 === $column_id ) {
 				$response['backlog_cards_count'] = (int) $columns_cards_count_item->cards;
 				continue;
 			}
@@ -307,16 +308,16 @@ class Boards extends WP_REST_Controller {
 			$all_task_ids[]            = $task_id;
 			$task_card_map[ $task_id ] = $card_id;
 			$all_card_data[ $card_id ] = [
-				'id'         => $card_id,
-				'column_id'  => absint( $card_object->column_id ),
-				'board_id'   => absint( $card_object->board_id ),
-				'task_id'    => $task_id,
-				'sprint_id'  => absint( $card_object->sprint_id ),
-				'title'      => $card_object->post_title,
-				'sort_order' => absint( $card_object->sort_order ),
-				'due_date'   => ! empty( $card_object->due_date ) ? get_date_from_gmt( $card_object->due_date, 'Y-m-d' ) : null,
-				'assignees'  => [],
-				'priority'   => null,
+				'id'           => $card_id,
+				'column_id'    => absint( $card_object->column_id ),
+				'board_id'     => absint( $card_object->board_id ),
+				'task_id'      => $task_id,
+				'sprint_id'    => absint( $card_object->sprint_id ),
+				'title'        => $card_object->post_title,
+				'sort_order'   => absint( $card_object->sort_order ),
+				'due_date'     => ! empty( $card_object->due_date ) ? get_date_from_gmt( $card_object->due_date, 'Y-m-d' ) : null,
+				'assignees'    => [],
+				'priority'     => null,
 				'story_points' => absint( $card_object->story_points ),
 			];
 		}

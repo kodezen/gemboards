@@ -42,7 +42,7 @@ class Cards extends WP_REST_Controller {
 	}
 
 	public function can_view_card( WP_REST_Request $request ): bool {
-		if ( ! is_user_logged_in() ) {
+		if ( ! current_user_can('read') ) {
 			return false;
 		}
 
