@@ -3,7 +3,7 @@
  * Plugin Name:		GemBoards
  * Plugin URI:		https://gemboards.com
  * Description:		Project management software
- * Version:			0.0.5
+ * Version:			0.0.6
  * Author:			Kodezen Limited
  * Author URI:		https://kodezen.com
  * License:			GPL-3.0+
@@ -52,7 +52,7 @@ final class GemBoards {
 		/**
 		 * Defines CONSTANTS for Whole plugins.
 		 */
-		define( 'GEMBOARDS_VERSION', '0.0.5' );
+		define( 'GEMBOARDS_VERSION', '0.0.6' );
 		define( 'GEMBOARDS_DB_VERSION', '0.0.1' );
 		define( 'GEMBOARDS_SETTINGS_NAME', 'gemboards_settings' );
 		define( 'GEMBOARDS_PLUGIN_FILE', __FILE__ );

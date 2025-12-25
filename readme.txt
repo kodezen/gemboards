@@ -4,7 +4,7 @@ Tags: boards, project management, kanban board, sprint board
 Requires at least: 6.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.0.5
+Stable tag: 0.0.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -14,4 +14,6 @@ Project Management tools
 Project Management tools
 
 == Changelog ==
-
+0.0.6 - 25/12/2025 =
+* Added - Sprint point system.
+* Added - Sprint report view.
