@@ -318,7 +318,7 @@ class Boards extends WP_REST_Controller {
 				'due_date'     => ! empty( $card_object->due_date ) ? get_date_from_gmt( $card_object->due_date, 'Y-m-d' ) : null,
 				'assignees'    => [],
 				'priority'     => null,
-				'story_points' => absint( $card_object->story_points ),
+				'story_point' => absint( $card_object->story_point ),
 			];
 		}
 
