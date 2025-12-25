@@ -36,7 +36,7 @@ const ActiveSprint = ({
 }) => {
     const isUpgradeModalOpen = useSelector(state => state.upgradeToPro?.show_upgrade_modal || false);
     const dispatch = useDispatch();
-
+    
     if (!is_pro) {
         useEffect(() => {
             dispatch(upgradeProModal(true));

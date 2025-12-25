@@ -42,7 +42,6 @@ const GridTab = ({
     handleScroll,
 }) => {
     const [staticloader, setStaticLoader] = useState(true)
-
     useEffect(() => {
         setTimeout(() => {
             setStaticLoader(false)

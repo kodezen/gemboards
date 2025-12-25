@@ -47,7 +47,7 @@ const TaskView = () => {
     const isLoadingMoreRef = useRef(false);
 
     useEffect(() => {
-        setIsLoading(true);
+        // setIsLoading(true);
         setPage(1);
         setHasMore(true);
         isLoadingMoreRef.current = false;

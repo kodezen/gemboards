@@ -26071,7 +26071,7 @@ const TaskView = () => {
   const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'Backlog';
   const isLoadingMoreRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    setIsLoading(true);
+    // setIsLoading(true);
     setPage(1);
     setHasMore(true);
     isLoadingMoreRef.current = false;
