@@ -20,6 +20,7 @@ import { useDispatch } from 'react-redux';
 import { add, editPen, flag, user } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
 import PostTextWithMention from '@ZBComponents/PostTextWithMention';
+import SprintPoint from '../SprintPoint';
 
 const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, handleResize }) => {
     const { values, setFieldValue } = useFormikContext();
@@ -207,9 +208,16 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                             <CardDate cardData={cardData} top="23%" left="calc(41% - 12px)" />
                         </Flex>
                     </Flex>
+                                    
+                    <Flex alignItems="flex-start" gap={6} flexWrap="wrap" width="100%" mt="4px">
+                        <Flex direction="column" gap="8px" width="calc(50% - 12px)">
+                            {/* LABELS */}
+                            <Labels cardData={cardData} top='248px' left='166px' mt="4px" />
+                        </Flex>
 
-                    {/* LABELS */}
-                    <Labels cardData={cardData} top='248px' left='166px' mt="4px" />
+                        {/* POINT */}
+                        {currentBoard?.board_type === "scrum" && isBacklog ? <SprintPoint /> : null}
+                    </Flex>
 
                     {/* DESCRIPTION */}
                     <Flex alignItems={"flex-start"} direction={isEditingDesc || values?.description ? "column" : "row"} gap={isEditingDesc || values?.description ? "16px" : "0"} p="6px 0" mt="4px">

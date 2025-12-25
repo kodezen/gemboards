@@ -99,7 +99,7 @@ const ScrumColumnCard = ({
         <>
             {isListTab ? (
                 <>
-                    <Table.Root size="sm" margin={0}>
+                    <Table.Root size="sm" margin={0} className='gemboards-scrum-single-card-in-backlog-table'>
                         <Table.Body>
                             <Table.Row
                                 {...listeners}
@@ -223,7 +223,7 @@ const ScrumColumnCard = ({
                                     />
                                 </Table.Cell>
 
-                                {/* <Table.Cell htmlWidth="8%" padding="4px 12px">
+                                <Table.Cell htmlWidth="8%" padding="4px 12px">
                                     <Input
                                         color="var(--gemboards-font-black) !important"
                                         borderColor="transparent"
@@ -236,7 +236,7 @@ const ScrumColumnCard = ({
                                             
                                         }}
                                     />
-                                </Table.Cell> */}
+                                </Table.Cell>
                             </Table.Row>
                         </Table.Body>
                     </Table.Root>
