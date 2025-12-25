@@ -10,17 +10,13 @@ use WP_User;
 use GemBoards\Entities\Board;
 use GemBoards\Entities\Card;
 use GemBoards\Entities\Project;
-use GemBoards\factories\BoardFactory;
-use GemBoards\factories\CardFactory;
 use GemBoards\factories\FolderFactory;
-use GemBoards\factories\ProjectFactory;
-use GemBoards\factories\SprintFactory;
 use GemBoards\factories\UserFactory;
 use GemBoards\Utils\Helper;
 use GemBoardsPro\Entities\Sprint;
 use function WP_CLI\Utils\make_progress_bar;
 
-class ZenboardsCLI {
+class GemboardsCLI {
 
 	/**
 	 * @var Bar|NoOp
@@ -61,6 +57,7 @@ class ZenboardsCLI {
 			$projects = [ $projects ];
 		}
 		$project_ids = array_map( fn( $project ) => $project->get_id(), $projects );
+		/* translators: %d is the count of generated projects. */
 		WP_CLI::line( sprintf( __( 'Generated projects: (%d)', 'gemboards' ), $projects_count ) );
 		WP_CLI::line();
 
@@ -76,6 +73,7 @@ class ZenboardsCLI {
 			} else {
 				$assignees = array_map( fn( WP_User $user ) => $user->ID, $users );
 			}
+			/* translators: %d is the count of generated users. */
 			WP_CLI::line( sprintf( __( 'Generated users: (%d)', 'gemboards' ), $users_count ) );
 			WP_CLI::line();
 		}

@@ -3,7 +3,7 @@
 namespace GemBoards\Utils;
 
 use GemBoards\Classes\Config;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\RoleCollection;
 use GemBoards\Entities\Role;
 use GemBoards\utils\traits\Board;
@@ -104,7 +104,7 @@ class Helper {
 					],
 				],
 			] ) )->get_results();
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			self::error_log( sprintf(
 				'Exception caught in %s on line %d: %s',
 				$e->getFile(),

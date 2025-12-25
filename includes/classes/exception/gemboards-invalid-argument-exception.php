@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die();
 }
 
-class ZenboardsInvalidArgumentException extends ZenboardsException {
+class GemboardsInvalidArgumentException extends GemboardsException {
 
 	/**
 	 * Create a new invalid argument exception with a standardized text.
@@ -18,9 +18,9 @@ class ZenboardsInvalidArgumentException extends ZenboardsException {
 	 * @param string|int|float|string[]|int[]|float[] $expected The argument type expected as a string.
 	 * @param string|int|float $received The actual argument type received.
 	 *
-	 * @return StoreEngineInvalidArgumentException
+	 * @return GemboardsInvalidArgumentException
 	 */
-	public static function create( int $position, string $name, $expected, $received ): StoreEngineInvalidArgumentException {
+	public static function create( int $position, string $name, $expected, $received ): GemboardsInvalidArgumentException {
 		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace
 		$stack  = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 2 );
 		$caller = [

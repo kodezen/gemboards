@@ -6,8 +6,8 @@ use Exception;
 use stdClass;
 use Throwable;
 use WP_Error;
-use GemBoards\Classes\Exception\ZenboardsException;
-use GemBoards\classes\exception\ZenboardsNotFoundException;
+use GemBoards\Classes\Exception\GemboardsException;
+use GemBoards\classes\exception\GemboardsNotFoundException;
 use GemBoards\Utils\Caching;
 use GemBoards\Utils\Helper;
 
@@ -169,7 +169,7 @@ abstract class AbstractEntity {
 	 *
 	 * @param int|object|array $read ID to load from the DB (optional) or already queried data.
 	 *
-	 * @throws ZenboardsException
+	 * @throws GemboardsException
 	 */
 	public function __construct( $read = 0 ) {
 		global $wpdb;
@@ -315,7 +315,7 @@ abstract class AbstractEntity {
 			do_action( 'gemboards/' . $this->object_type . '/after/object_save', $this, $create );
 
 			return $this->get_id();
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			return $e->toWpError();
 		}
 	}
@@ -323,7 +323,7 @@ abstract class AbstractEntity {
 	/**
 	 * Create DB Record.
 	 *
-	 * @throws ZenboardsException
+	 * @throws GemboardsException
 	 */
 	public function create() {
 		[ 'data' => $data, 'format' => $format ] = $this->prepare_for_db();
@@ -339,7 +339,7 @@ abstract class AbstractEntity {
 		}
 
 		if ( $this->wpdb->last_error ) {
-			throw new ZenboardsException( $this->wpdb->last_error, 'db-error-insert-record' );
+			throw new GemboardsException( $this->wpdb->last_error, 'db-error-insert-record' );
 		}
 	}
 
@@ -569,13 +569,13 @@ abstract class AbstractEntity {
 	 *                      Else try read from cached data.
 	 *                      Default is false.
 	 *
-	 * @throws ZenboardsException
+	 * @throws GemboardsException
 	 */
 	public function read( bool $refresh = false ) {
 		$this->set_defaults();
 
 		if ( ! $this->get_id() ) {
-			throw new ZenboardsException(
+			throw new GemboardsException(
 				sprintf(
 				/* translators: %s: Data object type. */
 					__( 'ID is not set for %s.', 'gemboards' ),
@@ -623,7 +623,7 @@ abstract class AbstractEntity {
 	 * Read DB Record.
 	 *
 	 * @return array
-	 * @throws ZenboardsException
+	 * @throws GemboardsException
 	 */
 	protected function read_data(): array {
 		$columns = $this->readable_fields ? implode( ',', $this->readable_fields ) : '*';
@@ -635,11 +635,11 @@ abstract class AbstractEntity {
 		if ( ! $data ) {
 			if ( $this->wpdb->last_error ) {
 				/* translators: %s: Error message. */
-				throw new ZenboardsException( sprintf( __( 'Error reading data from database. Error: %s', 'gemboards' ), $this->wpdb->last_error ), 'db-read-error', [ 'id' => $this->get_id() ], 500 );
+				throw new GemboardsException( sprintf( __( 'Error reading data from database. Error: %s', 'gemboards' ), $this->wpdb->last_error ), 'db-read-error', [ 'id' => $this->get_id() ], 500 );
 			}
 
 			/* translators: %s: Data object type. */
-			throw new ZenboardsNotFoundException( sprintf( __( 'Data (%s) not found.', 'gemboards' ), $this->object_type ), [ 'id' => $this->get_id() ] );
+			throw new GemboardsNotFoundException( sprintf( __( 'Data (%s) not found.', 'gemboards' ), $this->object_type ), [ 'id' => $this->get_id() ] );
 		}
 
 		return $data;
@@ -648,7 +648,7 @@ abstract class AbstractEntity {
 	/**
 	 * Update DB Record.
 	 *
-	 * @throws ZenboardsException
+	 * @throws GemboardsException
 	 */
 	public function update() {
 		if ( ! $this->get_id() ) {
@@ -665,7 +665,7 @@ abstract class AbstractEntity {
 		$this->wpdb->update( $this->table, $data, [ $this->primary_key => $this->get_id() ], $format, [ '%d' ] );
 
 		if ( $this->wpdb->last_error ) {
-			throw new ZenboardsException( $this->wpdb->last_error, 'db-error-update-record' );
+			throw new GemboardsException( $this->wpdb->last_error, 'db-error-update-record' );
 		}
 
 		$this->apply_changes();
@@ -690,7 +690,7 @@ abstract class AbstractEntity {
 	 * @param bool $force_delete
 	 *
 	 * @return bool
-	 * @throws ZenboardsException
+	 * @throws GemboardsException
 	 */
 	public function delete( bool $force_delete = false ): bool {
 		if ( ! $this->get_id() ) {
@@ -709,7 +709,7 @@ abstract class AbstractEntity {
 			$this->set_id( 0 );
 
 			if ( $this->wpdb->last_error ) {
-				throw new ZenboardsException( $this->wpdb->last_error, 'db-error-delete-record' );
+				throw new GemboardsException( $this->wpdb->last_error, 'db-error-delete-record' );
 			}
 
 			/**
@@ -1280,7 +1280,7 @@ abstract class AbstractEntity {
 					// Allow setting props declared directly.
 					$this->set_prop( $prop, $value );
 				}
-			} catch ( ZenboardsException $e ) {
+			} catch ( GemboardsException $e ) {
 				if ( ! $errors ) {
 					$errors = new WP_Error();
 				}
@@ -1868,10 +1868,10 @@ abstract class AbstractEntity {
 	 * @param array|null $data Extra error data.
 	 * @param ?Throwable $previous Extra error data.
 	 *
-	 * @throws ZenboardsException Data Exception.
+	 * @throws GemboardsException Data Exception.
 	 */
 	protected function error( string $code, string $message, int $http_status_code = 400, ?array $data = null, ?Throwable $previous = null ) {
-		throw new ZenboardsException( $message, $code, $data, $http_status_code, $previous );
+		throw new GemboardsException( $message, $code, $data, $http_status_code, $previous );
 	}
 }
 

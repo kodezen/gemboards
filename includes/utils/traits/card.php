@@ -4,7 +4,7 @@ namespace GemBoards\utils\traits;
 
 use Exception;
 use WP_Error;
-use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\GemboardsException;
 use GemBoards\entities\CardAssignee as AssigneeEntity;
 use GemBoards\Entities\TaskAttachment;
 use GemBoardsPro\Entities\TaskChecklist;
@@ -42,7 +42,7 @@ trait Card {
 	public static function get_card( int $id ) {
 		try {
 			return ( new \GemBoards\Entities\Card( $id ) );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			return false;
 		}
 	}
@@ -77,7 +77,7 @@ trait Card {
 			}
 
 			return $assignee;
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			return $e->toWpError();
 		} catch ( Exception $e ) {
 			return new WP_Error( 'unknown-error', $e->getMessage(), [ 'status' => 500 ] );
@@ -115,7 +115,7 @@ trait Card {
 	public static function get_checklist( int $id ) {
 		try {
 			return ( new TaskChecklist( $id ) );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			return false;
 		}
 	}
@@ -123,7 +123,7 @@ trait Card {
 	public static function get_checklist_group( int $id ) {
 		try {
 			return ( new TaskChecklistGroup( $id ) );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			return false;
 		}
 	}
@@ -131,7 +131,7 @@ trait Card {
 	public static function get_task_attachment( int $task_attachment_id ) {
 		try {
 			return ( new TaskAttachment( $task_attachment_id ) );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			return false;
 		}
 	}

@@ -8,7 +8,7 @@ use IteratorAggregate;
 use stdClass;
 use WP_Meta_Query;
 use wpdb;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 
 #[\AllowDynamicProperties]
 abstract class AbstractCollection implements IteratorAggregate, Countable {
@@ -128,7 +128,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 	 *
 	 * @param string|array $query URL query string or array of vars.
 	 *
-	 * @throws ZenboardsInvalidArgumentException
+	 * @throws GemboardsInvalidArgumentException
 	 * @see \WP_Query::parse_query() for all available arguments.
 	 */
 	public function __construct( $query = '' ) {
@@ -173,7 +173,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 	 *
 	 * @param string|array $query URL query string or array of query arguments.
 	 *
-	 * @throws ZenboardsInvalidArgumentException
+	 * @throws GemboardsInvalidArgumentException
 	 * @see WP_Query::parse_query() for all available arguments.
 	 */
 	public function query( $query ) {
@@ -313,7 +313,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 	 * If object mapping configured, it will try to map raw db data into php class instance too.
 	 *
 	 * @return AbstractEntity[]|int[]|array[]|object[]|stdClass[]
-	 * @throws ZenboardsInvalidArgumentException
+	 * @throws GemboardsInvalidArgumentException
 	 */
 	protected function prepare_results(): array {
 		global $wpdb;
@@ -1131,13 +1131,13 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 	}
 
 	/**
-	 * @throws ZenboardsInvalidArgumentException
+	 * @throws GemboardsInvalidArgumentException
 	 */
 	protected function generate_conditions( $conditions, &$params = [] ): string {
 		global $wpdb;
 
 		if ( ! is_array( $conditions ) ) {
-			throw new ZenboardsInvalidArgumentException(
+			throw new GemboardsInvalidArgumentException(
 				sprintf( 'Where args (conditions) must be an array %s given.', gettype( $conditions ) ),
 				'invalid-where-args',
 				[
@@ -1190,7 +1190,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 					$allowedTypes = [ 'BINARY', 'CHAR', 'DATE', 'DATETIME', 'DECIMAL', 'SIGNED', 'UNSIGNED', 'TIME' ];
 
 					if ( ! in_array( $type, $allowedTypes, true ) ) {
-						throw new ZenboardsInvalidArgumentException(
+						throw new GemboardsInvalidArgumentException(
 							"Unsupported cast type ($type) in condition.",
 							'unsupported-cast-type',
 							[
@@ -1207,7 +1207,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 					case 'IN':
 					case 'NOT IN':
 						if ( ! is_array( $value ) || empty( $value ) ) {
-							throw new ZenboardsInvalidArgumentException(
+							throw new GemboardsInvalidArgumentException(
 								"Comparing with `$compare` needs a non-empty array as value, " . gettype( $value ) . ' given.',
 								'unsupported-value',
 								[
@@ -1235,7 +1235,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 								$type  = $count . ( 1 === $count ? ' value' : ' values' );
 							}
 
-							throw new ZenboardsInvalidArgumentException(
+							throw new GemboardsInvalidArgumentException(
 								"Comparing with `$compare` requires an array of exactly two values, $type given.",
 								'unsupported-value',
 								[
@@ -1271,7 +1271,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 
 					default:
 						if ( ! in_array( $compare, [ '=', '!=', '<>', '<', '>', '<=', '>=', '<=>' ], true ) ) {
-							throw new ZenboardsInvalidArgumentException(
+							throw new GemboardsInvalidArgumentException(
 								"Invalid compare ($compare) in where args (condition) format.",
 								'invalid-where-args-format',
 								[
@@ -1290,7 +1290,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 				$sub_query    = $this->generate_conditions( $condition, $params );
 				$queryParts[] = "($sub_query)";
 			} else {
-				throw new ZenboardsInvalidArgumentException(
+				throw new GemboardsInvalidArgumentException(
 					'Invalid where (condition) args format',
 					'invalid-where-args-format',
 					[

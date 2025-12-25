@@ -3,8 +3,8 @@
 namespace GemBoards\Ajax;
 
 use GemBoards\Classes\AbstractAjaxHandler;
-use GemBoards\Classes\Exception\ZenboardsException;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Classes\PermissionResolver;
 use GemBoards\Collections\BoardCollection;
 use GemBoards\Collections\CardCollection;
@@ -185,7 +185,7 @@ class Project extends AbstractAjaxHandler {
 					$projects->get_results()
 				)
 			);
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			wp_send_json_error( [
 				'message' => $e->getMessage(),
 				'status'  => 500,
@@ -268,7 +268,7 @@ class Project extends AbstractAjaxHandler {
 			wp_send_json_success( [
 					'roles' => $roles,
 			] );
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );
 			wp_send_json_error( [
 				'message' => $e->getMessage(),
@@ -327,7 +327,7 @@ class Project extends AbstractAjaxHandler {
 			$role->delete();
 			( new \GemBoards\Entities\Board() )->clear_cache();
 			wp_send_json_success();
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			wp_send_json_error( [
 				'message' => $e->get_wp_error()->get_error_message(),
 			] );
@@ -449,7 +449,7 @@ class Project extends AbstractAjaxHandler {
 
 
 			wp_send_json_success( [ 'message' => __( 'Project deleted successfully.', 'gemboards' ) ] );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
 		}
 	}

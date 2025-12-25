@@ -5,7 +5,7 @@ namespace GemBoards\factories;
 use GemBoards\Classes\AbstractEntity;
 use GemBoards\Entities\Folder;
 
-class FolderFactory extends ZenboardsFactory {
+class FolderFactory extends GemboardsFactory {
 
 	use HasCliProgressbar;
 

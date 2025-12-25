@@ -4,8 +4,8 @@ namespace GemBoards\Ajax;
 
 use WP_Error;
 use GemBoards\Classes\AbstractAjaxHandler;
-use GemBoards\Classes\Exception\ZenboardsException;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\CardAssigneeCollection;
 use GemBoards\entities\CardAssignee;
 use GemBoards\Utils\Helper;
@@ -210,11 +210,11 @@ class Card extends AbstractAjaxHandler {
 						foreach ( $card_assignees->get_results() as $card_assignee ) {
 							try {
 								$card_assignee->delete();
-							} catch ( ZenboardsException $e ) {
+							} catch ( GemboardsException $e ) {
 								Helper::error_log( $e->getMessage() );
 							}
 						}
-					} catch ( ZenboardsInvalidArgumentException $e ) {
+					} catch ( GemboardsInvalidArgumentException $e ) {
 						Helper::error_log( $e->getMessage() );
 					}
 				}
@@ -230,7 +230,7 @@ class Card extends AbstractAjaxHandler {
 				foreach ( $card->get_assignees() as $assignee ) {
 					try {
 						$assignee->delete();
-					} catch ( ZenboardsException $e ) {
+					} catch ( GemboardsException $e ) {
 						Helper::error_log( $e->getMessage() );
 					}
 				}
@@ -460,7 +460,7 @@ class Card extends AbstractAjaxHandler {
 				'message' => __( 'Users removed successfully.', 'gemboards' ),
 				'user_id' => $user_id,
 			] );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			wp_send_json_error( [
 				'message' => __( 'Failed to delete card assignee!', 'gemboards' ),
 			] );
@@ -505,7 +505,7 @@ class Card extends AbstractAjaxHandler {
 			$card->delete();
 			do_action( 'gemboards/card/deleted', $card_id );
 			wp_send_json_success( [ 'message' => __( 'Card deleted successfully.', 'gemboards' ) ] );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			wp_send_json_error( [ 'message' => __( 'Failed to delete card.', 'gemboards' ) ] );
 		}
 	}

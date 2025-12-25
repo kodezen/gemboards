@@ -4,7 +4,7 @@ namespace GemBoards\API;
 
 use WP_REST_Controller;
 use WP_REST_Server;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\NotificationCollection;
 use GemBoards\Entities\NotifiedUser;
 
@@ -99,7 +99,7 @@ class Notification extends WP_REST_Controller {
 					'created_at' => $notification->get_date_created() ? $notification->get_date_created()->format( 'Y-m-d H:i:s' ) : null,
 				] ), $notifications->get_results() ),
 			] );
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			return $e->toWpError();
 		}
 	}

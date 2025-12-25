@@ -4,7 +4,7 @@ namespace GemBoards\factories;
 
 use GemBoardsPro\Entities\Sprint;
 
-class SprintFactory extends ZenboardsFactory {
+class SprintFactory extends GemboardsFactory {
 
 	use HasCliProgressbar;
 

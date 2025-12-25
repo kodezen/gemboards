@@ -1,6 +1,6 @@
 <?php
 
-trait Zenboards_Test_Helper {
+trait Gemboards_Test_Helper {
 
 	protected function create_and_set_admin_user() {
 		$role = get_role( 'administrator' );

@@ -4,7 +4,7 @@ namespace GemBoards\Entities;
 
 use GemBoards\Classes\AbstractEntity;
 use GemBoards\Classes\Datetime;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\ColumnCollection;
 use GemBoards\factories\BoardFactory;
 use GemBoards\Utils\Helper;
@@ -114,7 +114,7 @@ class Board extends AbstractEntity {
 			] );
 			$this->columns      = $columns->get_results();
 			$this->read_columns = true;
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );
 		}
 	}
