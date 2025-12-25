@@ -28,7 +28,7 @@ const priorityOptions = [
     { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#454F59" /> {__('Low', 'gemboards')}</Text> },
 ];
 
-const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = false, }) => {
+const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = false, setColumns }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const projects = useSelector(state => state.projects.data);
@@ -191,6 +191,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
                                             resizeCard,
                                             hasAssignees,
                                             handleResize,
+                                            setColumns,
                                         };
 
                                         return (
@@ -299,7 +300,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
     )
 };
 
-export const ViewTaskDetails = ({ isBacklog }) => {
+export const ViewTaskDetails = ({ isBacklog, setColumns }) => {
     const query = useQuery();
     const taskId = query.get("task_id");
 

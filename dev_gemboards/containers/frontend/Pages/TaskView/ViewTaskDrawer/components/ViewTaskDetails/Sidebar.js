@@ -26,10 +26,11 @@ import { fontBold } from '../../../../../../../../assets/scss/chakra';
 import PostTextWithMention from '@ZBComponents/PostTextWithMention';
 import SprintPoint from '../SprintPoint';
 
-const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
+const Sidebar = (props) => {
+    const { currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, setColumns, } = props;
     const { values, setFieldValue } = useFormikContext();
     const dispatch = useDispatch();
-    
+
     return (
         <Drawer.Body p={0} position="relative"
             css={{
@@ -183,7 +184,7 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                     <Labels cardData={cardData} top='25%' />
 
                     {/* POINT */}
-                    {currentBoard?.board_type === "scrum" && isBacklog ? <SprintPoint /> : null}
+                    {currentBoard?.board_type === "scrum" && isBacklog ? <SprintPoint cardData={cardData} setColumns={setColumns} /> : null}
 
                     {/* DESCRIPTION */}
                     <Flex alignItems={"flex-start"} direction={isEditingDesc || values?.description ? "column" : "row"} gap={isEditingDesc || values?.description ? "16px" : "0"} mt="4px">

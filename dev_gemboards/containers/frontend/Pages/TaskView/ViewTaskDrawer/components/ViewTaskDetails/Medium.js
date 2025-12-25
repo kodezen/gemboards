@@ -22,7 +22,8 @@ import { fontBold } from '../../../../../../../../assets/scss/chakra';
 import PostTextWithMention from '@ZBComponents/PostTextWithMention';
 import SprintPoint from '../SprintPoint';
 
-const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
+const Medium = (props) => {
+    const { currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, setColumns, } = props;
     const { values, setFieldValue } = useFormikContext();
     const dispatch = useDispatch();
 
@@ -179,7 +180,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                         <Labels cardData={cardData} top='224px' right='8px' />
 
                         {/* POINT */}
-                        {currentBoard?.board_type === "scrum" && isBacklog ? <SprintPoint /> : null}
+                        {currentBoard?.board_type === "scrum" && isBacklog ? <SprintPoint cardData={cardData} setColumns={setColumns} /> : null}
                     </Flex>
                 </Flex>
 

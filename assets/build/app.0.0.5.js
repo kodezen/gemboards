@@ -20449,7 +20449,16 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const SprintPoint = () => {
+const SprintPoint = ({
+  cardData,
+  setColumns
+}) => {
+  var _cardData$story_point;
+  const [storyPoint, setStoryPoint] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)((_cardData$story_point = cardData?.story_point) !== null && _cardData$story_point !== void 0 ? _cardData$story_point : '');
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var _cardData$story_point2;
+    return setStoryPoint((_cardData$story_point2 = cardData?.story_point) !== null && _cardData$story_point2 !== void 0 ? _cardData$story_point2 : '');
+  }, [cardData?.story_point]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
     alignItems: "center",
     p: "6px 0",
@@ -20465,6 +20474,8 @@ const SprintPoint = () => {
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Point', 'gemboards')
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Input, {
+      type: "number",
+      min: 0,
       color: "var(--gemboards-font-black) !important",
       borderColor: "transparent",
       outline: "transparent",
@@ -20475,7 +20486,25 @@ const SprintPoint = () => {
       p: 0,
       height: "auto",
       placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('0', 'gemboards'),
-      onBlur: () => {}
+      value: storyPoint,
+      onChange: e => setStoryPoint(e.target.value),
+      onBlur: () => {
+        const val = storyPoint === '' ? 0 : Number(storyPoint);
+        if (Number(cardData?.story_point || 0) === val) return;
+        if (typeof setColumns === 'function') {
+          setColumns(prev => prev.map(item => ({
+            ...item,
+            cards: (item.cards || []).map(c => Number(c.id) === Number(cardData.id) ? {
+              ...c,
+              story_point: val
+            } : c)
+          })));
+        }
+        dispatch(updateCard({
+          ...cardData,
+          story_point: val
+        }));
+      }
     })]
   });
 };
@@ -20552,23 +20581,24 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const Full = ({
-  currentBoard,
-  cardData,
-  isBacklog,
-  isEditingDesc,
-  isOpenChecklistPopover,
-  setOpenChecklistPopover,
-  priorityOptions,
-  setIsEditingDesc,
-  disableAssigneeEdit,
-  formatForEdit,
-  uploadFile,
-  resizeCard,
-  hasAssignees,
-  handleResize
-}) => {
+const Full = props => {
   var _values$title, _values$title2;
+  const {
+    currentBoard,
+    cardData,
+    isBacklog,
+    isEditingDesc,
+    isOpenChecklistPopover,
+    setOpenChecklistPopover,
+    priorityOptions,
+    setIsEditingDesc,
+    disableAssigneeEdit,
+    formatForEdit,
+    uploadFile,
+    resizeCard,
+    hasAssignees,
+    setColumns
+  } = props;
   const {
     values,
     setFieldValue
@@ -20806,7 +20836,10 @@ const Full = ({
               left: "166px",
               mt: "4px"
             })
-          }), currentBoard?.board_type === "scrum" && isBacklog ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsx)(_SprintPoint__WEBPACK_IMPORTED_MODULE_29__["default"], {}) : null]
+          }), currentBoard?.board_type === "scrum" && isBacklog ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsx)(_SprintPoint__WEBPACK_IMPORTED_MODULE_29__["default"], {
+            cardData: cardData,
+            setColumns: setColumns
+          }) : null]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
           alignItems: "flex-start",
           direction: isEditingDesc || values?.description ? "column" : "row",
@@ -21029,21 +21062,23 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const Medium = ({
-  currentBoard,
-  cardData,
-  isBacklog,
-  isEditingDesc,
-  isOpenChecklistPopover,
-  setOpenChecklistPopover,
-  priorityOptions,
-  setIsEditingDesc,
-  disableAssigneeEdit,
-  formatForEdit,
-  uploadFile,
-  resizeCard,
-  hasAssignees
-}) => {
+const Medium = props => {
+  const {
+    currentBoard,
+    cardData,
+    isBacklog,
+    isEditingDesc,
+    isOpenChecklistPopover,
+    setOpenChecklistPopover,
+    priorityOptions,
+    setIsEditingDesc,
+    disableAssigneeEdit,
+    formatForEdit,
+    uploadFile,
+    resizeCard,
+    hasAssignees,
+    setColumns
+  } = props;
   const {
     values,
     setFieldValue
@@ -21229,7 +21264,10 @@ const Medium = ({
             cardData: cardData,
             top: "224px",
             right: "8px"
-          }), currentBoard?.board_type === "scrum" && isBacklog ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_SprintPoint__WEBPACK_IMPORTED_MODULE_28__["default"], {}) : null]
+          }), currentBoard?.board_type === "scrum" && isBacklog ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_SprintPoint__WEBPACK_IMPORTED_MODULE_28__["default"], {
+            cardData: cardData,
+            setColumns: setColumns
+          }) : null]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
         alignItems: "flex-start",
@@ -21459,21 +21497,23 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const Sidebar = ({
-  currentBoard,
-  cardData,
-  isBacklog,
-  isEditingDesc,
-  isOpenChecklistPopover,
-  setOpenChecklistPopover,
-  priorityOptions,
-  setIsEditingDesc,
-  disableAssigneeEdit,
-  formatForEdit,
-  uploadFile,
-  resizeCard,
-  hasAssignees
-}) => {
+const Sidebar = props => {
+  const {
+    currentBoard,
+    cardData,
+    isBacklog,
+    isEditingDesc,
+    isOpenChecklistPopover,
+    setOpenChecklistPopover,
+    priorityOptions,
+    setIsEditingDesc,
+    disableAssigneeEdit,
+    formatForEdit,
+    uploadFile,
+    resizeCard,
+    hasAssignees,
+    setColumns
+  } = props;
   const {
     values,
     setFieldValue
@@ -21647,7 +21687,10 @@ const Sidebar = ({
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_33__.jsx)(_Labels__WEBPACK_IMPORTED_MODULE_22__["default"], {
           cardData: cardData,
           top: "25%"
-        }), currentBoard?.board_type === "scrum" && isBacklog ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_33__.jsx)(_SprintPoint__WEBPACK_IMPORTED_MODULE_32__["default"], {}) : null, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_33__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+        }), currentBoard?.board_type === "scrum" && isBacklog ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_33__.jsx)(_SprintPoint__WEBPACK_IMPORTED_MODULE_32__["default"], {
+          cardData: cardData,
+          setColumns: setColumns
+        }) : null, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_33__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
           alignItems: "flex-start",
           direction: isEditingDesc || values?.description ? "column" : "row",
           gap: isEditingDesc || values?.description ? "16px" : "0",
@@ -22172,7 +22215,8 @@ const ViewTask = ({
   setIsOpen,
   card,
   isBacklog,
-  disableAssigneeEdit = false
+  disableAssigneeEdit = false,
+  setColumns
 }) => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_11__.useDispatch)();
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_10__.useNavigate)();
@@ -22327,7 +22371,8 @@ const ViewTask = ({
                   uploadFile,
                   resizeCard,
                   hasAssignees,
-                  handleResize
+                  handleResize,
+                  setColumns
                 };
                 return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.Fragment, {
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsx)(_ZBComponents_Formik_AutoSave__WEBPACK_IMPORTED_MODULE_14__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerHeader, {
@@ -22448,7 +22493,8 @@ const ViewTask = ({
   });
 };
 const ViewTaskDetails = ({
-  isBacklog
+  isBacklog,
+  setColumns
 }) => {
   const query = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_16__.useQuery)();
   const taskId = query.get("task_id");
@@ -26303,7 +26349,8 @@ const TaskView = () => {
       columns: matchedBoard?.columns || [],
       onApply: handleApplyFilters
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_25__.jsx)(_ViewTaskDrawer_index_js__WEBPACK_IMPORTED_MODULE_15__.ViewTaskDetails, {
-      isBacklog: Boolean(isBacklogTab)
+      isBacklog: Boolean(isBacklogTab),
+      setColumns: setColumns
     })]
   });
 };

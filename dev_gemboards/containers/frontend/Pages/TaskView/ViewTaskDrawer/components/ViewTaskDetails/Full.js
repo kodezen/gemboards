@@ -22,7 +22,8 @@ import { fontBold } from '../../../../../../../../assets/scss/chakra';
 import PostTextWithMention from '@ZBComponents/PostTextWithMention';
 import SprintPoint from '../SprintPoint';
 
-const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, handleResize }) => {
+const Full = (props) => {
+    const { currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, setColumns, } = props;
     const { values, setFieldValue } = useFormikContext();
     const dispatch = useDispatch();
 
@@ -208,7 +209,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                             <CardDate cardData={cardData} top="23%" left="calc(41% - 12px)" />
                         </Flex>
                     </Flex>
-                                    
+
                     <Flex alignItems="flex-start" gap={6} flexWrap="wrap" width="100%" mt="4px">
                         <Flex direction="column" gap="8px" width="calc(50% - 12px)">
                             {/* LABELS */}
@@ -216,7 +217,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                         </Flex>
 
                         {/* POINT */}
-                        {currentBoard?.board_type === "scrum" && isBacklog ? <SprintPoint /> : null}
+                        {currentBoard?.board_type === "scrum" && isBacklog ? <SprintPoint cardData={cardData} setColumns={setColumns} /> : null}
                     </Flex>
 
                     {/* DESCRIPTION */}

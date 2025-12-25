@@ -417,7 +417,7 @@ const TaskView = () => {
                 onApply={handleApplyFilters}
             />
 
-            <ViewTaskDetails isBacklog={Boolean(isBacklogTab)} />
+            <ViewTaskDetails isBacklog={Boolean(isBacklogTab)} setColumns={setColumns} />
         </>
     );
 };
