@@ -8,7 +8,7 @@ use GemBoards\Entities\Role;
 /**
  * @testdox Menu API
  */
-class Test_Menu_Api extends Zenboards_REST_Api_TestCase {
+class Test_Menu_Api extends Gemboards_REST_Api_TestCase {
 
 	public function test_register_routes() {
 		$this->_test_register_routes( [

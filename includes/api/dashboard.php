@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use WP_REST_Server;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\BoardCollection;
 use GemBoards\Utils\Helper;
 
@@ -550,7 +550,7 @@ class Dashboard {
 					],
 				],
 			] );
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			$boards = [];
 			Helper::error_log( $e->getMessage() );
 		}

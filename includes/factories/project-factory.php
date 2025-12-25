@@ -4,7 +4,7 @@ namespace GemBoards\factories;
 
 use GemBoards\Entities\Project;
 
-class ProjectFactory extends ZenboardsFactory {
+class ProjectFactory extends GemboardsFactory {
 
 	public function create_object( array $data ): Project {
 		$project = new Project();

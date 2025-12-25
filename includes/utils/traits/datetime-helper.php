@@ -5,7 +5,7 @@ namespace GemBoards\Utils\Traits;
 use DateTimeZone;
 use Exception;
 use GemBoards\Classes\Datetime;
-use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\GemboardsException;
 
 trait DatetimeHelper {
 
@@ -20,7 +20,7 @@ trait DatetimeHelper {
 	 * @param string|int|null $time_string Time string.
 	 *
 	 * @return Datetime
-	 * @throws ZenboardsException
+	 * @throws GemboardsException
 	 */
 	public static function string_to_datetime( $time_string = null ): Datetime {
 		try {
@@ -49,7 +49,7 @@ trait DatetimeHelper {
 
 			return $datetime;
 		} catch ( Exception $e ) {
-			throw new ZenboardsException( $e->getMessage(), 'failed-to-convert-string-into-datetime', [ 'datetime_string' => $time_string ], $e->getCode(), $e );
+			throw new GemboardsException( $e->getMessage(), 'failed-to-convert-string-into-datetime', [ 'datetime_string' => $time_string ], $e->getCode(), $e );
 		}
 	}
 

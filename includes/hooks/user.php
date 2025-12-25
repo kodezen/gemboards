@@ -52,8 +52,8 @@ class User {
 	public function replace_profile_picture_description( string $description, WP_User $user ): string {
 		if ( $this->has_avatar ) {
 			return sprintf(
-			/* translators: %s: Zenboards settings URL. */
-				__( '<a href="%s">You can change your profile picture on Zenboards settings</a>.', 'gemboards' ),
+			/* translators: %s: Gemboards settings URL. */
+				__( '<a href="%s">You can change your profile picture on Gemboards settings</a>.', 'gemboards' ),
 				Helper::get_settings_url()
 			);
 		}

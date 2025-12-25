@@ -3,8 +3,8 @@
 namespace GemBoards\Ajax;
 
 use GemBoards\Classes\AbstractAjaxHandler;
-use GemBoards\Classes\Exception\ZenboardsException;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\BoardCollection;
 use GemBoards\Entities\Card;
 use GemBoards\Entities\Column;
@@ -308,7 +308,7 @@ class Board extends AbstractAjaxHandler {
 			] );
 			$boards = array_map( fn( $board ) => $this->get_board_array( $board ), $boards->get_results() );
 			wp_send_json_success( $boards );
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			wp_send_json_error( [
 				'message' => $e->get_wp_error()->get_error_message(),
 			] );
@@ -360,7 +360,7 @@ class Board extends AbstractAjaxHandler {
 		try {
 			$board->delete();
 			wp_send_json_success( [ 'message' => 'Board deleted successfully.' ] );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
 		}
 	}

@@ -8,7 +8,7 @@ use GemBoards\Utils\Helper;
 use GemBoardsPro\Entities\TaskChecklist;
 use GemBoardsPro\Entities\TaskChecklistGroup;
 
-class CardFactory extends ZenboardsFactory {
+class CardFactory extends GemboardsFactory {
 
 	use HasCliProgressbar;
 

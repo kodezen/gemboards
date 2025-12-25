@@ -7,7 +7,7 @@ use GemBoards\Utils\Helper;
 /**
  * @testdox ajax/card.php - move_card Ajax.
  */
-class Test_Move_Card_Ajax extends Zenboards_Ajax_TestCase {
+class Test_Move_Card_Ajax extends Gemboards_Ajax_TestCase {
 
 	protected string $action = 'move_card';
 

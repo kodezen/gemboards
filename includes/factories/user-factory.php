@@ -5,7 +5,7 @@ namespace GemBoards\factories;
 use GemBoards\Entities\Role;
 use GemBoards\Utils\Helper;
 
-class UserFactory extends ZenboardsFactory {
+class UserFactory extends GemboardsFactory {
 
 	protected function create_object( array $data ): object {
 		$user_id = wp_insert_user( [

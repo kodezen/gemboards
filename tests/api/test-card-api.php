@@ -5,7 +5,7 @@ use GemBoards\Entities\Card;
 /**
  * @testdox Card API
  */
-class Test_Card_Api extends Zenboards_REST_Api_TestCase {
+class Test_Card_Api extends Gemboards_REST_Api_TestCase {
 
 	public function test_register_routes() {
 		$this->_test_register_routes( [

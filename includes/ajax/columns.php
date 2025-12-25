@@ -3,12 +3,10 @@
 namespace GemBoards\Ajax;
 
 use GemBoards\Classes\AbstractAjaxHandler;
-use GemBoards\Classes\Exception\ZenboardsException;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\ColumnCollection;
 use GemBoards\Entities\Column;
-use GemBoards\WpOrm\DB;
-use GemBoards\Schemas\ColumnSchema;
 use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -170,7 +168,7 @@ class Columns extends AbstractAjaxHandler {
 			$columns = new ColumnCollection( $args );
 			$columns = array_map( fn( $column ) => $this->get_column_data( $column ), $columns->get_results() );
 			wp_send_json_success( $columns );
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			wp_send_json_error( [
 				'message' => $e->getMessage(),
 			] );
@@ -194,7 +192,7 @@ class Columns extends AbstractAjaxHandler {
 		try {
 			$column->delete();
 			wp_send_json_success( [ 'message' => __( 'Column deleted successfully.', 'gemboards' ) ] );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
 		}
 	}

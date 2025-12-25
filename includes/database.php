@@ -161,14 +161,14 @@ class Database {
 	public function register_user_meta() {
 		register_meta( 'user', 'gemboards_avatar', [
 			'type'          => 'string',
-			'description'   => __( 'Zenboards user avatar for the user', 'gemboards' ),
+			'description'   => __( 'Gemboards user avatar for the user', 'gemboards' ),
 			'single'        => true,
 			'show_in_rest'  => true,
 			'auth_callback' => fn() => current_user_can( 'edit_user', get_current_user_id() ),
 		] );
 		register_meta( 'user', 'gemboards_recently_open', [
 			'type'          => 'array',
-			'description'   => __( 'Zenboards user recently opened boards', 'gemboards' ),
+			'description'   => __( 'Gemboards user recently opened boards', 'gemboards' ),
 			'single'        => true,
 			'show_in_rest'  => [
 				'type'   => 'array',

@@ -2,7 +2,7 @@
 /**
  * PHPUnit bootstrap file.
  *
- * @package Zenboards
+ * @package Gemboards
  */
 
 $_tests_dir = getenv( 'WP_TESTS_DIR' );

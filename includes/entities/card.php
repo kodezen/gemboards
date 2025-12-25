@@ -4,7 +4,7 @@ namespace GemBoards\Entities;
 
 use GemBoards\Classes\AbstractEntity;
 use GemBoards\Classes\Datetime;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\CardAssigneeCollection;
 use GemBoards\Collections\TaskAttachmentCollection;
 use GemBoardsPro\Collections\TaskChecklistCollection;
@@ -158,7 +158,7 @@ class Card extends AbstractEntity {
 			] );
 			$this->assignees      = $assignees->get_results();
 			$this->read_assignees = true;
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );
 		}
 	}
@@ -191,7 +191,7 @@ class Card extends AbstractEntity {
 			] );
 			$this->attachments      = $assignees->get_results();
 			$this->read_attachments = true;
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );
 		}
 	}
@@ -227,7 +227,7 @@ class Card extends AbstractEntity {
 			] );
 			$this->checklists      = $assignees->get_results();
 			$this->read_checklists = true;
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );
 		}
 	}
@@ -241,7 +241,7 @@ class Card extends AbstractEntity {
         if ( ! Helper::has_pro() ) {
             return [];
         }
-        
+
 		if ( ! $this->read_checklist_groups || $force_read ) {
 			$this->read_checklist_groups();
 		}
@@ -265,7 +265,7 @@ class Card extends AbstractEntity {
 
 			$this->checklist_groups      = $groups;
 			$this->read_checklist_groups = true;
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );
 		}
 	}

@@ -1,8 +1,8 @@
 <?php
 
-abstract class Zenboards_Ajax_TestCase extends WP_Ajax_UnitTestCase {
+abstract class Gemboards_Ajax_TestCase extends WP_Ajax_UnitTestCase {
 
-	use Zenboards_Test_Helper;
+	use Gemboards_Test_Helper;
 
 	protected string $action = '';
 	protected string $nonce = 'gemboards_nonce';

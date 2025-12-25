@@ -3,7 +3,7 @@
 namespace GemBoards\hooks;
 
 use GemBoards\Classes\AbstractEntity;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\RoleCollection;
 use GemBoards\Entities\Board;
 use GemBoards\Entities\Folder;
@@ -66,7 +66,7 @@ class Menu {
 				$cache_key = 'menu_for_user_' . $user_id;
 				wp_cache_delete( $cache_key, $cache_group );
 			}
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );
 		}
 

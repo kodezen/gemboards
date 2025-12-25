@@ -11,7 +11,7 @@ if ( ! class_exists( Factory::class ) ) {
 	require_once GEMBOARDS_ROOT_DIR_PATH . '/vendor/autoload.php';
 }
 
-abstract class ZenboardsFactory {
+abstract class GemboardsFactory {
 
 	protected Generator $faker;
 	protected string $table;

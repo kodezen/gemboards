@@ -3,7 +3,7 @@
 namespace GemBoards\Entities;
 
 use GemBoards\Classes\AbstractEntity;
-use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\GemboardsException;
 
 
 class Notification extends AbstractEntity {
@@ -60,7 +60,7 @@ class Notification extends AbstractEntity {
 					],
 				],
 			] ) );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			return [];
 		}
 	}

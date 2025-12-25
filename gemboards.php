@@ -19,7 +19,7 @@ use GemBoards\hooks\Dashboard;
 use GemBoards\hooks\Menu;
 use GemBoards\Installer;
 use GemBoards\Utils\Helper;
-use GemBoards\ZenboardsCLI;
+use GemBoards\GemboardsCLI;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -91,7 +91,7 @@ final class GemBoards {
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			try {
-				WP_CLI::add_command( 'gemboards', ZenboardsCLI::class );
+				WP_CLI::add_command( 'gemboards', GemboardsCLI::class );
 			} catch ( Exception $e ) {
 				Helper::error_log( $e->getMessage() );
 			}

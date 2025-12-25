@@ -3,7 +3,7 @@
 namespace GemBoards\Entities;
 
 use GemBoards\Classes\AbstractEntity;
-use GemBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\FolderCollection;
 use GemBoards\factories\ProjectFactory;
 use GemBoards\Utils\Helper;
@@ -97,7 +97,7 @@ class Project extends AbstractEntity {
 			] );
 			$this->folders      = $assignees->get_results();
 			$this->read_folders = true;
-		} catch ( ZenboardsInvalidArgumentException $e ) {
+		} catch ( GemboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );
 		}
 	}

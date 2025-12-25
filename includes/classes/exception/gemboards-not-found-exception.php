@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use Throwable;
 
-class ZenboardsNotFoundException extends ZenboardsException {
+class GemboardsNotFoundException extends GemboardsException {
 	public function __construct( string $message, $data = null, ?Throwable $previous = null ) {
 		parent::__construct( $message, 'error-no-record', $data, 404, $previous );
 	}

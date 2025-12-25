@@ -4,7 +4,7 @@ namespace GemBoards\Classes;
 
 use Exception;
 use stdClass;
-use GemBoards\Classes\Exception\ZenboardsException;
+use GemBoards\Classes\Exception\GemboardsException;
 use GemBoards\Utils\Helper;
 use WP_Error;
 
@@ -65,7 +65,7 @@ abstract class AbstractRequestHandler {
 			}
 
 			$this->respond_success( $response );
-		} catch ( ZenboardsException $e ) {
+		} catch ( GemboardsException $e ) {
 			$this->respond_error( $e->toWpError() );
 		} catch (\WPAjaxDieStopException | \WPAjaxDieContinueException $e) {
 			// let PHPUnit handle wp_die() internally
@@ -125,7 +125,7 @@ abstract class AbstractRequestHandler {
 	 *
 	 * @return WP_Error|array
 	 *
-	 * @throws ZenboardsException If an ECM-specific processing error occurs.
+	 * @throws GemboardsException If an ECM-specific processing error occurs.
 	 * @throws Exception If an unexpected error occurs during response preparation.
 	 */
 	protected function prepare_response() {
@@ -440,7 +440,7 @@ abstract class AbstractRequestHandler {
 	 *
 	 * @return WP_Error|array|stdClass|string
 	 *
-	 * @throws ZenboardsException If an ECM-specific processing error occurs.
+	 * @throws GemboardsException If an ECM-specific processing error occurs.
 	 * @throws Exception If an unexpected error occurs during response preparation.
 	 */
 	final protected function respond( $callback, array $payload ) {
