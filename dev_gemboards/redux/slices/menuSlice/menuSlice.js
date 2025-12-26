@@ -11,10 +11,20 @@ export const fetchMenus = createAsyncThunk('gemboards/fetchMenus', async (thunkA
     }
 });
 
+export const fetchMenusLoading = createAsyncThunk('gemboards/fetchMenusLoading', async (thunkAPI) => {
+    try {
+        const response = await API.get(`${namespace}workspace-menu`);
+        return response.data;
+    } catch (error) {
+        return handleSliceError(thunkAPI, error)
+    }
+});
+
 const menuSlice = createSlice({
     name: 'menu',
     initialState: {
         data: [],
+        menuLoading: false,
     },
     reducers: {
         updateMenuBoard: (state, action) => {
@@ -84,6 +94,16 @@ const menuSlice = createSlice({
         builder
             .addCase(fetchMenus.fulfilled, (state, action) => {
                 state.data = action.payload;
+            })
+            .addCase(fetchMenusLoading.pending, (state) => {
+                state.menuLoading = true;
+            })
+            .addCase(fetchMenusLoading.fulfilled, (state, action) => {
+                state.menuLoading = false;
+                state.data = action.payload;
+            })
+            .addCase(fetchMenusLoading.rejected, (state) => {
+                state.menuLoading = false;
             })
     },
 })
