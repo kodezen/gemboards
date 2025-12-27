@@ -21,7 +21,7 @@ import { plusIcon } from '../../../assets/staticIcons';
 import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading, setLoading }) => {
-    const menu = useSelector(state => state.menu.data);
+    const { data: menu, menuLoading } = useSelector(state => state.menu);
     const navigate = useNavigate();
     const location = useLocation();
     const [openFolders, setOpenFolders] = useState(() => {
@@ -72,7 +72,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading, setLoading }) 
             }));
             dispatch(fetchMenus())
         });
-        setLoading(true)
+        setLoading(false)
     };
 
     const getCreateMenuItems = (itemId) => [
@@ -145,7 +145,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading, setLoading }) 
                 )}
             </Flex>
 
-            {loading ? (
+            {loading || menuLoading ? (
                 <SidebarSkeleton />
             ) : (
                 <>
