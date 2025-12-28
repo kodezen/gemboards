@@ -10036,13 +10036,12 @@ const FolderMap = ({
         }, index))
       }), project?.folders?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.Fragment, {
         children: project?.folders?.map((folder, index) => {
-          const folderBoards = boards.filter(board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder?.id));
           return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
               justifyContent: "space-between",
               alignItems: "center",
-              bg: folderId === folder?.id ? 'var(--gemboards-primary-light)' : 'transparent',
-              color: folderId === folder?.id ? 'var(--gemboards-primary-color)' : 'var(--gemboards-font-black)',
+              bg: Number(folderId) === Number(folder?.id) ? 'var(--gemboards-primary-light)' : 'transparent',
+              color: Number(folderId) === Number(folder?.id) ? 'var(--gemboards-primary-color)' : 'var(--gemboards-font-black)',
               width: "calc(100% - 16px)",
               borderRadius: "4px",
               mb: 2,
@@ -10054,7 +10053,7 @@ const FolderMap = ({
                 navigate(`/projects/${project?.id}/folders/${folder?.id}`);
               },
               _hover: {
-                bg: folderId === folder?.id ? 'var(--gemboards-primary-light)' : 'var(--gemboards-secondary-color)'
+                bg: Number(folderId) === Number(folder?.id) ? 'var(--gemboards-primary-light)' : 'var(--gemboards-secondary-color)'
               },
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
                 alignItems: "center",

@@ -318,17 +318,13 @@ const FolderMap = ({
                     {project?.folders?.length > 0 && (
                         <>
                             {project?.folders?.map((folder, index) => {
-                                const folderBoards = boards.filter(
-                                    board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder?.id)
-                                );
-
                                 return (
                                     <Box key={index}>
                                         <Flex
                                             justifyContent="space-between"
                                             alignItems="center"
-                                            bg={folderId === folder?.id ? 'var(--gemboards-primary-light)' : 'transparent'}
-                                            color={folderId === folder?.id ? 'var(--gemboards-primary-color)' : 'var(--gemboards-font-black)'}
+                                            bg={Number(folderId) === Number(folder?.id) ? 'var(--gemboards-primary-light)' : 'transparent'}
+                                            color={Number(folderId) === Number(folder?.id) ? 'var(--gemboards-primary-color)' : 'var(--gemboards-font-black)'}
                                             width="calc(100% - 16px)"
                                             borderRadius="4px"
                                             mb={2}
@@ -339,7 +335,7 @@ const FolderMap = ({
                                                 toggleFolder(folder?.id);
                                                 navigate(`/projects/${project?.id}/folders/${folder?.id}`);
                                             }}
-                                            _hover={{ bg: folderId === folder?.id ? 'var(--gemboards-primary-light)' : 'var(--gemboards-secondary-color)' }}
+                                            _hover={{ bg: Number(folderId) === Number(folder?.id) ? 'var(--gemboards-primary-light)' : 'var(--gemboards-secondary-color)' }}
                                         >
                                             <Flex alignItems="center" gap={2} cursor="pointer">
                                                 <Box boxSize="16px">
