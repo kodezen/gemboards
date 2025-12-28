@@ -30,13 +30,15 @@ class Project extends AbstractAjaxHandler {
 			'create_project'        => [
 				'callback' => [ $this, 'create_project' ],
 				'fields'   => [
-					'id'          => 'integer',
-					'title'       => 'string',
-					'slug'        => 'string',
-					'description' => 'string',
-					'icon'        => 'string',
-					'color'       => 'string',
-					'owner_id'    => 'integer',
+					'id'              => 'integer',
+					'title'           => 'string',
+					'slug'            => 'string',
+					'description'     => 'string',
+					'icon'            => 'string',
+					'color'           => 'string',
+					'owner_id'        => 'integer',
+					'background_type' => 'string',
+					'background'      => 'string',
 				],
 			],
 			'get_project'           => [
@@ -81,13 +83,15 @@ class Project extends AbstractAjaxHandler {
 			wp_send_json_error( [ 'message' => __( 'Project title is required.', 'gemboards' ) ] );
 		}
 
-		$id    = $request['id'] ?? 0;
-		$title = $request['title'];
-		$slug  = $request['slug'] ?? sanitize_title( $title );
-		$desc  = $request['description'] ?? '';
-		$icon  = $request['icon'] ?? null;
-		$color = $request['color'] ?? null;
-		$owner = $request['owner_id'] ?? get_current_user_id();
+		$id              = $request['id'] ?? 0;
+		$title           = $request['title'];
+		$slug            = $request['slug'] ?? sanitize_title( $title );
+		$desc            = $request['description'] ?? '';
+		$icon            = $request['icon'] ?? mb_substr( trim( $title ), 0, 1, 'UTF-8' );
+		$color           = $request['color'] ?? null;
+		$owner           = $request['owner_id'] ?? get_current_user_id();
+		$background_type = $request['background_type'] ?? 'none';
+		$background      = $request['background'] ?? null;
 
 		if ( $id ) {
 			if ( ! PermissionResolver::can( 'update_projects', [
@@ -121,6 +125,8 @@ class Project extends AbstractAjaxHandler {
 		$project->set_icon( $icon );
 		$project->set_color( $color );
 		$project->set_owner_id( $owner );
+		$project->set_background_type( $background_type );
+		$project->set_background( $background );
 		$result = $project->save();
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
@@ -266,7 +272,7 @@ class Project extends AbstractAjaxHandler {
 			$roles = array_values( $roles );
 
 			wp_send_json_success( [
-					'roles' => $roles,
+				'roles' => $roles,
 			] );
 		} catch ( GemboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );
@@ -455,10 +461,15 @@ class Project extends AbstractAjaxHandler {
 	}
 
 	private function get_project_data( \GemBoards\Entities\Project $project ): array {
-		return array_merge( $project->get_data(), [
-			'id'         => $project->get_id(),
-			'created_at' => $project->get_date_created() ? $project->get_date_created()->format( 'Y-m-d H:i:s' ) : null,
-			'updated_at' => $project->get_date_updated() ? $project->get_date_updated()->format( 'Y-m-d H:i:s' ) : null,
+		$data = $project->get_data();
+		unset( $data['settings'] );
+
+		return array_merge( $data, [
+			'id'              => $project->get_id(),
+			'background_type' => $project->get_background_type(),
+			'background'      => $project->get_background(),
+			'created_at'      => $project->get_date_created() ? $project->get_date_created()->format( 'Y-m-d H:i:s' ) : null,
+			'updated_at'      => $project->get_date_updated() ? $project->get_date_updated()->format( 'Y-m-d H:i:s' ) : null,
 		] );
 	}
 }

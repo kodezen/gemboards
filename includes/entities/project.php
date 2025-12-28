@@ -26,7 +26,7 @@ class Project extends AbstractEntity {
 		'updated_at'     => '',
 		'settings'       => [
 			'background_type' => 'none',
-			'background'      => null
+			'background'      => ''
 		]
 	];
 
@@ -107,7 +107,7 @@ class Project extends AbstractEntity {
 	}
 
 	public function get_settings( string $context = 'view' ): array {
-		return $this->get_prop( 'settings', $context );
+		return $this->get_prop( 'settings', $context ) ?? [];
 	}
 
 	public function get_project_settings( string $key = '', string $context = 'view' ) {
@@ -168,6 +168,16 @@ class Project extends AbstractEntity {
 
 	public function set_background( ?string $value ) {
 		$this->set_project_settings( 'background', $value );
+	}
+
+	public function set_props( $props, string $context = 'set' ) {
+		if ( array_key_exists( 'settings', $props ) && null === $props['settings'] ) {
+			unset( $props['settings'] );
+		} else {
+			$props['settings'] = json_decode( $props['settings'], true );
+		}
+
+		return parent::set_props( $props, $context );
 	}
 
 }
