@@ -14,9 +14,6 @@ const Burndown = () => {
     const { boardId } = useParams();
     const [data, setData] = useState();
     const [load, setLoad] = useState(false);
-    const board = useSelector(state => state.boards);
-    // const activeSprint = sprint?.find(s => s.id === parseInt(boardId));
-    // console.log({ board, boardId });
 
     useEffect(() => {
         const fetch = async () => {
