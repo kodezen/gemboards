@@ -45,7 +45,6 @@ const RecentlyOpened = () => {
           {data.length > 0 ? (
             <Flex direction='column' gap={2}>
               {data.map((item, index) => {
-                console.log({item});
                 return (
                   <Flex
                     key={index}
