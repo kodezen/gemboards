@@ -9087,7 +9087,7 @@ const AddMemberToProjectDrawer = ({
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
                     fontWeight: "500",
                     fontSize: "14px",
-                    children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_12__.__)('Selected Members', 'gemboards'), " (", (values.selectedMembers || []).length, ")"]
+                    children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_12__.__)('Added Members', 'gemboards'), " (", (values.selectedMembers || []).length, ")"]
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.InputGroup, {
                     startElement: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(react_icons_ci__WEBPACK_IMPORTED_MODULE_13__.CiSearch, {}),
                     width: "50%",
@@ -9105,7 +9105,7 @@ const AddMemberToProjectDrawer = ({
                   children: values.selectedMembers.map(member => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
                     align: "center",
                     gap: 2,
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
                       align: "center",
                       justify: "space-between",
                       p: "12px 4px 12px 12px",
@@ -9114,7 +9114,7 @@ const AddMemberToProjectDrawer = ({
                       bg: "white",
                       gap: 3,
                       flex: "1",
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
                         align: "center",
                         gap: 3,
                         flex: "1",
@@ -9141,15 +9141,7 @@ const AddMemberToProjectDrawer = ({
                             children: member?.email
                           })]
                         })]
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_16__["default"], {
-                        value: roleSelect.find(role => role.value === member.role),
-                        onChange: selectedOption => setAddRole(selectedOption.value),
-                        options: roleSelect,
-                        placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_12__.__)('Select role', 'gemboards'),
-                        isSearchable: false,
-                        classNamePrefix: "gemboards-select",
-                        className: "gemboards-select gemboards-select--add-member"
-                      })]
+                      })
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
                       ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_15__.cancelSm,
                       onClick: () => handleRemoveMember(member?.id),
@@ -11118,24 +11110,28 @@ const FolderView = () => {
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_ZBComponents_BoxView_BoxView__WEBPACK_IMPORTED_MODULE_10__["default"], {
         title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)("List", "gemboards"),
-        children: folder?.boards?.length > 0 ? folder?.boards?.map((board, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
           direction: "column",
           alignItems: "flex-start",
           gap: 2,
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
-            variant: "plain",
-            minWidth: "auto",
-            height: "auto",
-            p: 0,
-            _hover: {
-              bg: "var(--gemboards-secondary-color)"
-            },
-            onClick: () => navigate(`/boards/${board.id}`),
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_9__.MdOutlineChecklist, {}), " ", board?.name]
-          }, index)
-        }, index)) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_ZBComponents_NoData__WEBPACK_IMPORTED_MODULE_8__["default"], {
-          title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('No item found!', 'gemboards'),
-          subTitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('No boards found for this folder.', 'gemboards')
+          children: folder?.boards?.length > 0 ? folder?.boards?.map((board, index) => {
+            var _board$color;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
+              variant: "plain",
+              minWidth: "auto",
+              height: "auto",
+              display: "flex",
+              alignItems: "center",
+              p: 0,
+              onClick: () => navigate(`/boards/${board.id}`),
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_9__.MdOutlineChecklist, {
+                color: (_board$color = board?.color) !== null && _board$color !== void 0 ? _board$color : "var(--gemboards-font-black)"
+              }), " ", board?.name]
+            }, index);
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_ZBComponents_NoData__WEBPACK_IMPORTED_MODULE_8__["default"], {
+            title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('No item found!', 'gemboards'),
+            subTitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('No boards found for this folder.', 'gemboards')
+          })
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_ZBComponents_BoxView_BoxView__WEBPACK_IMPORTED_MODULE_10__["default"], {
         title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)("Status overview", "gemboards"),
@@ -11254,58 +11250,74 @@ const ProjectView = () => {
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_ZBComponents_BoxView_BoxView__WEBPACK_IMPORTED_MODULE_12__["default"], {
         title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("List", "gemboards"),
         children: [project?.boards?.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
-          children: project?.boards?.map((board, index, array) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
-            direction: "column",
-            alignItems: "flex-start",
-            mb: index === array.length - 1 ? 0 : 2,
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
-              variant: "plain",
-              minWidth: "auto",
-              height: "auto",
-              p: 0,
-              onClick: () => navigate(`/boards/${board.id}`),
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_11__.MdOutlineChecklist, {}), " ", board?.name]
-            }, board.id)
-          }, index))
+          children: project?.boards?.map((board, index, array) => {
+            var _board$color;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+              direction: "column",
+              alignItems: "flex-start",
+              mb: index === array.length - 1 ? 0 : 2,
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
+                variant: "plain",
+                minWidth: "auto",
+                height: "auto",
+                p: 0,
+                onClick: () => navigate(`/boards/${board?.id}`),
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_11__.MdOutlineChecklist, {
+                  color: (_board$color = board?.color) !== null && _board$color !== void 0 ? _board$color : "var(--gemboards-font-black)"
+                }), " ", board?.name]
+              }, board.id)
+            }, index);
+          })
         }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Text, {
           fontSize: "16px",
           fontWeight: "400",
           color: "var(--gemboards-font-color)",
           mb: 4,
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("No direct boards found under this project", "gemboards")
-        }), project?.folders?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
-            direction: "column",
-            alignItems: "flex-start",
-            gap: 2,
-            mt: 6,
-            children: project?.folders?.map(folder => {
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
-                  variant: "plain",
-                  minWidth: "auto",
-                  height: "auto",
-                  p: 0,
-                  onClick: () => navigate(`/projects/${projectId}/folders/${folder?.id}`),
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_ci__WEBPACK_IMPORTED_MODULE_10__.CiFolderOn, {}), folder?.name]
-                }), folder?.boards?.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
-                  children: folder?.boards?.map((board, idx) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+        }), project?.folders?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+          direction: "column",
+          alignItems: "flex-start",
+          gap: 2,
+          mt: 4,
+          children: project?.folders?.map(folder => {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
+                variant: "plain",
+                minWidth: "auto",
+                height: "auto",
+                p: 0,
+                display: "flex",
+                alignItems: "center",
+                onClick: () => navigate(`/projects/${projectId}/folders/${folder?.id}`),
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_ci__WEBPACK_IMPORTED_MODULE_10__.CiFolderOn, {}), folder?.name]
+              }), folder?.boards?.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
+                children: folder?.boards?.map((board, idx) => {
+                  var _board$color2;
+                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
                     as: "button",
-                    onClick: () => navigate(`/boards/${board.id}`),
+                    onClick: () => navigate(`/boards/${board?.id}`),
                     cursor: "pointer",
                     variant: "plain",
                     gap: 2,
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_11__.MdOutlineChecklist, {}), " ", board?.name]
-                  }, idx))
-                }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Text, {
-                  fontSize: "14px",
-                  fontWeight: "400",
-                  color: "var(--gemboards-font-color)",
-                  marginLeft: "24px",
-                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("No boards found for this folder.", "gemboards")
-                })]
-              }, folder.id);
-            })
+                    alignItems: "center",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_11__.MdOutlineChecklist, {
+                      color: (_board$color2 = board?.color) !== null && _board$color2 !== void 0 ? _board$color2 : "var(--gemboards-font-black)"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Text, {
+                      fontSize: "14px",
+                      fontWeight: "400",
+                      color: "var(--gemboards-font-color)",
+                      children: board?.name
+                    })]
+                  }, idx);
+                })
+              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Text, {
+                fontSize: "14px",
+                fontWeight: "400",
+                color: "var(--gemboards-font-color)",
+                marginLeft: "24px",
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("No boards found for this folder.", "gemboards")
+              })]
+            }, folder.id);
           })
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_ZBComponents_BoxView_BoxView__WEBPACK_IMPORTED_MODULE_12__["default"], {

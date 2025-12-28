@@ -65,28 +65,29 @@ const FolderView = () => {
                     </BoxView>
 
                     <BoxView title={__("List", "gemboards")}>
-                        {folder?.boards?.length > 0 ? folder?.boards?.map((board, index) => (
-                            <Flex direction="column" alignItems="flex-start" gap={2} key={index}>
+                        <Flex direction="column" alignItems="flex-start" gap={2}>
+                            {folder?.boards?.length > 0 ? folder?.boards?.map((board, index) => (
                                 <Button
                                     key={index}
                                     variant="plain"
                                     minWidth="auto"
                                     height="auto"
+                                    display="flex"
+                                    alignItems="center"
                                     p={0}
-                                    _hover={{ bg: "var(--gemboards-secondary-color)" }}
                                     onClick={() =>
                                         navigate(`/boards/${board.id}`)
                                     }
                                 >
-                                    <MdOutlineChecklist /> {board?.name}
+                                    <MdOutlineChecklist color={board?.color ?? "var(--gemboards-font-black)"} /> {board?.name}
                                 </Button>
-                            </Flex>
-                        )) : (
-                            <NoData
-                                title={__('No item found!', 'gemboards')}
-                                subTitle={__('No boards found for this folder.', 'gemboards')}
-                            />
-                        )}
+                            )) : (
+                                <NoData
+                                    title={__('No item found!', 'gemboards')}
+                                    subTitle={__('No boards found for this folder.', 'gemboards')}
+                                />
+                            )}
+                        </Flex>
                     </BoxView>
 
                     <BoxView title={__("Status overview", "gemboards")}>

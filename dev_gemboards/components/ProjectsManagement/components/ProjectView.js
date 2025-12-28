@@ -66,9 +66,9 @@ const ProjectView = () => {
                                             minWidth="auto"
                                             height="auto"
                                             p={0}
-                                            onClick={() => navigate(`/boards/${board.id}`)}
+                                            onClick={() => navigate(`/boards/${board?.id}`)}
                                         >
-                                            <MdOutlineChecklist /> {board?.name}
+                                            <MdOutlineChecklist color={board?.color ?? "var(--gemboards-font-black)"} /> {board?.name}
                                         </Button>
                                     </Flex>
                                 ))}
@@ -80,50 +80,53 @@ const ProjectView = () => {
                         )}
 
                         {project?.folders?.length > 0 && (
-                            <>
-                                <Flex direction="column" alignItems="flex-start" gap={2} mt={6}>
-                                    {project?.folders?.map(folder => {
+                            <Flex direction="column" alignItems="flex-start" gap={2} mt={4}>
+                                {project?.folders?.map(folder => {
+                                    return (
+                                        <React.Fragment key={folder.id} >
+                                            <Button
+                                                variant="plain"
+                                                minWidth="auto"
+                                                height="auto"
+                                                p={0}
+                                                display="flex"
+                                                alignItems="center"
+                                                onClick={() =>
+                                                    navigate(`/projects/${projectId}/folders/${folder?.id}`)
+                                                }
+                                            >
+                                                <CiFolderOn />
+                                                {folder?.name}
+                                            </Button>
 
-                                        return (
-                                            <React.Fragment key={folder.id} >
-                                                <Button
-                                                    variant="plain"
-                                                    minWidth="auto"
-                                                    height="auto"
-                                                    p={0}
-                                                    onClick={() =>
-                                                        navigate(`/projects/${projectId}/folders/${folder?.id}`)
-                                                    }
-                                                >
-                                                    <CiFolderOn />
-                                                    {folder?.name}
-                                                </Button>
-
-                                                {folder?.boards?.length > 0 ? (
-                                                    <>
-                                                        {folder?.boards?.map((board, idx) => (
-                                                            <Flex
-                                                                as="button"
-                                                                key={idx}
-                                                                onClick={() => navigate(`/boards/${board.id}`)}
-                                                                cursor="pointer"
-                                                                variant="plain"
-                                                                gap={2}
-                                                            >
-                                                                <MdOutlineChecklist /> {board?.name}
-                                                            </Flex>
-                                                        ))}
-                                                    </>
-                                                ) : (
-                                                    <Text fontSize="14px" fontWeight="400" color="var(--gemboards-font-color)" marginLeft="24px">
-                                                        {__("No boards found for this folder.", "gemboards")}
-                                                    </Text>
-                                                )}
-                                            </React.Fragment>
-                                        );
-                                    })}
-                                </Flex>
-                            </>
+                                            {folder?.boards?.length > 0 ? (
+                                                <>
+                                                    {folder?.boards?.map((board, idx) => (
+                                                        <Flex
+                                                            as="button"
+                                                            key={idx}
+                                                            onClick={() => navigate(`/boards/${board?.id}`)}
+                                                            cursor="pointer"
+                                                            variant="plain"
+                                                            gap={2}
+                                                            alignItems="center"
+                                                        >
+                                                            <MdOutlineChecklist color={board?.color ?? "var(--gemboards-font-black)"} />
+                                                            <Text fontSize="14px" fontWeight="400" color="var(--gemboards-font-color)">
+                                                                {board?.name}
+                                                            </Text>
+                                                        </Flex>
+                                                    ))}
+                                                </>
+                                            ) : (
+                                                <Text fontSize="14px" fontWeight="400" color="var(--gemboards-font-color)" marginLeft="24px">
+                                                    {__("No boards found for this folder.", "gemboards")}
+                                                </Text>
+                                            )}
+                                        </React.Fragment>
+                                    );
+                                })}
+                            </Flex>
                         )}
                     </BoxView>
 
