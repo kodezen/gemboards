@@ -1,7 +1,7 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Icon, Text } from '@chakra-ui/react';
-import ZBMenu from '@ZBComponents/Chakra/GemBoardMenu';
+import GemBoardMenu from '@ZBComponents/Chakra/GemBoardMenu';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
@@ -10,7 +10,6 @@ import { API, copyToClipboard, namespace, site_url } from '@ZBUtils/helper';
 import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 //icons
 import { GoLink } from 'react-icons/go';
-import { TbDroplet } from 'react-icons/tb';
 import { LuCopy, LuPencil } from 'react-icons/lu';
 import { FaPlus, FaRegStar } from 'react-icons/fa6';
 import { HiOutlineArchive } from 'react-icons/hi';
@@ -245,7 +244,7 @@ const FolderMap = ({
                                         </Text>
                                     </Flex>
 
-                                    <ZBMenu
+                                    <GemBoardMenu
                                         variant="ghost"
                                         btnStyles={{ height: "auto" }}
                                         items={[
@@ -265,14 +264,6 @@ const FolderMap = ({
                                                 onClick: () => {
                                                     copyToClipboard(site_url + `/workspace/boards/${board.id}`);
                                                 },
-                                            },
-                                            {
-                                                label: __('Color', 'gemboards'),
-                                                value: 'color',
-                                                icon: TbDroplet,
-                                                tag: __('Coming Soon', 'gemboards'),
-                                                disabled: true,
-                                                onClick: () => { },
                                             },
                                             {
                                                 label: __('Favorite', 'gemboards'),
@@ -326,17 +317,13 @@ const FolderMap = ({
                     {project?.folders?.length > 0 && (
                         <>
                             {project?.folders?.map((folder, index) => {
-                                const folderBoards = boards.filter(
-                                    board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder?.id)
-                                );
-
                                 return (
                                     <Box key={index}>
                                         <Flex
                                             justifyContent="space-between"
                                             alignItems="center"
-                                            bg={folderId === folder?.id ? 'var(--gemboards-primary-light)' : 'transparent'}
-                                            color={folderId === folder?.id ? 'var(--gemboards-primary-color)' : 'var(--gemboards-font-black)'}
+                                            bg={Number(folderId) === Number(folder?.id) ? 'var(--gemboards-primary-light)' : 'transparent'}
+                                            color={Number(folderId) === Number(folder?.id) ? 'var(--gemboards-primary-color)' : 'var(--gemboards-font-black)'}
                                             width="calc(100% - 16px)"
                                             borderRadius="4px"
                                             mb={2}
@@ -347,7 +334,7 @@ const FolderMap = ({
                                                 toggleFolder(folder?.id);
                                                 navigate(`/projects/${project?.id}/folders/${folder?.id}`);
                                             }}
-                                            _hover={{ bg: folderId === folder?.id ? 'var(--gemboards-primary-light)' : 'var(--gemboards-secondary-color)' }}
+                                            _hover={{ bg: Number(folderId) === Number(folder?.id) ? 'var(--gemboards-primary-light)' : 'var(--gemboards-secondary-color)' }}
                                         >
                                             <Flex alignItems="center" gap={2} cursor="pointer">
                                                 <Box boxSize="16px">
@@ -358,7 +345,7 @@ const FolderMap = ({
                                                 </Text>
                                             </Flex>
 
-                                            <ZBMenu
+                                            <GemBoardMenu
                                                 variant="ghost"
                                                 btnStyles={{ height: "auto" }}
                                                 items={[
@@ -440,7 +427,7 @@ const FolderMap = ({
                                                                 </Text>
                                                             </Flex>
 
-                                                            <ZBMenu
+                                                            <GemBoardMenu
                                                                 variant="ghost"
                                                                 btnStyles={{ height: "auto" }}
                                                                 items={[
@@ -460,14 +447,6 @@ const FolderMap = ({
                                                                         onClick: () => {
                                                                             copyToClipboard(site_url + `/workspace/boards/${board.id}`);
                                                                         },
-                                                                    },
-                                                                    {
-                                                                        label: __('Color', 'gemboards'),
-                                                                        value: 'color',
-                                                                        icon: TbDroplet,
-                                                                        tag: __('Coming Soon', 'gemboards'),
-                                                                        disabled: true,
-                                                                        onClick: () => { },
                                                                     },
                                                                     {
                                                                         label: __('Favorite', 'gemboards'),

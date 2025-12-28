@@ -139,7 +139,7 @@ const AddMemberToProjectDrawer = ({
                                     <Flex flexDirection="column" gap="8px">
                                         <Flex justifyContent="space-between" alignItems="center">
                                             <Text fontWeight="500" fontSize="14px">
-                                                {__('Selected Members', 'gemboards')} ({(values.selectedMembers || []).length})
+                                                {__('Added Members', 'gemboards')} ({(values.selectedMembers || []).length})
                                             </Text>
                                             <InputGroup startElement={<CiSearch />} width="50%">
                                                 <Input
@@ -178,7 +178,7 @@ const AddMemberToProjectDrawer = ({
                                                             </Box>
                                                         </Flex>
 
-                                                        <Select
+                                                        {/* <Select
                                                             value={roleSelect.find(role => role.value === member.role)}
                                                             onChange={(selectedOption) => setAddRole(selectedOption.value)}
                                                             options={roleSelect}
@@ -186,9 +186,8 @@ const AddMemberToProjectDrawer = ({
                                                             isSearchable={false}
                                                             classNamePrefix="gemboards-select"
                                                             className="gemboards-select gemboards-select--add-member"
-                                                        />
+                                                        /> */}
                                                     </Flex>
-
 
                                                     <Button
                                                         {...cancelSm}
