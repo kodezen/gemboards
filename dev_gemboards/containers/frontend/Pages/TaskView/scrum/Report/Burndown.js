@@ -34,7 +34,7 @@ const Burndown = () => {
     const scope = data?.scope_changelogs;
 
     return (
-        <Flex direction="column" gap="24px">
+        <Flex direction="column" gap="24px" width={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} margin="0 auto" padding="16px 16px 40px 16px">
             {/* <BoxView title={__('Burndown Chart', 'zencommunity')} width="100%">
             </BoxView> */}
 
@@ -101,9 +101,9 @@ const Burndown = () => {
                     ) : (
                         <>
                             {incomplete?.length > 0 ? (
-                                <Table.Root size="sm">
+                                <Table.Root size="sm" variant="unstyled">
                                     <Table.Header>
-                                        <Table.Row>
+                                        <Table.Row borderBottom="1px solid var(--gemboards-border-color)">
                                             <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Key', 'zencommunity')}</Table.ColumnHeader>
                                             <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Summary', 'zencommunity')}</Table.ColumnHeader>
                                             <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('status', 'zencommunity')}</Table.ColumnHeader>
@@ -112,8 +112,8 @@ const Burndown = () => {
                                         </Table.Row>
                                     </Table.Header>
                                     <Table.Body>
-                                        {incomplete.map((card) => (
-                                            <Table.Row key={card?.id}>
+                                        {incomplete.map((card, idx, array) => (
+                                            <Table.Row key={card?.id} borderBottom={idx === array.length - 1 ? "1px solid transparent" : "1px solid var(--gemboards-border-color)"}>
                                                 <Table.Cell>{card?.id}</Table.Cell>
                                                 <Table.Cell>{card?.card_title}</Table.Cell>
                                                 <Table.Cell>
@@ -159,9 +159,9 @@ const Burndown = () => {
                     ) : (
                         <>
                             {completed?.length > 0 ? (
-                                <Table.Root size="sm">
+                                <Table.Root size="sm" variant="unstyled">
                                     <Table.Header>
-                                        <Table.Row>
+                                        <Table.Row borderBottom="1px solid var(--gemboards-border-color)">
                                             <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Key', 'zencommunity')}</Table.ColumnHeader>
                                             <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Summary', 'zencommunity')}</Table.ColumnHeader>
                                             <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('status', 'zencommunity')}</Table.ColumnHeader>
@@ -170,8 +170,8 @@ const Burndown = () => {
                                         </Table.Row>
                                     </Table.Header>
                                     <Table.Body>
-                                        {completed.map((card) => (
-                                            <Table.Row key={card?.id}>
+                                        {completed.map((card, idx, array) => (
+                                            <Table.Row key={card?.id} borderBottom={idx === array.length - 1 ? "1px solid transparent" : "1px solid var(--gemboards-border-color)"}>
                                                 <Table.Cell>{card?.id}</Table.Cell>
                                                 <Table.Cell>{card?.card_title}</Table.Cell>
                                                 <Table.Cell>
