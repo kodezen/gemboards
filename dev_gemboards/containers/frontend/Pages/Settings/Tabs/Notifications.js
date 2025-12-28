@@ -1,5 +1,5 @@
-import { Button, Flex, Table, Text, Spinner } from '@chakra-ui/react';
 import React from 'react';
+import { Button, Flex, Table, Text, Spinner } from '@chakra-ui/react';
 import ZenTopBar from '@ZBComponents/ZenTopBar';
 import { __ } from '@wordpress/i18n';
 import { useFormikContext } from 'formik';
@@ -16,7 +16,7 @@ const Notifications = () => {
 		{
 			id: 1,
 			label: __('Assigned to task', 'gemboards'),
-			desc: __('Allow creating new posts.', 'gemboards'),
+			desc: __('Triggers an alert when a user is linked to a specific task.', 'gemboards'),
 			zenBoard: (
 				<Checkbox
 					name="notifications.assign_tasks.gemboards"
@@ -35,7 +35,7 @@ const Notifications = () => {
 		{
 			id: 2,
 			label: __('Commenting', 'gemboards'),
-			desc: __('Allow creating new posts.', 'gemboards'),
+			desc: __('Provides updates when new comments are posted on relevant items.', 'gemboards'),
 			zenBoard: (
 				<Checkbox
 					name="notifications.new_comment.gemboards"
@@ -54,7 +54,7 @@ const Notifications = () => {
 		{
 			id: 4,
 			label: __('Status changed', 'gemboards'),
-			desc: __('Enable post deletion.', 'gemboards'),
+			desc: __('Tracks updates when a task moves through different workflow stages.', 'gemboards'),
 			zenBoard: (
 				<Checkbox
 					name="notifications.status_changes.gemboards"
@@ -73,7 +73,7 @@ const Notifications = () => {
 		{
 			id: 8,
 			label: __('Remove from task', 'gemboards'),
-			desc: __('Allow banning of members.', 'gemboards'),
+			desc: __('Notifies the user if they are unassigned from a task.', 'gemboards'),
 			zenBoard: (
 				<Checkbox
 					name="notifications.unassign_tasks.gemboards"
@@ -96,7 +96,7 @@ const Notifications = () => {
 			<ZenTopBar
 				isStickyScroll={true}
 				title={__('Notifications', 'gemboards')}
-				subtitle={__('Manage your personal details', 'gemboards')}
+				subtitle={__('Central dashboard for managing alert preferences and staying updated on project activity.', 'gemboards')}
 				rightContent={
 					<Button {...primaryBtn} loading={isSubmitting} disabled={isSubmitting || !dirty} onClick={handleSubmit}>
 						{isSubmitting ? (
@@ -117,7 +117,7 @@ const Notifications = () => {
 				title={__('Customize notifications', 'gemboards')}
 				titleSize="md"
 				subtitle={__(
-					'Configure the basic settings for your projects.',
+					'A settings matrix to toggle GemBoards (in-app) or Email alerts for specific task and comment triggers.',
 					'gemboards'
 				)}
 				subtitleSize="sm"

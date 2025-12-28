@@ -66,9 +66,9 @@ const UserRole = () => {
         }
       />
 
-      <Flex direction="column" border={'1px solid #E0E4E8'} borderRadius="4px" overflow="hidden" w="100%">
+      <Flex direction="column" border='1px solid var(--gemboards-border-color)' borderRadius="4px" overflow="hidden" w="100%">
         <Table.Root size="sm" marginTop="0">
-          <Table.Header background="var(--gemboards-secondary-color)" borderTop="1px solid var(--gemboards-border-color)">
+          <Table.Header borderTop="1px solid var(--gemboards-border-color)">
             <Table.Row>
               <Table.ColumnHeader w={'50%'} padding="10px 14px">
                 <ZBLabel label={'Name'} color="#586774" />

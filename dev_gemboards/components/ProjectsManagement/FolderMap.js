@@ -267,14 +267,6 @@ const FolderMap = ({
                                                 },
                                             },
                                             {
-                                                label: __('Color', 'gemboards'),
-                                                value: 'color',
-                                                icon: TbDroplet,
-                                                tag: __('Coming Soon', 'gemboards'),
-                                                disabled: true,
-                                                onClick: () => { },
-                                            },
-                                            {
                                                 label: __('Favorite', 'gemboards'),
                                                 value: 'favorite',
                                                 icon: FaRegStar,
@@ -460,14 +452,6 @@ const FolderMap = ({
                                                                         onClick: () => {
                                                                             copyToClipboard(site_url + `/workspace/boards/${board.id}`);
                                                                         },
-                                                                    },
-                                                                    {
-                                                                        label: __('Color', 'gemboards'),
-                                                                        value: 'color',
-                                                                        icon: TbDroplet,
-                                                                        tag: __('Coming Soon', 'gemboards'),
-                                                                        disabled: true,
-                                                                        onClick: () => { },
                                                                     },
                                                                     {
                                                                         label: __('Favorite', 'gemboards'),
