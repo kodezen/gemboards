@@ -7,11 +7,16 @@ import { useParams } from 'react-router-dom';
 import TableLoading from '@ZBComponents/Skeletons/TableLoading';
 import NoData from '@ZBComponents/NoData';
 import moment from 'moment';
+import { useSelector } from 'react-redux';
+import Select from 'react-select';
 
 const Burndown = () => {
     const { boardId } = useParams();
     const [data, setData] = useState();
     const [load, setLoad] = useState(false);
+    const board = useSelector(state => state.boards);
+    // const activeSprint = sprint?.find(s => s.id === parseInt(boardId));
+    // console.log({ board, boardId });
 
     useEffect(() => {
         const fetch = async () => {
@@ -35,6 +40,19 @@ const Burndown = () => {
 
     return (
         <Flex direction="column" gap="24px" width={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} margin="0 auto" padding="16px 16px 40px 16px">
+            {/* <Flex alignItems="center" justifyContent="space-between">
+                <Text fontSize="24px" fontWeight="500" lineHeight="32px" color="var(--gemboards-font-black)">
+                    {__('Sprint reports', 'zencommunity')}
+                </Text>
+                <Select
+                    name="sprint"
+                    classNamePrefix="gemboards-select"
+                    className="gemboards-select gemboards-select--"
+                    // value={}
+                    // onChange={}
+                />
+            </Flex> */}
+
             {/* <BoxView title={__('Burndown Chart', 'zencommunity')} width="100%">
             </BoxView> */}
 
