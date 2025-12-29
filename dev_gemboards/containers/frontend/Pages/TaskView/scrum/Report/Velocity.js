@@ -128,7 +128,7 @@ const Velocity = () => {
                 )}
             </BoxView>
 
-            <BoxView title={__('Sprint', 'zencommunity')} width="100%">
+            <BoxView title={__('Sprint', 'zencommunity')} width="100%" p="8px 8px 16px 8px">
                 {load ? (
                     <TableLoading />
                 ) : (

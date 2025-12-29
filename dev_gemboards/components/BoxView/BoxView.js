@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Text } from '@chakra-ui/react';
 
-const BoxView = ({title, subtitle, children, width = "calc(50% - 8px)"}) => {
+const BoxView = ({title, subtitle, children, width = "calc(50% - 8px)", p = "16px"}) => {
     return (
         <Box border="1px solid var(--gemboards-border-color)" borderRadius="4px" width={{ base: "100%", lg: width }}>
             {title && (
@@ -13,7 +13,7 @@ const BoxView = ({title, subtitle, children, width = "calc(50% - 8px)"}) => {
                 </Text>
             )}
             
-            <Box p={4}>
+            <Box p={p}>
                 {children}
             </Box>
         </Box>

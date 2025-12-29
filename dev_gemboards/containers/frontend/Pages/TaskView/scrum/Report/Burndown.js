@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import BoxView from '@ZBComponents/BoxView/BoxView';
 import { Flex, Table, Text } from '@chakra-ui/react';
 import { API, namespace_pro } from '@ZBUtils/helper';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import TableLoading from '@ZBComponents/Skeletons/TableLoading';
 import NoData from '@ZBComponents/NoData';
 import moment from 'moment';
@@ -53,15 +53,15 @@ const Burndown = () => {
             {/* <BoxView title={__('Burndown Chart', 'zencommunity')} width="100%">
             </BoxView> */}
 
-            <BoxView title={__('Report', 'zencommunity')} subtitle={__('Scope changes log', 'zencommunity')} width="100%">
+            <BoxView title={__('Report', 'zencommunity')} subtitle={__('Scope changes log', 'zencommunity')} width="100%" p="8px 8px 16px 8px">
                 {load ? (
                     <TableLoading />
                 ) : (
                     <>
                         {scope?.length > 0 ? (
-                            <Table.Root size="sm">
+                            <Table.Root size="sm" variant="unstyled">
                                 <Table.Header>
-                                    <Table.Row>
+                                    <Table.Row borderBottom="1px solid var(--gemboards-border-color)">
                                         <Table.ColumnHeader htmlWidth="15%" fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Date', 'zencommunity')}</Table.ColumnHeader>
                                         <Table.ColumnHeader htmlWidth="15%" fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Key', 'zencommunity')}</Table.ColumnHeader>
                                         <Table.ColumnHeader htmlWidth="15%" fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--gemboards-font-color)">{__('Summary', 'zencommunity')}</Table.ColumnHeader>
@@ -70,11 +70,13 @@ const Burndown = () => {
                                     </Table.Row>
                                 </Table.Header>
                                 <Table.Body>
-                                    {scope?.map((item) => (
-                                        <Table.Row key={item.id}>
+                                    {scope?.map((item, idx, array) => (
+                                        <Table.Row key={item.id} borderBottom={idx === array.length - 1 ? "1px solid transparent" : "1px solid var(--gemboards-border-color)"}>
                                             <Table.Cell htmlWidth="15%">{moment(item.date).format('MMM DD, YYYY')}</Table.Cell>
                                             <Table.Cell htmlWidth="15%">{item.card_id}</Table.Cell>
-                                            <Table.Cell htmlWidth="15%">{item.card_title}</Table.Cell>
+                                            <Table.Cell htmlWidth="15%">
+                                                {item.card_title}
+                                            </Table.Cell>
                                             <Table.Cell htmlWidth="35%" dangerouslySetInnerHTML={{ __html: item.comment }} />
                                             <Table.Cell htmlWidth="25%">
                                                 {item.activity_type === 'add' ? '+' : '-'}{item.story_point || 0} points
@@ -110,7 +112,7 @@ const Burndown = () => {
             </BoxView>
 
             <Flex gap="24px" flexWrap="wrap">
-                <BoxView title={__('Incomplete work items', 'zencommunity')} width="calc(50% - 12px)">
+                <BoxView title={__('Incomplete work items', 'zencommunity')} width="calc(50% - 12px)" p="8px 8px 16px 8px">
                     {load ? (
                         <TableLoading />
                     ) : (
@@ -168,7 +170,7 @@ const Burndown = () => {
                     )}
                 </BoxView>
 
-                <BoxView title={__('Completed work items', 'zencommunity')} width="calc(50% - 12px)">
+                <BoxView title={__('Completed work items', 'zencommunity')} width="calc(50% - 12px)" p="8px 8px 16px 8px">
                     {load ? (
                         <TableLoading />
                     ) : (
