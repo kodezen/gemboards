@@ -14,6 +14,9 @@ Project Management tools
 Project Management tools
 
 == Changelog ==
+0.0.7 - _/12/2025 =
+* Added - Project background support.
+
 0.0.6 - 25/12/2025 =
 * Added - Sprint point system.
 * Added - Sprint report view.
