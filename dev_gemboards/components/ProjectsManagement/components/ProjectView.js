@@ -24,6 +24,12 @@ const ProjectView = () => {
 
     return (
         <>
+            {project?.description ? (
+                <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--gemboards-gray-color)" p="0 16px">
+                    {project?.description}
+                </Text>
+            ) : null}
+
             {folders.length === 0 && boards.length === 0 ? (
                 <NoData
                     title={__('No item found!', 'gemboards')}
