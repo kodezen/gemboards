@@ -417,7 +417,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                     fontWeight="500"
                                     height="auto"
                                     minWidth="auto"
-                                    padding="16px 40px"
+                                    padding="16px 24px"
                                 >
                                     <GoPlus /> {__("Add another item", "gemboards")}
                                 </Button>
