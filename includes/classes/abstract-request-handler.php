@@ -199,6 +199,9 @@ abstract class AbstractRequestHandler {
 
 							if ( str_starts_with( $decoded, '[' ) || str_starts_with( $decoded, '{' ) ) {
 								$decoded = json_decode( $decoded, true );
+								if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $decoded ) ) {
+									continue;
+								}
 							}
 
 							if ( ! empty( $decoded[ $type_key ] ) ) {
