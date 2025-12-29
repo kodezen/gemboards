@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Flex, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
@@ -17,6 +17,7 @@ import { getFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 const FolderView = () => {
     const { projectId, folderId } = useParams();
     const menu = useSelector(state => state.menu.data);
+    const project = menu.find(item => Number(item.id) === Number(projectId))
     const isUpgradeModalOpen = useSelector(state => state.upgradeToPro?.show_upgrade_modal || false);
     const navigate = useNavigate();
     const dispatch = useDispatch();
@@ -37,7 +38,7 @@ const FolderView = () => {
     if (!folder) return <Text fontSize="16px" fontWeight="400" color="var(--gemboards-font-color)">{__("Folder not found.", "gemboards")}</Text>;
 
     return (
-        <>
+        <Box bg={project?.background_type === "gradient" ? project?.background : ""} bgImage={project?.background_type === "image" ? `url(${project?.background})`: undefined} height="calc(100vh - 112px)" bgSize="cover" backgroundPosition="center" bgRepeat="no-repeat">
             {folder ? (
                 <Flex flexWrap="wrap" gap={4} p={4} width={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} margin="0 auto">
                     <BoxView title={__("Recently open", "gemboards")}>
@@ -108,7 +109,7 @@ const FolderView = () => {
                     subTitle={__('No boards found for this folder.', 'gemboards')}
                 />
             )}
-        </>
+        </Box>
     );
 };
 

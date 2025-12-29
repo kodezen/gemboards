@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Flex, HStack, Skeleton, SkeletonCircle, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, HStack, Skeleton, SkeletonCircle, Text } from '@chakra-ui/react';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
@@ -23,7 +23,7 @@ const ProjectView = () => {
     </HStack>;
 
     return (
-        <>
+        <Box bg={project?.background_type === "gradient" ? project?.background : ""} bgImage={project?.background_type === "image" ? `url(${project?.background})`: undefined} height="calc(100vh - 112px)" bgSize="cover" backgroundPosition="center" bgRepeat="no-repeat">
             {project?.description ? (
                 <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--gemboards-gray-color)" p="0 16px">
                     {project?.description}
@@ -149,7 +149,7 @@ const ProjectView = () => {
                     </BoxView>
                 </Flex>
             )}
-        </>
+        </Box>
     );
 };
 

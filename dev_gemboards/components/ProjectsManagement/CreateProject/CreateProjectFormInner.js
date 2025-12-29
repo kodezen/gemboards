@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup, Span, Box, } from '@chakra-ui/react';
+import { Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup, Span, Box, Tabs, Image, Grid, IconButton } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
@@ -7,17 +7,31 @@ import { generateSlug } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
-import { MdOutlineSettings } from 'react-icons/md';
+import { MdOutlineSettings, MdClose, MdImage, MdGradient } from 'react-icons/md';
+import { FiUpload } from 'react-icons/fi';
 import GemBoardsTooltip from '@ZBComponents/GemBoardsTooltip';
 import AddMemberToProjectDrawer from './AddMemberToProjectDrawer';
 import { getProjectMembers } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { commonInput } from '../../../../assets/scss/chakra';
 
+const UNSPLASH_ACCESS_KEY = 'G7uOEsKz1vhQnhxPIdBiyLmze4yXolt3CCZNTH6sLvE';
+
+const DEFAULT_GRADIENTS = [
+	'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+	'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+	'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+	'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+	'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+	'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+	'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+	'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
+];
+
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
 	const dispatch = useDispatch();
-	const users = useSelector(state => state.settings.users)
-	const { projectMembers } = useSelector(state => state.projects)
+	const users = useSelector(state => state.settings.users);
+	const { projectMembers } = useSelector(state => state.projects);
 	const [totalWPUsers, setTotalWPUsers] = useState([]);
 	const [filteredUsers, setFilteredUsers] = useState(users.length > 0 ? users.map((user) => ({
 		id: user?.user_id,
@@ -28,6 +42,12 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const [search, setSearch] = useState("");
 	const [searchSelectedMembers, setSearchSelectedMembers] = useState("");
 	const [addRole, setAddRole] = useState('member');
+	
+	const [unsplashImages, setUnsplashImages] = useState([]);
+	const [unsplashPage, setUnsplashPage] = useState(1);
+	const [loadingImages, setLoadingImages] = useState(false);
+	const [showBackgroundPicker, setShowBackgroundPicker] = useState(false);
+	const [backgroundTab, setBackgroundTab] = useState('gradient');
 
 	const roleSelect = [
 		{ label: __('Admin', 'gemboards'), value: 'admin' },
@@ -44,8 +64,34 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				avatar: user?.avatar_url,
 				email: user?.email || `user${user?.id}@example.com`
 			}))
-		)
-	}
+		);
+	};
+
+	const fetchUnsplashImages = async (page = 1) => {
+		setLoadingImages(true);
+		try {
+			const response = await fetch(
+				`https://api.unsplash.com/photos?page=${page}&per_page=9&orientation=landscape`,
+				{
+					headers: {
+						Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}`
+					}
+				}
+			);
+			const data = await response.json();
+			setUnsplashImages(prev => page === 1 ? data : [...prev, ...data]);
+		} catch (error) {
+			console.error('Error fetching Unsplash images:', error);
+		} finally {
+			setLoadingImages(false);
+		}
+	};
+
+	useEffect(() => {
+		if (showBackgroundPicker && backgroundTab === 'image' && unsplashImages.length === 0) {
+			fetchUnsplashImages(1);
+		}
+	}, [showBackgroundPicker, backgroundTab]);
 
 	useEffect(() => {
 		if (values.id) {
@@ -57,7 +103,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 						name: m?.user?.username,
 						role: m?.role,
 						avatar: m?.user?.avatar,
-					}
+					};
 				});
 
 				setFieldValue('selectedMembers', selectedMember);
@@ -69,15 +115,14 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 							name: m?.user?.username,
 							role: m?.role,
 							avatar: m?.user?.avatar,
-						}
+						};
 					});
 					setFieldValue('selectedMembers', selectedMember);
 				});
 			}
 		}
-	}, [values.id])
+	}, [values.id]);
 
-	// Filter selected members for display
 	const displayedMembers = !!values?.selectedMembers.length && values?.selectedMembers?.filter(member =>
 		member?.name?.toLowerCase()?.includes(searchSelectedMembers?.toLowerCase())
 	);
@@ -90,7 +135,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 			setAddRole('member');
 		}
 	};
-
 
 	const handleRemoveMember = (userId) => {
 		const currentMembers = values.selectedMembers || [];
@@ -108,6 +152,39 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 			member.id === userId ? { ...member, role: newRole } : member
 		);
 		setFieldValue('selectedMembers', updatedMembers);
+	};
+
+	const handleGradientSelect = (gradient) => {
+		setFieldValue('background', gradient);
+		setFieldValue('background_type', 'gradient');
+	};
+
+	const handleImageSelect = (imageUrl) => {
+		setFieldValue('background', imageUrl);
+		setFieldValue('background_type', 'image');
+	};
+
+	const handleImageUpload = (event) => {
+		const file = event.target.files[0];
+		if (file) {
+			const reader = new FileReader();
+			reader.onloadend = () => {
+				setFieldValue('background', reader.result);
+				setFieldValue('background_type', 'image');
+			};
+			reader.readAsDataURL(file);
+		}
+	};
+
+	const handleLoadMoreImages = () => {
+		const nextPage = unsplashPage + 1;
+		setUnsplashPage(nextPage);
+		fetchUnsplashImages(nextPage);
+	};
+
+	const removeBackground = () => {
+		setFieldValue('background', '');
+		setFieldValue('background_type', '');
 	};
 
 	return (
@@ -147,6 +224,179 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 			</Flex>
 
 			<Flex direction="column" gap="6px" width="100%">
+				<Flex alignItems="center" justifyContent="space-between">
+					<Text fontSize="14px" fontWeight="500">
+						{__('Background', 'gemboards')}
+					</Text>
+					{values.background && (
+						<Button size="xs" variant="ghost" onClick={removeBackground}>
+							<MdClose /> {__('Remove', 'gemboards')}
+						</Button>
+					)}
+				</Flex>
+
+				{values.background ? (
+					<Box
+						width="100%"
+						height="120px"
+						borderRadius="4px"
+						overflow="hidden"
+						position="relative"
+						cursor="pointer"
+						onClick={() => setShowBackgroundPicker(!showBackgroundPicker)}
+						background={values.background_type === 'gradient' ? values.background : 'transparent'}
+					>
+						{values.background_type === 'image' && (
+							<Image
+								src={values.background}
+								width="100%"
+								height="100%"
+								objectFit="cover"
+								alt="Project background"
+							/>
+						)}
+						<Flex
+							position="absolute"
+							top="0"
+							left="0"
+							right="0"
+							bottom="0"
+							alignItems="center"
+							justifyContent="center"
+							bg="blackAlpha.400"
+							opacity="0"
+							_hover={{ opacity: 1 }}
+							transition="opacity 0.2s"
+						>
+							<Text color="white" fontSize="14px" fontWeight="500">
+								{__('Change Background', 'gemboards')}
+							</Text>
+						</Flex>
+					</Box>
+				) : (
+					<Button
+						variant="outline"
+						width="100%"
+						height="60px"
+						onClick={() => setShowBackgroundPicker(!showBackgroundPicker)}
+					>
+						<MdImage />
+						{__('Add Background', 'gemboards')}
+					</Button>
+				)}
+
+				{showBackgroundPicker && (
+					<Box
+						border="1px solid var(--gemboards-border-color)"
+						borderRadius="4px"
+						padding="16px"
+						bg="var(--gemboards-bg-color)"
+					>
+						<Tabs.Root value={backgroundTab} onValueChange={(e) => setBackgroundTab(e.value)}>
+							<Tabs.List>
+								<Tabs.Trigger value="gradient">
+									<MdGradient /> {__('Gradient', 'gemboards')}
+								</Tabs.Trigger>
+								<Tabs.Trigger value="image">
+									<MdImage /> {__('Images', 'gemboards')}
+								</Tabs.Trigger>
+								<Tabs.Trigger value="upload">
+									<FiUpload /> {__('Upload', 'gemboards')}
+								</Tabs.Trigger>
+							</Tabs.List>
+
+							<Tabs.Content value="gradient">
+								<Grid templateColumns="repeat(4, 1fr)" gap="8px" mt="12px">
+									{DEFAULT_GRADIENTS.map((gradient, idx) => (
+										<Box
+											key={idx}
+											width="100%"
+											height="60px"
+											borderRadius="4px"
+											background={gradient}
+											cursor="pointer"
+											border={values.background === gradient ? '3px solid var(--gemboards-primary-color)' : '1px solid var(--gemboards-border-color)'}
+											_hover={{ transform: 'scale(1.05)' }}
+											transition="all 0.2s"
+											onClick={() => handleGradientSelect(gradient)}
+										/>
+									))}
+								</Grid>
+							</Tabs.Content>
+
+							<Tabs.Content value="image">
+								<Grid templateColumns="repeat(3, 1fr)" gap="8px" mt="12px">
+									{unsplashImages.map((image) => (
+										<Box
+											key={image.id}
+											width="100%"
+											height="80px"
+											borderRadius="4px"
+											overflow="hidden"
+											cursor="pointer"
+											border={values.background === image.urls.regular ? '3px solid var(--gemboards-primary-color)' : '1px solid var(--gemboards-border-color)'}
+											_hover={{ transform: 'scale(1.05)' }}
+											transition="all 0.2s"
+											onClick={() => handleImageSelect(image.urls.regular)}
+										>
+											<Image
+												src={image.urls.small}
+												width="100%"
+												height="100%"
+												objectFit="cover"
+												alt={image.alt_description || 'Background'}
+											/>
+										</Box>
+									))}
+								</Grid>
+								{!loadingImages && (
+									<Button
+										width="100%"
+										variant="outline"
+										size="sm"
+										mt="12px"
+										onClick={handleLoadMoreImages}
+									>
+										{__('View More', 'gemboards')}
+									</Button>
+								)}
+								{loadingImages && (
+									<Text textAlign="center" mt="12px" fontSize="14px" color="var(--gemboards-font-color)">
+										{__('Loading...', 'gemboards')}
+									</Text>
+								)}
+							</Tabs.Content>
+
+							<Tabs.Content value="upload">
+								<Flex direction="column" alignItems="center" gap="12px" mt="12px">
+									<Input
+										type="file"
+										accept="image/*"
+										onChange={handleImageUpload}
+										display="none"
+										id="background-upload"
+									/>
+									<Button
+										as="label"
+										htmlFor="background-upload"
+										variant="outline"
+										width="100%"
+										height="100px"
+										cursor="pointer"
+									>
+										<Flex direction="column" alignItems="center" gap="8px">
+											<FiUpload size={24} />
+											<Text fontSize="14px">{__('Upload Image from PC', 'gemboards')}</Text>
+										</Flex>
+									</Button>
+								</Flex>
+							</Tabs.Content>
+						</Tabs.Root>
+					</Box>
+				)}
+			</Flex>
+
+			<Flex direction="column" gap="6px" width="100%">
 				<Flex alignItems="center" gap="6px">
 					<Text fontSize="14px" fontWeight="500">
 						{__('Description', 'gemboards')}
@@ -160,40 +410,11 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 					as={Textarea}
 					placeholder={__('Add description...', 'gemboards')}
 					height="126px"
-					borderRadius=" 4px"
+					borderRadius="4px"
 					{...commonInput}
 					name="description"
 				/>
 			</Flex>
-
-			{/* <ZenTopBar
-				title={__('Make Private', 'gemboards')}
-				titleSize="14px"
-				titleWeight="500"
-				subtitle={__('Only you and invited members have access', 'gemboards')}
-				subtitleSize="12px"
-				subtitleWeight="normal"
-				padding="0"
-				borderBottomWidth="0"
-				marginBottom="0"
-				rightContent={
-					<Field name="isPrivate">
-						{({ field }) => (
-							<CustomSwitch
-								{...field}
-								value={field.value}
-								onChange={(e) =>
-									setFieldValue(
-										'isPrivate',
-										e.target.checked
-									)
-								}
-								name="isPrivate"
-							/>
-						)}
-					</Field>
-				}
-			/> */}
 
 			<Flex gap="16px" direction="column">
 				<Flex gap="6px" width="100%" alignItems="center" justifyContent="space-between">
@@ -227,7 +448,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 							<Flex alignItems="center" gap="8px">
 								{values.selectedMembers?.length > 0 && (
 									<AvatarGroup gap="0" spaceX="-3" size="xs">
-										{values.selectedMembers.slice(0, 3).map((member,idx) => (
+										{values.selectedMembers.slice(0, 3).map((member, idx) => (
 											<Avatar.Root key={idx}>
 												<Avatar.Fallback name={member.name} />
 												<Avatar.Image src={member.avatar} />

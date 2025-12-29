@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Flex, Icon } from '@chakra-ui/react';
+import { Box, Button, Flex, Icon } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { handleDragEnd } from './helper.js';
@@ -342,70 +342,72 @@ const TaskView = () => {
                 }
             });
     };
-
+    
     return (
         <>
-            {isScrumBoard ? (
-                <ZBTabs
-                    tabs={scrumTabs}
-                    defaultValue={"Backlog"}
-                    localStorageKey="zb-board-scrum"
-                    key="zb-board-scrum"
-                    padding="0"
-                    externalItem={
-                        <Flex alignItems="center" gap="8px">
-                            <AvatarGroupList
-                                avatars={matchedBoard?.board_assignee}
-                                onClick={() => setOpenMemberDrawer(true)}
-                            />
-                            <Button
-                                variant="outline"
-                                fontSize="12px"
-                                fontWeight="500"
-                                lineHeight="16px"
-                                height="32px"
-                                marginBottom="4px"
-                                padding="4px 8px"
-                                size="xs"
-                                onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
-                            >
-                                <Icon as={IoFilter} boxSize="16px" />
-                                {__('Filter', 'gemboards')}
-                            </Button>
-                        </Flex>
-                    }
-                />
-            ) : (
-                <ZBTabs
-                    tabs={kanbanTabs}
-                    defaultValue={"List"}
-                    localStorageKey="zb-board-kanaban"
-                    key="zb-board-kanaban"
-                    padding="0"
-                    externalItem={
-                        <Flex alignItems="center" gap="8px">
-                            <AvatarGroupList
-                                avatars={matchedBoard?.board_assignee}
-                                onClick={() => setOpenMemberDrawer(true)}
-                            />
-                            <Button
-                                variant="outline"
-                                fontSize="12px"
-                                fontWeight="500"
-                                lineHeight="16px"
-                                height="32px"
-                                marginBottom="4px"
-                                padding="4px 8px"
-                                size="xs"
-                                onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
-                            >
-                                <Icon as={IoFilter} boxSize="16px" />
-                                {__('Filter', 'gemboards')}
-                            </Button>
-                        </Flex>
-                    }
-                />
-            )}
+            <Box bg={project?.background_type === "gradient" ? project?.background : ""} bgImage={project?.background_type === "image" ? `url(${project?.background})`: undefined} height="calc(100vh - 112px)" bgSize="cover" backgroundPosition="center" bgRepeat="no-repeat">
+                {isScrumBoard ? (
+                    <ZBTabs
+                        tabs={scrumTabs}
+                        defaultValue={"Backlog"}
+                        localStorageKey="zb-board-scrum"
+                        key="zb-board-scrum"
+                        padding="0"
+                        externalItem={
+                            <Flex alignItems="center" gap="8px">
+                                <AvatarGroupList
+                                    avatars={matchedBoard?.board_assignee}
+                                    onClick={() => setOpenMemberDrawer(true)}
+                                />
+                                <Button
+                                    variant="outline"
+                                    fontSize="12px"
+                                    fontWeight="500"
+                                    lineHeight="16px"
+                                    height="32px"
+                                    marginBottom="4px"
+                                    padding="4px 8px"
+                                    size="xs"
+                                    onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
+                                >
+                                    <Icon as={IoFilter} boxSize="16px" />
+                                    {__('Filter', 'gemboards')}
+                                </Button>
+                            </Flex>
+                        }
+                    />
+                ) : (
+                    <ZBTabs
+                        tabs={kanbanTabs}
+                        defaultValue={"List"}
+                        localStorageKey="zb-board-kanaban"
+                        key="zb-board-kanaban"
+                        padding="0"
+                        externalItem={
+                            <Flex alignItems="center" gap="8px">
+                                <AvatarGroupList
+                                    avatars={matchedBoard?.board_assignee}
+                                    onClick={() => setOpenMemberDrawer(true)}
+                                />
+                                <Button
+                                    variant="outline"
+                                    fontSize="12px"
+                                    fontWeight="500"
+                                    lineHeight="16px"
+                                    height="32px"
+                                    marginBottom="4px"
+                                    padding="4px 8px"
+                                    size="xs"
+                                    onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
+                                >
+                                    <Icon as={IoFilter} boxSize="16px" />
+                                    {__('Filter', 'gemboards')}
+                                </Button>
+                            </Flex>
+                        }
+                    />
+                )}
+            </Box>
 
             <TaskFilter
                 open={isOpenTaskDrawer}
