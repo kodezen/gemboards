@@ -305137,7 +305137,9 @@ const routes = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.createBrowserRou
   element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_ZBContainers_frontend_Pages_Auth_Login__WEBPACK_IMPORTED_MODULE_12__["default"], {})
 }, {
   path: '/settings',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_ZBContainers_frontend_Pages_Settings__WEBPACK_IMPORTED_MODULE_11__["default"], {})
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__.PrivateRoutes, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_ZBContainers_frontend_Pages_Settings__WEBPACK_IMPORTED_MODULE_11__["default"], {})
+  })
 }, {
   path: '*',
   element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_ZBComponents_ErrorPage__WEBPACK_IMPORTED_MODULE_14__["default"], {})

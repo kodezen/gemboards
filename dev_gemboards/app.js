@@ -69,7 +69,7 @@ const routes = createBrowserRouter(
     },
     {
       path: '/settings',
-      element: <Settings />,
+      element: <PrivateRoutes><Settings /></PrivateRoutes>,
     },
     {
       path: '*',
