@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Tasks extends AbstractAjaxHandler {
+
 	public function __construct() {
 		$this->actions = [
 			'get_dashboard_tasks'    => [
@@ -235,14 +236,21 @@ class Tasks extends AbstractAjaxHandler {
 		$user_id = get_current_user_id();
 		$task_id = intval( $request['task_id'] );
 
-		if ( ! $task_id || empty( $_FILES['file'] ) ) {
-			wp_send_json_error( [ 'message' => __( 'Missing task ID or file.', 'gemboards' ) ], 400 );
+		if ( ! $task_id ) {
+			wp_send_json_error( [ 'message' => __( 'Missing task ID.', 'gemboards' ) ], 400 );
+		}
+
+		if ( empty( $_FILES['file'] ) || ! is_array( $_FILES['file'] ) ) {
+			wp_send_json_error(
+				[ 'message' => __( 'Missing File.', 'gemboards' ) ],
+				400
+			);
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 
-		$file     = wp_unslash( $_FILES );
-		$uploaded = wp_handle_upload( $file['file'], [ 'test_form' => false ] );
+		$file     = $_FILES['file'];
+		$uploaded = wp_handle_upload( $file, [ 'test_form' => false ] );
 
 		if ( isset( $uploaded['error'] ) ) {
 			wp_send_json_error( [ 'message' => $uploaded['error'] ], 500 );
@@ -273,7 +281,12 @@ class Tasks extends AbstractAjaxHandler {
 				'date'      => current_time( 'mysql' ),
 			] );
 		} catch ( \Exception $e ) {
-			wp_send_json_error( [ 'message' => 'Failed to upload: ' . $e->getMessage() ] );
+			wp_send_json_error( [
+				'message' => sprintf(
+				// translators: %s is the actual error message.
+					__( 'Failed to upload: %s', 'gemboards' ), $e->getMessage()
+				)
+			] );
 		}
 	}
 

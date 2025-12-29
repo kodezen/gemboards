@@ -1567,7 +1567,7 @@ abstract class AbstractEntity {
 	}
 
 	/**
-	 * Set all metadata from array.
+	 * Set all metadata from an array.
 	 *
 	 * @param array $data Key/Value pairs.
 	 */
