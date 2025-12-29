@@ -1,24 +1,14 @@
 import { useState } from "react";
-import {
-    Box,
-    Flex,
-    Text,
-    Progress,
-    Button,
-    Spacer,
-    HStack,
-    Input,
-    Icon,
-} from "@chakra-ui/react";
+import { Box, Flex, Text, Progress, Button, Spacer, HStack, Input, Icon, } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import { useFormikContext } from "formik";
 import { useDispatch } from "react-redux";
 import { deleteCheckListInCard, toggleCheckListItem } from "@ZBRedux/slices/BoardSlice/checkList/checkList";
-import ZBMenu from "@ZBComponents/Chakra/GemBoardMenu";
+import GemBoardMenu from "@ZBComponents/Chakra/GemBoardMenu";
+import { makeRequestPro } from "@ZBUtils/helper";
 //icons
 import { MdCheckCircle, MdOutlineEdit, MdOutlineRadioButtonUnchecked } from "react-icons/md";
 import { LuArchive } from "react-icons/lu";
-import { makeRequestPro } from "@ZBUtils/helper";
 import { GoPlus } from "react-icons/go";
 import { BsTrash } from "react-icons/bs";
 import { add } from "../../../../../../../assets/staticIcons";
@@ -31,6 +21,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
     const [editedLabel, setEditedLabel] = useState("");
     const [editedGroupLabel, setEditedGroupLabel] = useState("");
     const [itemLabel, setItemLabel] = useState("");
+    const [justEdited, setJustEdited] = useState(false);
 
     const handleAddChecklist = (groupID) => {
         makeRequestPro('add_checklist_item', {
@@ -53,6 +44,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
     }
 
     const handleToggle = (checklist_id, groupID) => {
+        if (editingId || editingGroupId || justEdited) return;
         const group = checkListData.find((group) => Number(group.id) === Number(groupID));
         const toggledTask = group?.items?.find((item) => Number(item.id) === Number(checklist_id));
 
@@ -111,17 +103,31 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
         });
     };
 
-    const handleUpdateChecklist = (id, label) => {
+    const handleUpdateChecklist = () => {
+        if (!editedLabel || editedLabel.trim() === "") {
+            setEditingId(null);
+            setEditedLabel("");
+            return;
+        }
+
         makeRequestPro('update_checklist_item', {
             id: editingId,
             label: editedLabel
         }).then(() => {
             setCheckListData((prev) =>
-                prev.map((task) =>
-                    Number(task.id) === Number(editingId) ? { ...task, label: editedLabel } : task
-                )
+                prev.map((group) => ({
+                    ...group,
+                    items: (group.items || []).map((item) =>
+                        Number(item.id) === Number(editingId) ? { ...item, label: editedLabel } : item
+                    )
+                }))
             );
+
             setEditingId(null);
+            setEditedLabel("");
+
+            setJustEdited(true);
+            setTimeout(() => setJustEdited(false), 300);
         });
     };
 
@@ -137,6 +143,9 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
             );
             setEditingGroupId(null);
             setEditedGroupLabel("");
+
+            setJustEdited(true);
+            setTimeout(() => setJustEdited(false), 300);
         });
     };
     const handleDeleteChecklistGroup = (groupID) => {
@@ -197,7 +206,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                 )}
                             </Flex>
 
-                            <ZBMenu
+                            <GemBoardMenu
                                 btnStyles={{ height: "auto", minWidth: "auto", padding: "4px", border: "1px solid var(--gemboards-border-color)", bg: "#FFF" }}
                                 items={[
                                     {
@@ -244,7 +253,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                     w="100%"
                                     gap={'10px'}
                                     borderBottom="1px solid var(--gemboards-border-color)"
-                                    onClick={() => handleToggle(task.id, checkListGroup.id)}
+                                    onClick={() => { if (editingId || editingGroupId || justEdited) return; handleToggle(task.id, checkListGroup.id); }}
                                 >
                                     <Button
                                         variant="plain"
@@ -277,6 +286,11 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                                 e.stopPropagation();
                                                 handleUpdateChecklist()
                                             }}
+                                            onKeyDown={(e) => {
+                                                e.stopPropagation();
+                                                if (e.key === "Enter") handleUpdateChecklist();
+                                                if (e.key === "Escape") { setEditingId(null); setEditedLabel(""); }
+                                            }}
                                         />
                                     ) : (
                                         <Text
@@ -297,7 +311,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
 
                                     <Spacer />
 
-                                    <ZBMenu
+                                    <GemBoardMenu
                                         btnStyles={{ height: "auto", minWidth: "auto", padding: "4px", border: "1px solid var(--gemboards-border-color)", bg: "#FFF" }}
                                         items={[
                                             {
