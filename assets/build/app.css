@@ -2684,6 +2684,10 @@ body {
   min-height: unset;
 }
 
+.gemboards-select .gemboards-select__control:hover {
+  border: 1px solid var(--gemboards-primary-color);
+}
+
 .gemboards-select .gemboards-select__menu {
   background: #fff;
   min-width: 100%;
@@ -2753,6 +2757,10 @@ body {
 
 .gemboards-select .gemboards-select__single-value {
   color: var(--gemboards-font-black);
+}
+
+.gemboards-select .gemboards-select__indicator-separator {
+  display: none;
 }
 
 .gemboards-select--transparent .gemboards-select__control {

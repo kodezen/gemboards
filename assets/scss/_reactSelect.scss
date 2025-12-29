@@ -46,6 +46,9 @@
                     min-height: unset;
                 }
             }
+            &:hover {
+                border: 1px solid var(--gemboards-primary-color);
+            }
         }
 
         &__menu {
@@ -112,6 +115,10 @@
 
         &__single-value {
             color: var(--gemboards-font-black);
+        }
+
+        &__indicator-separator {
+            display: none;
         }
     }
 }

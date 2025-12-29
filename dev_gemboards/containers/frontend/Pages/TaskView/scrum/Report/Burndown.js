@@ -3,33 +3,66 @@ import { __ } from '@wordpress/i18n';
 import BoxView from '@ZBComponents/BoxView/BoxView';
 import { Flex, Table, Text } from '@chakra-ui/react';
 import { API, namespace_pro } from '@ZBUtils/helper';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import TableLoading from '@ZBComponents/Skeletons/TableLoading';
 import NoData from '@ZBComponents/NoData';
 import moment from 'moment';
-import { useSelector } from 'react-redux';
 import Select from 'react-select';
 
 const Burndown = () => {
     const { boardId } = useParams();
     const [data, setData] = useState();
     const [load, setLoad] = useState(false);
+    const [sprints, setSprints] = useState([]);
+    const [selectedSprint, setSelectedSprint] = useState(null);
 
     useEffect(() => {
-        const fetch = async () => {
+        const fetchSprints = async () => {
+            try {
+                const response = await API.get(`${namespace_pro}boards/${boardId}/all-sprints`);
+                const sprintData = response?.data || [];
+                
+                const sprintOptions = sprintData.map(sprint => ({
+                    value: sprint.id,
+                    label: sprint.title
+                }));
+                
+                setSprints(sprintOptions);
+                
+                if (sprintOptions.length > 0) {
+                    setSelectedSprint(sprintOptions[0]);
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        };
+
+        fetchSprints();
+    }, [boardId]);
+
+    useEffect(() => {
+        const fetchBurndownReport = async () => {
+            if (!selectedSprint) return;
+
             try {
                 setLoad(true);
-                const response = await API.get(`${namespace_pro}boards/${boardId}/sprint-burndown-reports`);;
+                const response = await API.get(
+                    `${namespace_pro}boards/${selectedSprint.value}/sprint-burndown-reports`
+                );
                 setData(response?.data);
             } catch (error) {
-                console.error(error)
+                console.error(error);
             } finally {
-                setLoad(false)
+                setLoad(false);
             }
-        }
+        };
 
-        fetch();
-    }, []);
+        fetchBurndownReport();
+    }, [selectedSprint]);
+
+    const handleSprintChange = (option) => {
+        setSelectedSprint(option);
+    };
 
     const completed = data?.completed_cards;
     const incomplete = data?.incomplete_cards;
@@ -37,18 +70,22 @@ const Burndown = () => {
 
     return (
         <Flex direction="column" gap="24px" width={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} margin="0 auto" padding="16px 16px 40px 16px">
-            {/* <Flex alignItems="center" justifyContent="space-between">
+            <Flex alignItems="center" justifyContent="space-between">
                 <Text fontSize="24px" fontWeight="500" lineHeight="32px" color="var(--gemboards-font-black)">
                     {__('Sprint reports', 'zencommunity')}
                 </Text>
+
                 <Select
                     name="sprint"
                     classNamePrefix="gemboards-select"
-                    className="gemboards-select gemboards-select--"
-                    // value={}
-                    // onChange={}
+                    className="gemboards-select gemboards-select--200"
+                    value={selectedSprint}
+                    onChange={handleSprintChange}
+                    options={sprints}
+                    isSearchable={true}
+                    placeholder={__('Select Sprint', 'zencommunity')}
                 />
-            </Flex> */}
+            </Flex>
 
             {/* <BoxView title={__('Burndown Chart', 'zencommunity')} width="100%">
             </BoxView> */}
