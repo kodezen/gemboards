@@ -166,12 +166,16 @@ class Menu {
 
 		$data = [];
 		foreach ( $projects as $project ) {
+			$settings                       = maybe_unserialize( $project->settings ) ?? [];
 			$data[ absint( $project->id ) ] = [
-				'id'    => absint( $project->id ),
-				'name'  => $project->title,
-				'slug'  => $project->slug,
-				'icon'  => $project->icon,
-				'color' => $project->color,
+				'id'              => absint( $project->id ),
+				'name'            => $project->title,
+				'slug'            => $project->slug,
+				'description'     => $project->description,
+				'icon'            => $project->icon,
+				'color'           => $project->color,
+				'background_type' => $settings['background_type'] ?? 'none',
+				'background'      => $settings['background'] ?? null,
 			];
 		}
 
