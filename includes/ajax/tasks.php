@@ -5,7 +5,6 @@ namespace GemBoards\Ajax;
 use GemBoards\Classes\AbstractAjaxHandler;
 use GemBoards\Classes\Exception\GemboardsException;
 use GemBoards\Entities\TaskAttachment;
-use GemBoards\WpOrm\DB;
 use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -76,75 +75,74 @@ class Tasks extends AbstractAjaxHandler {
 		$user_id = $request['user_id'];
 		$now     = current_time( 'Y-m-d' );
 
-		$cards_table     = Helper::BOARD_CARD_TABLE_NAME;
-		$assignees_table = Helper::CARD_ASSIGNEES_TABLE_NAME;
-		$boards_table    = Helper::BOARDS_TABLE_NAME;
-		$columns_table   = Helper::BOARD_COLUMN_TABLE_NAME;
+		$cards_last_changed     = wp_cache_get_last_changed( Helper::BOARD_CARD_TABLE_NAME );
+		$assignees_last_changed = wp_cache_get_last_changed( Helper::CARD_ASSIGNEES_TABLE_NAME );
+		$boards_last_changed    = wp_cache_get_last_changed( Helper::BOARDS_TABLE_NAME );
+		$columns_last_changed   = wp_cache_get_last_changed( Helper::BOARD_COLUMN_TABLE_NAME );
+		$cache_key              = "dashboard_tasks_{$user_id}:$cards_last_changed:$assignees_last_changed:$boards_last_changed:$columns_last_changed";
+		$cache_group            = 'gemboards_dashboard_tasks';
+		$has_cache              = wp_cache_get( $cache_key, $cache_group );
+		if ( false !== $has_cache ) {
+			wp_send_json_success( $has_cache );
+		}
 
-		$cards = ( new DB( $cards_table, 'c' ) )
-			->select( [
-				// Card fields
-				'c.id',
-				'c.task_id',
-				'c.board_id',
-				'c.column_id',
-				'c.sprint_id',
-				'c.sort_order',
-				'c.archived',
-				'c.due_date',
-				'c.is_completed',
-
-				// Assignee
-				'a.user_id' => 'ass_user_id',
-
-				// Board
-				'b.id'      => 'board_id',
-				'b.title'   => 'board_title',
-
-				// Column
-				'col.id'    => 'column_id',
-				'col.title' => 'column_title',
-			] )
-			->leftJoin( $assignees_table, 'a', 'a.card_id = c.id' )
-			->leftJoin( $boards_table, 'b', 'b.id = c.board_id' )
-			->leftJoin( $columns_table, 'col', 'col.id = c.column_id' )
-			->where( 'a.user_id', '=', $user_id )
-			->get()
-			->withSchemaMap( [
-				'c'   => \GemBoards\Schemas\CardSchema::class,
-				'a'   => \GemBoards\Schemas\CardAssigneeSchema::class,
-				'b'   => \GemBoards\Schemas\BoardSchema::class,
-				'col' => \GemBoards\Schemas\ColumnSchema::class,
-			] );
+		global $wpdb;
+		$cards = $wpdb->get_results(
+			$wpdb->prepare( "
+				SELECT
+				  c.id,
+				  c.task_id,
+				  c.board_id,
+				  c.column_id,
+				  c.sprint_id,
+				  c.sort_order,
+				  c.archived,
+				  c.due_date,
+				  c.is_completed,
+				  a.user_id AS ass_user_id,
+				  b.id AS board_id,
+				  b.title AS board_title,
+				  col.id AS column_id,
+				  col.title AS column_title
+				FROM
+				  {$wpdb->prefix}gemboards_cards AS c
+				  LEFT JOIN {$wpdb->prefix}gemboards_card_assignees AS a ON a.card_id = c.id
+				  LEFT JOIN {$wpdb->prefix}gemboards_boards AS b ON b.id = c.board_id
+				  LEFT JOIN {$wpdb->prefix}gemboards_columns AS col ON col.id = c.column_id
+				WHERE
+				  a.user_id = %d", $user_id )
+		);
 
 		$upcoming    = [];
 		$overdue     = [];
 		$no_due_date = [];
 		$completed   = [];
-
 		foreach ( $cards as $card ) {
 			if ( $card->is_completed ) {
-				$completed[] = $card->toArray();
+				$completed[] = $card;
 			} else {
 				$due = $card->due_date;
 				if ( $due ) {
 					if ( $due < $now ) {
-						$overdue[] = $card->toArray();
+						$overdue[] = $card;
 					} else {
-						$upcoming[] = $card->toArray();
+						$upcoming[] = $card;
 					}
 				} else {
-					$no_due_date[] = $card->toArray();
+					$no_due_date[] = $card;
 				}
 			}
 		}
 
-		wp_send_json_success( [
+		$response = [
 			'upcoming'    => $upcoming,
 			'overdue'     => $overdue,
 			'no_due_date' => $no_due_date,
 			'completed'   => $completed,
-		] );
+		];
+		wp_cache_set( $cache_key, $response, $cache_group );
+
+		wp_send_json_success( $response );
 	}
 
 	public function add_task_comment( $request ) {
