@@ -150,20 +150,21 @@ const ActiveSprint = ({
                             alignItems="flex-start"
                             justifyContent="center"
                             borderRadius="4px"
-                            p="2px"
                             width="100%"
                             onClick={() => setOpenColumnInput(true)}
+                            bg="#fff"
                         >
                             {!openColumnInput && (
                                 <Button
                                     width="fit-content"
                                     alignItems="center"
                                     gap="2px"
-                                    p="6px 10px"
+                                    p="4px 10px"
                                     border="1px dashed var(--gemboards-border-color)"
                                     borderRadius="4px"
                                     variant="4px"
-                                    marginBottom="24px"
+                                    bg="#fff"
+
                                 >
                                     <Icon as={GoPlus} size="sm" /> {__("Add stage", "gemboards")}
                                 </Button>

@@ -128,6 +128,7 @@ const ListRow = ({
                         p="8px 12px 8px 0"
                         borderBottom="1px solid var(--gemboards-border-color)"
                         className='gemboards-add-card-in-list'
+                        bg="#fff"
                     >
                         <Flex flexBasis="70%" align="center" justifyContent="space-between" gap="8px">
                             <Input

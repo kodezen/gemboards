@@ -86,6 +86,9 @@ const TaskView = () => {
         }
     }, [matchedBoard?.project_id, dispatch, projectMembers])
 
+    const menu = useSelector((state) => state.menu.data);
+    const project = menu?.find(item => Number(item.id) === Number(matchedBoard?.project_id));
+
     const sensors = useSensors(
         useSensor(PointerSensor, {
             activationConstraint: { distance: 5 },
@@ -342,10 +345,10 @@ const TaskView = () => {
                 }
             });
     };
-    
+
     return (
         <>
-            <Box bg={project?.background_type === "gradient" ? project?.background : ""} bgImage={project?.background_type === "image" ? `url(${project?.background})`: undefined} height="calc(100vh - 112px)" bgSize="cover" backgroundPosition="center" bgRepeat="no-repeat">
+            <Box bg={project?.background_type === "gradient" ? project?.background : ""} bgImage={project?.background_type === "image" ? `url(${project?.background})`: undefined} bgSize="cover" backgroundPosition="center" bgRepeat="no-repeat">
                 {isScrumBoard ? (
                     <ZBTabs
                         tabs={scrumTabs}

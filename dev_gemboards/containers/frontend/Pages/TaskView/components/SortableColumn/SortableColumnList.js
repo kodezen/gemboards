@@ -41,19 +41,19 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
             }}
             className="gemboards-column"
         >
-            <Icon
+            <Button
                 {...listeners}
                 aria-label="drag"
-                as={RxDragHandleDots2}
-                size="sm"
-                variant="ghost"
-                color="gray.500"
+                variant="plain"
+                minWidth="auto"
+                height="auto"
+                padding={0}
+                _hover={{ bg: "var(--gemboards-secondary-color)" }}
+                bg="#fff"
                 cursor="grab"
-                zIndex="10"
-                marginTop="6px"
-                _hover={{ bg: 'transparent', color: 'gray.700' }}
-                _active={{ cursor: 'grabbing' }}
-            />
+            >
+                <RxDragHandleDots2 />
+            </Button>
 
             <Button
                 onClick={() =>
@@ -66,8 +66,9 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
                 variant="plain"
                 minWidth="auto"
                 height="auto"
-                padding={1}
+                padding={0}
                 _hover={{ bg: "var(--gemboards-secondary-color)" }}
+                bg="#fff"
             >
                 {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
             </Button>
@@ -79,31 +80,61 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
                 gap="0px"
                 width="100%"
                 mb="0px"
-                bg="transparent"
                 {...listeners}
             >
-                <Box
-                    {...attributes}
-                    display="flex"
-                    alignItems="center"
-                    cursor="grab"
-                    padding="4px"
-                    borderRadius="4px"
-                    height="32px"
-                    bg={adjustOpacity(baseBg, 0.2)}
-                >
-                    {isEditingTitle?.isEditing ? (
-                        <InputGroup
-                            endElement={
-                                <Flex gap={1}>
-                                    <IconButton size="xs" p={1} height="auto" minWidth="auto" bg={adjustOpacity(baseBg, 0.1)} color="var(--gemboards-font-black)" _hover={{ bg: "var(--gemboards-secondary-color)", color: "var(--gemboards-font-black)" }} onClick={() => setIsEditingTitle({
-                                        isEditing: false,
-                                        title: null
-                                    })}>
-                                        <Icon as={IoClose} boxSize="12px" />
-                                    </IconButton>
-                                    <IconButton size="xs" p={1} height="auto" minWidth="auto" bg="var(--gemboards-primary-color)" color="#fff" _hover={{ opacity: 0.9 }}
-                                        onClick={() => {
+                <Box bg="#fff" borderRadius="4px">
+                    <Box
+                        {...attributes}
+                        display="flex"
+                        alignItems="center"
+                        cursor="grab"
+                        padding="4px"
+                        borderRadius="4px"
+                        height="32px"
+                        bg={adjustOpacity(baseBg, 0.2)}
+                    >
+                        {isEditingTitle?.isEditing ? (
+                            <InputGroup
+                                endElement={
+                                    <Flex gap={1}>
+                                        <IconButton size="xs" p={1} height="auto" minWidth="auto" bg={adjustOpacity(baseBg, 0.1)} color="var(--gemboards-font-black)" _hover={{ bg: "var(--gemboards-secondary-color)", color: "var(--gemboards-font-black)" }} onClick={() => setIsEditingTitle({
+                                            isEditing: false,
+                                            title: null
+                                        })}>
+                                            <Icon as={IoClose} boxSize="12px" />
+                                        </IconButton>
+                                        <IconButton size="xs" p={1} height="auto" minWidth="auto" bg="var(--gemboards-primary-color)" color="#fff" _hover={{ opacity: 0.9 }}
+                                            onClick={() => {
+                                                dispatch(updateColumn({
+                                                    id: column.id,
+                                                    board_id: column.board_id,
+                                                    column_title: isEditingTitle.title,
+                                                    column_color: column?.color,
+                                                    sort_order: column.sort_order,
+                                                }))
+                                                setIsEditingTitle({
+                                                    isEditing: false,
+                                                    title: null
+                                                })
+                                            }}
+                                        >
+                                            <Icon as={AiOutlineEnter} boxSize="12px" />
+                                        </IconButton>
+                                    </Flex>
+                                }
+                                width="60%"
+                            >
+
+                                <Input placeholder={"Click to edit"} size="xs" {...commonInput} height="26px" p={0}
+                                    value={isEditingTitle?.title}
+                                    onChange={e => {
+                                        setIsEditingTitle({
+                                            ...isEditingTitle,
+                                            title: e.target.value
+                                        })
+                                    }}
+                                    onKeyDown={e => {
+                                        if (e.key === 'Enter') {
                                             dispatch(updateColumn({
                                                 id: column.id,
                                                 board_id: column.board_id,
@@ -115,97 +146,68 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
                                                 isEditing: false,
                                                 title: null
                                             })
-                                        }}
-                                    >
-                                        <Icon as={AiOutlineEnter} boxSize="12px" />
-                                    </IconButton>
-                                </Flex>
-                            }
-                            width="60%"
-                        >
-                            
-                            <Input placeholder={"Click to edit"} size="xs" {...commonInput} height="26px" p={0}
-                                value={isEditingTitle?.title}
-                                onChange={e=> {
-                                    setIsEditingTitle({
-                                            ...isEditingTitle,
-                                            title: e.target.value
-                                        })
-                                }}
-                                onKeyDown={e => {
-                                    if(e.key === 'Enter') {
-                                        dispatch(updateColumn({
-                                                id: column.id,
-                                                board_id: column.board_id,
-                                                column_title: isEditingTitle.title,
-                                                column_color: column?.color,
-                                                sort_order: column.sort_order,
-                                            }))
-                                        setIsEditingTitle({
-                                            isEditing: false,
-                                            title: null
-                                        })
-                                    }
-                                }}
-                            />
-                        </InputGroup>
-                    ) : (
-                        <>
-                            <Flex alignItems="center" gap="8px">
-                                <Text
-                                    bg={baseBg}
-                                    color="#FFF"
-                                    fontWeight="500"
-                                    fontSize="12px"
-                                    lineHeight="16px"
-                                    borderRadius="4px"
-                                    whiteSpace="nowrap"
-                                    padding="4px"
-                                    onClick={() => setIsEditingTitle({
-                                        isEditing: !isEditingTitle.isEditing,
-                                        title: column.title
-                                    })}
-                                    cursor="pointer"
-                                >
-                                    {column?.title}
-                                </Text>
-
-                                <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.total_cards_count > 0 && column?.total_cards_count}</Text>
-                            </Flex>
-
-                            <Box display="flex" gap="4px" alignItems="center">
-                                <ZBMenu
-                                    btnStyles={{ bg: "transparent" }}
-                                    items={[
-                                        {
-                                            label: __("Delete", "gemboards"),
-                                            value: "delete",
-                                            icon: FaRegTrashAlt,
-                                            styles: {
-                                                color: "fg.error",
-                                                _hover: { bg: "bg.error", color: "fg.error" },
-                                            },
-                                            onClick: () => handleDeleteColumn(column?.id),
-                                        },
-                                    ]}
+                                        }
+                                    }}
                                 />
-
-                                {!openTaskInput && (
-                                    <Button
-                                        variant="plain"
-                                        justifyContent="flex-start"
-                                        gap="4px"
-                                        minWidth="auto"
-                                        height="auto"
-                                        padding={tabView !== "List" && 0}
-                                        onClick={() => setOpenTaskInput(true)}
+                            </InputGroup>
+                        ) : (
+                            <>
+                                <Flex alignItems="center" gap="8px">
+                                    <Text
+                                        bg={baseBg}
+                                        color="#FFF"
+                                        fontWeight="500"
+                                        fontSize="12px"
+                                        lineHeight="16px"
+                                        borderRadius="4px"
+                                        whiteSpace="nowrap"
+                                        padding="4px"
+                                        onClick={() => setIsEditingTitle({
+                                            isEditing: !isEditingTitle.isEditing,
+                                            title: column.title
+                                        })}
+                                        cursor="pointer"
                                     >
-                                        <GoPlus /> {tabView === "List" && __("Add Task", "gemboards")}
-                                    </Button>
-                                )}
-                            </Box>
-                        </>
-                    )}
+                                        {column?.title}
+                                    </Text>
+
+                                    <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.total_cards_count > 0 && column?.total_cards_count}</Text>
+                                </Flex>
+
+                                <Box display="flex" gap="4px" alignItems="center">
+                                    <ZBMenu
+                                        btnStyles={{ bg: "transparent" }}
+                                        items={[
+                                            {
+                                                label: __("Delete", "gemboards"),
+                                                value: "delete",
+                                                icon: FaRegTrashAlt,
+                                                styles: {
+                                                    color: "fg.error",
+                                                    _hover: { bg: "bg.error", color: "fg.error" },
+                                                },
+                                                onClick: () => handleDeleteColumn(column?.id),
+                                            },
+                                        ]}
+                                    />
+
+                                    {!openTaskInput && (
+                                        <Button
+                                            variant="plain"
+                                            justifyContent="flex-start"
+                                            gap="4px"
+                                            minWidth="auto"
+                                            height="auto"
+                                            padding={tabView !== "List" && 0}
+                                            onClick={() => setOpenTaskInput(true)}
+                                        >
+                                            <GoPlus /> {tabView === "List" && __("Add Task", "gemboards")}
+                                        </Button>
+                                    )}
+                                </Box>
+                            </>
+                        )}
+                    </Box>
                 </Box>
 
                 {toggleOn && (
@@ -246,7 +248,7 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
                                         onCardDateChange={(date) => handleUpdateCardDate(card, date)}
                                     />
                                 ))
-                            ) : column?.cards?.length === 0 ? (
+                            ) : !openTaskInput && column?.cards?.length === 0 ? (
                                 <Button
                                     variant="plain"
                                     justifyContent="flex-start"
@@ -257,6 +259,7 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
                                     padding="4px 8px"
                                     marginTop="8px"
                                     onClick={() => setOpenTaskInput(true)}
+                                    bg="#fff"
                                 >
                                     <GoPlus /> {__("Add Task", "gemboards")}
                                 </Button>
@@ -264,13 +267,13 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
                                 // This acts as a droppable area for empty columns
                                 <Box
                                     id={`dropzone-${column.id}`}
-                                    data-type="card-container"
-                                    data-column-id={column.id}
-                                    height="60px"
-                                    minH="60px"
-                                    border="2px dashed var(--gemboards-border-color)"
-                                    borderRadius="8px"
-                                    bg="rgba(255,255,255,0.1)"
+                                    // data-type="card-container"
+                                    // data-column-id={column.id}
+                                    // height="60px"
+                                    // minH="60px"
+                                    // border="2px dashed var(--gemboards-border-color)"
+                                    // borderRadius="8px"
+                                    // bg="rgba(255,255,255,0.1)"
                                 />
                             )}
                         </SortableContext>
@@ -299,6 +302,7 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
                         padding="4px 8px"
                         marginTop="8px"
                         onClick={() => setOpenTaskInput(true)}
+                        bg="#fff"
                     >
                         <GoPlus /> {__("Add Task", "gemboards")}
                     </Button>

@@ -151,6 +151,7 @@ const GridTab = ({
                             p="2px"
                             width="100%"
                             onClick={() => setOpenColumnInput(true)}
+                            bg="#fff"
                         >
                             {!openColumnInput && (
                                 <Button
@@ -161,6 +162,7 @@ const GridTab = ({
                                     border="1px dashed var(--gemboards-border-color)"
                                     borderRadius="4px"
                                     variant="4px"
+                                    bg="#fff"
                                 >
                                     <Icon as={GoPlus} size="sm" /> {__("Add stage", "gemboards")}
                                 </Button>

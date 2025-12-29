@@ -47,7 +47,7 @@ const ZBTabs = ({
             defaultValue={defaultValue}
         >
             {externalItem ? (
-                <Flex justifyContent="space-between" alignItems="center" borderBottom="1px solid var(--gemboards-border-color)" position="relative" padding="0 16px 0 0">
+                <Flex justifyContent="space-between" alignItems="center" borderBottom="1px solid var(--gemboards-border-color)" position="relative" padding="0 16px 0 0" bg="#fff">
                     <Tabs.List borderBottomWidth="0">
                         {tabs.map((tab) => (
                             <Tabs.Trigger
@@ -77,7 +77,7 @@ const ZBTabs = ({
                     </Tabs.List>
                 </Flex>
             ) : (
-                <Flex borderBottom="1px solid var(--gemboards-border-color)">
+                <Flex borderBottom="1px solid var(--gemboards-border-color)" bg="#fff">
                     <Tabs.List padding={padding}>
                         {tabs.map((tab) => (
                             <Tabs.Trigger

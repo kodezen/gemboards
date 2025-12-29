@@ -43,6 +43,9 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                 width: collapse ? '24px' : 'unset',
             }}
             className="gemboards-column"
+            bg="#fff"
+            mb="40px"
+            borderRadius="6px"
         >
             {collapse ? (
                 <GemBoardsTooltip content={__("Expand column", 'gemboards')} position="bottom">
@@ -61,7 +64,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             whiteSpace: "nowrap",
                             rotate: "90deg",
                             width: '24px',
-                            marginTop: '-8px',
+                            marginTop: '-6px',
                         }}
                     >
                         <Flex
@@ -72,7 +75,8 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             alignItems="center"
                             borderRadius="6px"
                             whiteSpace="nowrap"
-                            bg={adjustOpacity(baseBg, 0.2)}
+                            bg="#FFF"
+                            // bg={adjustOpacity(baseBg, 0.2)}
                         >
                             <Text
                                 bg={baseBg}
@@ -100,7 +104,6 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                         direction="column"
                         gap="8px"
                         width="264px"
-                        mb="40px"
                         bg={adjustOpacity(baseBg, 0.1)}
                         {...listeners}
                     >
@@ -312,7 +315,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                     gap="4px"
                                     minWidth="auto"
                                     height="auto"
-                                    width="auto"
+                                    width="fit-content"
                                     padding="4px 8px"
                                     marginTop="0px"
                                     onClick={() => setOpenTaskInput(true)}
@@ -352,10 +355,11 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                 gap="4px"
                                 minWidth="auto"
                                 height="auto"
-                                width="auto"
+                                width="fit-content"
                                 padding="4px 8px"
                                 marginTop="0px"
                                 onClick={() => setOpenTaskInput(true)}
+                                bg="#fff"
                             >
                                 <GoPlus /> {__("Add Task", "gemboards")}
                             </Button>
