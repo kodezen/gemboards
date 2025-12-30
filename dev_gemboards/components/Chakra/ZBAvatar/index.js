@@ -2,7 +2,7 @@ import React from 'react';
 import { Avatar, HStack, Flex, Icon, Box, Stack, Tag, VStack } from "@chakra-ui/react";
 import { GoDotFill } from 'react-icons/go';
 import { Link } from 'react-router-dom';
-import MentionParser from '@ZBComponents/Mention/MentionParser';
+import MentionParser from '@GemBoardsComponents/Mention/MentionParser';
 import { useSelector } from 'react-redux';
 import ZBLabel from '../Label/ZBLabel';
 

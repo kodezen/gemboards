@@ -1,11 +1,11 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import ReactModalFormik from '@ZBComponents/Modal/ReactFormikModal';
+import ReactModalFormik from '@GemBoardsComponents/Modal/ReactFormikModal';
 import FormInner from './FormInner';
 import { useDispatch } from 'react-redux';
-import { completeSprint, createSprint, startSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { completeSprint, createSprint, startSprint } from '@GemBoardsRedux/slices/BoardSlice/sprints/sprints';
+import { showNotification } from '@GemBoardsRedux/slices/notificationSlice/notificationSlice';
+import { getBoard } from '@GemBoardsRedux/slices/BoardSlice/BoardSlice';
 
 const CreateSprint = ({
     isOpen = false,

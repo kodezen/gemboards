@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { makeRequest } from "@ZBUtils/helper";
-import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
+import { makeRequest } from "@GemBoardsUtils/helper";
+import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
 export const addTaskComment = createAsyncThunk('zenBoards/addTaskComment', (commentData, thunkAPI) => {
     const { task_id, comment, column_id, board_id } = commentData;

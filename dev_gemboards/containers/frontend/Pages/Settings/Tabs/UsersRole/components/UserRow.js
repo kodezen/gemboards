@@ -2,7 +2,7 @@ import React from 'react';
 import { Avatar, Flex, Table, Badge, Text, Menu, Portal } from '@chakra-ui/react';
 import { HiDotsHorizontal } from 'react-icons/hi';
 import { RiUserSettingsLine } from 'react-icons/ri';
-import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
+import ZBLabel from '@GemBoardsComponents/Chakra/Label/ZBLabel';
 
 const UserRow = ({ item, index, onManagePermission }) => {
   const showName = item?.first_name || item?.last_name ? `${item?.first_name} ${item?.last_name}` : item?.username || '—';

@@ -7,11 +7,11 @@ import { horizontalListSortingStrategy, SortableContext } from "@dnd-kit/sortabl
 import SortableColumn from "../../components/SortableColumn/SortableColumn";
 import AddColumnListForm from "../../components/AddColumnListForm";
 import { GoPlus } from "react-icons/go";
-import GridTabSkeleton from "@ZBComponents/Skeletons/GridTabSkeleton";
-import { is_pro } from "@ZBUtils/helper";
-import UpgradeToProBox from "@ZBComponents/GemBoardProTags/UpgradeToProBox";
+import GridTabSkeleton from "@GemBoardsComponents/Skeletons/GridTabSkeleton";
+import { is_pro } from "@GemBoardsUtils/helper";
+import UpgradeToProBox from "@GemBoardsComponents/GemBoardProTags/UpgradeToProBox";
 import { useDispatch, useSelector } from "react-redux";
-import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
+import { upgradeProModal } from "@GemBoardsRedux/slices/upgradeToProSlice/upgradeToProSlice";
 
 /**
  * GridTab Component

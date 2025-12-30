@@ -4,11 +4,11 @@ import {
     primaryBtn,
     settingsContent,
 } from '../../../../../../assets/scss/chakra';
-import ZenTopBar from '@ZBComponents/ZenTopBar';
-import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
+import ZenTopBar from '@GemBoardsComponents/ZenTopBar';
+import ZBLabel from '@GemBoardsComponents/Chakra/Label/ZBLabel';
 import { __ } from '@wordpress/i18n';
 import { useFormikContext } from 'formik';
-import Checkbox from '@ZBComponents/Formik/Checkbox';
+import Checkbox from '@GemBoardsComponents/Formik/Checkbox';
 
 const Permission = () => {
     const { values, handleSubmit, dirty, isSubmitting } = useFormikContext();

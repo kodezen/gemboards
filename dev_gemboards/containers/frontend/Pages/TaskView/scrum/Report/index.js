@@ -2,7 +2,7 @@ import React from 'react';
 import Burndown from './Burndown';
 import Velocity from './Velocity';
 import { __ } from '@wordpress/i18n';
-import GemBoardCustomTabs from '@ZBComponents/GemBoardCustomTabs';
+import GemBoardCustomTabs from '@GemBoardsComponents/GemBoardCustomTabs';
 
 const Report = () => {
     const tabs = [

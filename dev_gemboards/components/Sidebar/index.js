@@ -1,10 +1,10 @@
 import { Flex, Text, Button, Image, Box, Separator, } from "@chakra-ui/react"
 import { __ } from '@wordpress/i18n';
 import { useLocation, useNavigate } from "react-router-dom"
-import CreateProject from "@ZBComponents/ProjectsManagement/CreateProject";
-import ZBCustomDrawer from "@ZBComponents/Chakra/GemBoardDrawer/GemBoardCustomDrawer";
-import { is_pro, plugin_root_url } from "@ZBUtils/helper";
-import GemBoardsTooltip from "@ZBComponents/GemBoardsTooltip";
+import CreateProject from "@GemBoardsComponents/ProjectsManagement/CreateProject";
+import ZBCustomDrawer from "@GemBoardsComponents/Chakra/GemBoardDrawer/GemBoardCustomDrawer";
+import { is_pro, plugin_root_url } from "@GemBoardsUtils/helper";
+import GemBoardsTooltip from "@GemBoardsComponents/GemBoardsTooltip";
 //icons
 import { RxDashboard } from "react-icons/rx";
 import { IoIosArrowForward } from "react-icons/io";

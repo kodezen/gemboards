@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
-import { addTaskComment } from '@ZBRedux/slices/BoardSlice/comments/comments';
+import { addTaskComment } from '@GemBoardsRedux/slices/BoardSlice/comments/comments';
 import Full from './Full';
 import MediumSidebar from './MediumSidebar';
 

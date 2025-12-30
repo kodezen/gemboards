@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import BoxView from '@ZBComponents/BoxView/BoxView';
+import BoxView from '@GemBoardsComponents/BoxView/BoxView';
 import { Flex, Table, Text } from '@chakra-ui/react';
-import { API, namespace_pro } from '@ZBUtils/helper';
+import { API, namespace_pro } from '@GemBoardsUtils/helper';
 import { useParams } from 'react-router-dom';
-import TableLoading from '@ZBComponents/Skeletons/TableLoading';
-import NoData from '@ZBComponents/NoData';
+import TableLoading from '@GemBoardsComponents/Skeletons/TableLoading';
+import NoData from '@GemBoardsComponents/NoData';
 import moment from 'moment';
 import Select from 'react-select';
 

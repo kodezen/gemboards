@@ -3,12 +3,12 @@ import { Avatar, AvatarGroup, Box, Button, Flex, Table, Text } from '@chakra-ui/
 import { __ } from '@wordpress/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
-import { getDashboardWeekTasks } from '@ZBRedux/slices/dashboardSlice/dashboardSlice';
+import { getDashboardWeekTasks } from '@GemBoardsRedux/slices/dashboardSlice/dashboardSlice';
 import moment from 'moment';
 import { IoFlagSharp } from 'react-icons/io5';
-import GemBoardsTooltip from '@ZBComponents/GemBoardsTooltip';
-import { is_pro, sliceString } from '@ZBUtils/helper';
-import NoData from '@ZBComponents/NoData';
+import GemBoardsTooltip from '@GemBoardsComponents/GemBoardsTooltip';
+import { is_pro, sliceString } from '@GemBoardsUtils/helper';
+import NoData from '@GemBoardsComponents/NoData';
 
 const tableHeaders = [
   { label: __('Name', 'gemboards'), htmlWidth: "52%", textAlign: "left" },

@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { current_user_id, makeRequest } from "@ZBUtils/helper";
+import { current_user_id, makeRequest } from "@GemBoardsUtils/helper";
 import { __ } from "@wordpress/i18n";
-import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
+import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
 export const getDashboardTasks = createAsyncThunk('zenBoards/getDashboardTasks', (_, thunkAPI) => {
     try {

@@ -1,6 +1,6 @@
 import { Box, Flex, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import MyTasksTab from '@ZBComponents/MyTasksTab';
+import MyTasksTab from '@GemBoardsComponents/MyTasksTab';
 
 const Tasks = () => {
   return (

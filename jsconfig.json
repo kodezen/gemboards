@@ -2,11 +2,11 @@
     "compilerOptions": {
       "baseUrl": "dev_gemboards",
       "paths": {
-        "@ZBComponents/*": ["components/*"],
-        "@ZBContainers/*": ["containers/*"],
-        "@ZBRedux/*": ["redux/*"],
-        "@ZBUtils/*": ["utils/*"],
-        "@ZBHooks/*": ["hooks/*"],
+        "@GemBoardsComponents/*": ["components/*"],
+        "@GemBoardsContainers/*": ["containers/*"],
+        "@GemBoardsRedux/*": ["redux/*"],
+        "@GemBoardsUtils/*": ["utils/*"],
+        "@GemBoardsHooks/*": ["hooks/*"],
       }
     },
     "include": ["dev_gemboards"]

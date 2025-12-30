@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Flex, Table, Text, Input, InputGroup, } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import ZenTopBar from '@ZBComponents/ZenTopBar';
-import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
+import ZenTopBar from '@GemBoardsComponents/ZenTopBar';
+import ZBLabel from '@GemBoardsComponents/Chakra/Label/ZBLabel';
 import { settingsContent } from '../../../../../../../assets/scss/chakra';
 import UserRow from './components/UserRow';
 import UserDialog from './components/UserDialog';
 import { useDispatch, useSelector } from 'react-redux';
-import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
+import { getAllUsers } from '@GemBoardsRedux/slices/settingSlice/settingSlice';
 import { CiSearch } from 'react-icons/ci';
 
 const UserRole = () => {

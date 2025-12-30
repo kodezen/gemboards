@@ -3,9 +3,9 @@ import { Badge, Box, Flex, Text } from '@chakra-ui/react';
 import SprintTasks from './SprintTasks';
 import SprintChart from './SprintChart';
 import { __ } from '@wordpress/i18n';
-import MarketingTag from '@ZBComponents/MarketingTag';
-import BoxView from '@ZBComponents/BoxView/BoxView';
-import ComingSoon from '@ZBComponents/ComingSoon';
+import MarketingTag from '@GemBoardsComponents/MarketingTag';
+import BoxView from '@GemBoardsComponents/BoxView/BoxView';
+import ComingSoon from '@GemBoardsComponents/ComingSoon';
 
 const Sprint = () => {
   return (

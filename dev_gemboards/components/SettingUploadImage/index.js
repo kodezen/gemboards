@@ -1,4 +1,4 @@
-import { API, plugin_root_url, runUploader } from '@ZBUtils/helper';
+import { API, plugin_root_url, runUploader } from '@GemBoardsUtils/helper';
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { __ } from '@wordpress/i18n';

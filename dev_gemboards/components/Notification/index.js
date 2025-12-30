@@ -2,12 +2,12 @@ import React, { useEffect, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useSelector, useDispatch } from 'react-redux';
 import { createPortal } from 'react-dom';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { showNotification } from '@GemBoardsRedux/slices/notificationSlice/notificationSlice';
 import { Button, Icon } from '@chakra-ui/react';
 import { IoMdCheckmarkCircleOutline, IoMdClose } from 'react-icons/io';
 import { IoWarningOutline } from 'react-icons/io5';
 import { MdErrorOutline, MdInfoOutline } from 'react-icons/md';
-import { notification_position } from '@ZBUtils/helper';
+import { notification_position } from '@GemBoardsUtils/helper';
 
 const iconType = (type) => {
 	switch (type) {

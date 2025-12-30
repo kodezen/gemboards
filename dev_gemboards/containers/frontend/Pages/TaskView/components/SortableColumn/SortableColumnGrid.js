@@ -3,23 +3,23 @@ import { Box, Button, Editable, Flex, Icon, IconButton, Input, InputGroup, Text,
 import { __ } from "@wordpress/i18n";
 import { SortableContext, verticalListSortingStrategy, } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import SortableCard from "@ZBComponents/Card/SortableCard";
-import ZBMenu from "@ZBComponents/Chakra/GemBoardMenu";
+import SortableCard from "@GemBoardsComponents/Card/SortableCard";
+import ZBMenu from "@GemBoardsComponents/Chakra/GemBoardMenu";
 import { adjustOpacity } from "../../helper";
 import { LuCheck, LuX } from "react-icons/lu";
 import { RiArrowLeftSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
 import GridRow from "../SingleTaskItems/GridRow";
 import { FiCheckSquare } from "react-icons/fi";
-import { updateBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
+import { updateBoard } from "@GemBoardsRedux/slices/BoardSlice/BoardSlice";
 import { useDispatch } from "react-redux";
-import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
+import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 import { FaRegTrashAlt } from "react-icons/fa";
-import GemBoardsTooltip from "@ZBComponents/GemBoardsTooltip";
+import GemBoardsTooltip from "@GemBoardsComponents/GemBoardsTooltip";
 import { commonInput } from "../../../../../../../assets/scss/chakra";
 import { AiOutlineEnter } from "react-icons/ai";
 import { IoClose } from "react-icons/io5";
-import { updateColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
+import { updateColumn } from "@GemBoardsRedux/slices/BoardSlice/columns/columns";
 
 const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getGridColumnToggleKey, currentBoard }) => {
     const dispatch = useDispatch();

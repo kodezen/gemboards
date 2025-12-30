@@ -1,8 +1,8 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box } from '@chakra-ui/react';
-import TaskCard from '@ZBComponents/Card/TaskCard';
-import NoData from '@ZBComponents/NoData';
+import TaskCard from '@GemBoardsComponents/Card/TaskCard';
+import NoData from '@GemBoardsComponents/NoData';
 import { IoSearchOutline } from 'react-icons/io5';
 
 const UpcomingTab = ({ tasks }) => {

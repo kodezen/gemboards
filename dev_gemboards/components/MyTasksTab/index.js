@@ -1,10 +1,10 @@
 import { __ } from '@wordpress/i18n';
-import Tab from '@ZBComponents/Tab';
-import CompletedTab from '@ZBComponents/MyTasksTab/CompletedTab';
-import OthersTab from '@ZBComponents/MyTasksTab/OthersTab';
-import OverDueTab from '@ZBComponents/MyTasksTab/OverDueTab';
-import UpcomingTab from '@ZBComponents/MyTasksTab/UpcomingTab';
-import { getDashboardTasks } from '@ZBRedux/slices/tasksSlice/tasksSlice';
+import Tab from '@GemBoardsComponents/Tab';
+import CompletedTab from '@GemBoardsComponents/MyTasksTab/CompletedTab';
+import OthersTab from '@GemBoardsComponents/MyTasksTab/OthersTab';
+import OverDueTab from '@GemBoardsComponents/MyTasksTab/OverDueTab';
+import UpcomingTab from '@GemBoardsComponents/MyTasksTab/UpcomingTab';
+import { getDashboardTasks } from '@GemBoardsRedux/slices/tasksSlice/tasksSlice';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 

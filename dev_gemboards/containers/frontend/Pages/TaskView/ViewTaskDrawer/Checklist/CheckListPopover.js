@@ -3,9 +3,9 @@ import { Box, Flex, Text, Progress, Button, Spacer, HStack, Input, Icon, } from 
 import { __ } from "@wordpress/i18n";
 import { useFormikContext } from "formik";
 import { useDispatch } from "react-redux";
-import { deleteCheckListInCard, toggleCheckListItem } from "@ZBRedux/slices/BoardSlice/checkList/checkList";
-import GemBoardMenu from "@ZBComponents/Chakra/GemBoardMenu";
-import { makeRequestPro } from "@ZBUtils/helper";
+import { deleteCheckListInCard, toggleCheckListItem } from "@GemBoardsRedux/slices/BoardSlice/checkList/checkList";
+import GemBoardMenu from "@GemBoardsComponents/Chakra/GemBoardMenu";
+import { makeRequestPro } from "@GemBoardsUtils/helper";
 //icons
 import { MdCheckCircle, MdOutlineEdit, MdOutlineRadioButtonUnchecked } from "react-icons/md";
 import { LuArchive } from "react-icons/lu";

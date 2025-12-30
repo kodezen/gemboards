@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { API, makeRequest, namespace } from "@ZBUtils/helper";
-import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
+import { API, makeRequest, namespace } from "@GemBoardsUtils/helper";
+import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
 export const setTaskPriority = createAsyncThunk('zenBoards/setTaskPriority', (priorityData, thunkAPI) => {
     try {

@@ -5,9 +5,9 @@ import { CSS } from '@dnd-kit/utilities';
 import { useDndMonitor } from '@dnd-kit/core';
 import { Formik } from 'formik';
 import { useDispatch } from 'react-redux';
-import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { updateCard } from '@GemBoardsRedux/slices/BoardSlice/cards/cards';
 import ColumnCard from './ColumnCard';
-import AutoSave from '@ZBComponents/Formik/AutoSave';
+import AutoSave from '@GemBoardsComponents/Formik/AutoSave';
 
 const SortableCard = ({
     card,

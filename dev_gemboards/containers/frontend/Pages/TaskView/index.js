@@ -5,10 +5,10 @@ import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { handleDragEnd } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { getBoard } from '@GemBoardsRedux/slices/BoardSlice/BoardSlice';
 import TaskFilter from './TaskFilter.js';
-import AvatarGroupList from '@ZBComponents/AvatarGroup';
-import ZBTabs from '@ZBComponents/Chakra/Tabs';
+import AvatarGroupList from '@GemBoardsComponents/AvatarGroup';
+import ZBTabs from '@GemBoardsComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
 import { ViewTaskDetails } from './ViewTaskDrawer/index.js';
@@ -17,9 +17,9 @@ import ActiveSprint from './scrum/TaskViewTabs/ActiveSprint.js';
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
-import { areColumnsEqual } from '@ZBUtils/helper.js';
+import { areColumnsEqual } from '@GemBoardsUtils/helper.js';
 import { activeIcon, reportIcon, scrumIcon } from '../../../../../assets/staticIcons/index.js';
-import { getProjectMembers } from '@ZBRedux/slices/projectSlice/projectSlice.js';
+import { getProjectMembers } from '@GemBoardsRedux/slices/projectSlice/projectSlice.js';
 import Report from './scrum/Report/index.js';
 
 const TaskView = () => {

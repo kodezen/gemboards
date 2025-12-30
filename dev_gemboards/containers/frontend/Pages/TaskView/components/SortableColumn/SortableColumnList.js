@@ -6,8 +6,8 @@ import {
     verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import SortableCard from "@ZBComponents/Card/SortableCard";
-import ZBMenu from "@ZBComponents/Chakra/GemBoardMenu";
+import SortableCard from "@GemBoardsComponents/Card/SortableCard";
+import ZBMenu from "@GemBoardsComponents/Chakra/GemBoardMenu";
 import { adjustOpacity } from "../../helper";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
@@ -18,7 +18,7 @@ import { IoClose } from "react-icons/io5";
 import { AiOutlineEnter } from "react-icons/ai";
 import { commonInput } from "../../../../../../../assets/scss/chakra";
 import { useDispatch } from "react-redux";
-import { updateColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
+import { updateColumn } from "@GemBoardsRedux/slices/BoardSlice/columns/columns";
 
 const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getListColumnToggleKey }) => {
     const dispatch = useDispatch();

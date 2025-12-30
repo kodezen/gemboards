@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
-import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
+import ZBChakraModal from '@GemBoardsComponents/Modal/ZBChakraModal';
 import CreateFolderFromInner from './CreateFolderFromInner';
 import { useDispatch, useSelector } from 'react-redux';
-import { createFolder, getFolder } from '@ZBRedux/slices/projectSlice/folderActions';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { fetchMenus, updateMenuFolder } from '@ZBRedux/slices/menuSlice/menuSlice';
+import { createFolder, getFolder } from '@GemBoardsRedux/slices/projectSlice/folderActions';
+import { showNotification } from '@GemBoardsRedux/slices/notificationSlice/notificationSlice';
+import { fetchMenus, updateMenuFolder } from '@GemBoardsRedux/slices/menuSlice/menuSlice';
 
 const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
   const { folders } = useSelector(state => state.projects);

@@ -9,7 +9,7 @@ import {
 import { cancelBtn, createBtn, primaryBtn, xCloseBtn } from '../../../assets/scss/chakra';
 import { Form, Formik } from 'formik';
 import { __ } from '@wordpress/i18n';
-import GemBoardsTooltip from '@ZBComponents/GemBoardsTooltip';
+import GemBoardsTooltip from '@GemBoardsComponents/GemBoardsTooltip';
 
 const ZBChakraModal = ({
     key,

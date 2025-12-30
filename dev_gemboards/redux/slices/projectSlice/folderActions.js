@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { handleSliceError, makeRequest } from "@ZBUtils/helper";
+import { handleSliceError, makeRequest } from "@GemBoardsUtils/helper";
 import { __ } from "@wordpress/i18n";
 
 export const createFolder = createAsyncThunk('zenBoards/createFolder', async (formData, thunkAPI) => {

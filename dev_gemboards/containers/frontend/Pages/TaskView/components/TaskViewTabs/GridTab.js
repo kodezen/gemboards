@@ -15,7 +15,7 @@ import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
 import SortableGridPlaceholder from "../SortableGridPlaceholder";
 import AddColumnListForm from "../AddColumnListForm";
-import GridTabSkeleton from "@ZBComponents/Skeletons/GridTabSkeleton";
+import GridTabSkeleton from "@GemBoardsComponents/Skeletons/GridTabSkeleton";
 import SeeMore from "../../SeeMore";
 
 /**

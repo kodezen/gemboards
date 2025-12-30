@@ -3,22 +3,22 @@ import { __ } from '@wordpress/i18n';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
-import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { setTaskPriority } from '@GemBoardsRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
+import { updateCard } from '@GemBoardsRedux/slices/BoardSlice/cards/cards';
 import { Box, Button, Editable, Flex, IconButton, Table, Text } from '@chakra-ui/react';
 import { primaryBtn } from '../../../../../../../assets/scss/chakra';
 import ListRow from '../../components/SingleTaskItems/ListRow';
-import ZBMenu from '@ZBComponents/Chakra/GemBoardMenu';
-import SortableCard from '@ZBComponents/Card/SortableCard';
-import { deleteSprint, updateSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
+import ZBMenu from '@GemBoardsComponents/Chakra/GemBoardMenu';
+import SortableCard from '@GemBoardsComponents/Card/SortableCard';
+import { deleteSprint, updateSprint } from '@GemBoardsRedux/slices/BoardSlice/sprints/sprints';
 import { handleDragEnd } from '../../helper';
 import { closestCenter, DndContext } from '@dnd-kit/core';
 // icons
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { LuArchive, LuCheck } from 'react-icons/lu';
 import { GoPlus } from 'react-icons/go';
-import { sliceString } from '@ZBUtils/helper';
-import GemBoardsTooltip from '@ZBComponents/GemBoardsTooltip';
+import { sliceString } from '@GemBoardsUtils/helper';
+import GemBoardsTooltip from '@GemBoardsComponents/GemBoardsTooltip';
 
 export default function BacklogSprint({
     index: columnIndex,

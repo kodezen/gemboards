@@ -3,16 +3,16 @@ import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
-import MarketingTag from '@ZBComponents/MarketingTag';
-import NoData from '@ZBComponents/NoData';
+import MarketingTag from '@GemBoardsComponents/MarketingTag';
+import NoData from '@GemBoardsComponents/NoData';
 import { MdOutlineChecklist } from 'react-icons/md';
-import BoxView from '@ZBComponents/BoxView/BoxView';
-import ComingSoon from '@ZBComponents/ComingSoon';
-import UpgradeToPro from '@ZBComponents/GemBoardProTags/UpgradeToPro';
-import { is_pro } from '@ZBUtils/helper';
-import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice';
-import UpgradeToProBox from '@ZBComponents/GemBoardProTags/UpgradeToProBox';
-import { getFolder } from '@ZBRedux/slices/projectSlice/folderActions';
+import BoxView from '@GemBoardsComponents/BoxView/BoxView';
+import ComingSoon from '@GemBoardsComponents/ComingSoon';
+import UpgradeToPro from '@GemBoardsComponents/GemBoardProTags/UpgradeToPro';
+import { is_pro } from '@GemBoardsUtils/helper';
+import { upgradeProModal } from '@GemBoardsRedux/slices/upgradeToProSlice/upgradeToProSlice';
+import UpgradeToProBox from '@GemBoardsComponents/GemBoardProTags/UpgradeToProBox';
+import { getFolder } from '@GemBoardsRedux/slices/projectSlice/folderActions';
 
 const FolderView = () => {
     const { projectId, folderId } = useParams();

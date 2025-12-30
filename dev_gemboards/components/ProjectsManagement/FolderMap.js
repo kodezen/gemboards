@@ -1,13 +1,13 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Icon, Text } from '@chakra-ui/react';
-import GemBoardMenu from '@ZBComponents/Chakra/GemBoardMenu';
+import GemBoardMenu from '@GemBoardsComponents/Chakra/GemBoardMenu';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
-import { API, copyToClipboard, namespace, site_url } from '@ZBUtils/helper';
-import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
+import { deleteBoard } from '@GemBoardsRedux/slices/BoardSlice/BoardSlice';
+import { deleteFolder } from '@GemBoardsRedux/slices/projectSlice/folderActions';
+import { API, copyToClipboard, namespace, site_url } from '@GemBoardsUtils/helper';
+import { fetchMenus } from '@GemBoardsRedux/slices/menuSlice/menuSlice';
 //icons
 import { GoLink } from 'react-icons/go';
 import { LuCopy, LuPencil } from 'react-icons/lu';

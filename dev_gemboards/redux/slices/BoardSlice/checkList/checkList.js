@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { makeRequestPro } from "@ZBUtils/helper";
-import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
+import { makeRequestPro } from "@GemBoardsUtils/helper";
+import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
 export const deleteCheckListInCard = createAsyncThunk('zenBoards/deleteCheckListItem', (checklistData, thunkAPI) => {
     try {

@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, Image, Text, Box } from "@chakra-ui/react"
-import { plugin_root_url } from '@ZBUtils/helper';
+import { plugin_root_url } from '@GemBoardsUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
-import { getSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
+import { getSettings } from '@GemBoardsRedux/slices/settingSlice/settingSlice';
 import { IoCheckmark } from 'react-icons/io5';
 
 const proList = [

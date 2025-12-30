@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { __ } from "@wordpress/i18n";
 import { useSortable, } from "@dnd-kit/sortable";
 import { useDispatch, useSelector } from "react-redux";
-import { deleteColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
+import { deleteColumn } from "@GemBoardsRedux/slices/BoardSlice/columns/columns";
 import { useParams } from "react-router-dom";
 import SortableColumnList from "./SortableColumnList";
 import SortableColumnGrid from "./SortableColumnGrid";

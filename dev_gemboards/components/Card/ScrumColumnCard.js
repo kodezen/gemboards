@@ -7,8 +7,8 @@ import ColumnCardPriority from './Components/ColumnCardPriority';
 import ColumnCardAddMember from './Components/ColumnCardAddMember';
 import ColumnCardDate from './Components/ColumnCardDate';
 import Select from 'react-select';
-import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
-import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@GemBoardsComponents/ZenSelect';
+import { moveCard, updateCard } from '@GemBoardsRedux/slices/BoardSlice/cards/cards';
 import { commonInput } from '../../../assets/scss/chakra';
 
 import "./styles.scss";

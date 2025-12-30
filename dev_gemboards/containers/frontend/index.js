@@ -2,11 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Box, Flex } from '@chakra-ui/react';
-import ZBSidebar from '@ZBComponents/Sidebar';
-import TopBar from '@ZBComponents/TobBar';
-import ProjectBreadcrumbs from '@ZBComponents/ProjectsManagement/ProjectBreadcrumbs';
-import { current_user_id } from '@ZBUtils/helper';
-import { fetchMenusLoading } from '@ZBRedux/slices/menuSlice/menuSlice';
+import ZBSidebar from '@GemBoardsComponents/Sidebar';
+import TopBar from '@GemBoardsComponents/TobBar';
+import ProjectBreadcrumbs from '@GemBoardsComponents/ProjectsManagement/ProjectBreadcrumbs';
+import { current_user_id } from '@GemBoardsUtils/helper';
+import { fetchMenusLoading } from '@GemBoardsRedux/slices/menuSlice/menuSlice';
 import { useDispatch } from 'react-redux';
 
 const Frontend = () => {

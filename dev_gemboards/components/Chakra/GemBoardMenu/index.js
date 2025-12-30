@@ -3,10 +3,10 @@ import { Button, Flex, Icon, Menu, Portal, Text } from "@chakra-ui/react"
 import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
 import { LuChevronRight } from "react-icons/lu";
-import { is_pro } from "@ZBUtils/helper";
-import Pro2 from "@ZBComponents/GemBoardProTags/Pro2";
-import Tag2 from "@ZBComponents/MarketingTag/Tag2";
-import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
+import { is_pro } from "@GemBoardsUtils/helper";
+import Pro2 from "@GemBoardsComponents/GemBoardProTags/Pro2";
+import Tag2 from "@GemBoardsComponents/MarketingTag/Tag2";
+import { upgradeProModal } from "@GemBoardsRedux/slices/upgradeToProSlice/upgradeToProSlice";
 import { useDispatch } from "react-redux";
 
 const renderLabel = (label) => {

@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import Select from 'react-select';
-import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
-import { capitalizeFirstLetter } from '@ZBUtils/helper';
-import { moveCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@GemBoardsComponents/ZenSelect';
+import { capitalizeFirstLetter } from '@GemBoardsUtils/helper';
+import { moveCard } from '@GemBoardsRedux/slices/BoardSlice/cards/cards';
 import { useDispatch } from 'react-redux';
 import { Icon } from '@chakra-ui/react';
 //icons

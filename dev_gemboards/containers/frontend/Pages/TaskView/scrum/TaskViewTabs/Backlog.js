@@ -7,22 +7,22 @@ import { GoPlus } from "react-icons/go";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import { useCallback } from "react";
-import SortableCard from "@ZBComponents/Card/SortableCard";
+import SortableCard from "@GemBoardsComponents/Card/SortableCard";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
-import { updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
-import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
+import { updateCard } from "@GemBoardsRedux/slices/BoardSlice/cards/cards";
+import { setTaskPriority } from "@GemBoardsRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
 import ListRow from "../../components/SingleTaskItems/ListRow";
 import SprintManagement from "../BacklogSprints/SprintManagement";
 import { useParams } from "react-router-dom";
 import { useRef } from "react";
 import { useEffect } from "react";
-import { getBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
+import { getBoard } from "@GemBoardsRedux/slices/BoardSlice/BoardSlice";
 import { handleDragEnd as handleBacklogDragEnd } from "../../helper";
-import { areColumnsEqual, is_pro } from "@ZBUtils/helper";
+import { areColumnsEqual, is_pro } from "@GemBoardsUtils/helper";
 import BacklogSprint from "../BacklogSprints";
-import ListTabSkeleton from "@ZBComponents/Skeletons/ListTabSkeleton";
-import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
-import UpgradeToProBox from "@ZBComponents/GemBoardProTags/UpgradeToProBox";
+import ListTabSkeleton from "@GemBoardsComponents/Skeletons/ListTabSkeleton";
+import { upgradeProModal } from "@GemBoardsRedux/slices/upgradeToProSlice/upgradeToProSlice";
+import UpgradeToProBox from "@GemBoardsComponents/GemBoardProTags/UpgradeToProBox";
 
 /**
  * ListTab Component

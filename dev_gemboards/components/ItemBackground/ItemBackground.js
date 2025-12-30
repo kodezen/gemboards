@@ -11,8 +11,8 @@ import {
     Button,
 } from '@chakra-ui/react';
 import { __, sprintf } from '@wordpress/i18n';
-import IconPicker from '@ZBComponents/IconPicker/IconPicker';
-import { kodeZenCustomColors } from '@ZBUtils/helper';
+import IconPicker from '@GemBoardsComponents/IconPicker/IconPicker';
+import { kodeZenCustomColors } from '@GemBoardsUtils/helper';
 import * as FaIcons from "react-icons/fa";
 import * as MdIcons from "react-icons/md";
 

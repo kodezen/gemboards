@@ -1,5 +1,5 @@
 import React from 'react';
-import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
+import { createColumn } from '@GemBoardsRedux/slices/BoardSlice/columns/columns';
 import { __ } from "@wordpress/i18n";
 import { Formik } from 'formik';
 import { useDispatch } from 'react-redux';

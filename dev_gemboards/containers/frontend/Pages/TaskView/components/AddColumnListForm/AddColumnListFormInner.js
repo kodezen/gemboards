@@ -1,8 +1,8 @@
 import React from 'react';
 import { useFormikContext } from 'formik';
 import { Box, Button, Flex, Input } from '@chakra-ui/react';
-import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
-import { generateSlug } from '@ZBUtils/helper';
+import ItemBackground from '@GemBoardsComponents/ItemBackground/ItemBackground';
+import { generateSlug } from '@GemBoardsUtils/helper';
 import { __ } from "@wordpress/i18n";
 import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';

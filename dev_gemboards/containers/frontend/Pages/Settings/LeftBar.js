@@ -7,9 +7,9 @@ import { LuSettings2 } from 'react-icons/lu';
 import { RiUserSettingsLine } from 'react-icons/ri';
 import { FiUsers } from 'react-icons/fi';
 import { IoMdNotificationsOutline } from 'react-icons/io';
-import ZBDrawer from '@ZBComponents/Chakra/GemBoardDrawer';
+import ZBDrawer from '@GemBoardsComponents/Chakra/GemBoardDrawer';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
-import { current_user_can } from '@ZBUtils/helper';
+import { current_user_can } from '@GemBoardsUtils/helper';
 
 const LeftBar = () => {
     const location = useLocation();

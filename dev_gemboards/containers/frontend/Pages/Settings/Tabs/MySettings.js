@@ -3,11 +3,11 @@ import { Box, Button, Input, Flex, Spinner, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik, Form } from 'formik';
-import ZenTopBar from '@ZBComponents/ZenTopBar';
-import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
-import { getProfileSettings, updateProfileSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
+import ZenTopBar from '@GemBoardsComponents/ZenTopBar';
+import SettingsUploadImage from '@GemBoardsComponents/SettingUploadImage';
+import { getProfileSettings, updateProfileSettings } from '@GemBoardsRedux/slices/settingSlice/settingSlice';
 import { commonInput, primaryBtn, settingsContent } from '../../../../../../assets/scss/chakra';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { showNotification } from '@GemBoardsRedux/slices/notificationSlice/notificationSlice';
 
 const MySettings = () => {
 	const dispatch = useDispatch();

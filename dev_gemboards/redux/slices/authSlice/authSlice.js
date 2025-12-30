@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { __ } from "@wordpress/i18n";
-import { API, handleSliceError, handleSliceSuccess, makeRequest, namespace } from "@ZBUtils/helper";
+import { API, handleSliceError, handleSliceSuccess, makeRequest, namespace } from "@GemBoardsUtils/helper";
 export const signIn = createAsyncThunk('gemboards/user_login', async (formData, thunkAPI) => {
     try {
         const response = await makeRequest(`user_login`, formData);

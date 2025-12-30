@@ -11,11 +11,11 @@ import {
 } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
-import { deleteTaskComment, updateTaskComment } from '@ZBRedux/slices/BoardSlice/comments/comments';
-import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
+import { deleteTaskComment, updateTaskComment } from '@GemBoardsRedux/slices/BoardSlice/comments/comments';
+import ResizeAbleTextArea from '@GemBoardsComponents/ResizeAbleTextArea';
 import { LuSendHorizontal } from 'react-icons/lu';
-import Pro1 from '@ZBComponents/GemBoardProTags/Pro1';
-import { is_pro } from '@ZBUtils/helper';
+import Pro1 from '@GemBoardsComponents/GemBoardProTags/Pro1';
+import { is_pro } from '@GemBoardsUtils/helper';
 import { FiEdit } from 'react-icons/fi';
 import { BsTrash } from 'react-icons/bs';
 import Header from './Header';

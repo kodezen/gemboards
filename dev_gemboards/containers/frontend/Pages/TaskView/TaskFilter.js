@@ -10,11 +10,11 @@ import {
   Icon,
   Checkbox,
 } from '@chakra-ui/react';
-import Dropdown from '@ZBComponents/Dropdown';
+import Dropdown from '@GemBoardsComponents/Dropdown';
 import { CiSearch } from "react-icons/ci";
-import { current_user_id, generateSlug } from '@ZBUtils/helper';
+import { current_user_id, generateSlug } from '@GemBoardsUtils/helper';
 import { Formik, Form } from 'formik';
-import MarketingTag from '@ZBComponents/MarketingTag';
+import MarketingTag from '@GemBoardsComponents/MarketingTag';
 import { FiUsers } from 'react-icons/fi';
 import { RiArrowDownSLine, RiArrowRightSLine } from 'react-icons/ri';
 

@@ -4,9 +4,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
 import { IoIosArrowForward } from 'react-icons/io';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { copyToClipboard, site_url } from '@ZBUtils/helper';
-import ZBMenu from '@ZBComponents/Chakra/GemBoardMenu';
+import { showNotification } from '@GemBoardsRedux/slices/notificationSlice/notificationSlice';
+import { copyToClipboard, site_url } from '@GemBoardsUtils/helper';
+import ZBMenu from '@GemBoardsComponents/Chakra/GemBoardMenu';
 import { LuCopy, LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon} from '../../../assets/icons';
 import { FaRegStar } from 'react-icons/fa';
@@ -15,7 +15,7 @@ import { TbDroplet } from 'react-icons/tb';
 import { HiOutlineArchive } from 'react-icons/hi';
 import CreateBoard from './CreateBoard';
 import CreateFolder from './CreateFolder';
-import ProjectBreadCrumbSkeleton from '@ZBComponents/Skeletons/ProjectBreadCrumbSkeleton';
+import ProjectBreadCrumbSkeleton from '@GemBoardsComponents/Skeletons/ProjectBreadCrumbSkeleton';
 
 const ProjectBreadcrumbs = () => {
     const { projectId, boardId, folderId } = useParams();

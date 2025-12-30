@@ -2,7 +2,7 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { AvatarFallback, AvatarImage, AvatarRoot, Button, Flex, Spinner, Tag, Text } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
+import { addMemberToBoard } from '@GemBoardsRedux/slices/BoardSlice/boardMember/boardMember';
 import { RiCloseLargeLine } from "react-icons/ri";
 
 const AddMemberDropdown = ({

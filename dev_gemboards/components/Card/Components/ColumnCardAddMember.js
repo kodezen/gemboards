@@ -1,12 +1,12 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
+import SelectAndAddMembers from '@GemBoardsComponents/SelectAndAddMembers';
 import { Avatar, AvatarGroup, Button, Icon } from '@chakra-ui/react';
 import { RiCloseLargeLine } from 'react-icons/ri';
-import { plugin_root_url } from '@ZBUtils/helper';
+import { plugin_root_url } from '@GemBoardsUtils/helper';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
-import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
+import { removeMemberFromCard } from '@GemBoardsRedux/slices/BoardSlice/cardMember/cardMember';
 import { FiUserPlus } from 'react-icons/fi';
 
 const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab, projectID, boardType }) => {

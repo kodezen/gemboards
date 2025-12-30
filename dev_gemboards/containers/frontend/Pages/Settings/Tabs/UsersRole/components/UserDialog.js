@@ -3,8 +3,8 @@ import { Button, Dialog, Portal, Separator, Fieldset, Flex, Text, Avatar, CloseB
 import Select from 'react-select';
 import { __ } from '@wordpress/i18n';
 import { useDispatch } from 'react-redux';
-import { promoteToAdmin, updateUserRole } from '@ZBRedux/slices/userSlice/userSlice';
-import { current_user_can } from '@ZBUtils/helper';
+import { promoteToAdmin, updateUserRole } from '@GemBoardsRedux/slices/userSlice/userSlice';
+import { current_user_can } from '@GemBoardsUtils/helper';
 
 const ROLE_OPTIONS = [
   { label: __('Manager', 'text-domain'), value: 'manager' },

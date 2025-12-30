@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { API } from "@ZBUtils/helper";
-import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
+import { API } from "@GemBoardsUtils/helper";
+import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
 export const createSprint = createAsyncThunk('zenBoards/createSprint', (formData, thunkAPI) => {
     try {

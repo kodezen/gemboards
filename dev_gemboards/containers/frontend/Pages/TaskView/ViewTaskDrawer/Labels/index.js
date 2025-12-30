@@ -11,7 +11,7 @@ import {
   Icon,
 } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
-import { API, namespace } from '@ZBUtils/helper';
+import { API, namespace } from '@GemBoardsUtils/helper';
 import { GoPencil, GoTrash } from 'react-icons/go';
 import { RiArrowLeftSLine } from 'react-icons/ri';
 import { IoMdClose } from 'react-icons/io';

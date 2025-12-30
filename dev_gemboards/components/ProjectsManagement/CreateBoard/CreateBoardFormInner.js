@@ -3,8 +3,8 @@ import { Box, Text, Flex, Input, Textarea, Tag, HStack, Icon, Span } from '@chak
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import Select from 'react-select';
-import IconColor from '@ZBComponents/IconColor';
-import { generateSlug, kodeZenCustomColors } from '@ZBUtils/helper';
+import IconColor from '@GemBoardsComponents/IconColor';
+import { generateSlug, kodeZenCustomColors } from '@GemBoardsUtils/helper';
 import { boardIcon } from '../../../../assets/staticIcons';
 import { commonInput } from '../../../../assets/scss/chakra';
 

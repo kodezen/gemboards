@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, makeRequest, namespace } from "@ZBUtils/helper";
+import { API, makeRequest, namespace } from "@GemBoardsUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "../notificationSlice/notificationSlice";
 

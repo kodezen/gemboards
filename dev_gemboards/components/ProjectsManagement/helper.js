@@ -1,4 +1,4 @@
-import { current_user_id } from "@ZBUtils/helper";
+import { current_user_id } from "@GemBoardsUtils/helper";
 
 export const getInitialValues = (id = null, projectsData = null, members = null) => {
     if (id && projectsData) {

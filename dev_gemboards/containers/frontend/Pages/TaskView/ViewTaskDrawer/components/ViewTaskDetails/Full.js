@@ -2,13 +2,13 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, Editable, } from '@chakra-ui/react';
 import Select from 'react-select';
-import MentionParser from '@ZBComponents/Mention/MentionParser';
-import { plugin_root_url } from '@ZBUtils/helper';
+import MentionParser from '@GemBoardsComponents/Mention/MentionParser';
+import { plugin_root_url } from '@GemBoardsUtils/helper';
 import { RiCloseLargeLine } from 'react-icons/ri';
 import { GoPlus } from 'react-icons/go';
 import { IoIosCheckboxOutline } from 'react-icons/io';
-import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
+import SelectAndAddMembers from '@GemBoardsComponents/SelectAndAddMembers';
+import { removeMemberFromCard } from '@GemBoardsRedux/slices/BoardSlice/cardMember/cardMember';
 import Checklist from '../../Checklist';
 import CardDate from '../cardDate';
 import { loadingIcon } from '../../../../../../../../assets/icons';
@@ -19,7 +19,7 @@ import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
 import { add, editPen, flag, user } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
-import PostTextWithMention from '@ZBComponents/PostTextWithMention';
+import PostTextWithMention from '@GemBoardsComponents/PostTextWithMention';
 import SprintPoint from '../SprintPoint';
 
 const Full = (props) => {

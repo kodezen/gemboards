@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, Text } from '@chakra-ui/react';
 import Select from 'react-select';
-import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
+import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@GemBoardsComponents/ZenSelect';
 //icons
 import { RiCloseLargeLine } from "react-icons/ri";
-import { moveCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { moveCard } from '@GemBoardsRedux/slices/BoardSlice/cards/cards';
 import { useDispatch } from 'react-redux';
 
 const MoveCardDropdown = ({

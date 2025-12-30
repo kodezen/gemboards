@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Form, Formik } from 'formik';
 import { __ } from '@wordpress/i18n';
-import GemBoardsMenu from '@ZBComponents/GemBoardsMenu';
+import GemBoardsMenu from '@GemBoardsComponents/GemBoardsMenu';
 import { suffixClassNames, contentClassNames } from './helper';
 import {
 	MdFullscreen,

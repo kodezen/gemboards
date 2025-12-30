@@ -13,11 +13,11 @@ import Tasks from './TasksMenu';
 import { sidebarMenus } from './helper';
 import Preferences from './PreferencesMenu';
 import Activities from './ActivitiesMenu';
-import ZbAvatar from '@ZBComponents/Avatar';
-import { is_admin } from '@ZBUtils/helper';
+import ZbAvatar from '@GemBoardsComponents/Avatar';
+import { is_admin } from '@GemBoardsUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
-import { getProfileSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
+import { getProfileSettings } from '@GemBoardsRedux/slices/settingSlice/settingSlice';
 
 const Profile = () => {
     const profileSettings = useSelector((state) => state.settings.profileSettings);

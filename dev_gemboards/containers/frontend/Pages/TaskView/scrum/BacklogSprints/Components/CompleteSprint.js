@@ -2,13 +2,13 @@ import React, { useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Flex, Input, Span, Text } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
-import ReactModalFormik from '@ZBComponents/Modal/ReactFormikModal';
+import ReactModalFormik from '@GemBoardsComponents/Modal/ReactFormikModal';
 import Select from 'react-select';
 import { ZBInput } from '../../../../../../../../assets/scss/chakra';
 import { useDispatch } from 'react-redux';
-import { completeSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
-import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { completeSprint } from '@GemBoardsRedux/slices/BoardSlice/sprints/sprints';
+import { getBoard } from '@GemBoardsRedux/slices/BoardSlice/BoardSlice';
+import { showNotification } from '@GemBoardsRedux/slices/notificationSlice/notificationSlice';
 
 const CompleteSprintForm = ({ completeSprintOptions }) => {
     const { values, setFieldValue } = useFormikContext();

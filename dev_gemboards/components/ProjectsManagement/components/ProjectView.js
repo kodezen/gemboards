@@ -3,11 +3,11 @@ import { Box, Button, Flex, HStack, Skeleton, SkeletonCircle, Text } from '@chak
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
-import NoData from '@ZBComponents/NoData';
+import NoData from '@GemBoardsComponents/NoData';
 import { CiFolderOn } from 'react-icons/ci';
 import { MdOutlineChecklist } from 'react-icons/md';
-import BoxView from '@ZBComponents/BoxView/BoxView';
-import ComingSoon from '@ZBComponents/ComingSoon';
+import BoxView from '@GemBoardsComponents/BoxView/BoxView';
+import ComingSoon from '@GemBoardsComponents/ComingSoon';
 
 const ProjectView = () => {
     const { projectId } = useParams();

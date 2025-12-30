@@ -9,10 +9,10 @@ import Permission from './Tabs/Permission';
 import UsersRole from './Tabs/UsersRole';
 import ZenBoardSettings from './Tabs/ZenBoardSettings';
 import { useLocation } from 'react-router-dom';
-import { getSettings, updateSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
+import { getSettings, updateSettings } from '@GemBoardsRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
-import { current_user_can, site_url } from '@ZBUtils/helper';
-import SettingsSkeleton from '@ZBComponents/Skeletons/SettingsSkeleton';
+import { current_user_can, site_url } from '@GemBoardsUtils/helper';
+import SettingsSkeleton from '@GemBoardsComponents/Skeletons/SettingsSkeleton';
 
 const Settings = () => {
   const { data: settings, isSettingsFetching } = useSelector((state) => state?.settings);
