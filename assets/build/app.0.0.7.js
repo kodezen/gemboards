@@ -1110,7 +1110,7 @@ const ColumnCard = ({
   const currentBoard = [...kanbanBoard, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
   const isScrumBoard = currentBoard?.board_type === 'scrum';
   const isKanbanBoard = currentBoard?.board_type === 'kanban';
-  const tabView = isScrumBoard ? localStorage.getItem("zb-board-scrum") || "ActiveSprint" : localStorage.getItem("zb-board-kanaban") || "List";
+  const tabView = isScrumBoard ? localStorage.getItem("zb-board-scrum") || "ActiveSprint" : localStorage.getItem("zb-board-kanban") || "List";
   const isListTab = tabView === "List" || tabView === "Backlog";
   const priorityOptions = [{
     value: 'high',
@@ -23664,7 +23664,7 @@ const AddColumnListFormInner = ({
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.boards);
   const currentBoard = [...kanbanBoards, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
   const isScrumBoard = currentBoard?.board_type === 'scrum';
-  const tabView = isScrumBoard ? localStorage.getItem("zb-board-scrum") || "ActiveSprint" : localStorage.getItem("zb-board-kanaban") || "List";
+  const tabView = isScrumBoard ? localStorage.getItem("zb-board-scrum") || "ActiveSprint" : localStorage.getItem("zb-board-kanban") || "List";
   const isListTab = tabView === "List";
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.Fragment, {
     children: isListTab ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
@@ -25036,7 +25036,7 @@ const SortableColumn = ({
   });
   const baseBg = column?.color;
   const isScrumBoard = currentBoard?.board_type === 'scrum';
-  const tabView = isScrumBoard ? localStorage.getItem("zb-board-scrum") || "ActiveSprint" : localStorage.getItem("zb-board-kanaban") || "List";
+  const tabView = isScrumBoard ? localStorage.getItem("zb-board-scrum") || "ActiveSprint" : localStorage.getItem("zb-board-kanban") || "List";
   const isListTab = tabView === "List";
   const columnId = column?.id;
   const handleDeleteColumn = column_id => {
@@ -27056,9 +27056,9 @@ const TaskView = () => {
   const [openCardId, setOpenCardId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useDispatch)();
   const {
-    boardId: urlBoardId
+    boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_6__.useParams)();
-  const matchedBoard = boards?.find(item => Number(item.id) === Number(urlBoardId));
+  const matchedBoard = boards?.find(item => Number(item.id) === Number(boardId));
   const [page, setPage] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1);
   const [hasMore, setHasMore] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
   const matchedColumns = (_matchedBoard$columns = matchedBoard?.columns) !== null && _matchedBoard$columns !== void 0 ? _matchedBoard$columns : [];
@@ -27073,7 +27073,7 @@ const TaskView = () => {
     setHasMore(true);
     isLoadingMoreRef.current = false;
     dispatch((0,_GemBoardsRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_10__.getBoard)({
-      boardId: urlBoardId,
+      boardId,
       page: 1,
       isInitialLoad: true
     })).then(({
@@ -27091,7 +27091,7 @@ const TaskView = () => {
     }).catch(() => {
       setIsLoading(false);
     });
-  }, [urlBoardId, isBacklogTab, dispatch]);
+  }, [boardId, isBacklogTab, dispatch]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (!matchedBoard?.columns?.length) return;
     if (!isLoadingMoreRef.current && !(0,_GemBoardsUtils_helper_js__WEBPACK_IMPORTED_MODULE_22__.areColumnsEqual)(matchedColumns, allColumnsRef.current)) {
@@ -27375,7 +27375,7 @@ const TaskView = () => {
       }, "zb-board-scrum") : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_26__.jsx)(_GemBoardsComponents_Chakra_Tabs__WEBPACK_IMPORTED_MODULE_13__["default"], {
         tabs: kanbanTabs,
         defaultValue: "List",
-        localStorageKey: "zb-board-kanaban",
+        localStorageKey: "zb-board-kanban",
         padding: "0",
         externalItem: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_26__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
           alignItems: "center",
@@ -27399,7 +27399,7 @@ const TaskView = () => {
             }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter', 'gemboards')]
           })]
         })
-      }, "zb-board-kanaban")
+      }, "zb-board-kanban")
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_26__.jsx)(_TaskFilter_js__WEBPACK_IMPORTED_MODULE_11__["default"], {
       open: isOpenTaskDrawer,
       onClose: () => {

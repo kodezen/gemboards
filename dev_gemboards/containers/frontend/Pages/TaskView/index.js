@@ -35,8 +35,8 @@ const TaskView = () => {
     const [currentColumnId, setCurrentColumnId] = useState(null);
     const [openCardId, setOpenCardId] = useState(null);
     const dispatch = useDispatch();
-    const { boardId: urlBoardId } = useParams();
-    const matchedBoard = boards?.find((item) => Number(item.id) === Number(urlBoardId));
+    const { boardId } = useParams();
+    const matchedBoard = boards?.find((item) => Number(item.id) === Number(boardId));
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
     const matchedColumns = matchedBoard?.columns ?? [];
@@ -52,7 +52,7 @@ const TaskView = () => {
         setHasMore(true);
         isLoadingMoreRef.current = false;
         
-        dispatch(getBoard({ boardId: urlBoardId, page: 1, isInitialLoad: true }))
+        dispatch(getBoard({ boardId , page: 1, isInitialLoad: true }))
             .then(({ payload }) => {
                 const incoming = payload?.columns || [];
                 allColumnsRef.current = incoming;
@@ -69,7 +69,7 @@ const TaskView = () => {
             .catch(() => {
                 setIsLoading(false);
             });
-    }, [urlBoardId, isBacklogTab, dispatch]);
+    }, [boardId, isBacklogTab, dispatch]);
 
     useEffect(() => {
         if (!matchedBoard?.columns?.length) return;
@@ -383,8 +383,8 @@ const TaskView = () => {
                     <ZBTabs
                         tabs={kanbanTabs}
                         defaultValue={"List"}
-                        localStorageKey="zb-board-kanaban"
-                        key="zb-board-kanaban"
+                        localStorageKey="zb-board-kanban"
+                        key="zb-board-kanban"
                         padding="0"
                         externalItem={
                             <Flex alignItems="center" gap="8px">

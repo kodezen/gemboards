@@ -76,7 +76,7 @@ const ColumnCard = ({
     const isKanbanBoard = currentBoard?.board_type === 'kanban';
     const tabView = isScrumBoard
         ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
-        : (localStorage.getItem("zb-board-kanaban") || "List");
+        : (localStorage.getItem("zb-board-kanban") || "List");
     const isListTab = tabView === "List" || tabView === "Backlog";
 
     const priorityOptions = [

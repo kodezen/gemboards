@@ -62,7 +62,7 @@ const SortableColumn = ({
 
   const tabView = isScrumBoard
     ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
-    : (localStorage.getItem("zb-board-kanaban") || "List");
+    : (localStorage.getItem("zb-board-kanban") || "List");
   const isListTab = tabView === "List";
   const columnId = column?.id;
 
