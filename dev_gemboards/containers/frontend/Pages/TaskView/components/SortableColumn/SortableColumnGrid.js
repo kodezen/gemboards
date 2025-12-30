@@ -29,7 +29,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
         isEditing: false,
         title: null
     });
-
+    
     return (
         <Flex
             alignItems="flex-start"
@@ -42,7 +42,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                 opacity: isDragging ? 0.5 : 1,
                 width: collapse ? '24px' : 'unset',
             }}
-            className="gemboards-column"
+            className="gemboards-column-grid"
             bg="#fff"
             mb="40px"
             borderRadius="6px"

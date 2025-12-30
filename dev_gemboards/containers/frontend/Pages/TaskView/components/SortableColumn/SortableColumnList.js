@@ -22,7 +22,7 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
         isEditing: false,
         title: null
     });
-
+    
     return (
         <div
             key={`column_${column.id}`}

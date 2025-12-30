@@ -1350,6 +1350,10 @@ const ColumnCard = ({
     currentBoard,
     setColumns
   };
+  const scrumTabGridView = isScrumBoard && localStorage.getItem(`zb-board-scrum-${boardId}`) === "ActiveSprint";
+  const kanbanTabGridView = isScrumBoard && localStorage.getItem(`zb-board-kanban-${boardId}`);
+  // console.log({ isKanbanBoard, isScrumBoard, kanbanTabGridView });
+
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.Fragment, {
     children: [isKanbanBoard && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_KanbanColumnCard__WEBPACK_IMPORTED_MODULE_13__["default"], {
       ...updateProps
@@ -1406,7 +1410,7 @@ const ColumnCardAddMember = ({
   handleRemoveMember,
   btnStyles,
   height,
-  isListTab,
+  kanbanTabGridView,
   projectID,
   boardType
 }) => {
@@ -1530,7 +1534,7 @@ const ColumnCardDate = ({
   columnIndex,
   cardIndex,
   formCard,
-  isListTab,
+  kanbanTabGridView,
   btnStyles
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.Fragment, {
@@ -1549,14 +1553,14 @@ const ColumnCardDate = ({
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Icon, {
         as: react_icons_rx__WEBPACK_IMPORTED_MODULE_5__.RxCalendar,
         boxSize: "16px"
-      }), " ", dueDate ? moment__WEBPACK_IMPORTED_MODULE_6___default()(dueDate).format("MMM DD") : isListTab ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set Dates", "gemboards") : null]
+      }), " ", dueDate ? moment__WEBPACK_IMPORTED_MODULE_6___default()(dueDate).format("MMM DD") : kanbanTabGridView ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set Dates", "gemboards") : null]
     }), isOpenAddDate && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_GemBoardsContainers_frontend_Pages_TaskView_ViewTaskDrawer_CustomDateSelector__WEBPACK_IMPORTED_MODULE_4__["default"], {
       setIsOpen: setOpenAddDate,
       columnIndex: columnIndex,
       cardIndex: cardIndex,
       cardData: formCard,
-      top: isListTab ? "100%" : "45%",
-      left: isListTab ? "60%" : "0",
+      top: kanbanTabGridView ? "100%" : "45%",
+      left: kanbanTabGridView ? "60%" : "0",
       dropDownType: 'listView'
     })]
   });
@@ -1598,7 +1602,7 @@ __webpack_require__.r(__webpack_exports__);
 const ColumnCardPriority = ({
   priorityOptions,
   priorityValue,
-  isListTab
+  kanbanTabGridView
 }) => {
   const {
     values,
@@ -1611,12 +1615,12 @@ const ColumnCardPriority = ({
       children: priorityOptions.find(opt => opt.value === priorityValue)?.label || /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
         alignItems: "center",
         gap: 1,
-        border: !isListTab ? "1px solid var(--gemboards-border-color)" : "",
-        padding: !isListTab ? "4px" : "0",
+        border: !kanbanTabGridView ? "1px solid var(--gemboards-border-color)" : "",
+        padding: !kanbanTabGridView ? "4px" : "0",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Icon, {
           as: react_icons_lu__WEBPACK_IMPORTED_MODULE_3__.LuFlag,
           boxSize: "16px"
-        }), isListTab && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+        }), kanbanTabGridView && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
           fontWeight: "500",
           color: "var(--gemboards-font-color)",
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Priority', 'gemboards')
@@ -1624,7 +1628,7 @@ const ColumnCardPriority = ({
       })
     }),
     classNamePrefix: "gemboards-select",
-    className: `gemboards-select gemboards-select--task-column-priority ${!isListTab ? "gemboards-select--task-column-priority-grid" : null}`,
+    className: `gemboards-select gemboards-select--task-column-priority ${!kanbanTabGridView ? "gemboards-select--task-column-priority-grid" : null}`,
     value: priorityOptions.find(opt => opt.value === values?.priority?.slug || opt.value === values?.priority) || null,
     onChange: selected => {
       const currentValue = values?.priority?.slug || values?.priority;
@@ -1680,24 +1684,24 @@ const ColumnCardTitle = ({
   columnMenu,
   columnTile,
   setIsEditingTitle,
-  isListTab,
+  kanbanTabGridView,
   setOpenCardId
 }) => {
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_6__.useNavigate)();
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
-    alignItems: !isListTab && !isEditingTitle ? "center" : "flex-start",
+    alignItems: !kanbanTabGridView && !isEditingTitle ? "center" : "flex-start",
     justifyContent: "space-between",
-    direction: !isListTab && isEditingTitle && "column",
+    direction: !kanbanTabGridView && isEditingTitle && "column",
     onClick: () => {
       if (isEditingTitle) return;
       setOpenCardId(null);
       navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
     },
-    padding: !isListTab && "6px 12px",
+    padding: !kanbanTabGridView && "6px 12px",
     children: [columnTile, isEditingTitle ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
       alignItems: "center",
       gap: 1,
-      m: !isListTab && isEditingTitle ? "8px 0 0 0" : "0 0 0 8px",
+      m: !kanbanTabGridView && isEditingTitle ? "8px 0 0 0" : "0 0 0 8px",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
         size: "xs",
         bg: "var(--gemboards-primary-color)",
@@ -1797,14 +1801,15 @@ const KanbanColumnCard = ({
   titleDraft,
   handleDone,
   setIsEditingTitle,
-  isListTab,
+  // kanbanTabGridView,
   handleRemoveMember,
   formCard,
   setOpenAddDate
 }) => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.boards.data);
+  const kanbanTabGridView = localStorage.getItem(`zb-board-kanban-${boardId}`) === "List";
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
-    children: isListTab ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
+    children: kanbanTabGridView ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableRoot, {
         size: "sm",
         margin: 0,
@@ -1833,7 +1838,7 @@ const KanbanColumnCard = ({
                 columnMenu: columnMenu,
                 columnTile: columnTile,
                 setIsEditingTitle: setIsEditingTitle,
-                isListTab: isListTab,
+                kanbanTabGridView: kanbanTabGridView,
                 setOpenCardId: setOpenCardId
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableCell, {
@@ -1863,7 +1868,7 @@ const KanbanColumnCard = ({
                 columnIndex: columnIndex,
                 cardIndex: cardIndex,
                 formCard: formCard,
-                isListTab: isListTab
+                kanbanTabGridView: kanbanTabGridView
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableCell, {
               htmlWidth: "15%",
@@ -1871,7 +1876,7 @@ const KanbanColumnCard = ({
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_ColumnCardPriority__WEBPACK_IMPORTED_MODULE_6__["default"], {
                 priorityOptions: priorityOptions,
                 priorityValue: priorityValue,
-                isListTab: isListTab
+                kanbanTabGridView: kanbanTabGridView
               })
             })]
           })
@@ -1900,7 +1905,7 @@ const KanbanColumnCard = ({
         columnMenu: columnMenu,
         columnTile: columnTile,
         setIsEditingTitle: setIsEditingTitle,
-        isListTab: isListTab,
+        kanbanTabGridView: kanbanTabGridView,
         setOpenCardId: setOpenCardId
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
         borderTop: "1px solid var(--gemboards-border-color)",
@@ -1910,7 +1915,7 @@ const KanbanColumnCard = ({
           gap: 2,
           padding: "6px 12px",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_ColumnCardAddMember__WEBPACK_IMPORTED_MODULE_7__["default"], {
-            isListTab: isListTab,
+            kanbanTabGridView: kanbanTabGridView,
             hasAssignees: hasAssignees,
             disableAssigneeEdit: disableAssigneeEdit,
             handleRemoveMember: handleRemoveMember,
@@ -1919,7 +1924,7 @@ const KanbanColumnCard = ({
             cardData: cardData,
             btnStyles: {
               mt: !hasAssignees ? "-4px" : "-2px",
-              padding: !hasAssignees && !isListTab ? "4px" : "0px",
+              padding: !hasAssignees && !kanbanTabGridView ? "4px" : "0px",
               border: !hasAssignees ? "1px solid var(--gemboards-border-color)" : "none"
             },
             height: "20px"
@@ -1930,7 +1935,7 @@ const KanbanColumnCard = ({
             columnIndex: columnIndex,
             cardIndex: cardIndex,
             formCard: formCard,
-            isListTab: isListTab,
+            kanbanTabGridView: kanbanTabGridView,
             btnStyles: {
               padding: "4px",
               border: "1px solid var(--gemboards-border-color)"
@@ -1938,7 +1943,7 @@ const KanbanColumnCard = ({
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_ColumnCardPriority__WEBPACK_IMPORTED_MODULE_6__["default"], {
             priorityOptions: priorityOptions,
             priorityValue: priorityValue,
-            isListTab: isListTab,
+            kanbanTabGridView: kanbanTabGridView,
             btnStyles: {
               padding: "4px",
               border: "1px solid var(--gemboards-border-color)"
@@ -25039,6 +25044,8 @@ const SortableColumn = ({
   const tabView = isScrumBoard ? localStorage.getItem("zb-board-scrum") || "ActiveSprint" : localStorage.getItem("zb-board-kanban") || "List";
   const isListTab = tabView === "List";
   const columnId = column?.id;
+  const scrumTabGridView = isScrumBoard && localStorage.getItem(`zb-board-scrum-${boardId}`) === "ActiveSprint";
+  const kanbanTabGridView = !isScrumBoard && localStorage.getItem(`zb-board-kanban-${boardId}`) === "Grid";
   const handleDeleteColumn = column_id => {
     dispatch((0,_GemBoardsRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_4__.deleteColumn)({
       column_id,
@@ -25097,9 +25104,9 @@ const SortableColumn = ({
     currentBoard
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.Fragment, {
-    children: isListTab ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_SortableColumnList__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    children: scrumTabGridView || kanbanTabGridView ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_SortableColumnGrid__WEBPACK_IMPORTED_MODULE_7__["default"], {
       ...props
-    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_SortableColumnGrid__WEBPACK_IMPORTED_MODULE_7__["default"], {
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_SortableColumnList__WEBPACK_IMPORTED_MODULE_6__["default"], {
       ...props
     })
   });
@@ -25217,7 +25224,7 @@ const SortableColumnGrid = ({
       opacity: isDragging ? 0.5 : 1,
       width: collapse ? '24px' : 'unset'
     },
-    className: "gemboards-column",
+    className: "gemboards-column-grid",
     bg: "#fff",
     mb: "40px",
     borderRadius: "6px",
@@ -27058,15 +27065,21 @@ const TaskView = () => {
   const {
     boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_6__.useParams)();
-  const matchedBoard = boards?.find(item => Number(item.id) === Number(boardId));
+  const matchedBoard = boards?.find(item => String(item.id) === String(boardId));
   const [page, setPage] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1);
   const [hasMore, setHasMore] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
   const matchedColumns = (_matchedBoard$columns = matchedBoard?.columns) !== null && _matchedBoard$columns !== void 0 ? _matchedBoard$columns : [];
   const [columns, setColumns] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(matchedColumns);
   const allColumnsRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(matchedColumns);
   const isScrumBoard = matchedBoard?.board_type === 'scrum';
-  const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'Backlog';
+  const isBacklogTab = matchedBoard?.board_type === 'scrum' ? localStorage.getItem(`zb-board-scrum-${boardId}`) === 'Backlog' : false;
   const isLoadingMoreRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
+  console.log({
+    isScrumBoard,
+    isBacklogTab,
+    matchedBoard,
+    boardId
+  });
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     // setIsLoading(true);
     setPage(1);
@@ -27131,7 +27144,7 @@ const TaskView = () => {
     setIsLoading(true);
     isLoadingMoreRef.current = true;
     dispatch((0,_GemBoardsRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_10__.getBoard)({
-      boardId: urlBoardId,
+      boardId,
       page: nextPage,
       isLoadMore: true
     })).then(({
@@ -27185,7 +27198,7 @@ const TaskView = () => {
   const props = {
     handleDragStart,
     sensors,
-    handleDragEnd: event => (0,_helper_js__WEBPACK_IMPORTED_MODULE_8__.handleDragEnd)(event, setActiveCard, matchedColumns, dispatch, setColumns, urlBoardId),
+    handleDragEnd: event => (0,_helper_js__WEBPACK_IMPORTED_MODULE_8__.handleDragEnd)(event, setActiveCard, matchedColumns, dispatch, setColumns, boardId),
     setActiveColumn,
     setActiveCard,
     columns,
@@ -27291,7 +27304,7 @@ const TaskView = () => {
     }
     setColumns(nextColumns);
     dispatch((0,_GemBoardsRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_10__.getBoard)({
-      boardId: urlBoardId,
+      boardId,
       stage,
       search,
       assignee_ids: assignee_ids_arr.join(','),
@@ -27348,7 +27361,7 @@ const TaskView = () => {
       children: isScrumBoard ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_26__.jsx)(_GemBoardsComponents_Chakra_Tabs__WEBPACK_IMPORTED_MODULE_13__["default"], {
         tabs: scrumTabs,
         defaultValue: "Backlog",
-        localStorageKey: "zb-board-scrum",
+        localStorageKey: `zb-board-scrum-${boardId}`,
         padding: "0",
         externalItem: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_26__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
           alignItems: "center",
@@ -27372,10 +27385,10 @@ const TaskView = () => {
             }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter', 'gemboards')]
           })]
         })
-      }, "zb-board-scrum") : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_26__.jsx)(_GemBoardsComponents_Chakra_Tabs__WEBPACK_IMPORTED_MODULE_13__["default"], {
+      }, `zb-board-scrum-${boardId}`) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_26__.jsx)(_GemBoardsComponents_Chakra_Tabs__WEBPACK_IMPORTED_MODULE_13__["default"], {
         tabs: kanbanTabs,
         defaultValue: "List",
-        localStorageKey: "zb-board-kanban",
+        localStorageKey: `zb-board-kanban-${boardId}`,
         padding: "0",
         externalItem: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_26__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
           alignItems: "center",
@@ -27399,7 +27412,7 @@ const TaskView = () => {
             }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter', 'gemboards')]
           })]
         })
-      }, "zb-board-kanban")
+      }, `zb-board-kanban-${boardId}`)
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_26__.jsx)(_TaskFilter_js__WEBPACK_IMPORTED_MODULE_11__["default"], {
       open: isOpenTaskDrawer,
       onClose: () => {
@@ -30223,7 +30236,7 @@ function Backlog() {
   }, [matchedSprints]);
   const getColumnToggleKey = id => `zb-backlog-create-${id}`;
   const [toggleOn, setToggleOn] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
-    const toggleState = localStorage.getItem(getColumnToggleKey(`backlog-${matchedBoard.id}`));
+    const toggleState = localStorage.getItem(getColumnToggleKey(`backlog-${matchedBoard?.id}`));
     return toggleState === null ? true : toggleState === "true";
   });
   const handleDragStart = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(event => {
@@ -30250,7 +30263,7 @@ function Backlog() {
       content: card.description,
       excerpt: "",
       card_data: {
-        board_id: (_card$board_id = card.board_id) !== null && _card$board_id !== void 0 ? _card$board_id : matchedBoard.id,
+        board_id: (_card$board_id = card.board_id) !== null && _card$board_id !== void 0 ? _card$board_id : matchedBoard?.id,
         column_id: 0,
         due_date: date,
         sort_order: card.sort_order || 0,
@@ -30264,7 +30277,7 @@ function Backlog() {
     dispatch((0,_GemBoardsRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_14__.setTaskPriority)({
       task_id: card.task_id,
       priority,
-      board_id: matchedBoard.id,
+      board_id: matchedBoard?.id,
       column_id: 0,
       sprint_id: 0
     }));
@@ -30287,7 +30300,7 @@ function Backlog() {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_25__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Button, {
             onClick: () => setToggleOn(prev => {
               const newValue = !prev;
-              localStorage.setItem(getColumnToggleKey(`backlog-${matchedBoard.id}`), newValue);
+              localStorage.setItem(getColumnToggleKey(`backlog-${matchedBoard?.id}`), newValue);
               return newValue;
             }),
             variant: "plain",
@@ -30416,7 +30429,7 @@ function Backlog() {
                 collisionDetection: _dnd_kit_core__WEBPACK_IMPORTED_MODULE_7__.closestCenter,
                 onDragEnd: event => (0,_helper__WEBPACK_IMPORTED_MODULE_19__.handleDragEnd)(event, setActiveId, [], dispatch, () => {}, urlBoardId, false, true, backlogCards),
                 children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_25__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_8__.SortableContext, {
-                  id: `Sortable-${matchedBoard.id}`,
+                  id: `Sortable-${matchedBoard?.id}`,
                   items: (backlogCards !== null && backlogCards !== void 0 ? backlogCards : []).map(c => `card-${c.id}`),
                   strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_8__.verticalListSortingStrategy,
                   children: ((_backlogCards$length = backlogCards?.length) !== null && _backlogCards$length !== void 0 ? _backlogCards$length : 0) > 0 ? backlogCards.map((card, cardIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_25__.jsx)(_GemBoardsComponents_Card_SortableCard__WEBPACK_IMPORTED_MODULE_11__["default"], {
@@ -30944,6 +30957,12 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
           state.scrumBoards = [action.payload];
           return;
         }
+        const foundScrum = state.scrumBoards.find(item => Number(item.id) === Number(action.payload.id));
+        if (!foundScrum) {
+          // Add newly fetched scrum board when not present
+          state.scrumBoards = [...state.scrumBoards, action.payload];
+          return;
+        }
         state.scrumBoards = state.scrumBoards.map(item => {
           if (Number(item.id) === Number(action.payload.id)) {
             if (isLoadMore && item.columns) {
@@ -30965,6 +30984,12 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
       }
       if (!state.data.length) {
         state.data = [action.payload];
+        return;
+      }
+      const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
+      if (!foundData) {
+        // Add newly fetched kanban board when not present
+        state.data = [...state.data, action.payload];
         return;
       }
       state.data = state.data.map(item => {

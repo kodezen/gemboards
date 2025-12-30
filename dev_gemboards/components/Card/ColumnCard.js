@@ -240,7 +240,11 @@ const ColumnCard = ({
         currentBoard,
         setColumns
     };
-    
+
+    const scrumTabGridView = isScrumBoard && localStorage.getItem(`zb-board-scrum-${boardId}`) === "ActiveSprint";
+    const kanbanTabGridView = isScrumBoard && localStorage.getItem(`zb-board-kanban-${boardId}`);
+    // console.log({ isKanbanBoard, isScrumBoard, kanbanTabGridView });
+
     return (
         <>
             {isKanbanBoard && (

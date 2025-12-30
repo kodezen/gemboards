@@ -5,7 +5,7 @@ import { LuFlag } from 'react-icons/lu';
 import { useFormikContext } from 'formik';
 import { Flex, Icon, Text } from '@chakra-ui/react';
 
-const ColumnCardPriority = ({ priorityOptions, priorityValue, isListTab }) => {
+const ColumnCardPriority = ({ priorityOptions, priorityValue, kanbanTabGridView }) => {
     const { values, setFieldValue } = useFormikContext();
 
     return (
@@ -15,9 +15,9 @@ const ColumnCardPriority = ({ priorityOptions, priorityValue, isListTab }) => {
             placeholder={
                 <>
                     {priorityOptions.find(opt => opt.value === priorityValue)?.label || (
-                        <Flex alignItems="center" gap={1} border={!isListTab ? "1px solid var(--gemboards-border-color)" : ""} padding={!isListTab ? "4px" : "0"}>
+                        <Flex alignItems="center" gap={1} border={!kanbanTabGridView ? "1px solid var(--gemboards-border-color)" : ""} padding={!kanbanTabGridView ? "4px" : "0"}>
                             <Icon as={LuFlag} boxSize="16px" />
-                            {isListTab &&
+                            {kanbanTabGridView &&
                                 <Text fontWeight="500" color="var(--gemboards-font-color)">
                                     {__('Select Priority', 'gemboards')}
                                 </Text>
@@ -27,7 +27,7 @@ const ColumnCardPriority = ({ priorityOptions, priorityValue, isListTab }) => {
                 </>
             }
             classNamePrefix="gemboards-select"
-            className={`gemboards-select gemboards-select--task-column-priority ${!isListTab ? "gemboards-select--task-column-priority-grid" : null}`}
+            className={`gemboards-select gemboards-select--task-column-priority ${!kanbanTabGridView ? "gemboards-select--task-column-priority-grid" : null}`}
             value={
                 priorityOptions.find(
                     opt =>

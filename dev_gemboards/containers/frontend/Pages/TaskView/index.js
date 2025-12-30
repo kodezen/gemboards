@@ -36,16 +36,19 @@ const TaskView = () => {
     const [openCardId, setOpenCardId] = useState(null);
     const dispatch = useDispatch();
     const { boardId } = useParams();
-    const matchedBoard = boards?.find((item) => Number(item.id) === Number(boardId));
+    const matchedBoard = boards?.find((item) => String(item.id) === String(boardId));
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
     const matchedColumns = matchedBoard?.columns ?? [];
     const [columns, setColumns] = useState(matchedColumns);
     const allColumnsRef = useRef(matchedColumns);
     const isScrumBoard = matchedBoard?.board_type === 'scrum';
-    const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'Backlog';
+    const isBacklogTab = matchedBoard?.board_type === 'scrum'
+        ? localStorage.getItem(`zb-board-scrum-${boardId}`) === 'Backlog'
+        : false;
     const isLoadingMoreRef = useRef(false);
-
+    
+    console.log({isScrumBoard, isBacklogTab, matchedBoard, boardId});
     useEffect(() => {
         // setIsLoading(true);
         setPage(1);
@@ -118,7 +121,7 @@ const TaskView = () => {
         setIsLoading(true);
         isLoadingMoreRef.current = true;
 
-        dispatch(getBoard({ boardId: urlBoardId, page: nextPage, isLoadMore: true }))
+        dispatch(getBoard({ boardId, page: nextPage, isLoadMore: true }))
             .then(({ payload }) => {
                 const nextCols = payload?.columns || [];
 
@@ -170,7 +173,7 @@ const TaskView = () => {
     const props = {
         handleDragStart,
         sensors,
-        handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedColumns, dispatch, setColumns, urlBoardId),
+        handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedColumns, dispatch, setColumns, boardId),
         setActiveColumn,
         setActiveCard,
         columns,
@@ -291,7 +294,7 @@ const TaskView = () => {
         setColumns(nextColumns);
 
         dispatch(getBoard({
-            boardId: urlBoardId,
+            boardId,
             stage,
             search,
             assignee_ids: assignee_ids_arr.join(','),
@@ -353,8 +356,8 @@ const TaskView = () => {
                     <ZBTabs
                         tabs={scrumTabs}
                         defaultValue={"Backlog"}
-                        localStorageKey="zb-board-scrum"
-                        key="zb-board-scrum"
+                        localStorageKey={`zb-board-scrum-${boardId}`}
+                        key={`zb-board-scrum-${boardId}`}
                         padding="0"
                         externalItem={
                             <Flex alignItems="center" gap="8px">
@@ -383,8 +386,8 @@ const TaskView = () => {
                     <ZBTabs
                         tabs={kanbanTabs}
                         defaultValue={"List"}
-                        localStorageKey="zb-board-kanban"
-                        key="zb-board-kanban"
+                        localStorageKey={`zb-board-kanban-${boardId}`}
+                        key={`zb-board-kanban-${boardId}`}
                         padding="0"
                         externalItem={
                             <Flex alignItems="center" gap="8px">

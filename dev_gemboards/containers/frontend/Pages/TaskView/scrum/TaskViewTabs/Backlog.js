@@ -104,7 +104,7 @@ export default function Backlog() {
 
     const getColumnToggleKey = (id) => `zb-backlog-create-${id}`;
     const [toggleOn, setToggleOn] = useState(() => {
-        const toggleState = localStorage.getItem(getColumnToggleKey(`backlog-${matchedBoard.id}`));
+        const toggleState = localStorage.getItem(getColumnToggleKey(`backlog-${matchedBoard?.id}`));
         return toggleState === null ? true : toggleState === "true";
     });
 
@@ -133,7 +133,7 @@ export default function Backlog() {
             content: card.description,
             excerpt: "",
             card_data: {
-                board_id: card.board_id ?? matchedBoard.id,
+                board_id: card.board_id ?? matchedBoard?.id,
                 column_id: 0,
                 due_date: date,
                 sort_order: card.sort_order || 0,
@@ -150,7 +150,7 @@ export default function Backlog() {
             setTaskPriority({
                 task_id: card.task_id,
                 priority,
-                board_id: matchedBoard.id,
+                board_id: matchedBoard?.id,
                 column_id: 0,
                 sprint_id: 0,
             })
@@ -177,7 +177,7 @@ export default function Backlog() {
                                 onClick={() =>
                                     setToggleOn((prev) => {
                                         const newValue = !prev;
-                                        localStorage.setItem(getColumnToggleKey(`backlog-${matchedBoard.id}`), newValue);
+                                        localStorage.setItem(getColumnToggleKey(`backlog-${matchedBoard?.id}`), newValue);
                                         return newValue;
                                     })
                                 }
@@ -275,7 +275,7 @@ export default function Backlog() {
                                         }
                                     >
                                         <SortableContext
-                                            id={`Sortable-${matchedBoard.id}`}
+                                            id={`Sortable-${matchedBoard?.id}`}
                                             items={(backlogCards ?? []).map((c) => `card-${c.id}`)}
                                             strategy={verticalListSortingStrategy}
                                         >

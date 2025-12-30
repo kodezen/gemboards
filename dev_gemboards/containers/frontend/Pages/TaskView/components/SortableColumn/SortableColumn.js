@@ -65,6 +65,9 @@ const SortableColumn = ({
     : (localStorage.getItem("zb-board-kanban") || "List");
   const isListTab = tabView === "List";
   const columnId = column?.id;
+  
+  const scrumTabGridView = isScrumBoard && localStorage.getItem(`zb-board-scrum-${boardId}`) === "ActiveSprint";
+  const kanbanTabGridView = !isScrumBoard && localStorage.getItem(`zb-board-kanban-${boardId}`) === "Grid";
 
   const handleDeleteColumn = (column_id) => {
     dispatch(deleteColumn({ column_id, board_id: currentBoard?.id }));
@@ -125,10 +128,10 @@ const SortableColumn = ({
 
   return (
     <>
-      {isListTab ? (
-        <SortableColumnList {...props} />
-      ) : (
+      {scrumTabGridView || kanbanTabGridView ? (
         <SortableColumnGrid {...props} />
+      ) : (
+        <SortableColumnList {...props} />
       )}
     </>
   );

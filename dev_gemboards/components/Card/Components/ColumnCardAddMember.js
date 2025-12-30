@@ -9,7 +9,7 @@ import { useDispatch } from 'react-redux';
 import { removeMemberFromCard } from '@GemBoardsRedux/slices/BoardSlice/cardMember/cardMember';
 import { FiUserPlus } from 'react-icons/fi';
 
-const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab, projectID, boardType }) => {
+const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, kanbanTabGridView, projectID, boardType }) => {
     const { setFieldValue, values } = useFormikContext();
     const dispatch = useDispatch();
 
