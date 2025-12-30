@@ -14,25 +14,30 @@ import AddMemberToProjectDrawer from './AddMemberToProjectDrawer';
 import { getProjectMembers } from '@GemBoardsRedux/slices/projectSlice/projectSlice';
 import { commonInput } from '../../../../assets/scss/chakra';
 import EmptyState from './EmptyState';
+import GemBoardCustomTabs from '@GemBoardsComponents/GemBoardCustomTabs';
 
 const gradients = [
-	'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-	'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-	'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-	'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-	'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-	'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
-	'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
-	'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
-	'rgb(0, 121, 191)',
-	'rgb(210, 144, 52)',
-	'rgb(81, 152, 57)',
-	'rgb(176, 70, 50)',
-	'rgb(137, 96, 158)',
-	'rgb(205, 90, 145)',
-	'rgb(75, 191, 107)',
-	'rgb(0, 174, 204)',
-	'rgb(131, 140, 145)',
+	'linear-gradient(180deg, #56CCF2 0%, #2F80ED 100%)',
+	'linear-gradient(180deg, #F7FF00 0%, #DB36A4 100%)',
+	'linear-gradient(180deg, #E1EEC3 0%, #F05053 100%)',
+	'linear-gradient(180deg, #FEAC5E 0%, #C779D0 50%, #4BC0C8 100%)',
+	'linear-gradient(180deg, #5433FF 0%, #20BDFF 50%, #4BC0C8 100%)',
+	'linear-gradient(180deg, #8364E8 0%, #D397FA 67.13%)',
+	'linear-gradient(180deg, #F40752 0%, #F9AB8F 67.13%)',
+	'linear-gradient(180deg, #6FE3E1 0%, #5257E5 100%)',
+	'linear-gradient(180deg, #26C5F3 0%, #B429F9 100%)',
+];
+
+const solids = [
+	'#3D1D86',
+	'#124B68',
+	'#1A7569',
+	'#8B1852',
+	'#C0EAFF',
+	'#CAC0FF',
+	'#FFD9C0',
+	'#C0D5FF',
+	'#EAECF0',
 ];
 
 // will remove after getting images from designer
@@ -181,7 +186,56 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		setFieldValue('background', '');
 		setFieldValue('background_type', '');
 	};
-	
+
+	const tabs = [
+		{
+			label: __('Gradient', 'zencommunity'),
+			value: 'gradient',
+			content: (
+
+				<Grid templateColumns="repeat(3, 1fr)" gap="8px">
+					{gradients.map((gradient, idx) => (
+						<Box
+							key={idx}
+							width="100%"
+							height="40px"
+							borderRadius="4px"
+							background={gradient}
+							cursor="pointer"
+							border={values.background === gradient ? '3px solid var(--gemboards-primary-color)' : '1px solid var(--gemboards-border-color)'}
+							_hover={{ transform: 'scale(1.05)' }}
+							transition="all 0.2s"
+							onClick={() => handleGradientSelect(gradient)}
+						/>
+					))}
+				</Grid>
+			),
+		},
+		{
+			label: __('Solid', 'zencommunity'),
+			value: 'solid',
+			content: (
+
+				<Grid templateColumns="repeat(3, 1fr)" gap="8px">
+					{solids.map((gradient, idx) => (
+						<Box
+							key={idx}
+							width="100%"
+							height="40px"
+							borderRadius="4px"
+							background={gradient}
+							cursor="pointer"
+							border={values.background === gradient ? '3px solid var(--gemboards-primary-color)' : '1px solid var(--gemboards-border-color)'}
+							_hover={{ transform: 'scale(1.05)' }}
+							transition="all 0.2s"
+							onClick={() => handleGradientSelect(gradient)}
+						/>
+					))}
+				</Grid>
+			),
+		},
+	];
+
 	return (
 		<Flex flexDirection="column" gap="24px">
 			<Flex direction="column" gap="6px" width="100%">
@@ -315,40 +369,50 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 					padding="0 16px 16px 16px"
 					bg="var(--gemboards-bg-color)"
 				>
-					<Tabs.Root value={backgroundTab} onValueChange={(e) => setBackgroundTab(e.value)}>
-						<Tabs.List>
-							<Tabs.Trigger value="gradient">
-								<MdGradient /> {__('Gradient', 'gemboards')}
+					<Tabs.Root value={backgroundTab} onValueChange={(e) => setBackgroundTab(e.value)} variant="unstyled">
+						<Tabs.List borderBottom="1px solid var(--gemboards-border-color)" width="100%">
+							<Tabs.Trigger
+								value="gradient"
+								color="var(--gemboards-font-color)"
+								_selected={{
+									borderBottom: "2px solid var(--gemboards-primary-color)",
+									color: "var(--gemboards-primary-color)",
+								}}
+							>
+								<MdGradient /> {__('Colors', 'gemboards')}
 							</Tabs.Trigger>
-							<Tabs.Trigger value="image">
+							<Tabs.Trigger
+								value="image"
+								color="var(--gemboards-font-color)"
+								_selected={{
+									borderBottom: "2px solid var(--gemboards-primary-color)",
+									color: "var(--gemboards-primary-color)",
+								}}
+							>
 								<MdImage /> {__('Images', 'gemboards')}
 							</Tabs.Trigger>
-							<Tabs.Trigger value="upload">
+							<Tabs.Trigger
+								value="upload"
+								color="var(--gemboards-font-color)"
+								_selected={{
+									borderBottom: "2px solid var(--gemboards-primary-color)",
+									color: "var(--gemboards-primary-color)",
+								}}
+							>
 								<FiUpload /> {__('Upload', 'gemboards')}
 							</Tabs.Trigger>
 						</Tabs.List>
 
-						<Tabs.Content value="gradient" mt="0">
-							<Grid templateColumns="repeat(6, 1fr)" gap="8px">
-								{gradients.map((gradient, idx) => (
-									<Box
-										key={idx}
-										width="64px"
-										height="40px"
-										borderRadius="4px"
-										background={gradient}
-										cursor="pointer"
-										border={values.background === gradient ? '3px solid var(--gemboards-primary-color)' : '1px solid var(--gemboards-border-color)'}
-										_hover={{ transform: 'scale(1.05)' }}
-										transition="all 0.2s"
-										onClick={() => handleGradientSelect(gradient)}
-									/>
-								))}
-							</Grid>
+						<Tabs.Content value="gradient" mt="0" p="0">
+							<GemBoardCustomTabs
+								tabs={tabs}
+								defaultTab="gradient"
+								contentPadding="0"
+							/>
 						</Tabs.Content>
 
 						<Tabs.Content value="image" mt="0">
-							<Grid templateColumns="repeat(3, 1fr)" gap="8px" mt="12px">
+							<Grid templateColumns="repeat(3, 1fr)" gap="8px">
 								{images.map((imgUrl, idx) => (
 									<Box
 										key={idx}
@@ -375,7 +439,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 						</Tabs.Content>
 
 						<Tabs.Content value="upload" mt="0">
-							<Flex direction="column" alignItems="center" gap="12px" mt="12px">
+							<Flex direction="column" alignItems="center" gap="12px">
 								<Input
 									type="file"
 									accept="image/*"
