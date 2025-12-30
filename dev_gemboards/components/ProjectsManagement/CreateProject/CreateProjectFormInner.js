@@ -3,7 +3,7 @@ import { Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup, Span, Bo
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import ItemBackground from '@GemBoardsComponents/ItemBackground/ItemBackground';
-import { generateSlug } from '@GemBoardsUtils/helper';
+import { generateSlug, plugin_root_url } from '@GemBoardsUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllUsers } from '@GemBoardsRedux/slices/settingSlice/settingSlice';
 import { reactRenderIcon } from '@GemBoardsComponents/IconPicker/helper';
@@ -37,15 +37,15 @@ const gradients = [
 
 // will remove after getting images from designer
 const images = [
-	'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80',
-	'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=400&q=80',
-	'https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=400&q=80',
-	'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80',
-	'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
-	'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=400&q=80',
-	'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=400&q=80',
-	'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=400&q=80',
-	'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=400&q=80',
+	plugin_root_url + "/assets/images/project/bg1.png",
+	plugin_root_url + "/assets/images/project/bg2.png",
+	plugin_root_url + "/assets/images/project/bg3.png",
+	plugin_root_url + "/assets/images/project/bg4.png",
+	plugin_root_url + "/assets/images/project/bg5.png",
+	plugin_root_url + "/assets/images/project/bg6.png",
+	plugin_root_url + "/assets/images/project/bg7.png",
+	plugin_root_url + "/assets/images/project/bg8.png",
+	plugin_root_url + "/assets/images/project/bg9.png",
 ];
 
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
