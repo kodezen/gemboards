@@ -10388,6 +10388,8 @@ const EmptyState = () => {
     justifyContent: "center",
     gap: 2,
     mt: "10px",
+    position: "relative",
+    zIndex: "1",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Flex, {
       direction: "column",
       gap: 2,
