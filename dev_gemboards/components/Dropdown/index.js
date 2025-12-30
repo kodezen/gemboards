@@ -1,5 +1,5 @@
-import React, { cloneElement } from "react";
-import { __ } from '@wordpress/i18n';
+import React from "react";
+import { __, sprintf } from '@wordpress/i18n';
 import {
   Button,
   PopoverBody,
@@ -134,14 +134,26 @@ const Dropdown = ({
     <PopoverRoot cursor="pointer" size={popoverSize} placement={popoverPlacement}>
       <PopoverTrigger asChild>
         <Button variant="outline" size={size}>
-          {__(popoverTriggerLabel, "gemboards")}
+          {/* translators: %s: popoverTriggerLabel */}
+          {sprintf(
+            __('%s', 'gemboards'),
+            popoverTriggerLabel,
+          )}
         </Button>
       </PopoverTrigger>
 
       <Portal>
         <PopoverPositioner>
           <PopoverContent minWidth={width}>
-            {label && <PopoverHeader>{__(label, "gemboards")}</PopoverHeader>}
+            {label && (
+              <PopoverHeader>
+                {/* translators: %s: label */}
+                {sprintf(
+                  __('%s', 'gemboards'),
+                  label,
+                )}
+              </PopoverHeader>
+            )}
             <PopoverBody>{selectElement}</PopoverBody>
           </PopoverContent>
         </PopoverPositioner>

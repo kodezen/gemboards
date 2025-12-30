@@ -2855,7 +2855,7 @@ const GemBoardDrawer = ({
               fontSize: "sm",
               fontWeight: "semibold",
               lineHeight: "28px",
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)(title, "gemboards")
+              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)('%s', 'gemboards'), title)
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
               gap: 1,
               children: [resize && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
@@ -3914,14 +3914,14 @@ const Dropdown = ({
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Button, {
         variant: "outline",
         size: size,
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(popoverTriggerLabel, "gemboards")
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'gemboards'), popoverTriggerLabel)
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Portal, {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverPositioner, {
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverContent, {
           minWidth: width,
           children: [label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverHeader, {
-            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(label, "gemboards")
+            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'gemboards'), label)
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverBody, {
             children: selectElement
           })]
@@ -5276,7 +5276,7 @@ const IconColor = ({
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverTitle, {
                 fontWeight: "medium",
                 color: "var(--gemboards-text-color)",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)(textTitle, 'gemboards')
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)('%s', 'gemboards'), textTitle)
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
                 spacing: 2,
                 paddingBlock: '16px',
@@ -5305,7 +5305,7 @@ const IconColor = ({
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverTitle, {
                 fontWeight: "medium",
                 color: "var(--gemboards-text-color)",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)(bgTitle, 'gemboards')
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)('%s', 'gemboards'), bgTitle)
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
                 spacing: 2,
                 paddingBlock: '16px',
@@ -5518,9 +5518,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__);
 /* harmony import */ var _ZBComponents_IconPicker_IconPicker__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ZBComponents/IconPicker/IconPicker */ "./dev_gemboards/components/IconPicker/IconPicker.js");
-/* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.mjs");
-/* harmony import */ var react_icons_md__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/md */ "./node_modules/react-icons/md/index.mjs");
-/* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_gemboards/utils/helper.js");
+/* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_gemboards/utils/helper.js");
+/* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.mjs");
+/* harmony import */ var react_icons_md__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-icons/md */ "./node_modules/react-icons/md/index.mjs");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__);
 
@@ -5532,8 +5532,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const allIcons = {
-  ...react_icons_fa__WEBPACK_IMPORTED_MODULE_12__,
-  ...react_icons_md__WEBPACK_IMPORTED_MODULE_13__
+  ...react_icons_fa__WEBPACK_IMPORTED_MODULE_13__,
+  ...react_icons_md__WEBPACK_IMPORTED_MODULE_14__
 };
 const ItemBackground = ({
   onColorChange,
@@ -5543,7 +5543,7 @@ const ItemBackground = ({
   defaultColor
 }) => {
   const [bgColor, setBgColor] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(defaultColor !== null && defaultColor !== void 0 ? defaultColor : () => {
-    const randomColor = _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_14__.kodeZenCustomColors[Math.floor(Math.random() * _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_14__.kodeZenCustomColors.length)];
+    const randomColor = _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_12__.kodeZenCustomColors[Math.floor(Math.random() * _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_12__.kodeZenCustomColors.length)];
     return randomColor || '#388BFF';
   });
   const [selectedLetter, setSelectedLetter] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(defaultIcon !== null && defaultIcon !== void 0 ? defaultIcon : 'M');
@@ -5600,7 +5600,7 @@ const ItemBackground = ({
               spacing: 2,
               paddingBlock: "16px",
               wrap: "wrap",
-              children: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_14__.kodeZenCustomColors.map((color, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+              children: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_12__.kodeZenCustomColors.map((color, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
                 p: "2px",
                 borderRadius: "full",
                 bg: bgColor === color ? color : 'transparent',
@@ -5637,7 +5637,7 @@ const ItemBackground = ({
                     setSelectedIcon(null);
                     onIconChange?.(letter);
                   },
-                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)(letter, 'gemboards')
+                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)('%s', 'gemboards'), letter)
                 }, letter))
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.HStack, {
                 margin: "16px 0",
