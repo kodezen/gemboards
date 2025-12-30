@@ -5052,7 +5052,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const getSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zen/getSettings', thunkAPI => {
+const getSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/getSettings', thunkAPI => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_settings').then(res => {
       return res;
@@ -5066,7 +5066,7 @@ const getSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsync
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zen/updateSettings', async (formData, thunkAPI) => {
+const updateSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/updateSettings', async (formData, thunkAPI) => {
   try {
     await (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('update_settings', {
       ...formData
@@ -5086,7 +5086,7 @@ const updateSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAs
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getProfileSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zen/getProfileSettings', thunkAPI => {
+const getProfileSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/getProfileSettings', thunkAPI => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_profile_settings').then(res => {
       return res;
@@ -5100,7 +5100,7 @@ const getProfileSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.crea
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateProfileSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zen/updateProfileSettings', (formData, thunkAPI) => {
+const updateProfileSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/updateProfileSettings', (formData, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('update_profile_settings', formData).then(res => {
       return res;
@@ -5114,7 +5114,7 @@ const updateProfileSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.c
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getAllUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("zen/getAllUsers", async ({
+const getAllUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("gemboards/getAllUsers", async ({
   page = 1,
   perPage = 10,
   search = ""
@@ -5136,7 +5136,7 @@ const getAllUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsync
     return thunkAPI.rejectWithValue((_error$response$data$2 = error?.response?.data?.message) !== null && _error$response$data$2 !== void 0 ? _error$response$data$2 : error.message);
   }
 });
-const getSingleUser = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("zen/getSingleUser", async (userId, thunkAPI) => {
+const getSingleUser = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("gemboards/getSingleUser", async (userId, thunkAPI) => {
   try {
     const res = await _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`${_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace}users/${userId}`);
     return res.data;
@@ -5150,7 +5150,7 @@ const getSingleUser = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsy
     return thunkAPI.rejectWithValue((_error$response$data$4 = error?.response?.data?.message) !== null && _error$response$data$4 !== void 0 ? _error$response$data$4 : error.message);
   }
 });
-const updateUserRoles = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("zen/updateUserRoles", async ({
+const updateUserRoles = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("gemboards/updateUserRoles", async ({
   userId,
   permissions
 }, thunkAPI) => {

@@ -166,7 +166,7 @@ export default function Backlog() {
                     <Flex
                         direction="column"
                         padding="16px 12px 16px 16px"
-                        gap="8px"
+                        gap="24px"
                         alignItems="flex-start"
                         height="calc(100vh - 193px)"
                         mb="40px"
@@ -300,7 +300,7 @@ export default function Backlog() {
                                                 ))
                                             ) : !openTaskInput && backlogCards?.length === 0 ? (
                                                 <>
-                                                    <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="#161A1D" textAlign="center" p="14px" width="100%" border="1px dashed var(--gemboards-border-color)" borderRadius="4px" mb="14px">
+                                                    <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="#161A1D" textAlign="center" p="14px" width="100%" border="1px dashed var(--gemboards-border-color)" borderRadius="4px" m="10px 0" bg="#fff">
                                                         {__("Your backlog is empty", "gemboards")}
                                                     </Text>
                                                     <Button
@@ -366,7 +366,7 @@ export default function Backlog() {
                             </Flex>
                         </Flex>
 
-                        <Flex gap={1} direction="column" width="full">
+                        <Flex gap="24px" direction="column" width="full">
                             {Boolean(columns?.length) && columns.map((column, columnIndex) => (
                                 <BacklogSprint
                                     key={column?.id}

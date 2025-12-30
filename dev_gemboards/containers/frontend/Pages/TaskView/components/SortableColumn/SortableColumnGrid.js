@@ -359,7 +359,6 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                 padding="4px 8px"
                                 marginTop="0px"
                                 onClick={() => setOpenTaskInput(true)}
-                                bg="#fff"
                             >
                                 <GoPlus /> {__("Add Task", "gemboards")}
                             </Button>

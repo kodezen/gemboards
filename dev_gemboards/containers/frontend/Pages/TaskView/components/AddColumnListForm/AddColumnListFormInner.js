@@ -26,7 +26,7 @@ const AddColumnListFormInner = ({ columns, setOpenColumnInput }) => {
     return (
         <>
             {isListTab ? (
-                <Flex gap="6px" alignItems="center" mb="3" bg="#fff" border="1px solid var(--gemboards-border-color)" p="3" borderRadius="4px">
+                <Flex gap="6px" alignItems="center" bg="#fff" border="1px solid var(--gemboards-border-color)" p="3" borderRadius="4px">
                     <Box
                         border='1px solid var(--gemboards-border-color)'
                         borderRadius="4px"

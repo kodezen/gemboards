@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup, Span, Box, Tabs, Image, Grid, IconButton, Skeleton } from '@chakra-ui/react';
+import { Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup, Span, Box, Tabs, Image, Grid } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import ItemBackground from '@GemBoardsComponents/ItemBackground/ItemBackground';
@@ -28,19 +28,8 @@ const gradients = [
 	'linear-gradient(180deg, #26C5F3 0%, #B429F9 100%)',
 ];
 
-const solids = [
-	'#3D1D86',
-	'#124B68',
-	'#1A7569',
-	'#8B1852',
-	'#C0EAFF',
-	'#CAC0FF',
-	'#FFD9C0',
-	'#C0D5FF',
-	'#EAECF0',
-];
+const solids = [ '#3D1D86', '#124B68', '#1A7569', '#8B1852', '#C0EAFF', '#CAC0FF', '#FFD9C0', '#C0D5FF', '#EAECF0', ];
 
-// will remove after getting images from designer
 const images = [
 	plugin_root_url + "/assets/images/project/bg1.png",
 	plugin_root_url + "/assets/images/project/bg2.png",
@@ -88,16 +77,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 			}))
 		);
 	};
-
-	useEffect(() => {
-		if (values.background && values.background_type && showBackgroundPicker) {
-			if (values.background_type === 'gradient') {
-				setBackgroundTab('gradient');
-			} else if (values.background_type === 'image') {
-				setBackgroundTab('image');
-			}
-		}
-	}, [values.id]);
 
 	useEffect(() => {
 		if (values.id) {

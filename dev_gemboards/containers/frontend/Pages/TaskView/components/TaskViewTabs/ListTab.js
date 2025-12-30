@@ -155,6 +155,7 @@ const ListTab = ({
                                 <Button
                                     width="fit-content"
                                     alignItems="center"
+                                    height="auto"
                                     gap="2px"
                                     p="4px 10px"
                                     border="1px dashed var(--gemboards-border-color)"

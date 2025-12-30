@@ -3,7 +3,7 @@ import { API, makeRequest, namespace } from "@GemBoardsUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "../notificationSlice/notificationSlice";
 
-export const getSettings = createAsyncThunk('zen/getSettings', (thunkAPI) => {
+export const getSettings = createAsyncThunk('gemboards/getSettings', (thunkAPI) => {
   try {
     return makeRequest('get_settings')
       .then((res) => {
@@ -21,7 +21,7 @@ export const getSettings = createAsyncThunk('zen/getSettings', (thunkAPI) => {
   }
 })
 
-export const updateSettings = createAsyncThunk('zen/updateSettings', async (formData, thunkAPI) => {
+export const updateSettings = createAsyncThunk('gemboards/updateSettings', async (formData, thunkAPI) => {
   try {
     await makeRequest('update_settings', { ...formData })
     thunkAPI.dispatch(showNotification({
@@ -42,7 +42,7 @@ export const updateSettings = createAsyncThunk('zen/updateSettings', async (form
   }
 })
 
-export const getProfileSettings = createAsyncThunk('zen/getProfileSettings', (thunkAPI) => {
+export const getProfileSettings = createAsyncThunk('gemboards/getProfileSettings', (thunkAPI) => {
   try {
     return makeRequest('get_profile_settings')
       .then((res) => {
@@ -60,7 +60,7 @@ export const getProfileSettings = createAsyncThunk('zen/getProfileSettings', (th
   }
 })
 
-export const updateProfileSettings = createAsyncThunk('zen/updateProfileSettings', (formData, thunkAPI) => {
+export const updateProfileSettings = createAsyncThunk('gemboards/updateProfileSettings', (formData, thunkAPI) => {
   try {
     return makeRequest('update_profile_settings', formData)
       .then((res) => {
@@ -79,7 +79,7 @@ export const updateProfileSettings = createAsyncThunk('zen/updateProfileSettings
 })
 
 export const getAllUsers = createAsyncThunk(
-  "zen/getAllUsers",
+  "gemboards/getAllUsers",
   async ({ page = 1, perPage = 10, search = "" } = {}, thunkAPI) => {
     let urlParams = "";
     if (page) urlParams += `page=${page}`
@@ -105,7 +105,7 @@ export const getAllUsers = createAsyncThunk(
 );
 
 export const getSingleUser = createAsyncThunk(
-  "zen/getSingleUser",
+  "gemboards/getSingleUser",
   async (userId, thunkAPI) => {
     try {
       const res = await API.get(`${namespace}users/${userId}`);
@@ -126,7 +126,7 @@ export const getSingleUser = createAsyncThunk(
 );
 
 export const updateUserRoles = createAsyncThunk(
-  "zen/updateUserRoles",
+  "gemboards/updateUserRoles",
   async ({ userId, permissions }, thunkAPI) => {
     try {
       const res = await API.post(`${namespace}users/${userId}/update-role`, {
