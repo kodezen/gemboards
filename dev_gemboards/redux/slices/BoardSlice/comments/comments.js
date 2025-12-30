@@ -3,7 +3,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import { makeRequest } from "@GemBoardsUtils/helper";
 import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
-export const addTaskComment = createAsyncThunk('zenBoards/addTaskComment', (commentData, thunkAPI) => {
+export const addTaskComment = createAsyncThunk('gemboards/addTaskComment', (commentData, thunkAPI) => {
     const { task_id, comment, column_id, board_id } = commentData;
     try {
         return makeRequest('add_task_comment', { task_id, comment })
@@ -29,7 +29,7 @@ export const addTaskComment = createAsyncThunk('zenBoards/addTaskComment', (comm
     }
 })
 
-export const updateTaskComment = createAsyncThunk('zenBoards/updateTaskComment', (commentData, thunkAPI) => {
+export const updateTaskComment = createAsyncThunk('gemboards/updateTaskComment', (commentData, thunkAPI) => {
     const { comment_id, comment, task_id, column_id, board_id, sprint_id } = commentData;
     try {
         return makeRequest('edit_task_comment', { comment_id, comment })
@@ -55,7 +55,7 @@ export const updateTaskComment = createAsyncThunk('zenBoards/updateTaskComment',
     }
 })
 
-export const deleteTaskComment = createAsyncThunk('zenBoards/deleteTaskComment', (commentData, thunkAPI) => {
+export const deleteTaskComment = createAsyncThunk('gemboards/deleteTaskComment', (commentData, thunkAPI) => {
     const { comment_id, task_id, column_id, board_id, sprint_id } = commentData;
     try {
         return makeRequest('delete_task_comment', { comment_id })

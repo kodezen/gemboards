@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { API, current_user_id, handleSliceError, namespace, plugin_root_url, site_url } from "@GemBoardsUtils/helper";
 
 export const fetchAllNotifications = createAsyncThunk(
-	"zenBoards/fetchAllNotifications",
+	"gemboards/fetchAllNotifications",
 	async (thunkAPI) => {
 		try {
 			const res = await API.get(`${namespace}notifications?page=1&per_page=100`);
@@ -14,7 +14,7 @@ export const fetchAllNotifications = createAsyncThunk(
 );
 
 export const markNotificationAsRead = createAsyncThunk(
-	"zenBoards/markNotificationAsRead",
+	"gemboards/markNotificationAsRead",
 	async ({ notification_id }, thunkAPI) => {
 		try {
 			const response = await API.post(`${namespace}notifications/${notification_id}`);
@@ -26,7 +26,7 @@ export const markNotificationAsRead = createAsyncThunk(
 );
 
 export const fetchMembersForNotification = createAsyncThunk(
-	"zenBoards/fetchMembersForNotification",
+	"gemboards/fetchMembersForNotification",
 	async (thunkAPI) => {
 		if (current_user_id === "0" || !current_user_id) return;
 		try {

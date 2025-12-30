@@ -3,25 +3,25 @@ import { handleSliceError, makeRequest } from "@GemBoardsUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { createFolder, deleteFolder, getFolder, getFolders } from "./folderActions";
 
-export const createProject = createAsyncThunk('zenBoards/createProject', async (formData, thunkAPI) => {
+export const createProject = createAsyncThunk('gemboards/createProject', async (formData, thunkAPI) => {
     return await makeRequest('create_project', formData)
         .then((res) => res)
         .catch((error) => handleSliceError(thunkAPI, error));
 });
 
-export const getProjects = createAsyncThunk('zenBoards/getProjects', async (_, thunkAPI) => {
+export const getProjects = createAsyncThunk('gemboards/getProjects', async (_, thunkAPI) => {
     return await makeRequest('get_projects')
         .then((res) => res)
         .catch((error) => handleSliceError(thunkAPI, error));
 });
 
-export const getProject = createAsyncThunk('zenBoards/getProject', async (id, thunkAPI) => {
+export const getProject = createAsyncThunk('gemboards/getProject', async (id, thunkAPI) => {
     return await makeRequest('get_project', {id})
         .then((res) => res)
         .catch((error) => handleSliceError(thunkAPI, error));
 });
 
-export const getProjectMembers = createAsyncThunk('zenBoards/getProjectMembers', async (project_id, thunkAPI) => {
+export const getProjectMembers = createAsyncThunk('gemboards/getProjectMembers', async (project_id, thunkAPI) => {
     try {
         const response = await makeRequest('get_project_members', { project_id })
         return {
@@ -32,7 +32,7 @@ export const getProjectMembers = createAsyncThunk('zenBoards/getProjectMembers',
         handleSliceError(thunkAPI, error)
     }
 });
-export const addProjectMember = createAsyncThunk('zenBoards/addProjectMember', async (payloadData, thunkAPI) => {
+export const addProjectMember = createAsyncThunk('gemboards/addProjectMember', async (payloadData, thunkAPI) => {
     try {
         const { addedUserData, ...payload } = payloadData;
         const response = await makeRequest('add_project_member', { ...payload });
@@ -45,7 +45,7 @@ export const addProjectMember = createAsyncThunk('zenBoards/addProjectMember', a
     }
 });
 
-export const deleteProject = createAsyncThunk('zenBoards/deleteProject', async (id, thunkAPI) => {
+export const deleteProject = createAsyncThunk('gemboards/deleteProject', async (id, thunkAPI) => {
     try {
         const state = thunkAPI.getState();
         const foldersDelete = state.projects.folders.filter(folder => Number(folder?.id) === Number(id));

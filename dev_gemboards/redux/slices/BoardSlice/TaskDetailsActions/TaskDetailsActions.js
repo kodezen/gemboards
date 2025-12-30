@@ -3,7 +3,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import { API, makeRequest, namespace } from "@GemBoardsUtils/helper";
 import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
-export const setTaskPriority = createAsyncThunk('zenBoards/setTaskPriority', (priorityData, thunkAPI) => {
+export const setTaskPriority = createAsyncThunk('gemboards/setTaskPriority', (priorityData, thunkAPI) => {
     try {
         return makeRequest('set_task_priority', { task_id: priorityData.task_id, priority: priorityData.priority })
             .then((res) => {
@@ -29,7 +29,7 @@ export const setTaskPriority = createAsyncThunk('zenBoards/setTaskPriority', (pr
 }
 );
 
-export const updateTaskLabels = createAsyncThunk('zenBoards/updateTaskLabels', (labelsData, thunkAPI) => {
+export const updateTaskLabels = createAsyncThunk('gemboards/updateTaskLabels', (labelsData, thunkAPI) => {
     const { payloadData, column_id, task_id, board_id } = labelsData;
     try {
         return API.post(namespace + `gemboards_task/${task_id}`, payloadData)
@@ -55,7 +55,7 @@ export const updateTaskLabels = createAsyncThunk('zenBoards/updateTaskLabels', (
     }
 });
 
-export const createLabel = createAsyncThunk('zenBoards/createLabel', (labelsData, thunkAPI) => {
+export const createLabel = createAsyncThunk('gemboards/createLabel', (labelsData, thunkAPI) => {
     const { payloadData, board_id, column_id, task_id } = labelsData;
     try {
         return API.post(namespace + `gemboards_label`, payloadData)
@@ -81,7 +81,7 @@ export const createLabel = createAsyncThunk('zenBoards/createLabel', (labelsData
     }
 });
 
-export const deleteLabel = createAsyncThunk('zenBoards/deleteLabel', (labelsData, thunkAPI) => {
+export const deleteLabel = createAsyncThunk('gemboards/deleteLabel', (labelsData, thunkAPI) => {
     const { label_id, board_id } = labelsData;
     try {
         return API.delete(namespace + `gemboards_label/${label_id}`, { force: true })

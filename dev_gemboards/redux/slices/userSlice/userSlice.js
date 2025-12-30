@@ -49,7 +49,7 @@ export const promoteToAdmin = createAsyncThunk('zenBoard/promoteToAdmin', (user_
 })
 
 export const updateUserRole = createAsyncThunk(
-  'zenBoards/updateUserRole',
+  'gemboards/updateUserRole',
   async ({ userId, permissions }, thunkAPI) => {
     try {
       const response = await API.put(

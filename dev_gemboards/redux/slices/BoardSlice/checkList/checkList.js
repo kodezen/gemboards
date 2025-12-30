@@ -3,7 +3,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import { makeRequestPro } from "@GemBoardsUtils/helper";
 import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
-export const deleteCheckListInCard = createAsyncThunk('zenBoards/deleteCheckListItem', (checklistData, thunkAPI) => {
+export const deleteCheckListInCard = createAsyncThunk('gemboards/deleteCheckListItem', (checklistData, thunkAPI) => {
     try {
         return makeRequestPro('delete_checklist_item', { id: checklistData?.checklist_id })
             .then((res) => {
@@ -35,7 +35,7 @@ export const deleteCheckListInCard = createAsyncThunk('zenBoards/deleteCheckList
     }
 })
 
-export const toggleCheckListItem = createAsyncThunk('zenBoards/toggleCheckItem', (toggleData, thunkAPI) => {
+export const toggleCheckListItem = createAsyncThunk('gemboards/toggleCheckItem', (toggleData, thunkAPI) => {
     try {
         return makeRequestPro('toggle_checklist_item',
             {

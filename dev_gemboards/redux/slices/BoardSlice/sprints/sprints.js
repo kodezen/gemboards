@@ -3,7 +3,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import { API } from "@GemBoardsUtils/helper";
 import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
-export const createSprint = createAsyncThunk('zenBoards/createSprint', (formData, thunkAPI) => {
+export const createSprint = createAsyncThunk('gemboards/createSprint', (formData, thunkAPI) => {
     try {
         return API.post('gemboards-pro/v1/sprints', formData)
             .then((res) => {
@@ -28,7 +28,7 @@ export const createSprint = createAsyncThunk('zenBoards/createSprint', (formData
     }
 });
 
-export const startSprint = createAsyncThunk('zenBoards/startSprint', (formData, thunkAPI) => {
+export const startSprint = createAsyncThunk('gemboards/startSprint', (formData, thunkAPI) => {
     try {
         return API.post(`gemboards-pro/v1/sprints/${formData.id}/start`, formData)
             .then((res) => {
@@ -53,7 +53,7 @@ export const startSprint = createAsyncThunk('zenBoards/startSprint', (formData, 
     }
 });
 
-export const completeSprint = createAsyncThunk('zenBoards/completeSprint', (formData, thunkAPI) => {
+export const completeSprint = createAsyncThunk('gemboards/completeSprint', (formData, thunkAPI) => {
     try {
         let params = {
             move_cards: formData.move_cards
@@ -85,7 +85,7 @@ export const completeSprint = createAsyncThunk('zenBoards/completeSprint', (form
     }
 });
 
-export const updateSprint = createAsyncThunk('zenBoards/updateSprint', (formData, thunkAPI) => {
+export const updateSprint = createAsyncThunk('gemboards/updateSprint', (formData, thunkAPI) => {
     try {
         return API.put(`gemboards-pro/v1/sprints/${formData.id}`, formData)
             .then((res) => {
@@ -110,7 +110,7 @@ export const updateSprint = createAsyncThunk('zenBoards/updateSprint', (formData
     }
 });
 
-export const deleteSprint = createAsyncThunk('zenBoards/deleteSprint', (formData, thunkAPI) => {
+export const deleteSprint = createAsyncThunk('gemboards/deleteSprint', (formData, thunkAPI) => {
     try {
         return API.delete(`gemboards-pro/v1/sprints/${formData.id}`)
             .then((res) => {

@@ -156,12 +156,11 @@ export const updateUserRoles = createAsyncThunk(
   }
 );
 
-export const updateZenboardSettings = createAsyncThunk(
-  "settings/updateZenboardSettings",
+export const updateGemboardsSettings = createAsyncThunk(
+  "settings/updateGemboardsSettings",
   async (formData, thunkAPI) => {
     try {
       const response = await makeRequest(`update_settings`, { ...formData });
-      console.log("update response:", response);
       thunkAPI.dispatch(
         showNotification({
           message: __("Settings updated successfully", "gemboards"),
@@ -232,7 +231,7 @@ const settingSlice = createSlice({
         }
       })
 
-      .addCase(updateZenboardSettings.fulfilled, (state, payload) => {
+      .addCase(updateGemboardsSettings.fulfilled, (state, payload) => {
         state.data = payload;
       })
   }

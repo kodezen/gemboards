@@ -4373,6 +4373,7 @@ const GemBoardCustomTabs = ({
       gap: 2,
       mb: "16px",
       className: classes,
+      bg: "#fff",
       children: tabs.map((tab, index) => {
         const isSelected = selectedTab === tab.value;
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
@@ -17393,6 +17394,198 @@ const LeftBar = () => {
 
 /***/ }),
 
+/***/ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/GemBoardsSettings.js":
+/*!************************************************************************************!*\
+  !*** ./dev_gemboards/containers/frontend/Pages/Settings/Tabs/GemBoardsSettings.js ***!
+  \************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/index.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/text/index.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/spinner/spinner.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
+/* harmony import */ var _GemBoardsComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @GemBoardsComponents/ZenTopBar */ "./dev_gemboards/components/ZenTopBar/index.js");
+/* harmony import */ var _GemBoardsComponents_SettingUploadImage__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @GemBoardsComponents/SettingUploadImage */ "./dev_gemboards/components/SettingUploadImage/index.js");
+/* harmony import */ var react_select__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-select */ "./node_modules/react-select/dist/react-select.esm.js");
+/* harmony import */ var _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @GemBoardsUtils/helper */ "./dev_gemboards/utils/helper.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__);
+
+
+
+
+
+
+
+
+
+
+const GemBoardsSettings = () => {
+  const {
+    setFieldValue,
+    values,
+    dirty,
+    handleSubmit,
+    isSubmitting
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_8__.useFormikContext)();
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+      ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_9__.settingsContent,
+      boxShadow: "var(--gemboards-shadow)",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_GemBoardsComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_10__["default"], {
+        isStickyScroll: true,
+        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Gemboards Settings", "gemboards"),
+        subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Main settings overview and configuration hub", "gemboards"),
+        rightContent: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Button, {
+          ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_9__.primaryBtn,
+          loading: isSubmitting,
+          disabled: isSubmitting || !dirty,
+          onClick: handleSubmit,
+          children: isSubmitting ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Spinner, {
+              color: "var(--gemboards-primary-color)",
+              css: {
+                "--spinner-track-color": "var(--gemboards-secondary-color)"
+              }
+            }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save changes', 'gemboards')]
+          }) : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save changes', 'gemboards')
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+        flexDirection: "column",
+        gap: "16px",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+          width: "100%",
+          gap: "24px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          bg: "#FFF",
+          borderRadius: "4px",
+          border: "1px",
+          borderColor: "gray.200",
+          boxShadow: "var(--gemboards-shadow)",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_GemBoardsComponents_SettingUploadImage__WEBPACK_IMPORTED_MODULE_11__["default"], {
+            title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Site logo', 'gemboards'),
+            subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload logo with recommended 180x180px size.', 'gemboards'),
+            name: "logo",
+            value: values?.logo,
+            saveValueHandler: img => setFieldValue('logo', img)
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+            justifyContent: "space-between",
+            alignItems: "center",
+            width: "100%",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+              flexDirection: "column",
+              gap: "4px",
+              alignItems: "flex-start",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                fontSize: "14px",
+                fontWeight: "500",
+                color: "var(--gemboards-font-black)",
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gemboards title', 'gemboards')
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                fontSize: "14px",
+                fontWeight: "400",
+                color: "var(--gemboards-gray-color)",
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('This title will appear in meta tags and email notifications.', 'gemboards')
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Input, {
+              width: "224px",
+              padding: "10px",
+              borderRadius: "4px",
+              placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Gemboards title", "gemboards"),
+              value: values.title || "",
+              onChange: e => setFieldValue("title", e.target.value),
+              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_9__.commonInput
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+            justifyContent: "space-between",
+            alignItems: "center",
+            width: "100%",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+              flexDirection: "column",
+              gap: "4px",
+              alignItems: "flex-start",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                fontSize: "14px",
+                fontWeight: "500",
+                color: "var(--gemboards-font-black)",
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gemboards path', 'gemboards')
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                fontSize: "14px",
+                fontWeight: "400",
+                color: "var(--gemboards-gray-color)",
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('This title will appear in meta tags and email notifications.', 'gemboards')
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Input, {
+              width: "224px",
+              padding: "10px",
+              borderRadius: "4px",
+              placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Gemboards path", "gemboards"),
+              value: values.path || "",
+              onChange: e => {
+                const newPath = e.target.value;
+                setFieldValue("path", newPath);
+                window.GemBoardsGlobal.path = newPath;
+              },
+              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_9__.commonInput
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+            justifyContent: "space-between",
+            alignItems: "start",
+            width: "100%",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+              flexDirection: "column",
+              gap: "4px",
+              alignItems: "flex-start",
+              width: "100%",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                fontSize: "14px",
+                fontWeight: "500",
+                color: "var(--gemboards-font-black)",
+                margin: "0",
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Notification position", "gemboards")
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                fontSize: "14px",
+                fontWeight: "400",
+                color: "var(--gemboards-gray-color)",
+                margin: "0",
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set your in app notification position", "gemboards")
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_12__["default"], {
+              className: "gemboards-select gemboards-select--300",
+              classNamePrefix: "gemboards-select",
+              options: _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__.notificationPositions,
+              value: _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__.notificationPositions.find(option => (values?.notification_position || _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__.notification_position)?.includes(option.value)),
+              onChange: option => {
+                setFieldValue('notification_position', option.value);
+                window.GemBoardsGlobal.notification_position = option.value;
+              },
+              menuPlacement: "top"
+            })]
+          })]
+        })
+      })]
+    })
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (GemBoardsSettings);
+
+/***/ }),
+
 /***/ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/MySettings.js":
 /*!*****************************************************************************!*\
   !*** ./dev_gemboards/containers/frontend/Pages/Settings/Tabs/MySettings.js ***!
@@ -18661,200 +18854,6 @@ const UserRole = () => {
 
 /***/ }),
 
-/***/ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/ZenBoardSettings.js":
-/*!***********************************************************************************!*\
-  !*** ./dev_gemboards/containers/frontend/Pages/Settings/Tabs/ZenBoardSettings.js ***!
-  \***********************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/index.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/text/index.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/spinner/spinner.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var _GemBoardsComponents_Chakra_Labels__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @GemBoardsComponents/Chakra/Labels */ "./dev_gemboards/components/Chakra/Labels/index.js");
-/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
-/* harmony import */ var _GemBoardsComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @GemBoardsComponents/ZenTopBar */ "./dev_gemboards/components/ZenTopBar/index.js");
-/* harmony import */ var _GemBoardsComponents_SettingUploadImage__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @GemBoardsComponents/SettingUploadImage */ "./dev_gemboards/components/SettingUploadImage/index.js");
-/* harmony import */ var react_select__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-select */ "./node_modules/react-select/dist/react-select.esm.js");
-/* harmony import */ var _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @GemBoardsUtils/helper */ "./dev_gemboards/utils/helper.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__);
-
-
-
-
-
-
-
-
-
-
-
-const ZenBoardSettings = () => {
-  const {
-    setFieldValue,
-    values,
-    dirty,
-    handleSubmit,
-    isSubmitting
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_8__.useFormikContext)();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.Fragment, {
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
-      ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_10__.settingsContent,
-      boxShadow: "var(--gemboards-shadow)",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_GemBoardsComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_11__["default"], {
-        isStickyScroll: true,
-        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Gemboards Settings", "gemboards"),
-        subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Main settings overview and configuration hub", "gemboards"),
-        rightContent: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Button, {
-          ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_10__.primaryBtn,
-          loading: isSubmitting,
-          disabled: isSubmitting || !dirty,
-          onClick: handleSubmit,
-          children: isSubmitting ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.Fragment, {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Spinner, {
-              color: "var(--gemboards-primary-color)",
-              css: {
-                "--spinner-track-color": "var(--gemboards-secondary-color)"
-              }
-            }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save changes', 'gemboards')]
-          }) : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save changes', 'gemboards')
-        })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
-        flexDirection: "column",
-        gap: "16px",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
-          width: "100%",
-          gap: "24px",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          bg: "#FFF",
-          borderRadius: "4px",
-          border: "1px",
-          borderColor: "gray.200",
-          boxShadow: "var(--gemboards-shadow)",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_GemBoardsComponents_SettingUploadImage__WEBPACK_IMPORTED_MODULE_12__["default"], {
-            title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Site logo', 'gemboards'),
-            subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload logo with recommended 180x180px size.', 'gemboards'),
-            name: "logo",
-            value: values?.logo,
-            saveValueHandler: img => setFieldValue('logo', img)
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
-            justifyContent: "space-between",
-            alignItems: "center",
-            width: "100%",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
-              flexDirection: "column",
-              gap: "4px",
-              alignItems: "flex-start",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                fontSize: "14px",
-                fontWeight: "500",
-                color: "var(--gemboards-font-black)",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gemboards title', 'gemboards')
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                fontSize: "14px",
-                fontWeight: "400",
-                color: "var(--gemboards-gray-color)",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('This title will appear in meta tags and email notifications.', 'gemboards')
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Input, {
-              width: "224px",
-              padding: "10px",
-              borderRadius: "4px",
-              placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Gemboards title", "gemboards"),
-              value: values.title || "",
-              onChange: e => setFieldValue("title", e.target.value),
-              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_10__.commonInput
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
-            justifyContent: "space-between",
-            alignItems: "center",
-            width: "100%",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
-              flexDirection: "column",
-              gap: "4px",
-              alignItems: "flex-start",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                fontSize: "14px",
-                fontWeight: "500",
-                color: "var(--gemboards-font-black)",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gemboards path', 'gemboards')
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                fontSize: "14px",
-                fontWeight: "400",
-                color: "var(--gemboards-gray-color)",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('This title will appear in meta tags and email notifications.', 'gemboards')
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Input, {
-              width: "224px",
-              padding: "10px",
-              borderRadius: "4px",
-              placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Gemboards path", "gemboards"),
-              value: values.path || "",
-              onChange: e => {
-                const newPath = e.target.value;
-                setFieldValue("path", newPath);
-                window.GemBoardsGlobal.path = newPath;
-              },
-              ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_10__.commonInput
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
-            justifyContent: "space-between",
-            alignItems: "start",
-            width: "100%",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
-              flexDirection: "column",
-              gap: "4px",
-              alignItems: "flex-start",
-              width: "100%",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                fontSize: "14px",
-                fontWeight: "500",
-                color: "var(--gemboards-font-black)",
-                margin: "0",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Notification position", "gemboards")
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-                fontSize: "14px",
-                fontWeight: "400",
-                color: "var(--gemboards-gray-color)",
-                margin: "0",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set your in app notification position", "gemboards")
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_13__["default"], {
-              className: "gemboards-select gemboards-select--300",
-              classNamePrefix: "gemboards-select",
-              options: _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_14__.notificationPositions,
-              value: _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_14__.notificationPositions.find(option => (values?.notification_position || _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_14__.notification_position)?.includes(option.value)),
-              onChange: option => {
-                setFieldValue('notification_position', option.value);
-                window.GemBoardsGlobal.notification_position = option.value;
-              },
-              menuPlacement: "top"
-            })]
-          })]
-        })
-      })]
-    })
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ZenBoardSettings);
-
-/***/ }),
-
 /***/ "./dev_gemboards/containers/frontend/Pages/Settings/index.js":
 /*!*******************************************************************!*\
   !*** ./dev_gemboards/containers/frontend/Pages/Settings/index.js ***!
@@ -18877,7 +18876,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Tabs_MySettings__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Tabs/MySettings */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/MySettings.js");
 /* harmony import */ var _Tabs_Permission__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./Tabs/Permission */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/Permission.js");
 /* harmony import */ var _Tabs_UsersRole__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./Tabs/UsersRole */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/UsersRole/index.js");
-/* harmony import */ var _Tabs_ZenBoardSettings__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./Tabs/ZenBoardSettings */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/ZenBoardSettings.js");
+/* harmony import */ var _Tabs_GemBoardsSettings__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./Tabs/GemBoardsSettings */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/GemBoardsSettings.js");
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-4WY6JWTD.mjs");
 /* harmony import */ var _GemBoardsRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @GemBoardsRedux/slices/settingSlice/settingSlice */ "./dev_gemboards/redux/slices/settingSlice/settingSlice.js");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
@@ -18946,7 +18945,7 @@ const Settings = () => {
         initialValues: settings,
         onSubmit: onSubmit,
         children: () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.Fragment, {
-          children: [tab === 'boards-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Tabs_ZenBoardSettings__WEBPACK_IMPORTED_MODULE_9__["default"], {}), tab === 'permission' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Tabs_Permission__WEBPACK_IMPORTED_MODULE_7__["default"], {}), tab === 'notification' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Tabs_Notifications_js__WEBPACK_IMPORTED_MODULE_5__["default"], {})]
+          children: [tab === 'boards-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Tabs_GemBoardsSettings__WEBPACK_IMPORTED_MODULE_9__["default"], {}), tab === 'permission' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Tabs_Permission__WEBPACK_IMPORTED_MODULE_7__["default"], {}), tab === 'notification' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Tabs_Notifications_js__WEBPACK_IMPORTED_MODULE_5__["default"], {})]
         })
       })]
     })]
@@ -30612,7 +30611,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getAllBoards', async (_, thunkAPI) => {
+const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/getAllBoards', async (_, thunkAPI) => {
   if (_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.current_user_id === "0" || !_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.current_user_id) return;
   try {
     const response = await _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`${_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace}boards`);
@@ -30626,7 +30625,7 @@ const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getBoard', async (params, thunkAPI) => {
+const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/getBoard', async (params, thunkAPI) => {
   try {
     const boardId = typeof params === 'object' ? params.boardId : params;
     const filters = typeof params === 'object' ? params : {};
@@ -30647,7 +30646,7 @@ const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThu
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/deleteBoard', (id, thunkAPI) => {
+const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/deleteBoard', (id, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('delete_board', {
       id
@@ -30668,7 +30667,7 @@ const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsync
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/createBoard', (boardData, thunkAPI) => {
+const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/createBoard', (boardData, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('create_board', boardData).then(res => {
       if (res?.success) {
@@ -30695,7 +30694,7 @@ const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsync
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/updateBoard', (boardData, thunkAPI) => {
+const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/updateBoard', (boardData, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('update_board', boardData).then(res => {
       if (res?.success) {
@@ -32453,7 +32452,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const setTaskPriority = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/setTaskPriority', (priorityData, thunkAPI) => {
+const setTaskPriority = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/setTaskPriority', (priorityData, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_2__.makeRequest)('set_task_priority', {
       task_id: priorityData.task_id,
@@ -32482,7 +32481,7 @@ const setTaskPriority = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createA
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateTaskLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/updateTaskLabels', (labelsData, thunkAPI) => {
+const updateTaskLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/updateTaskLabels', (labelsData, thunkAPI) => {
   const {
     payloadData,
     column_id,
@@ -32512,7 +32511,7 @@ const updateTaskLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.create
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const createLabel = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/createLabel', (labelsData, thunkAPI) => {
+const createLabel = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/createLabel', (labelsData, thunkAPI) => {
   const {
     payloadData,
     board_id,
@@ -32542,7 +32541,7 @@ const createLabel = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsync
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const deleteLabel = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/deleteLabel', (labelsData, thunkAPI) => {
+const deleteLabel = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/deleteLabel', (labelsData, thunkAPI) => {
   const {
     label_id,
     board_id
@@ -32596,7 +32595,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const addMemberToBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/addMemberToBoard', (memberData, thunkAPI) => {
+const addMemberToBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/addMemberToBoard', (memberData, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('add_member', memberData).then(res => {
       if (res?.success) {
@@ -32620,7 +32619,7 @@ const addMemberToBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.create
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const removeMemberFromBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/removeMemberFromBoard', async (memberData, thunkAPI) => {
+const removeMemberFromBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/removeMemberFromBoard', async (memberData, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('remove_member', memberData).then(res => {
       if (res?.status === 200) {
@@ -32644,7 +32643,7 @@ const removeMemberFromBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.c
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getMemberListOfBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getMemberListOfBoard', async (board_id, thunkAPI) => {
+const getMemberListOfBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/getMemberListOfBoard', async (board_id, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_board_members', {
       board_id
@@ -32687,7 +32686,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const addMemberToCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/addMemberToCard', async (memberData, thunkAPI) => {
+const addMemberToCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/addMemberToCard', async (memberData, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('assign_card_users', memberData).then(res => {
       if (res?.success) {
@@ -32714,7 +32713,7 @@ const addMemberToCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createA
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const removeMemberFromCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/removeMemberFromCard', async (payloadData, thunkAPI) => {
+const removeMemberFromCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/removeMemberFromCard', async (payloadData, thunkAPI) => {
   try {
     const {
       board_type,
@@ -32775,7 +32774,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/createCard', async (cardData, thunkAPI) => {
+const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/createCard', async (cardData, thunkAPI) => {
   // const { id, ...restCardData } = cardData;
   try {
     if (cardData?.labels && cardData?.labels.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug);
@@ -32810,7 +32809,7 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncT
     });
   }
 });
-const fetchCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/fetchCard', async (id, thunkAPI) => {
+const fetchCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/fetchCard', async (id, thunkAPI) => {
   try {
     const res = await _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + 'cards/' + id);
     return {
@@ -32829,7 +32828,7 @@ const fetchCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncTh
     });
   }
 });
-const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/updateCard', async (cardData, thunkAPI) => {
+const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/updateCard', async (cardData, thunkAPI) => {
   try {
     if (cardData?.labels && cardData?.labels?.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug).join(',');
     const {
@@ -32868,7 +32867,7 @@ const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncT
     });
   }
 });
-const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/deleteCard', ({
+const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/deleteCard', ({
   columnId,
   cardId,
   boardId,
@@ -32900,7 +32899,7 @@ const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncT
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/archiveCard', ({
+const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/archiveCard', ({
   columnId,
   cardId,
   boardId,
@@ -32932,7 +32931,7 @@ const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsync
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/moveCard', ({
+const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/moveCard', ({
   column_id = 0,
   card_id,
   board_id,
@@ -32967,7 +32966,7 @@ const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThu
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const sortCardOrder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/sortCardOrder', ({
+const sortCardOrder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/sortCardOrder', ({
   column_id = 0,
   cards,
   board_id
@@ -33016,7 +33015,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const deleteCheckListInCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/deleteCheckListItem', (checklistData, thunkAPI) => {
+const deleteCheckListInCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/deleteCheckListItem', (checklistData, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_2__.makeRequestPro)('delete_checklist_item', {
       id: checklistData?.checklist_id
@@ -33044,7 +33043,7 @@ const deleteCheckListInCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.c
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const toggleCheckListItem = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/toggleCheckItem', (toggleData, thunkAPI) => {
+const toggleCheckListItem = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/toggleCheckItem', (toggleData, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_2__.makeRequestPro)('toggle_checklist_item', {
       id: toggleData?.checklist_id,
@@ -33100,7 +33099,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const createColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/createColumn', (columnData, thunkAPI) => {
+const createColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/createColumn', (columnData, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('create_column', columnData).then(res => {
       thunkAPI.dispatch((0,_GemBoardsRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
@@ -33122,7 +33121,7 @@ const createColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/updateColumn', (columnData, thunkAPI) => {
+const updateColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/updateColumn', (columnData, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('create_column', columnData).then(res => {
       thunkAPI.dispatch((0,_GemBoardsRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
@@ -33144,7 +33143,7 @@ const updateColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const deleteColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/deleteColumn', ({
+const deleteColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/deleteColumn', ({
   column_id,
   board_id
 }, thunkAPI) => {
@@ -33171,7 +33170,7 @@ const deleteColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const sortColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/sortColumn', async ({
+const sortColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/sortColumn', async ({
   column_id = 0,
   sort_order,
   board_id,
@@ -33228,7 +33227,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const addTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/addTaskComment', (commentData, thunkAPI) => {
+const addTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/addTaskComment', (commentData, thunkAPI) => {
   const {
     task_id,
     comment,
@@ -33262,7 +33261,7 @@ const addTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAs
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/updateTaskComment', (commentData, thunkAPI) => {
+const updateTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/updateTaskComment', (commentData, thunkAPI) => {
   const {
     comment_id,
     comment,
@@ -33299,7 +33298,7 @@ const updateTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.creat
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const deleteTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/deleteTaskComment', (commentData, thunkAPI) => {
+const deleteTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/deleteTaskComment', (commentData, thunkAPI) => {
   const {
     comment_id,
     task_id,
@@ -33360,7 +33359,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const createSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/createSprint', (formData, thunkAPI) => {
+const createSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/createSprint', (formData, thunkAPI) => {
   try {
     return _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.post('gemboards-pro/v1/sprints', formData).then(res => {
       thunkAPI.dispatch((0,_GemBoardsRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
@@ -33382,7 +33381,7 @@ const createSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const startSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/startSprint', (formData, thunkAPI) => {
+const startSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/startSprint', (formData, thunkAPI) => {
   try {
     return _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.post(`gemboards-pro/v1/sprints/${formData.id}/start`, formData).then(res => {
       thunkAPI.dispatch((0,_GemBoardsRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
@@ -33404,7 +33403,7 @@ const startSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsync
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const completeSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/completeSprint', (formData, thunkAPI) => {
+const completeSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/completeSprint', (formData, thunkAPI) => {
   try {
     let params = {
       move_cards: formData.move_cards
@@ -33434,7 +33433,7 @@ const completeSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAs
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/updateSprint', (formData, thunkAPI) => {
+const updateSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/updateSprint', (formData, thunkAPI) => {
   try {
     return _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.put(`gemboards-pro/v1/sprints/${formData.id}`, formData).then(res => {
       thunkAPI.dispatch((0,_GemBoardsRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
@@ -33457,7 +33456,7 @@ const updateSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const deleteSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('zenBoards/deleteSprint', (formData, thunkAPI) => {
+const deleteSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)('gemboards/deleteSprint', (formData, thunkAPI) => {
   try {
     return _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.delete(`gemboards-pro/v1/sprints/${formData.id}`).then(res => {
       thunkAPI.dispatch((0,_GemBoardsRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
@@ -33851,18 +33850,18 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const createFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/createFolder', async (formData, thunkAPI) => {
+const createFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/createFolder', async (formData, thunkAPI) => {
   return await (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('create_folder', formData).then(res => res).catch(error => (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
 });
-const getFolders = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getFolders', async (_, thunkAPI) => {
+const getFolders = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/getFolders', async (_, thunkAPI) => {
   return await (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_folders').then(res => res).catch(error => (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
 });
-const getFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getFolder', async (id, thunkAPI) => {
+const getFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/getFolder', async (id, thunkAPI) => {
   return await (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_folder', {
     id
   }).then(res => res).catch(error => (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
 });
-const deleteFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/deleteFolder', async (id, thunkAPI) => {
+const deleteFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/deleteFolder', async (id, thunkAPI) => {
   return await (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('delete_folder', {
     id
   }).then(res => id).catch(error => (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
@@ -33896,18 +33895,18 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const createProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/createProject', async (formData, thunkAPI) => {
+const createProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/createProject', async (formData, thunkAPI) => {
   return await (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('create_project', formData).then(res => res).catch(error => (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
 });
-const getProjects = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getProjects', async (_, thunkAPI) => {
+const getProjects = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/getProjects', async (_, thunkAPI) => {
   return await (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_projects').then(res => res).catch(error => (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
 });
-const getProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getProject', async (id, thunkAPI) => {
+const getProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/getProject', async (id, thunkAPI) => {
   return await (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_project', {
     id
   }).then(res => res).catch(error => (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
 });
-const getProjectMembers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getProjectMembers', async (project_id, thunkAPI) => {
+const getProjectMembers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/getProjectMembers', async (project_id, thunkAPI) => {
   try {
     const response = await (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_project_members', {
       project_id
@@ -33920,7 +33919,7 @@ const getProjectMembers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.creat
     (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error);
   }
 });
-const addProjectMember = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/addProjectMember', async (payloadData, thunkAPI) => {
+const addProjectMember = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/addProjectMember', async (payloadData, thunkAPI) => {
   try {
     const {
       addedUserData,
@@ -33937,7 +33936,7 @@ const addProjectMember = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.create
     (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error);
   }
 });
-const deleteProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/deleteProject', async (id, thunkAPI) => {
+const deleteProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/deleteProject', async (id, thunkAPI) => {
   try {
     const state = thunkAPI.getState();
     const foldersDelete = state.projects.folders.filter(folder => Number(folder?.id) === Number(id));
@@ -34068,10 +34067,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getProfileSettings: () => (/* binding */ getProfileSettings),
 /* harmony export */   getSettings: () => (/* binding */ getSettings),
 /* harmony export */   getSingleUser: () => (/* binding */ getSingleUser),
+/* harmony export */   updateGemboardsSettings: () => (/* binding */ updateGemboardsSettings),
 /* harmony export */   updateProfileSettings: () => (/* binding */ updateProfileSettings),
 /* harmony export */   updateSettings: () => (/* binding */ updateSettings),
-/* harmony export */   updateUserRoles: () => (/* binding */ updateUserRoles),
-/* harmony export */   updateZenboardSettings: () => (/* binding */ updateZenboardSettings)
+/* harmony export */   updateUserRoles: () => (/* binding */ updateUserRoles)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @GemBoardsUtils/helper */ "./dev_gemboards/utils/helper.js");
@@ -34204,12 +34203,11 @@ const updateUserRoles = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createA
     return thunkAPI.rejectWithValue((_error$response$data$6 = error?.response?.data?.message) !== null && _error$response$data$6 !== void 0 ? _error$response$data$6 : error.message);
   }
 });
-const updateZenboardSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("settings/updateZenboardSettings", async (formData, thunkAPI) => {
+const updateGemboardsSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("settings/updateGemboardsSettings", async (formData, thunkAPI) => {
   try {
     const response = await (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)(`update_settings`, {
       ...formData
     });
-    console.log("update response:", response);
     thunkAPI.dispatch((0,_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
       message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Settings updated successfully", "gemboards"),
       isShow: true,
@@ -34264,7 +34262,7 @@ const settingSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlic
       if (state.singleUser?.id === updatedUser.id) {
         state.singleUser = updatedUser;
       }
-    }).addCase(updateZenboardSettings.fulfilled, (state, payload) => {
+    }).addCase(updateGemboardsSettings.fulfilled, (state, payload) => {
       state.data = payload;
     });
   }
@@ -34294,7 +34292,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const getDashboardTasks = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getDashboardTasks', (_, thunkAPI) => {
+const getDashboardTasks = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/getDashboardTasks', (_, thunkAPI) => {
   try {
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_dashboard_tasks', {
       user_id: _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.current_user_id
@@ -34379,7 +34377,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @GemBoardsUtils/helper */ "./dev_gemboards/utils/helper.js");
 
 
-const fetchAllNotifications = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("zenBoards/fetchAllNotifications", async thunkAPI => {
+const fetchAllNotifications = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("gemboards/fetchAllNotifications", async thunkAPI => {
   try {
     const res = await _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`${_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace}notifications?page=1&per_page=100`);
     return res?.data;
@@ -34387,7 +34385,7 @@ const fetchAllNotifications = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.c
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, e);
   }
 });
-const markNotificationAsRead = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("zenBoards/markNotificationAsRead", async ({
+const markNotificationAsRead = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("gemboards/markNotificationAsRead", async ({
   notification_id
 }, thunkAPI) => {
   try {
@@ -34400,7 +34398,7 @@ const markNotificationAsRead = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.
     return (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, e);
   }
 });
-const fetchMembersForNotification = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("zenBoards/fetchMembersForNotification", async thunkAPI => {
+const fetchMembersForNotification = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("gemboards/fetchMembersForNotification", async thunkAPI => {
   if (_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.current_user_id === "0" || !_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.current_user_id) return;
   try {
     const response = await _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`${_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace}users`);
@@ -34513,7 +34511,7 @@ const promoteToAdmin = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAs
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateUserRole = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/updateUserRole', async ({
+const updateUserRole = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('gemboards/updateUserRole', async ({
   userId,
   permissions
 }, thunkAPI) => {

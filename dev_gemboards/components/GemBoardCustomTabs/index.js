@@ -31,7 +31,7 @@ const GemBoardCustomTabs = ({
 
     return (
         <>
-            <Flex gap={2} mb="16px" className={classes}>
+            <Flex gap={2} mb="16px" className={classes} bg="#fff">
                 {tabs.map((tab, index) => {
                     const isSelected = selectedTab === tab.value;
                     return (

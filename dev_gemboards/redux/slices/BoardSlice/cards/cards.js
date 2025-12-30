@@ -3,7 +3,7 @@ import { API, makeRequest, namespace} from "@GemBoardsUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
-export const createCard = createAsyncThunk('zenBoards/createCard', async (cardData, thunkAPI) => {
+export const createCard = createAsyncThunk('gemboards/createCard', async (cardData, thunkAPI) => {
   // const { id, ...restCardData } = cardData;
   try {
     if (cardData?.labels && cardData?.labels.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug);
@@ -39,7 +39,7 @@ export const createCard = createAsyncThunk('zenBoards/createCard', async (cardDa
     });
   }
 });
-export const fetchCard = createAsyncThunk('zenBoards/fetchCard', async (id, thunkAPI) => {
+export const fetchCard = createAsyncThunk('gemboards/fetchCard', async (id, thunkAPI) => {
   try {
     const res = await API.get(namespace + 'cards/' + id );
 
@@ -63,7 +63,7 @@ export const fetchCard = createAsyncThunk('zenBoards/fetchCard', async (id, thun
   }
 });
 
-export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardData, thunkAPI) => {
+export const updateCard = createAsyncThunk('gemboards/updateCard', async (cardData, thunkAPI) => {
   try {
     if (cardData?.labels && cardData?.labels?.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug).join(',');
     const { activity, comments, checklist, ...payloadData } = cardData;
@@ -100,7 +100,7 @@ export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardDa
 }
 );
 
-export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, cardId, boardId, sprintId }, thunkAPI) => {
+export const deleteCard = createAsyncThunk('gemboards/deleteCard', ({ columnId, cardId, boardId, sprintId }, thunkAPI) => {
   try {
     return makeRequest('delete_card', { card_id: cardId })
       .then((res) => {
@@ -125,7 +125,7 @@ export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, 
   }
 })
 
-export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId, cardId, boardId, sprintId }, thunkAPI) => {
+export const archiveCard = createAsyncThunk('gemboards/archiveCard', ({ columnId, cardId, boardId, sprintId }, thunkAPI) => {
   try {
     return makeRequest('archive_card', { card_id: cardId })
       .then((res) => {
@@ -150,7 +150,7 @@ export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId
   }
 })
 
-export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id = 0, card_id, board_id, sprint_id = 0 }, thunkAPI) => {
+export const moveCard = createAsyncThunk('gemboards/moveCard', ({ column_id = 0, card_id, board_id, sprint_id = 0 }, thunkAPI) => {
   try {
     let params = {
       card_id,
@@ -183,7 +183,7 @@ export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id = 0,
   }
 })
 
-export const sortCardOrder = createAsyncThunk('zenBoards/sortCardOrder', ({ column_id = 0, cards, board_id }, thunkAPI) => {
+export const sortCardOrder = createAsyncThunk('gemboards/sortCardOrder', ({ column_id = 0, cards, board_id }, thunkAPI) => {
   try {
     return makeRequest('sort_cards', { cards })
       .then((res) => {

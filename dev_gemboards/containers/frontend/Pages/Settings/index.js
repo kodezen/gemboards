@@ -7,7 +7,7 @@ import Notifications from './Tabs/Notifications.js';
 import MySettings from './Tabs/MySettings';
 import Permission from './Tabs/Permission';
 import UsersRole from './Tabs/UsersRole';
-import ZenBoardSettings from './Tabs/ZenBoardSettings';
+import GemBoardsSettings from './Tabs/GemBoardsSettings';
 import { useLocation } from 'react-router-dom';
 import { getSettings, updateSettings } from '@GemBoardsRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
@@ -66,7 +66,7 @@ const Settings = () => {
           >
             {() => (
               <>
-                {tab === 'boards-settings' && <ZenBoardSettings />}
+                {tab === 'boards-settings' && <GemBoardsSettings />}
                 {tab === 'permission' && <Permission />}
                 {tab === 'notification' && <Notifications />}
               </>
