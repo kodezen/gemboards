@@ -56,7 +56,7 @@ const GridTab = ({
                 <Box height="calc(100vh - 154px)" overflowY="auto" onScroll={handleScroll}>
                     <Flex
                         padding="16px 12px 16px 16px"
-                        gap="8px"
+                        gap="16px"
                         alignItems="flex-start"
                         w="fit-content"
                         className="gemboards-tab-grid"

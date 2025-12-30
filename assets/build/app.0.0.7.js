@@ -25221,57 +25221,53 @@ const SortableColumnGrid = ({
     bg: "#fff",
     mb: "40px",
     borderRadius: "6px",
-    children: collapse ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_GemBoardsComponents_GemBoardsTooltip__WEBPACK_IMPORTED_MODULE_23__["default"], {
-      content: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)("Expand column", 'gemboards'),
-      position: "bottom",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
-        onClick: () => setCollapse(prev => {
-          const newValue = !prev;
-          localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
-          return newValue;
-        }),
-        ...listeners,
-        cursor: "grab",
+    children: collapse ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+      onClick: () => setCollapse(prev => {
+        const newValue = !prev;
+        localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
+        return newValue;
+      }),
+      ...listeners,
+      cursor: "grab",
+      borderRadius: "6px",
+      style: {
+        whiteSpace: "nowrap",
+        rotate: "90deg",
+        width: '24px',
+        marginTop: '-6px'
+      },
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+        cursor: "pointer",
+        gap: 2,
+        color: "#fff",
+        padding: "6px",
+        alignItems: "center",
         borderRadius: "6px",
-        style: {
+        whiteSpace: "nowrap",
+        bg: "#FFF"
+        // bg={adjustOpacity(baseBg, 0.2)}
+        ,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+          bg: baseBg,
+          fontWeight: "500",
+          fontSize: "12px",
+          lineHeight: "16px",
+          borderRadius: "4px",
           whiteSpace: "nowrap",
-          rotate: "90deg",
-          width: '24px',
-          marginTop: '-6px'
-        },
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
-          cursor: "pointer",
-          gap: 2,
-          color: "#fff",
-          padding: "6px",
-          alignItems: "center",
-          borderRadius: "6px",
-          whiteSpace: "nowrap",
-          bg: "#FFF"
-          // bg={adjustOpacity(baseBg, 0.2)}
-          ,
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
-            bg: baseBg,
-            fontWeight: "500",
-            fontSize: "12px",
-            lineHeight: "16px",
-            borderRadius: "4px",
-            whiteSpace: "nowrap",
-            padding: "4px",
-            children: column?.title
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
-            fontSize: "12px",
-            fontWeight: "500",
-            color: baseBg,
-            lineHeight: "16px",
-            children: column?.cards?.length === 0 ? 0 : column?.cards?.length
-          }), isCompletedColumn && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
-            as: react_icons_fi__WEBPACK_IMPORTED_MODULE_18__.FiCheckSquare,
-            rotate: "270deg",
-            color: "var(--gemboards-font-black)",
-            boxSize: "16px"
-          })]
-        })
+          padding: "4px",
+          children: column?.title
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+          fontSize: "12px",
+          fontWeight: "500",
+          color: baseBg,
+          lineHeight: "16px",
+          children: column?.cards?.length === 0 ? 0 : column?.cards?.length
+        }), isCompletedColumn && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
+          as: react_icons_fi__WEBPACK_IMPORTED_MODULE_18__.FiCheckSquare,
+          rotate: "270deg",
+          color: "var(--gemboards-font-black)",
+          boxSize: "16px"
+        })]
       })
     }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.Fragment, {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
@@ -26127,7 +26123,7 @@ const GridTab = ({
       onScroll: handleScroll,
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         padding: "16px 12px 16px 16px",
-        gap: "8px",
+        gap: "16px",
         alignItems: "flex-start",
         w: "fit-content",
         className: "gemboards-tab-grid",
@@ -26314,7 +26310,7 @@ const ListTab = ({
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         direction: "column",
         padding: "16px 12px 16px 16px",
-        gap: "16px",
+        gap: "24px",
         alignItems: "flex-start",
         className: "gemboards-tab-list",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_6__.DndContext, {

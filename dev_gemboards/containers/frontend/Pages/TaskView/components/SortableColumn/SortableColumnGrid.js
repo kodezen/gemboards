@@ -48,54 +48,52 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
             borderRadius="6px"
         >
             {collapse ? (
-                <GemBoardsTooltip content={__("Expand column", 'gemboards')} position="bottom">
+                <Flex
+                    onClick={() =>
+                        setCollapse((prev) => {
+                            const newValue = !prev;
+                            localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
+                            return newValue;
+                        })
+                    }
+                    {...listeners}
+                    cursor="grab"
+                    borderRadius="6px"
+                    style={{
+                        whiteSpace: "nowrap",
+                        rotate: "90deg",
+                        width: '24px',
+                        marginTop: '-6px',
+                    }}
+                >
                     <Flex
-                        onClick={() =>
-                            setCollapse((prev) => {
-                                const newValue = !prev;
-                                localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
-                                return newValue;
-                            })
-                        }
-                        {...listeners}
-                        cursor="grab"
+                        cursor="pointer"
+                        gap={2}
+                        color="#fff"
+                        padding="6px"
+                        alignItems="center"
                         borderRadius="6px"
-                        style={{
-                            whiteSpace: "nowrap",
-                            rotate: "90deg",
-                            width: '24px',
-                            marginTop: '-6px',
-                        }}
+                        whiteSpace="nowrap"
+                        bg="#FFF"
+                        // bg={adjustOpacity(baseBg, 0.2)}
                     >
-                        <Flex
-                            cursor="pointer"
-                            gap={2}
-                            color="#fff"
-                            padding="6px"
-                            alignItems="center"
-                            borderRadius="6px"
+                        <Text
+                            bg={baseBg}
+                            fontWeight="500"
+                            fontSize="12px"
+                            lineHeight="16px"
+                            borderRadius="4px"
                             whiteSpace="nowrap"
-                            bg="#FFF"
-                            // bg={adjustOpacity(baseBg, 0.2)}
+                            padding="4px"
                         >
-                            <Text
-                                bg={baseBg}
-                                fontWeight="500"
-                                fontSize="12px"
-                                lineHeight="16px"
-                                borderRadius="4px"
-                                whiteSpace="nowrap"
-                                padding="4px"
-                            >
-                                {column?.title}
-                            </Text>
+                            {column?.title}
+                        </Text>
 
-                            <Text fontSize="12px" fontWeight="500" color={baseBg} lineHeight="16px">{column?.cards?.length === 0 ? 0 : column?.cards?.length}</Text>
+                        <Text fontSize="12px" fontWeight="500" color={baseBg} lineHeight="16px">{column?.cards?.length === 0 ? 0 : column?.cards?.length}</Text>
 
-                            {isCompletedColumn && <Icon as={FiCheckSquare} rotate="270deg" color="var(--gemboards-font-black)" boxSize="16px" />}
-                        </Flex>
+                        {isCompletedColumn && <Icon as={FiCheckSquare} rotate="270deg" color="var(--gemboards-font-black)" boxSize="16px" />}
                     </Flex>
-                </GemBoardsTooltip>
+                </Flex>
             ) : (
                 <>
                     <Flex

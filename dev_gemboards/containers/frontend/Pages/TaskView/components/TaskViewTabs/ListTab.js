@@ -57,7 +57,7 @@ const ListTab = ({
                     <Flex
                         direction="column"
                         padding="16px 12px 16px 16px"
-                        gap="16px"
+                        gap="24px"
                         alignItems="flex-start"
                         className="gemboards-tab-list"
                     >
