@@ -19,8 +19,8 @@ class Installer {
 	/**
 	 * Check version & run installer if needed.
 	 *
-	 * @since 0.0.4
 	 * @return void
+	 * @since 0.0.4
 	 */
 	public static function check_version() {
 		$requires_update = version_compare( get_option( 'gemboards_version' ), GEMBOARDS_VERSION, '<' );
@@ -52,6 +52,9 @@ class Installer {
 		set_transient( 'gemboards_installing', 'yes', MINUTE_IN_SECONDS * 10 );
 
 		define( 'GEMBOARDS_INSTALLING', true );
+
+		( new RewriteRules() )->add_rewrite_rules();
+		flush_rewrite_rules();
 
 		global $wpdb;
 		$wpdb->hide_errors();
