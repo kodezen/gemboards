@@ -1,10 +1,10 @@
 <?php
+
 namespace GemBoards\Classes\Mention\Base;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
-use GemBoards\WpOrm\DB;
 
 abstract class Mention {
 	protected string $type;
@@ -19,35 +19,37 @@ abstract class Mention {
 		$this->dispatch_hooks = $dispatch_hooks;
 	}
 
-	abstract protected function get_mentioned() : ?array;
-	abstract protected function update_mentioned( array $usernames ) : void;
+	abstract protected function get_mentioned(): ?array;
+
+	abstract protected function update_mentioned( array $usernames ): void;
+
 	abstract public function rendered( bool $update = false ): ?string;
 
-	protected function get_usernames_as_link( array $usernames ) : ?array {
+	protected function get_usernames_as_link( array $usernames ): ?array {
 		if ( empty( $usernames ) ) {
-return [];
+			return [];
 		}
-		$users = ( new DB( 'users' ) )
-			->select( [ 'ID', 'user_login', 'display_name', 'user_email' ] )
-			->whereIn( 'user_login',  $usernames )
-			->get()
-			->toArray();
+		/** @var \WP_User[] $users */
+		$users = get_users( [
+			'login__in' => $usernames,
+		] );
 
 		$data = [];
-		foreach ( $users ?? [] as $user ) {
-			$data[ $user['user_login'] ] = sprintf(
+		foreach ( $users as $user ) {
+			$data[ $user->user_login ] = sprintf(
 				'<Mention id=%d username="%s" display_name="%s" user_email="%s" avatar_url="%s" />',
-				$user['ID'],
-				$user['user_login'],
-				$user['display_name'],
-				$user['user_email'],
-				get_avatar_url( $user['user_email'], [ 'size' => 96 ] )
+				$user->ID,
+				$user->user_login,
+				$user->display_name,
+				$user->user_email,
+				get_avatar_url( $user->user_email, [ 'size' => 96 ] )
 			);
 		}
+
 		return $data;
 	}
 
-	public function get_rendered_content() : ?string {
+	public function get_rendered_content(): ?string {
 		$mentions = $this->extract_mentions( $this->content );
 
 		$links     = $this->get_usernames_as_link( $mentions );
@@ -73,6 +75,7 @@ return [];
 
 		$rendered_content = preg_replace_callback( $pattern, function ( $matches ) use ( $links ) {
 			$username = $matches[1];
+
 			return $links[ $username ] ?? $matches[0];
 		}, $this->content );
 
@@ -86,10 +89,12 @@ return [];
 	 * Example: @username
 	 *
 	 * @param string $content
+	 *
 	 * @return array List of mentioned unique usernames except @
 	 */
-	protected function extract_mentions( string $content ) : array {
+	protected function extract_mentions( string $content ): array {
 		preg_match_all( '/@([a-zA-Z0-9_]+)/', $content, $matches );
+
 		return array_unique( $matches[1] ?? [] );
 	}
 }
