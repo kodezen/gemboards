@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { __ } from "@wordpress/i18n";
 import { useSortable, } from "@dnd-kit/sortable";
 import { useDispatch, useSelector } from "react-redux";
-import { deleteColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
+import { deleteColumn } from "@GemBoardsRedux/slices/BoardSlice/columns/columns";
 import { useParams } from "react-router-dom";
 import SortableColumnList from "./SortableColumnList";
 import SortableColumnGrid from "./SortableColumnGrid";
@@ -45,8 +45,8 @@ const SortableColumn = ({
     priority: "",
     dueDate: null,
   });
-  const getListColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
-  const getGridColumnToggleKey = (id) => `zenboard-grid-column-toggle-${id}`;
+  const getListColumnToggleKey = (id) => `gemboardsListColumnToggle-${id}`;
+  const getGridColumnToggleKey = (id) => `gemboardsGridColumnToggle-${id}`;
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getListColumnToggleKey(column.id));
     return toggleState === null ? true : toggleState === "true";
@@ -59,12 +59,9 @@ const SortableColumn = ({
 
   const baseBg = column?.color;
   const isScrumBoard = currentBoard?.board_type === 'scrum';
-
-  const tabView = isScrumBoard
-    ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
-    : (localStorage.getItem("zb-board-kanaban") || "List");
-  const isListTab = tabView === "List";
   const columnId = column?.id;
+  const scrumTabGridView = isScrumBoard && localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
+  const kanbanTabGridView = !isScrumBoard && localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "Grid";
 
   const handleDeleteColumn = (column_id) => {
     dispatch(deleteColumn({ column_id, board_id: currentBoard?.id }));
@@ -99,7 +96,6 @@ const SortableColumn = ({
     getListColumnToggleKey,
     getGridColumnToggleKey,
     setNodeRef,
-    isListTab,
     column,
     listeners,
     attributes,
@@ -113,7 +109,6 @@ const SortableColumn = ({
     transform,
     transition,
     isDragging,
-    tabView,
     handleCardReorder,
     setOpenTaskInput,
     formatDate,
@@ -125,10 +120,10 @@ const SortableColumn = ({
 
   return (
     <>
-      {isListTab ? (
-        <SortableColumnList {...props} />
-      ) : (
+      {scrumTabGridView || kanbanTabGridView ? (
         <SortableColumnGrid {...props} />
+      ) : (
+        <SortableColumnList {...props} />
       )}
     </>
   );

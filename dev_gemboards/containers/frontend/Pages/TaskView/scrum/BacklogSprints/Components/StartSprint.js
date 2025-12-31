@@ -2,15 +2,15 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Flex, Input, Span, Text, Textarea } from '@chakra-ui/react';
 import { Field } from 'formik';
-import ReactModalFormik from '@ZBComponents/Modal/ReactFormikModal';
+import ReactModalFormik from '@GemBoardsComponents/Modal/ReactFormikModal';
 import Select from 'react-select';
-import DateTimePicker from '@ZBComponents/DateTimePicker';
+import DateTimePicker from '@GemBoardsComponents/DateTimePicker';
 import { commonInput } from '../../../../../../../../assets/scss/chakra';
 import { useDispatch } from 'react-redux';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { showNotification } from '@GemBoardsRedux/slices/notificationSlice/notificationSlice';
 import { formatDateTime, getDateAfterWeeks, weekOptions } from '../helper';
-import { startSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
-import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { startSprint } from '@GemBoardsRedux/slices/BoardSlice/sprints/sprints';
+import { getBoard } from '@GemBoardsRedux/slices/BoardSlice/BoardSlice';
 
 const StartSprint = ({ isOpen, onClose, currentBoard, currentSprint, getInitialValues, dateTime, setDateTime, dateAccordingToWeek }) => {
     const dispatch = useDispatch();

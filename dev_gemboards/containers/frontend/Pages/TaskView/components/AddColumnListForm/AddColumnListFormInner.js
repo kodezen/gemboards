@@ -1,32 +1,24 @@
 import React from 'react';
 import { useFormikContext } from 'formik';
 import { Box, Button, Flex, Input } from '@chakra-ui/react';
-import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
-import { generateSlug } from '@ZBUtils/helper';
+import ItemBackground from '@GemBoardsComponents/ItemBackground/ItemBackground';
+import { generateSlug } from '@GemBoardsUtils/helper';
 import { __ } from "@wordpress/i18n";
-import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { IoCloseSharp } from 'react-icons/io5';
 import { cancelSm, commonInput, saveSm } from '../../../../../../../assets/scss/chakra';
 
-const AddColumnListFormInner = ({ columns, setOpenColumnInput }) => {
+const AddColumnListFormInner = ({ setOpenColumnInput }) => {
     const { boardId } = useParams();
     const { setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
-    const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
-    const currentBoard = [...kanbanBoards, ...scrumBoards].find(
-        (item) => Number(item?.id) === Number(boardId)
-    );
-    const isScrumBoard = currentBoard?.board_type === 'scrum';
-    const tabView = isScrumBoard
-        ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
-        : (localStorage.getItem("zb-board-kanaban") || "List");
-
-    const isListTab = tabView === "List";
+    const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
+    const scrumTabGridView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "Backlog";
+    const listViewType = kanbanTabGridView || scrumTabGridView;
 
     return (
         <>
-            {isListTab ? (
-                <Flex gap="6px" alignItems="center" mb="3" bg="transparent" border="1px solid var(--gemboards-border-color)" p="3" borderRadius="4px">
+            {listViewType ? (
+                <Flex gap="6px" alignItems="center" bg="#fff" border="1px solid var(--gemboards-border-color)" p="3" borderRadius="4px">
                     <Box
                         border='1px solid var(--gemboards-border-color)'
                         borderRadius="4px"
@@ -79,7 +71,7 @@ const AddColumnListFormInner = ({ columns, setOpenColumnInput }) => {
                     </Button>
                 </Flex>
             ) : (
-                <Flex gap="8px" direction="column" bg="transparent" border="1px solid var(--gemboards-border-color)" p="3" borderRadius="4px">
+                <Flex gap="8px" direction="column" bg="#fff" border="1px solid var(--gemboards-border-color)" p="3" borderRadius="4px">
                     <Flex gap="6px" alignItems="center">
                         <Box
                             border='1px solid var(--gemboards-border-color)'

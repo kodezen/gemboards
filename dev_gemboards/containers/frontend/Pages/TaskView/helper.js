@@ -1,9 +1,9 @@
 import { arrayMove } from "@dnd-kit/sortable";
-import { createCard, moveCard, sortCardOrder, updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
-import { createColumn, sortColumn, updateColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
-import { addTaskComment } from "@ZBRedux/slices/BoardSlice/comments/comments";
-import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
-import { current_user_id } from "@ZBUtils/helper";
+import { createCard, moveCard, sortCardOrder, updateCard } from "@GemBoardsRedux/slices/BoardSlice/cards/cards";
+import { createColumn, sortColumn, updateColumn } from "@GemBoardsRedux/slices/BoardSlice/columns/columns";
+import { addTaskComment } from "@GemBoardsRedux/slices/BoardSlice/comments/comments";
+import { setTaskPriority } from "@GemBoardsRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
+import { current_user_id } from "@GemBoardsUtils/helper";
 
 export const getBoardInitialValue = (boardId = null, data = null) => {
   if (boardId && data) {

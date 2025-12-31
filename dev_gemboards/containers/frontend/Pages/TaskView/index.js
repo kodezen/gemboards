@@ -1,14 +1,14 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Flex, Icon } from '@chakra-ui/react';
+import { Box, Button, Flex, Icon } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { handleDragEnd } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { getBoard } from '@GemBoardsRedux/slices/BoardSlice/BoardSlice';
 import TaskFilter from './TaskFilter.js';
-import AvatarGroupList from '@ZBComponents/AvatarGroup';
-import ZBTabs from '@ZBComponents/Chakra/Tabs';
+import AvatarGroupList from '@GemBoardsComponents/AvatarGroup';
+import ZBTabs from '@GemBoardsComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
 import { ViewTaskDetails } from './ViewTaskDrawer/index.js';
@@ -17,9 +17,9 @@ import ActiveSprint from './scrum/TaskViewTabs/ActiveSprint.js';
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
-import { areColumnsEqual } from '@ZBUtils/helper.js';
+import { areColumnsEqual } from '@GemBoardsUtils/helper.js';
 import { activeIcon, reportIcon, scrumIcon } from '../../../../../assets/staticIcons/index.js';
-import { getProjectMembers } from '@ZBRedux/slices/projectSlice/projectSlice.js';
+import { getProjectMembers } from '@GemBoardsRedux/slices/projectSlice/projectSlice.js';
 import Report from './scrum/Report/index.js';
 
 const TaskView = () => {
@@ -35,24 +35,26 @@ const TaskView = () => {
     const [currentColumnId, setCurrentColumnId] = useState(null);
     const [openCardId, setOpenCardId] = useState(null);
     const dispatch = useDispatch();
-    const { boardId: urlBoardId } = useParams();
-    const matchedBoard = boards?.find((item) => Number(item.id) === Number(urlBoardId));
+    const { boardId } = useParams();
+    const matchedBoard = boards?.find((item) => String(item.id) === String(boardId));
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
     const matchedColumns = matchedBoard?.columns ?? [];
     const [columns, setColumns] = useState(matchedColumns);
     const allColumnsRef = useRef(matchedColumns);
     const isScrumBoard = matchedBoard?.board_type === 'scrum';
-    const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'Backlog';
+    const isBacklogTab = matchedBoard?.board_type === 'scrum'
+        ? localStorage.getItem(`gemboardsScrumTab-${boardId}`) === 'Backlog'
+        : false;
     const isLoadingMoreRef = useRef(false);
-
+    
     useEffect(() => {
         // setIsLoading(true);
         setPage(1);
         setHasMore(true);
         isLoadingMoreRef.current = false;
         
-        dispatch(getBoard({ boardId: urlBoardId, page: 1, isInitialLoad: true }))
+        dispatch(getBoard({ boardId , page: 1, isInitialLoad: true }))
             .then(({ payload }) => {
                 const incoming = payload?.columns || [];
                 allColumnsRef.current = incoming;
@@ -69,7 +71,7 @@ const TaskView = () => {
             .catch(() => {
                 setIsLoading(false);
             });
-    }, [urlBoardId, isBacklogTab, dispatch]);
+    }, [boardId, isBacklogTab, dispatch]);
 
     useEffect(() => {
         if (!matchedBoard?.columns?.length) return;
@@ -85,6 +87,9 @@ const TaskView = () => {
             dispatch(getProjectMembers(matchedBoard?.project_id))
         }
     }, [matchedBoard?.project_id, dispatch, projectMembers])
+
+    const menu = useSelector((state) => state.menu.data);
+    const project = menu?.find(item => Number(item.id) === Number(matchedBoard?.project_id));
 
     const sensors = useSensors(
         useSensor(PointerSensor, {
@@ -115,7 +120,7 @@ const TaskView = () => {
         setIsLoading(true);
         isLoadingMoreRef.current = true;
 
-        dispatch(getBoard({ boardId: urlBoardId, page: nextPage, isLoadMore: true }))
+        dispatch(getBoard({ boardId, page: nextPage, isLoadMore: true }))
             .then(({ payload }) => {
                 const nextCols = payload?.columns || [];
 
@@ -167,7 +172,7 @@ const TaskView = () => {
     const props = {
         handleDragStart,
         sensors,
-        handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedColumns, dispatch, setColumns, urlBoardId),
+        handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedColumns, dispatch, setColumns, boardId),
         setActiveColumn,
         setActiveCard,
         columns,
@@ -229,7 +234,6 @@ const TaskView = () => {
             ? filterValues.assignee_ids.map(String)
             : (filterValues?.assignee_ids ? [String(filterValues.assignee_ids)] : []);
 
-        // Reset pagination when applying filters
         setPage(1);
         setHasMore(true);
         isLoadingMoreRef.current = false;
@@ -288,7 +292,7 @@ const TaskView = () => {
         setColumns(nextColumns);
 
         dispatch(getBoard({
-            boardId: urlBoardId,
+            boardId,
             stage,
             search,
             assignee_ids: assignee_ids_arr.join(','),
@@ -345,67 +349,69 @@ const TaskView = () => {
 
     return (
         <>
-            {isScrumBoard ? (
-                <ZBTabs
-                    tabs={scrumTabs}
-                    defaultValue={"Backlog"}
-                    localStorageKey="zb-board-scrum"
-                    key="zb-board-scrum"
-                    padding="0"
-                    externalItem={
-                        <Flex alignItems="center" gap="8px">
-                            <AvatarGroupList
-                                avatars={matchedBoard?.board_assignee}
-                                onClick={() => setOpenMemberDrawer(true)}
-                            />
-                            <Button
-                                variant="outline"
-                                fontSize="12px"
-                                fontWeight="500"
-                                lineHeight="16px"
-                                height="32px"
-                                marginBottom="4px"
-                                padding="4px 8px"
-                                size="xs"
-                                onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
-                            >
-                                <Icon as={IoFilter} boxSize="16px" />
-                                {__('Filter', 'gemboards')}
-                            </Button>
-                        </Flex>
-                    }
-                />
-            ) : (
-                <ZBTabs
-                    tabs={kanbanTabs}
-                    defaultValue={"List"}
-                    localStorageKey="zb-board-kanaban"
-                    key="zb-board-kanaban"
-                    padding="0"
-                    externalItem={
-                        <Flex alignItems="center" gap="8px">
-                            <AvatarGroupList
-                                avatars={matchedBoard?.board_assignee}
-                                onClick={() => setOpenMemberDrawer(true)}
-                            />
-                            <Button
-                                variant="outline"
-                                fontSize="12px"
-                                fontWeight="500"
-                                lineHeight="16px"
-                                height="32px"
-                                marginBottom="4px"
-                                padding="4px 8px"
-                                size="xs"
-                                onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
-                            >
-                                <Icon as={IoFilter} boxSize="16px" />
-                                {__('Filter', 'gemboards')}
-                            </Button>
-                        </Flex>
-                    }
-                />
-            )}
+            <Box bg={project?.background_type === "gradient" ? project?.background : ""} bgImage={project?.background_type === "image" ? `url(${project?.background})`: undefined} bgSize="cover" backgroundPosition="center" bgRepeat="no-repeat">
+                {isScrumBoard ? (
+                    <ZBTabs
+                        tabs={scrumTabs}
+                        defaultValue={"Backlog"}
+                        localStorageKey={`gemboardsScrumTab-${boardId}`}
+                        key={`gemboardsScrumTab-${boardId}`}
+                        padding="0"
+                        externalItem={
+                            <Flex alignItems="center" gap="8px">
+                                <AvatarGroupList
+                                    avatars={matchedBoard?.board_assignee}
+                                    onClick={() => setOpenMemberDrawer(true)}
+                                />
+                                <Button
+                                    variant="outline"
+                                    fontSize="12px"
+                                    fontWeight="500"
+                                    lineHeight="16px"
+                                    height="32px"
+                                    marginBottom="4px"
+                                    padding="4px 8px"
+                                    size="xs"
+                                    onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
+                                >
+                                    <Icon as={IoFilter} boxSize="16px" />
+                                    {__('Filter', 'gemboards')}
+                                </Button>
+                            </Flex>
+                        }
+                    />
+                ) : (
+                    <ZBTabs
+                        tabs={kanbanTabs}
+                        defaultValue={"List"}
+                        localStorageKey={`gemboardsKanbanTab-${boardId}`}
+                        key={`gemboardsKanbanTab-${boardId}`}
+                        padding="0"
+                        externalItem={
+                            <Flex alignItems="center" gap="8px">
+                                <AvatarGroupList
+                                    avatars={matchedBoard?.board_assignee}
+                                    onClick={() => setOpenMemberDrawer(true)}
+                                />
+                                <Button
+                                    variant="outline"
+                                    fontSize="12px"
+                                    fontWeight="500"
+                                    lineHeight="16px"
+                                    height="32px"
+                                    marginBottom="4px"
+                                    padding="4px 8px"
+                                    size="xs"
+                                    onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
+                                >
+                                    <Icon as={IoFilter} boxSize="16px" />
+                                    {__('Filter', 'gemboards')}
+                                </Button>
+                            </Flex>
+                        }
+                    />
+                )}
+            </Box>
 
             <TaskFilter
                 open={isOpenTaskDrawer}

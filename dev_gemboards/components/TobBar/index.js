@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, HStack, Menu, Image, Portal, Avatar, Button, Icon } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getUser } from '@ZBRedux/slices/userSlice/userSlice';
+import { getUser } from '@GemBoardsRedux/slices/userSlice/userSlice';
 import CustomSearchShow from './CustomSearchShow';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { current_user_id, makeRequest, site_url, plugin_root_url } from '@ZBUtils/helper';
-import { getProfileSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
-import UserNotification from '@ZBComponents/UserNotification';
-import GemBoardsTooltip from '@ZBComponents/GemBoardsTooltip';
+import { current_user_id, makeRequest, site_url, plugin_root_url } from '@GemBoardsUtils/helper';
+import { getProfileSettings } from '@GemBoardsRedux/slices/settingSlice/settingSlice';
+import UserNotification from '@GemBoardsComponents/UserNotification';
+import GemBoardsTooltip from '@GemBoardsComponents/GemBoardsTooltip';
 //icons
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdLogout } from 'react-icons/md';

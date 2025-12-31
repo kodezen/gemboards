@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import CreateProjectFormInner from './CreateProjectFormInner';
-import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
+import ZBChakraModal from '@GemBoardsComponents/Modal/ZBChakraModal';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from '../helper';
-import { addProjectMember, createProject, getProject } from '@ZBRedux/slices/projectSlice/projectSlice';
-import { createBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { addProjectMember, createProject, getProject } from '@GemBoardsRedux/slices/projectSlice/projectSlice';
+import { createBoard } from '@GemBoardsRedux/slices/BoardSlice/BoardSlice';
 import ProjectMenus from '../ProjectMenus';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { fetchMenus, updateMenuProject } from '@ZBRedux/slices/menuSlice/menuSlice';
-import { current_user_id } from '@ZBUtils/helper';
+import { showNotification } from '@GemBoardsRedux/slices/notificationSlice/notificationSlice';
+import { fetchMenus, updateMenuProject } from '@GemBoardsRedux/slices/menuSlice/menuSlice';
+import { current_user_id } from '@GemBoardsUtils/helper';
 
 const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);

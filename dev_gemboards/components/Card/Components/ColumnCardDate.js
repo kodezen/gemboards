@@ -1,12 +1,25 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Icon } from '@chakra-ui/react';
-import CustomDateDropdown from '@ZBContainers/frontend/Pages/TaskView/ViewTaskDrawer/CustomDateSelector';
+import CustomDateDropdown from '@GemBoardsContainers/frontend/Pages/TaskView/ViewTaskDrawer/CustomDateSelector';
 import { RxCalendar } from 'react-icons/rx';
 import moment from "moment";
 import { commonBtn } from '../../../../assets/scss/chakra';
+import { useParams } from 'react-router-dom';
 
-const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, cardIndex, formCard, isListTab, btnStyles}) => {
+const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, cardIndex, formCard, btnStyles }) => {
+    const { boardId } = useParams();
+    const scrumTabBacklogView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "Backlog";
+    const kanbanTabListView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
+    const showListView = kanbanTabListView || scrumTabBacklogView;
+
+    const dateIsValid = !!dueDate && (() => {
+        const t = new Date(dueDate).getTime();
+        return !isNaN(t) && t > 0;
+    })();
+
+    const formattedDate = dateIsValid ? moment(dueDate).format("MMM DD") : null;
+
     return (
         <>
             <Button
@@ -17,10 +30,10 @@ const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, c
                 border="none"
                 {...commonBtn}
                 {...btnStyles}
-                justifyContent={dueDate ? 'center' : 'flex-start'}
+                justifyContent={dateIsValid ? 'center' : 'flex-start'}
                 onClick={() => { setOpenAddDate(prev => !prev); }}
             >
-                <Icon as={RxCalendar} boxSize="16px" /> {dueDate ? moment(dueDate).format("MMM DD") : isListTab ? __("Set Dates", "gemboards") : null}
+                <Icon as={RxCalendar} boxSize="16px" /> {dateIsValid ? formattedDate : showListView ? __("Set Dates", "gemboards") : null}
             </Button>
 
             {isOpenAddDate && (
@@ -29,8 +42,8 @@ const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, c
                     columnIndex={columnIndex}
                     cardIndex={cardIndex}
                     cardData={formCard}
-                    top={isListTab ? "100%" : "45%"}
-                    left={isListTab ? "60%" : "0"}
+                    top="100%"
+                    left={showListView ? "60%" : "0"}
                     dropDownType={'listView'}
                 />
             )}

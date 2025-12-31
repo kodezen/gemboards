@@ -2,14 +2,13 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Input, Spinner, Text } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
-import ZBLabel from '@ZBComponents/Chakra/Labels';
 import { commonInput, primaryBtn, settingsContent } from '../../../../../../assets/scss/chakra';
-import ZenTopBar from '@ZBComponents/ZenTopBar';
-import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
+import ZenTopBar from '@GemBoardsComponents/ZenTopBar';
+import SettingsUploadImage from '@GemBoardsComponents/SettingUploadImage';
 import Select from 'react-select';
-import { notificationPositions, notification_position } from '@ZBUtils/helper';
+import { notificationPositions, notification_position } from '@GemBoardsUtils/helper';
 
-const ZenBoardSettings = () => {
+const GemBoardsSettings = () => {
     const { setFieldValue, values, dirty, handleSubmit, isSubmitting } = useFormikContext();
 
     return (
@@ -121,4 +120,4 @@ const ZenBoardSettings = () => {
     );
 };
 
-export default ZenBoardSettings;
+export default GemBoardsSettings;

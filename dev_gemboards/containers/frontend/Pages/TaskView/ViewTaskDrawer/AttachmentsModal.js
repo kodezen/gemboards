@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import ReactModal from '@ZBComponents/Modal/ReactModal';
+import ReactModal from '@GemBoardsComponents/Modal/ReactModal';
 import { Box, FileUpload, Icon } from "@chakra-ui/react";
 import { LuUpload } from "react-icons/lu";
 

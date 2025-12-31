@@ -3,9 +3,9 @@ import { Flex, Icon, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { LuSquareKanban } from "react-icons/lu";
 import { LuFileX2 } from "react-icons/lu";
-import { API, namespace } from "@ZBUtils/helper";
-import BoxView from '@ZBComponents/BoxView/BoxView';
-import BoxViewSkeleton from '@ZBComponents/Skeletons/BoxViewSkeleton';
+import { API, namespace } from "@GemBoardsUtils/helper";
+import BoxView from '@GemBoardsComponents/BoxView/BoxView';
+import BoxViewSkeleton from '@GemBoardsComponents/Skeletons/BoxViewSkeleton';
 import { useNavigate } from 'react-router-dom';
 
 const RecentlyOpened = () => {

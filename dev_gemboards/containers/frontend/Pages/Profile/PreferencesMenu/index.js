@@ -4,7 +4,7 @@ import {
     Box,
     Text,
 } from '@chakra-ui/react';
-import CheckBoxAndSwitch from '@ZBComponents/CheckBoxAndSwitch';
+import CheckBoxAndSwitch from '@GemBoardsComponents/CheckBoxAndSwitch';
 
 const Preferences = () => {
     return (

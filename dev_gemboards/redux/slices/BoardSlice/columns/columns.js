@@ -1,9 +1,9 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { makeRequest } from "@ZBUtils/helper";
+import { makeRequest } from "@GemBoardsUtils/helper";
 import { __ } from "@wordpress/i18n";
-import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
+import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
-export const createColumn = createAsyncThunk('zenBoards/createColumn', (columnData, thunkAPI) => {
+export const createColumn = createAsyncThunk('gemboards/createColumn', (columnData, thunkAPI) => {
     try {
         return makeRequest('create_column', columnData)
             .then((res) => {
@@ -28,7 +28,7 @@ export const createColumn = createAsyncThunk('zenBoards/createColumn', (columnDa
     }
 })
 
-export const updateColumn = createAsyncThunk('zenBoards/updateColumn', (columnData, thunkAPI) => {
+export const updateColumn = createAsyncThunk('gemboards/updateColumn', (columnData, thunkAPI) => {
     try {
         return makeRequest('create_column', columnData)
             .then((res) => {
@@ -53,7 +53,7 @@ export const updateColumn = createAsyncThunk('zenBoards/updateColumn', (columnDa
     }
 })
 
-export const deleteColumn = createAsyncThunk('zenBoards/deleteColumn', ({column_id, board_id}, thunkAPI) => {
+export const deleteColumn = createAsyncThunk('gemboards/deleteColumn', ({column_id, board_id}, thunkAPI) => {
     try {
         return makeRequest('delete_column', {column_id})
             .then((res) => {
@@ -79,7 +79,7 @@ export const deleteColumn = createAsyncThunk('zenBoards/deleteColumn', ({column_
 })
 
 export const sortColumn = createAsyncThunk(
-    'zenBoards/sortColumn',
+    'gemboards/sortColumn',
     async ({ column_id = 0, sort_order, board_id, sprint_id = 0 }, thunkAPI) => {
 
         let params = {

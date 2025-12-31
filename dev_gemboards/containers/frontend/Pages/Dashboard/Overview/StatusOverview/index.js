@@ -1,7 +1,7 @@
 import React from 'react';
 import { Flex, Text, Box } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import BoxView from '@ZBComponents/BoxView/BoxView';
+import BoxView from '@GemBoardsComponents/BoxView/BoxView';
 import { Cell, Pie, PieChart, Tooltip, Legend } from 'recharts';
 import { BsClipboard2Data } from 'react-icons/bs';
 

@@ -6,7 +6,7 @@ import StatusOverview from './StatusOverview';
 import TaskThisWeek from './TasksThisWeek';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getDashboardStatus } from '@ZBRedux/slices/dashboardSlice/dashboardSlice';
+import { getDashboardStatus } from '@GemBoardsRedux/slices/dashboardSlice/dashboardSlice';
 import { useState } from 'react';
 import {
   Flex,

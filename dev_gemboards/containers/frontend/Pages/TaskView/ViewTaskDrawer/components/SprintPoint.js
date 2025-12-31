@@ -4,7 +4,7 @@ import { fontBold } from '../../../../../../../assets/scss/chakra';
 import { Flex, Icon, Input, Text } from '@chakra-ui/react';
 import { MdOutlineNumbers } from 'react-icons/md';
 import { useDispatch } from 'react-redux';
-import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { updateCard } from '@GemBoardsRedux/slices/BoardSlice/cards/cards';
 import { useFormikContext } from 'formik';
 
 const SprintPoint = ({cardData, setColumns,}) => {

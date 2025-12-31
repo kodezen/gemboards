@@ -7,11 +7,11 @@ import { horizontalListSortingStrategy, SortableContext } from "@dnd-kit/sortabl
 import SortableColumn from "../../components/SortableColumn/SortableColumn";
 import AddColumnListForm from "../../components/AddColumnListForm";
 import { GoPlus } from "react-icons/go";
-import GridTabSkeleton from "@ZBComponents/Skeletons/GridTabSkeleton";
-import { is_pro } from "@ZBUtils/helper";
-import UpgradeToProBox from "@ZBComponents/GemBoardProTags/UpgradeToProBox";
+import GridTabSkeleton from "@GemBoardsComponents/Skeletons/GridTabSkeleton";
+import { is_pro } from "@GemBoardsUtils/helper";
+import UpgradeToProBox from "@GemBoardsComponents/GemBoardProTags/UpgradeToProBox";
 import { useDispatch, useSelector } from "react-redux";
-import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
+import { upgradeProModal } from "@GemBoardsRedux/slices/upgradeToProSlice/upgradeToProSlice";
 
 /**
  * GridTab Component
@@ -150,20 +150,21 @@ const ActiveSprint = ({
                             alignItems="flex-start"
                             justifyContent="center"
                             borderRadius="4px"
-                            p="2px"
                             width="100%"
                             onClick={() => setOpenColumnInput(true)}
+                            bg="#fff"
                         >
                             {!openColumnInput && (
                                 <Button
                                     width="fit-content"
                                     alignItems="center"
                                     gap="2px"
-                                    p="6px 10px"
+                                    p="4px 10px"
                                     border="1px dashed var(--gemboards-border-color)"
                                     borderRadius="4px"
                                     variant="4px"
-                                    marginBottom="24px"
+                                    bg="#fff"
+
                                 >
                                     <Icon as={GoPlus} size="sm" /> {__("Add stage", "gemboards")}
                                 </Button>

@@ -1,18 +1,17 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZBUtils/helper";
+import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, namespace } from "@GemBoardsUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, sortColumn, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard, fetchCard, moveCard, sortCardOrder, updateCard } from "./cards/cards";
-import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
+import { addMemberToBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment, deleteTaskComment, updateTaskComment } from "./comments/comments";
 import { setTaskPriority, createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
 import { deleteProject } from "../projectSlice/projectSlice";
 import { completeSprint, createSprint, deleteSprint, startSprint, updateSprint } from "./sprints/sprints";
 
-
-export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
+export const getAllBoards = createAsyncThunk('gemboards/getAllBoards', async (_, thunkAPI) => {
     if (current_user_id === "0" || !current_user_id) return;
     try {
         const response = await API.get(`${namespace}boards`)
@@ -30,7 +29,7 @@ export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_,
     }
 })
 
-export const getBoard = createAsyncThunk('zenBoards/getBoard', async (params, thunkAPI) => {
+export const getBoard = createAsyncThunk('gemboards/getBoard', async (params, thunkAPI) => {
     try {
         const boardId = typeof params === 'object' ? params.boardId : params;
         const filters = typeof params === 'object' ? params : {};
@@ -56,7 +55,7 @@ export const getBoard = createAsyncThunk('zenBoards/getBoard', async (params, th
     }
 })
 
-export const deleteBoard = createAsyncThunk('zenBoards/deleteBoard', (id, thunkAPI) => {
+export const deleteBoard = createAsyncThunk('gemboards/deleteBoard', (id, thunkAPI) => {
     try {
         return makeRequest('delete_board', { id })
             .then((res) => {
@@ -81,7 +80,7 @@ export const deleteBoard = createAsyncThunk('zenBoards/deleteBoard', (id, thunkA
     }
 })
 
-export const createBoard = createAsyncThunk('zenBoards/createBoard', (boardData, thunkAPI) => {
+export const createBoard = createAsyncThunk('gemboards/createBoard', (boardData, thunkAPI) => {
     try {
         return makeRequest('create_board', boardData)
             .then((res) => {
@@ -108,7 +107,7 @@ export const createBoard = createAsyncThunk('zenBoards/createBoard', (boardData,
     }
 })
 
-export const updateBoard = createAsyncThunk('zenBoards/updateBoard', (boardData, thunkAPI) => {
+export const updateBoard = createAsyncThunk('gemboards/updateBoard', (boardData, thunkAPI) => {
     try {
         return makeRequest('update_board', boardData)
             .then((res) => {
@@ -227,6 +226,13 @@ const boardSlice = createSlice({
                         state.scrumBoards = [action.payload];
                         return;
                     }
+
+                    const foundScrum = state.scrumBoards.find(item => Number(item.id) === Number(action.payload.id));
+                    if (!foundScrum) {
+                        state.scrumBoards = [...state.scrumBoards, action.payload];
+                        return;
+                    }
+
                     state.scrumBoards = state.scrumBoards.map((item) => {
                         if (Number(item.id) === Number(action.payload.id)) {
                             if (isLoadMore && item.columns) {
@@ -242,6 +248,12 @@ const boardSlice = createSlice({
 
                 if (!state.data.length) {
                     state.data = [action.payload];
+                    return;
+                }
+
+                const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
+                if (!foundData) {
+                    state.data = [...state.data, action.payload];
                     return;
                 }
                 

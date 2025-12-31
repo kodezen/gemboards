@@ -5,22 +5,22 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
 import axios from 'axios';
-import AutoSave from '@ZBComponents/Formik/AutoSave';
-import { fetchCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { ajax_url, gemboards_nonce, useQuery, } from '@ZBUtils/helper';
+import AutoSave from '@GemBoardsComponents/Formik/AutoSave';
+import { fetchCard, updateCard } from '@GemBoardsRedux/slices/BoardSlice/cards/cards';
+import { ajax_url, gemboards_nonce, useQuery, } from '@GemBoardsUtils/helper';
 import { RiArrowRightSLine, } from 'react-icons/ri';
 import { LuFlag, } from 'react-icons/lu';
-import GemBoardsTooltip from '@ZBComponents/GemBoardsTooltip';
+import GemBoardsTooltip from '@GemBoardsComponents/GemBoardsTooltip';
 import { FiExternalLink } from 'react-icons/fi';
 import { commonBtn } from '../../../../../../assets/scss/chakra';
 import { fullIcon, mediumIcon, sidebarIcon } from '../../../../../../assets/staticIcons';
-import ZBMenu from '@ZBComponents/Chakra/GemBoardMenu';
+import ZBMenu from '@GemBoardsComponents/Chakra/GemBoardMenu';
 import Sidebar from './components/ViewTaskDetails/Sidebar';
 import Medium from './components/ViewTaskDetails/Medium';
 import Full from './components/ViewTaskDetails/Full';
 import { AiOutlineClose } from 'react-icons/ai';
-import { updateCardAttachment } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import ViewCardSkeleton from '@ZBComponents/Skeletons/ViewCardSkeleton';
+import { updateCardAttachment } from '@GemBoardsRedux/slices/BoardSlice/BoardSlice';
+import ViewCardSkeleton from '@GemBoardsComponents/Skeletons/ViewCardSkeleton';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#C9372C" /> {__('High', 'gemboards')}</Text> },

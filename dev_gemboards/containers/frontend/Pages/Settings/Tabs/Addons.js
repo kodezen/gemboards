@@ -1,9 +1,9 @@
 import { Box, Card, Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 import { settingsContent } from '../../../../../../assets/scss/chakra';
-import ZenTopBar from '@ZBComponents/ZenTopBar';
+import ZenTopBar from '@GemBoardsComponents/ZenTopBar';
 import { __ } from '@wordpress/i18n';
-import CustomSwitch from '@ZBComponents/CustomSwitch';
+import CustomSwitch from '@GemBoardsComponents/CustomSwitch';
 
 const Addons = () => {
 	return (

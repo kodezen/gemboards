@@ -15,7 +15,7 @@ import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
 import SortableGridPlaceholder from "../SortableGridPlaceholder";
 import AddColumnListForm from "../AddColumnListForm";
-import GridTabSkeleton from "@ZBComponents/Skeletons/GridTabSkeleton";
+import GridTabSkeleton from "@GemBoardsComponents/Skeletons/GridTabSkeleton";
 import SeeMore from "../../SeeMore";
 
 /**
@@ -56,7 +56,7 @@ const GridTab = ({
                 <Box height="calc(100vh - 154px)" overflowY="auto" onScroll={handleScroll}>
                     <Flex
                         padding="16px 12px 16px 16px"
-                        gap="8px"
+                        gap="16px"
                         alignItems="flex-start"
                         w="fit-content"
                         className="gemboards-tab-grid"
@@ -148,19 +148,21 @@ const GridTab = ({
                             alignItems="flex-start"
                             justifyContent="center"
                             borderRadius="4px"
-                            p="2px"
                             width="100%"
                             onClick={() => setOpenColumnInput(true)}
+                            bg="#fff"
                         >
                             {!openColumnInput && (
                                 <Button
                                     width="fit-content"
                                     alignItems="center"
+                                    height="auto"
                                     gap="2px"
-                                    p="6px 10px"
+                                    p="4px 10px"
                                     border="1px dashed var(--gemboards-border-color)"
                                     borderRadius="4px"
                                     variant="4px"
+                                    bg="#fff"
                                 >
                                     <Icon as={GoPlus} size="sm" /> {__("Add stage", "gemboards")}
                                 </Button>

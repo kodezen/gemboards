@@ -32,15 +32,16 @@ const KanbanColumnCard = ({
     titleDraft,
     handleDone,
     setIsEditingTitle,
-    isListTab,
     handleRemoveMember,
     formCard,
     setOpenAddDate,
 }) => {
     const boards = useSelector(state => state.boards.data);
+    const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
+
     return (
         <>
-            {isListTab ? (
+            {kanbanTabGridView ? (
                 <>
                     <Table.Root size="sm" margin={0}>
                         <Table.Body>
@@ -66,7 +67,7 @@ const KanbanColumnCard = ({
                                         columnMenu={columnMenu}
                                         columnTile={columnTile}
                                         setIsEditingTitle={setIsEditingTitle}
-                                        isListTab={isListTab}
+                                        kanbanTabGridView={kanbanTabGridView}
                                         setOpenCardId={setOpenCardId}
                                     />
                                 </Table.Cell>
@@ -91,7 +92,7 @@ const KanbanColumnCard = ({
                                         columnIndex={columnIndex}
                                         cardIndex={cardIndex}
                                         formCard={formCard}
-                                        isListTab={isListTab}
+                                        kanbanTabGridView={kanbanTabGridView}
                                     />
                                 </Table.Cell>
 
@@ -99,7 +100,7 @@ const KanbanColumnCard = ({
                                     <ColumnCardPriority
                                         priorityOptions={priorityOptions}
                                         priorityValue={priorityValue}
-                                        isListTab={isListTab}
+                                        kanbanTabGridView={kanbanTabGridView}
                                     />
                                 </Table.Cell>
                             </Table.Row>
@@ -131,21 +132,21 @@ const KanbanColumnCard = ({
                         columnMenu={columnMenu}
                         columnTile={columnTile}
                         setIsEditingTitle={setIsEditingTitle}
-                        isListTab={isListTab}
+                        kanbanTabGridView={kanbanTabGridView}
                         setOpenCardId={setOpenCardId}
                     />
 
                     <Box borderTop="1px solid var(--gemboards-border-color)">
                         <Flex alignItems="center" flexWrap="wrap" gap={2} padding="6px 12px">
                             <ColumnCardAddMember
-                                isListTab={isListTab}
+                                kanbanTabGridView={kanbanTabGridView}
                                 hasAssignees={hasAssignees}
                                 disableAssigneeEdit={disableAssigneeEdit}
                                 handleRemoveMember={handleRemoveMember}
                                 projectID={boards?.length && boards?.find(item => Number(item.id) === Number(boardId))?.project_id}
                                 boardType={boards?.length && boards?.find(item => Number(item.id) === Number(boardId))?.board_type}
                                 cardData={cardData}
-                                btnStyles={{ mt: !hasAssignees ? "-4px" : "-2px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--gemboards-border-color)" : "none" }}
+                                btnStyles={{ mt: !hasAssignees ? "-4px" : "-2px", padding: !hasAssignees && !kanbanTabGridView ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--gemboards-border-color)" : "none" }}
                                 height="20px"
                             />
 
@@ -156,14 +157,14 @@ const KanbanColumnCard = ({
                                 columnIndex={columnIndex}
                                 cardIndex={cardIndex}
                                 formCard={formCard}
-                                isListTab={isListTab}
+                                kanbanTabGridView={kanbanTabGridView}
                                 btnStyles={{ padding: "4px", border: "1px solid var(--gemboards-border-color)" }}
                             />
 
                             <ColumnCardPriority
                                 priorityOptions={priorityOptions}
                                 priorityValue={priorityValue}
-                                isListTab={isListTab}
+                                kanbanTabGridView={kanbanTabGridView}
                                 btnStyles={{ padding: "4px", border: "1px solid var(--gemboards-border-color)" }}
                             />
                         </Flex>

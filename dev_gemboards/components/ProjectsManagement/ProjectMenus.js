@@ -1,24 +1,24 @@
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { deleteProject } from '@ZBRedux/slices/projectSlice/projectSlice';
+import { deleteProject } from '@GemBoardsRedux/slices/projectSlice/projectSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Button, Flex, Icon, Text } from '@chakra-ui/react';
-import ZBMenu from '@ZBComponents/Chakra/GemBoardMenu';
+import ZBMenu from '@GemBoardsComponents/Chakra/GemBoardMenu';
 import CreateFolder from './CreateFolder';
 import CreateBoard from './CreateBoard';
-import { current_user_can } from '@ZBUtils/helper';
-import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { current_user_can } from '@GemBoardsUtils/helper';
+import { reactRenderIcon } from '@GemBoardsComponents/IconPicker/helper';
+import { showNotification } from '@GemBoardsRedux/slices/notificationSlice/notificationSlice';
 import { useLocation, useNavigate } from 'react-router-dom';
 import FolderMap from './FolderMap';
-import SidebarSkeleton from '@ZBComponents/Skeletons/SidebarSkeleton';
+import SidebarSkeleton from '@GemBoardsComponents/Skeletons/SidebarSkeleton';
 //icons
 import { GoPlus } from 'react-icons/go';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 import { plusIcon } from '../../../assets/staticIcons';
-import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
+import { fetchMenus } from '@GemBoardsRedux/slices/menuSlice/menuSlice';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading, setLoading }) => {
     const { data: menu, menuLoading } = useSelector(state => state.menu);
@@ -29,7 +29,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading, setLoading }) 
         return saved ? JSON.parse(saved) : [];
     });
     const [openProjects, setOpenProjects] = useState(() => {
-        const saved = localStorage.getItem('gemboards_open_projects');
+        const saved = localStorage.getItem('gemboardsOpenedProject');
         return saved ? JSON.parse(saved) : [];
     });
     const [openFolderModal, setOpenFolderModal] = useState(false);
@@ -49,7 +49,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading, setLoading }) 
     const toggleProject = (projectId) => {
         setOpenProjects((prev) => {
             const newOpenProjects = { ...prev, [projectId]: !prev[projectId] };
-            localStorage.setItem('gemboards_open_projects', JSON.stringify(newOpenProjects));
+            localStorage.setItem('gemboardsOpenedProject', JSON.stringify(newOpenProjects));
             return newOpenProjects;
         });
     };

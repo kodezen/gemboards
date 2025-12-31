@@ -10,11 +10,11 @@ import {
     Separator,
     Button,
 } from '@chakra-ui/react';
-import { __ } from '@wordpress/i18n';
-import IconPicker from '@ZBComponents/IconPicker/IconPicker';
+import { __, sprintf } from '@wordpress/i18n';
+import IconPicker from '@GemBoardsComponents/IconPicker/IconPicker';
+import { kodeZenCustomColors } from '@GemBoardsUtils/helper';
 import * as FaIcons from "react-icons/fa";
 import * as MdIcons from "react-icons/md";
-import { kodeZenCustomColors } from '@ZBUtils/helper';
 
 const allIcons = { ...FaIcons, ...MdIcons };
 
@@ -24,7 +24,7 @@ const ItemBackground = ({ onColorChange, onIconChange, showIcons = true, default
         return randomColor || '#388BFF';
     }));
 
-    const [selectedLetter, setSelectedLetter] = useState(defaultIcon ?? 'M');
+    const [selectedLetter, setSelectedLetter] = useState(defaultIcon);
     const [selectedIcon, setSelectedIcon] = useState(null);
 
     const letters = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
@@ -34,7 +34,8 @@ const ItemBackground = ({ onColorChange, onIconChange, showIcons = true, default
             const IconComponent = allIcons[selectedIcon];
             return <IconComponent size={18} />;
         }
-        return <Text as={'span'} fontWeight="500">{selectedLetter}</Text>;
+        const displayLetter = selectedLetter || letters[Math.floor(Math.random() * letters.length)];
+        return <Text as={'span'} fontWeight="500">{displayLetter}</Text>;
     };
 
     return (
@@ -108,7 +109,11 @@ const ItemBackground = ({ onColorChange, onIconChange, showIcons = true, default
                                                     onIconChange?.(letter);
                                                 }}
                                             >
-                                                {__(letter, 'gemboards')}
+                                                {/* translators: %s: letter */}
+                                                {sprintf(
+                                                    __('%s', 'gemboards'),
+                                                    letter,
+                                                )}
                                             </Box>
                                         ))}
                                     </Grid>

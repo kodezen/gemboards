@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
-import { formatDateForTaskDetails } from '@ZBUtils/helper';
+import { formatDateForTaskDetails } from '@GemBoardsUtils/helper';
 import { useFormikContext } from 'formik';
-import { useClickOutside } from '@ZBHooks/index';
-import DateTimePicker from '@ZBComponents/DateTimePicker';
+import { useClickOutside } from '@GemBoardsHooks/index';
+import DateTimePicker from '@GemBoardsComponents/DateTimePicker';
 
 const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
     const containerRef = useRef(null);

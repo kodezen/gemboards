@@ -12,6 +12,7 @@ const GemBoardCustomTabs = ({
     presets,
     position = "center",
     suffix,
+    contentPadding = "0 16px"
 }) => {
     const [selectedTab, setSelectedTab] = useState(defaultTab || tabs[0]?.value);
 
@@ -31,7 +32,7 @@ const GemBoardCustomTabs = ({
 
     return (
         <>
-            <Flex gap={2} mb="16px" className={classes}>
+            <Flex gap={2} mb="16px" className={classes} bg="#fff">
                 {tabs.map((tab, index) => {
                     const isSelected = selectedTab === tab.value;
                     return (
@@ -49,7 +50,7 @@ const GemBoardCustomTabs = ({
                 })}
             </Flex>
 
-            <Box p="0 16px">
+            <Box p={contentPadding}>
                 {tabs.find(tab => tab.value === selectedTab)?.content}
             </Box>
         </>

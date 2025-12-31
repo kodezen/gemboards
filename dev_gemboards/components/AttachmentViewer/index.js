@@ -10,7 +10,7 @@ import {
 } from '@chakra-ui/react';
 import { FaRegFileAlt, FaFilePdf, FaFileWord, FaFileExcel, FaFileArchive } from 'react-icons/fa';
 import { BsTrash } from 'react-icons/bs';
-import ZBMenu from '@ZBComponents/Chakra/GemBoardMenu';
+import ZBMenu from '@GemBoardsComponents/Chakra/GemBoardMenu';
 import { __ } from "@wordpress/i18n";
 import { IoDownloadOutline } from 'react-icons/io5';
 

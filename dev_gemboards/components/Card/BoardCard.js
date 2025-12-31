@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Tag, Text } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
-import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import ZMenu from '@ZBComponents/Chakra/GemBoardMenu';
-import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
-import AvatarGroupList from '@ZBComponents/AvatarGroup';
-import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
+import { deleteBoard } from '@GemBoardsRedux/slices/BoardSlice/BoardSlice';
+import ZMenu from '@GemBoardsComponents/Chakra/GemBoardMenu';
+import SelectAndAddMembers from '@GemBoardsComponents/SelectAndAddMembers';
+import { addMemberToBoard } from '@GemBoardsRedux/slices/BoardSlice/boardMember/boardMember';
+import AvatarGroupList from '@GemBoardsComponents/AvatarGroup';
+import { getAllUsers } from '@GemBoardsRedux/slices/settingSlice/settingSlice';
 
 const BoardCard = ({
     tag = __('Kanaban', 'gemboards'),

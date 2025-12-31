@@ -1,4 +1,4 @@
-import { current_logged_user } from '@ZBUtils/helper';
+import { current_logged_user } from '@GemBoardsUtils/helper';
 import React, { createContext, useContext, useState } from 'react';
 
 const AuthContext = createContext();

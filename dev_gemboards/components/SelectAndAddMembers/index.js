@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Avatar, Box, Button, Checkbox, Flex, Icon, Input, Separator, Skeleton, Text } from '@chakra-ui/react';
 //icons
 import { CiSearch } from "react-icons/ci";
-import { useClickOutside } from '@ZBHooks/index';
+import { useClickOutside } from '@GemBoardsHooks/index';
 import { useSelector } from 'react-redux';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 

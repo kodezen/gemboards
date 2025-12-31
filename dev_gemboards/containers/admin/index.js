@@ -5,11 +5,11 @@ import { Formik } from 'formik';
 import AdminSettingsForm from './components/AdminSettingsForm.js';
 import { Box, Button, Flex, Image, Text, Alert, CloseButton } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import { API, is_pro_active, license_page_url, logo_url, title } from '@ZBUtils/helper.js';
+import { API, is_pro_active, license_page_url, logo_url, title } from '@GemBoardsUtils/helper.js';
 import { primaryBtn } from '../../../assets/scss/chakra.js';
 import AdminSettingsSkeleton from './components/AdminSettingsSkeleton.js';
 import { lockedContent } from '../../../assets/staticIcons/index.js';
-import { getSettings, updateSettings } from '@ZBRedux/slices/settingSlice/settingSlice.js';
+import { getSettings, updateSettings } from '@GemBoardsRedux/slices/settingSlice/settingSlice.js';
 
 const AdminSettings = () => {
   const { data: settings } = useSelector(state => state.settings);

@@ -8,7 +8,7 @@ import {
     Box,
     Text,
 } from "@chakra-ui/react";
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import { sizeIcons } from "./helper";
 
 import './styles.scss';
@@ -97,7 +97,11 @@ const GemBoardDrawer = ({
                             alignItems="center"
                         >
                             <Text fontSize="sm" fontWeight="semibold" lineHeight="28px">
-                                {__(title, "gemboards")}
+                                {/* translators: %s: title */}
+                                {sprintf(
+                                    __('%s', 'gemboards'),
+                                    title,
+                                )}
                             </Text>
 
                             <Flex gap={1}>

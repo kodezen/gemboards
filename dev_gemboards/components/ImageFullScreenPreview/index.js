@@ -8,7 +8,7 @@ import {
     Text
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import { site_url } from '@ZBUtils/helper';
+import { site_url } from '@GemBoardsUtils/helper';
 import { AiOutlineClose } from 'react-icons/ai';
 
 const getImageSrc = (attachment) => {

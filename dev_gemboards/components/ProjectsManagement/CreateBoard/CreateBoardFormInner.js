@@ -3,8 +3,8 @@ import { Box, Text, Flex, Input, Textarea, Tag, HStack, Icon, Span } from '@chak
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import Select from 'react-select';
-import IconColor from '@ZBComponents/IconColor';
-import { generateSlug, kodeZenCustomColors } from '@ZBUtils/helper';
+import IconColor from '@GemBoardsComponents/IconColor';
+import { generateSlug, kodeZenCustomColors } from '@GemBoardsUtils/helper';
 import { boardIcon } from '../../../../assets/staticIcons';
 import { commonInput } from '../../../../assets/scss/chakra';
 
@@ -19,6 +19,10 @@ const CreateBoardFormInner = () => {
 		{ label: 'Kanban', value: 'kanban' },
 		{ label:__('Scrum', 'gemboards'), value: 'scrum'},
 	]
+
+	const getRandomColor = () => {
+		return kodeZenCustomColors[Math.floor(Math.random() * kodeZenCustomColors.length)];
+	};
 	
 	return (
 		<Flex flexDirection="column" gap="24px">
@@ -40,7 +44,7 @@ const CreateBoardFormInner = () => {
 							defaultTextColor='var(--gemboards-primary-color)'
 							textColorSaveHandler={handleIconColorSaveHandler}
 						>
-							<Icon boxSize="16px" color={values.board_icon_color}>{boardIcon}</Icon>
+							<Icon boxSize="16px" color={getRandomColor() || values?.board_icon_color}>{boardIcon}</Icon>
 						</IconColor>
 					</Box>
 

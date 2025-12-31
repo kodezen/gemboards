@@ -3,23 +3,23 @@ import { Box, Button, Editable, Flex, Icon, IconButton, Input, InputGroup, Text,
 import { __ } from "@wordpress/i18n";
 import { SortableContext, verticalListSortingStrategy, } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import SortableCard from "@ZBComponents/Card/SortableCard";
-import ZBMenu from "@ZBComponents/Chakra/GemBoardMenu";
+import SortableCard from "@GemBoardsComponents/Card/SortableCard";
+import ZBMenu from "@GemBoardsComponents/Chakra/GemBoardMenu";
 import { adjustOpacity } from "../../helper";
 import { LuCheck, LuX } from "react-icons/lu";
 import { RiArrowLeftSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
 import GridRow from "../SingleTaskItems/GridRow";
 import { FiCheckSquare } from "react-icons/fi";
-import { updateBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
+import { updateBoard } from "@GemBoardsRedux/slices/BoardSlice/BoardSlice";
 import { useDispatch } from "react-redux";
-import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
+import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 import { FaRegTrashAlt } from "react-icons/fa";
-import GemBoardsTooltip from "@ZBComponents/GemBoardsTooltip";
+import GemBoardsTooltip from "@GemBoardsComponents/GemBoardsTooltip";
 import { commonInput } from "../../../../../../../assets/scss/chakra";
 import { AiOutlineEnter } from "react-icons/ai";
 import { IoClose } from "react-icons/io5";
-import { updateColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
+import { updateColumn } from "@GemBoardsRedux/slices/BoardSlice/columns/columns";
 
 const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getGridColumnToggleKey, currentBoard }) => {
     const dispatch = useDispatch();
@@ -29,7 +29,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
         isEditing: false,
         title: null
     });
-
+    
     return (
         <Flex
             alignItems="flex-start"
@@ -42,56 +42,58 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                 opacity: isDragging ? 0.5 : 1,
                 width: collapse ? '24px' : 'unset',
             }}
-            className="gemboards-column"
+            className="gemboards-column-grid"
+            bg="#fff"
+            mb="40px"
+            borderRadius="6px"
         >
             {collapse ? (
-                <GemBoardsTooltip content={__("Expand column", 'gemboards')} position="bottom">
+                <Flex
+                    onClick={() =>
+                        setCollapse((prev) => {
+                            const newValue = !prev;
+                            localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
+                            return newValue;
+                        })
+                    }
+                    {...listeners}
+                    cursor="grab"
+                    borderRadius="6px"
+                    style={{
+                        whiteSpace: "nowrap",
+                        rotate: "90deg",
+                        width: '24px',
+                        marginTop: '-6px',
+                    }}
+                >
                     <Flex
-                        onClick={() =>
-                            setCollapse((prev) => {
-                                const newValue = !prev;
-                                localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
-                                return newValue;
-                            })
-                        }
-                        {...listeners}
-                        cursor="grab"
+                        cursor="pointer"
+                        gap={2}
+                        color="#fff"
+                        padding="6px"
+                        alignItems="center"
                         borderRadius="6px"
-                        style={{
-                            whiteSpace: "nowrap",
-                            rotate: "90deg",
-                            width: '24px',
-                            marginTop: '-8px',
-                        }}
+                        whiteSpace="nowrap"
+                        bg="#FFF"
+                        // bg={adjustOpacity(baseBg, 0.2)}
                     >
-                        <Flex
-                            cursor="pointer"
-                            gap={2}
-                            color="#fff"
-                            padding="6px"
-                            alignItems="center"
-                            borderRadius="6px"
+                        <Text
+                            bg={baseBg}
+                            fontWeight="500"
+                            fontSize="12px"
+                            lineHeight="16px"
+                            borderRadius="4px"
                             whiteSpace="nowrap"
-                            bg={adjustOpacity(baseBg, 0.2)}
+                            padding="4px"
                         >
-                            <Text
-                                bg={baseBg}
-                                fontWeight="500"
-                                fontSize="12px"
-                                lineHeight="16px"
-                                borderRadius="4px"
-                                whiteSpace="nowrap"
-                                padding="4px"
-                            >
-                                {column?.title}
-                            </Text>
+                            {column?.title}
+                        </Text>
 
-                            <Text fontSize="12px" fontWeight="500" color={baseBg} lineHeight="16px">{column?.cards?.length === 0 ? 0 : column?.cards?.length}</Text>
+                        <Text fontSize="12px" fontWeight="500" color={baseBg} lineHeight="16px">{column?.cards?.length === 0 ? 0 : column?.cards?.length}</Text>
 
-                            {isCompletedColumn && <Icon as={FiCheckSquare} rotate="270deg" color="var(--gemboards-font-black)" boxSize="16px" />}
-                        </Flex>
+                        {isCompletedColumn && <Icon as={FiCheckSquare} rotate="270deg" color="var(--gemboards-font-black)" boxSize="16px" />}
                     </Flex>
-                </GemBoardsTooltip>
+                </Flex>
             ) : (
                 <>
                     <Flex
@@ -100,7 +102,6 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                         direction="column"
                         gap="8px"
                         width="264px"
-                        mb="40px"
                         bg={adjustOpacity(baseBg, 0.1)}
                         {...listeners}
                     >
@@ -312,7 +313,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                     gap="4px"
                                     minWidth="auto"
                                     height="auto"
-                                    width="auto"
+                                    width="fit-content"
                                     padding="4px 8px"
                                     marginTop="0px"
                                     onClick={() => setOpenTaskInput(true)}
@@ -352,7 +353,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                 gap="4px"
                                 minWidth="auto"
                                 height="auto"
-                                width="auto"
+                                width="fit-content"
                                 padding="4px 8px"
                                 marginTop="0px"
                                 onClick={() => setOpenTaskInput(true)}

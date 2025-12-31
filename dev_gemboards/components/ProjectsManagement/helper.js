@@ -1,4 +1,4 @@
-import { current_user_id } from "@ZBUtils/helper";
+import { current_user_id } from "@GemBoardsUtils/helper";
 
 export const getInitialValues = (id = null, projectsData = null, members = null) => {
     if (id && projectsData) {
@@ -17,6 +17,8 @@ export const getInitialValues = (id = null, projectsData = null, members = null)
         description: '',
         icon: 'M',
         color: '#388BFF',
+        background: '',
+		background_type: '',
         owner_id: current_user_id,
         selectedMembers: [],
     };

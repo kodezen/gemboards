@@ -7,7 +7,7 @@ import { ZBInput, ZBTextarea } from '../../../../../../../../assets/scss/chakra'
 import Select from 'react-select';
 
 import { useState } from 'react';
-import DateTimePicker from '@ZBComponents/DateTimePicker';
+import DateTimePicker from '@GemBoardsComponents/DateTimePicker';
 import moment from "moment";
 
 import './styles.scss';

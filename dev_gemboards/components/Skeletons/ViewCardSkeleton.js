@@ -1,12 +1,15 @@
 import React from 'react';
-import { Box, Flex, HStack, Skeleton, Stack } from "@chakra-ui/react"
+import { Box, Flex, Icon, Skeleton } from "@chakra-ui/react"
+import { RiArrowRightSLine } from 'react-icons/ri';
 
 const ViewCardSkeleton = () => {
     return (
         <>
-            <Box borderBottom="1px solid var(--gemboards-border-color)" p="20px 24px">
-                <Skeleton height="5" width="50%" />
-            </Box>
+            <Flex alignItems="center" borderBottom="1px solid var(--gemboards-border-color)" p="20px 24px">
+                <Skeleton height="5" width="15%" />
+                <Icon as={RiArrowRightSLine} boxSize="16px" margin="0 12px" />
+                <Skeleton height="5" width="15%" />
+            </Flex>
 
             <Box p="16px 24px">
                 <Skeleton height="48px" />

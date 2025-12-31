@@ -113,6 +113,10 @@
         &__single-value {
             color: var(--gemboards-font-black);
         }
+
+        &__indicator-separator {
+            display: none;
+        }
     }
 }
 

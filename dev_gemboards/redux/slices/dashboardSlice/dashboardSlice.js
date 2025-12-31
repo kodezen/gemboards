@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, handleSliceError, namespace } from "@ZBUtils/helper";
+import { API, handleSliceError, namespace } from "@GemBoardsUtils/helper";
 import { __ } from "@wordpress/i18n";
 
 export const getDashboardStatus = createAsyncThunk(

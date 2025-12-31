@@ -1,9 +1,9 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, makeRequest, namespace, rest_url } from "@ZBUtils/helper";
+import { API, makeRequest, namespace, rest_url } from "@GemBoardsUtils/helper";
 import { __ } from "@wordpress/i18n";
-import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
+import { showNotification } from "@GemBoardsRedux/slices/notificationSlice/notificationSlice";
 
-export const addMemberToCard = createAsyncThunk('zenBoards/addMemberToCard', async (memberData, thunkAPI) => {
+export const addMemberToCard = createAsyncThunk('gemboards/addMemberToCard', async (memberData, thunkAPI) => {
     try {
         return makeRequest('assign_card_users', memberData)
             .then((res) => {
@@ -30,7 +30,7 @@ export const addMemberToCard = createAsyncThunk('zenBoards/addMemberToCard', asy
     }
 });
 
-export const removeMemberFromCard = createAsyncThunk('zenBoards/removeMemberFromCard', async (payloadData, thunkAPI) => {
+export const removeMemberFromCard = createAsyncThunk('gemboards/removeMemberFromCard', async (payloadData, thunkAPI) => {
     try {
         const { board_type, ...memberData } = payloadData;
         return makeRequest('remove_card_users', memberData)

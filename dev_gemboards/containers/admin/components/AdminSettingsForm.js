@@ -3,9 +3,9 @@ import { __ } from '@wordpress/i18n';
 import { Flex, Input, Text } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
 import Select from 'react-select';
-import Checkbox from '@ZBComponents/Formik/Checkbox';
-import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
-import { notification_position, notificationPositions, path, site_url, title } from '@ZBUtils/helper';
+import Checkbox from '@GemBoardsComponents/Formik/Checkbox';
+import SettingsUploadImage from '@GemBoardsComponents/SettingUploadImage';
+import { notification_position, notificationPositions, path, site_url, title } from '@GemBoardsUtils/helper';
 
 const AdminSettingsForm = () => {
     const { setFieldValue, values } = useFormikContext();

@@ -15,7 +15,7 @@ import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
 import AddColumnListForm from "../AddColumnListForm";
 import SortableListPlaceholder from "../SortableListPlaceholder";
-import ListTabSkeleton from "@ZBComponents/Skeletons/ListTabSkeleton";
+import ListTabSkeleton from "@GemBoardsComponents/Skeletons/ListTabSkeleton";
 import SeeMore from "../../SeeMore";
 
 /**
@@ -57,7 +57,7 @@ const ListTab = ({
                     <Flex
                         direction="column"
                         padding="16px 12px 16px 16px"
-                        gap="16px"
+                        gap="24px"
                         alignItems="flex-start"
                         className="gemboards-tab-list"
                     >
@@ -147,19 +147,21 @@ const ListTab = ({
                             alignItems="flex-start"
                             justifyContent="center"
                             borderRadius="4px"
-                            p="2px"
                             onClick={() => setOpenColumnInput(true)}
+                            bg="#fff"
+                            marginBottom="24px"
                         >
                             {!openColumnInput && (
                                 <Button
                                     width="fit-content"
                                     alignItems="center"
+                                    height="auto"
                                     gap="2px"
-                                    p="6px 10px"
+                                    p="4px 10px"
                                     border="1px dashed var(--gemboards-border-color)"
                                     borderRadius="4px"
                                     variant="4px"
-                                    marginBottom="24px"
+                                    bg="#fff"
                                 >
                                     <Icon as={GoPlus} size="sm" /> {__("Add stage", "gemboards")}
                                 </Button>

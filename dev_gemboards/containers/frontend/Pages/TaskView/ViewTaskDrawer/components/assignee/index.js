@@ -1,6 +1,6 @@
 import { Avatar, AvatarGroup, Button, Flex, Icon, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import { plugin_root_url } from '@ZBUtils/helper';
+import { plugin_root_url } from '@GemBoardsUtils/helper';
 import React from 'react';
 import { GoPlus } from 'react-icons/go';
 import { LuUserRound } from 'react-icons/lu';

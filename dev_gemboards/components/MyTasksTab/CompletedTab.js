@@ -1,9 +1,9 @@
 import React from 'react';
 import { Box } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import TaskCard from '@ZBComponents/Card/TaskCard';
+import TaskCard from '@GemBoardsComponents/Card/TaskCard';
 import { IoSearchOutline } from 'react-icons/io5';
-import NoData from '@ZBComponents/NoData';
+import NoData from '@GemBoardsComponents/NoData';
 
 const CompletedTab = ({ tasks }) => {
     return (

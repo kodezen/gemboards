@@ -10,15 +10,15 @@ import {
     InputGroup
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import ZBDrawer from '@ZBComponents/Chakra/GemBoardDrawer';
-import Dropdown from '@ZBComponents/Dropdown';
+import ZBDrawer from '@GemBoardsComponents/Chakra/GemBoardDrawer';
+import Dropdown from '@GemBoardsComponents/Dropdown';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import AddMemberDropdown from './AddMemberDropdown';
-import { removeMemberFromBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
+import { removeMemberFromBoard } from '@GemBoardsRedux/slices/BoardSlice/boardMember/boardMember';
 //icons
 import { CiSearch } from "react-icons/ci";
-import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
+import { getAllUsers } from '@GemBoardsRedux/slices/settingSlice/settingSlice';
 
 const roleOptions = [
     { label: __("Make Member", "gemboards"), value: "member" },

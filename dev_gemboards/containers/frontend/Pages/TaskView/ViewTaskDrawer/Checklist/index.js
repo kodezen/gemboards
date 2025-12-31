@@ -6,9 +6,9 @@ import {
     Text,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
-import { is_pro, makeRequestPro } from "@ZBUtils/helper";
+import { is_pro, makeRequestPro } from "@GemBoardsUtils/helper";
 import { useFormikContext } from "formik";
-import GemBoardsTooltip from "@ZBComponents/GemBoardsTooltip/index.js";
+import GemBoardsTooltip from "@GemBoardsComponents/GemBoardsTooltip/index.js";
 import { GoPlus } from "react-icons/go";
 import CheckListPopover from "./CheckListPopover";
 

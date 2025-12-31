@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { __ } from "@wordpress/i18n";
-import { API, handleSliceError, namespace } from "@ZBUtils/helper";
+import { API, handleSliceError, namespace } from "@GemBoardsUtils/helper";
 
 export const fetchMenus = createAsyncThunk('gemboards/fetchMenus', async (thunkAPI) => {
     try {

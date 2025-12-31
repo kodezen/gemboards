@@ -7,22 +7,22 @@ import { GoPlus } from "react-icons/go";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import { useCallback } from "react";
-import SortableCard from "@ZBComponents/Card/SortableCard";
+import SortableCard from "@GemBoardsComponents/Card/SortableCard";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
-import { updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
-import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
+import { updateCard } from "@GemBoardsRedux/slices/BoardSlice/cards/cards";
+import { setTaskPriority } from "@GemBoardsRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
 import ListRow from "../../components/SingleTaskItems/ListRow";
 import SprintManagement from "../BacklogSprints/SprintManagement";
 import { useParams } from "react-router-dom";
 import { useRef } from "react";
 import { useEffect } from "react";
-import { getBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
+import { getBoard } from "@GemBoardsRedux/slices/BoardSlice/BoardSlice";
 import { handleDragEnd as handleBacklogDragEnd } from "../../helper";
-import { areColumnsEqual, is_pro } from "@ZBUtils/helper";
+import { areColumnsEqual, is_pro } from "@GemBoardsUtils/helper";
 import BacklogSprint from "../BacklogSprints";
-import ListTabSkeleton from "@ZBComponents/Skeletons/ListTabSkeleton";
-import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
-import UpgradeToProBox from "@ZBComponents/GemBoardProTags/UpgradeToProBox";
+import ListTabSkeleton from "@GemBoardsComponents/Skeletons/ListTabSkeleton";
+import { upgradeProModal } from "@GemBoardsRedux/slices/upgradeToProSlice/upgradeToProSlice";
+import UpgradeToProBox from "@GemBoardsComponents/GemBoardProTags/UpgradeToProBox";
 
 /**
  * ListTab Component
@@ -104,7 +104,7 @@ export default function Backlog() {
 
     const getColumnToggleKey = (id) => `zb-backlog-create-${id}`;
     const [toggleOn, setToggleOn] = useState(() => {
-        const toggleState = localStorage.getItem(getColumnToggleKey(`backlog-${matchedBoard.id}`));
+        const toggleState = localStorage.getItem(getColumnToggleKey(`backlog-${matchedBoard?.id}`));
         return toggleState === null ? true : toggleState === "true";
     });
 
@@ -133,7 +133,7 @@ export default function Backlog() {
             content: card.description,
             excerpt: "",
             card_data: {
-                board_id: card.board_id ?? matchedBoard.id,
+                board_id: card.board_id ?? matchedBoard?.id,
                 column_id: 0,
                 due_date: date,
                 sort_order: card.sort_order || 0,
@@ -150,7 +150,7 @@ export default function Backlog() {
             setTaskPriority({
                 task_id: card.task_id,
                 priority,
-                board_id: matchedBoard.id,
+                board_id: matchedBoard?.id,
                 column_id: 0,
                 sprint_id: 0,
             })
@@ -166,7 +166,7 @@ export default function Backlog() {
                     <Flex
                         direction="column"
                         padding="16px 12px 16px 16px"
-                        gap="8px"
+                        gap="24px"
                         alignItems="flex-start"
                         height="calc(100vh - 193px)"
                         mb="40px"
@@ -177,7 +177,7 @@ export default function Backlog() {
                                 onClick={() =>
                                     setToggleOn((prev) => {
                                         const newValue = !prev;
-                                        localStorage.setItem(getColumnToggleKey(`backlog-${matchedBoard.id}`), newValue);
+                                        localStorage.setItem(getColumnToggleKey(`backlog-${matchedBoard?.id}`), newValue);
                                         return newValue;
                                     })
                                 }
@@ -185,8 +185,8 @@ export default function Backlog() {
                                 minWidth="auto"
                                 height="auto"
                                 padding={1}
-                                marginTop="6px"
                                 _hover={{ bg: "var(--gemboards-secondary-color)" }}
+                                bg="#fff"
                             >
                                 {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
                             </Button>
@@ -195,14 +195,13 @@ export default function Backlog() {
                                 borderRadius="6px"
                                 direction="column"
                                 width="100%"
-                                gap={1}
                             >
                                 {/* Column header */}
                                 <Flex
                                     alignItems="center"
                                     padding="4px"
                                     borderRadius="4px"
-                                    height="40px"
+                                    height="32px"
                                     bg="#f6f7f8"
                                     width="full"
                                     justifyContent="space-between"
@@ -228,11 +227,13 @@ export default function Backlog() {
                                                 minWidth="auto"
                                                 height="auto"
                                                 onClick={() => setOpenTaskInput(true)}
+                                                width="fit-content"
                                             >
                                                 <GoPlus /> {__("Add Task", "gemboards")}
                                             </Button>
                                         ) : null}
                                     </Flex>
+                                    
                                     <Button
                                         gap="4px"
                                         minWidth="auto"
@@ -274,7 +275,7 @@ export default function Backlog() {
                                         }
                                     >
                                         <SortableContext
-                                            id={`Sortable-${matchedBoard.id}`}
+                                            id={`Sortable-${matchedBoard?.id}`}
                                             items={(backlogCards ?? []).map((c) => `card-${c.id}`)}
                                             strategy={verticalListSortingStrategy}
                                         >
@@ -297,9 +298,9 @@ export default function Backlog() {
                                                         setColumns={setColumns}
                                                     />
                                                 ))
-                                            ) : backlogCards?.length === 0 ? (
+                                            ) : !openTaskInput && backlogCards?.length === 0 ? (
                                                 <>
-                                                    <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="#161A1D" textAlign="center" p="14px" width="100%" border="1px dashed var(--gemboards-border-color)" borderRadius="4px" mb="14px">
+                                                    <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="#161A1D" textAlign="center" p="14px" width="100%" border="1px dashed var(--gemboards-border-color)" borderRadius="4px" m="10px 0" bg="#fff">
                                                         {__("Your backlog is empty", "gemboards")}
                                                     </Text>
                                                     <Button
@@ -308,10 +309,11 @@ export default function Backlog() {
                                                         gap="4px"
                                                         minWidth="auto"
                                                         height="auto"
-                                                        width="auto"
+                                                        width="fit-content"
                                                         padding="4px 8px"
                                                         marginTop="0px"
                                                         onClick={() => setOpenTaskInput(true)}
+                                                        bg="#fff"
                                                     >
                                                         <GoPlus /> {__("Add Task", "gemboards")}
                                                     </Button>
@@ -320,13 +322,13 @@ export default function Backlog() {
                                                 // This acts as a droppable area for empty columns
                                                 <Box
                                                     id={`dropzone-${backlogCards.id}`}
-                                                    data-type="card-container"
-                                                    data-column-id={backlogCards.id}
-                                                    height="60px"
-                                                    minH="60px"
-                                                    border="2px dashed var(--gemboards-border-color)"
-                                                    borderRadius="8px"
-                                                    bg="rgba(255,255,255,0.1)"
+                                                    // data-type="card-container"
+                                                    // data-column-id={backlogCards.id}
+                                                    // height="60px"
+                                                    // minH="60px"
+                                                    // border="2px dashed var(--gemboards-border-color)"
+                                                    // borderRadius="8px"
+                                                    // bg="rgba(255,255,255,0.1)"
                                                 />
                                             )}
                                         </SortableContext>
@@ -356,6 +358,7 @@ export default function Backlog() {
                                         padding="4px 8px"
                                         marginTop="8px"
                                         onClick={() => setOpenTaskInput(true)}
+                                        bg="#fff"
                                     >
                                         <GoPlus /> {__("Add Task", "gemboards")}
                                     </Button>
@@ -363,7 +366,7 @@ export default function Backlog() {
                             </Flex>
                         </Flex>
 
-                        <Flex gap={1} direction="column" width="full">
+                        <Flex gap="24px" direction="column" width="full">
                             {Boolean(columns?.length) && columns.map((column, columnIndex) => (
                                 <BacklogSprint
                                     key={column?.id}

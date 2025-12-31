@@ -2,14 +2,14 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Flex, Input, Span, Text, Textarea } from '@chakra-ui/react';
 import { Field } from 'formik';
-import ReactModalFormik from '@ZBComponents/Modal/ReactFormikModal';
+import ReactModalFormik from '@GemBoardsComponents/Modal/ReactFormikModal';
 import Select from 'react-select';
-import DateTimePicker from '@ZBComponents/DateTimePicker';
+import DateTimePicker from '@GemBoardsComponents/DateTimePicker';
 import { commonInput, ZBInput, ZBTextarea } from '../../../../../../../../assets/scss/chakra';
 import { useDispatch } from 'react-redux';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { showNotification } from '@GemBoardsRedux/slices/notificationSlice/notificationSlice';
 import { formatDateTime, getDateAfterWeeks, weekOptions } from '../helper';
-import { createSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
+import { createSprint } from '@GemBoardsRedux/slices/BoardSlice/sprints/sprints';
 
 const CreateSprint = ({ isOpen, onClose, getInitialValues, dateTime, setDateTime, dateAccordingToWeek }) => {
     const dispatch = useDispatch();

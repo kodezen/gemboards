@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Text } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getAllBoards } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { getAllBoards } from '@GemBoardsRedux/slices/BoardSlice/BoardSlice';
 import { LuSquareKanban } from "react-icons/lu";
-import ZBTabs from '@ZBComponents/Chakra/Tabs';
+import ZBTabs from '@GemBoardsComponents/Chakra/Tabs';
 import Overview from './Overview';
 import Project from './Projects';
 import { LuChartColumnBig } from "react-icons/lu";
-import { current_user_id } from '@ZBUtils/helper';
+import { current_user_id } from '@GemBoardsUtils/helper';
 
 const Dashboard = () => {
     const boards = useSelector(state => state.boards);

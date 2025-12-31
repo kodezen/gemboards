@@ -8,7 +8,7 @@ import {
 import { Field, useFormikContext } from 'formik';
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { generateSlug } from '@ZBUtils/helper';
+import { generateSlug } from '@GemBoardsUtils/helper';
 import { commonInput } from '../../../../assets/scss/chakra';
 
 const CreateFolderFromInner = () => {
