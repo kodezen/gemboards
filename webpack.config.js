@@ -6,6 +6,15 @@ const { version: GEMBOARDS_VERSION } = require('./package.json');
 
 const config = {
 	...defaultConfig,
+	cache: {
+		type: 'filesystem',
+		allowCollectingMemory: true,
+		compression: 'gzip',
+		buildDependencies: {
+			config: [__filename], // invalidate cache when config changes
+		},
+		//cacheDirectory: path.resolve(__dirname, 'node_modules/.cache'),
+	},
 	entry: {
 		app: path.resolve(__dirname, 'dev_gemboards/app.js'),
 		admin: path.resolve(__dirname, 'dev_gemboards/admin.js'),
