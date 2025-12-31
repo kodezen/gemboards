@@ -2042,8 +2042,9 @@ const ScrumColumnCard = ({
     var _cardData$story_point2;
     return setStoryPoint((_cardData$story_point2 = cardData?.story_point) !== null && _cardData$story_point2 !== void 0 ? _cardData$story_point2 : '');
   }, [cardData?.story_point]);
+  const scrumTabGridView = localStorage.getItem(`zb-board-scrum-${boardId}`) === "Backlog";
   const stageOptions = () => {
-    if (tabView === "Backlog") {
+    if (scrumTabGridView) {
       if (cardData.sprint_id) {
         return [{
           value: "backlog",
@@ -2066,14 +2067,19 @@ const ScrumColumnCard = ({
       label: col.title
     }));
   };
+
+  // console.log(stageOptions());
+
   const defaultStage = () => {
-    if (tabView === "Backlog") {
-      if (cardData.sprint_id) {
+    if (tabView === "Backlog" || scrumTabGridView) {
+      if (cardData.sprint_id && cardData.sprint_id !== 0 && cardData.sprint_id !== '0') {
         const sprint = currentBoard?.sprints?.find(sp => Number(sp.id) === Number(cardData.sprint_id));
-        return {
-          value: sprint?.id,
-          label: sprint?.title
-        };
+        if (sprint) {
+          return {
+            value: sprint.id,
+            label: sprint.title
+          };
+        }
       }
       return {
         value: "backlog",
@@ -2081,13 +2087,20 @@ const ScrumColumnCard = ({
       };
     }
     const col = currentBoard?.columns?.find(c => Number(c.id) === Number(cardData.column_id));
-    return {
-      value: col?.id,
-      label: col?.title
-    };
+    if (col) {
+      return {
+        value: col.id,
+        label: col.title
+      };
+    }
+    return null;
   };
+  console.log({
+    cardData,
+    currentBoard
+  });
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
-    children: isListTab ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
+    children: scrumTabGridView ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableRoot, {
         size: "sm",
         margin: 0,
@@ -2164,10 +2177,11 @@ const ScrumColumnCard = ({
                 classNamePrefix: "gemboards-select",
                 className: "gemboards-select gemboards-select--task-column-priority",
                 options: stageOptions(),
-                value: defaultStage(),
-                placeholder: tabView === "Backlog" ? cardData.sprint_id ? currentBoard?.sprints?.find(s => Number(s.id) === Number(cardData.sprint_id))?.title : "Backlog" : currentBoard?.columns?.find(c => Number(c.id) === Number(cardData.column_id))?.title,
+                value: defaultStage()
+                // Remove the placeholder prop since we're using value
+                ,
                 onChange: option => {
-                  const isBacklogTab = tabView === "Backlog";
+                  const isBacklogTab = scrumTabGridView;
                   const moveToBacklog = isBacklogTab && option.value === 'backlog';
                   const newVal = option.value;
                   if (moveToBacklog ? cardData.sprint_id === 0 || cardData.sprint_id === '0' : Number(columnId) === Number(newVal)) return;
@@ -27074,12 +27088,8 @@ const TaskView = () => {
   const isScrumBoard = matchedBoard?.board_type === 'scrum';
   const isBacklogTab = matchedBoard?.board_type === 'scrum' ? localStorage.getItem(`zb-board-scrum-${boardId}`) === 'Backlog' : false;
   const isLoadingMoreRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
-  console.log({
-    isScrumBoard,
-    isBacklogTab,
-    matchedBoard,
-    boardId
-  });
+
+  // console.log({isScrumBoard, isBacklogTab, matchedBoard, boardId});
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     // setIsLoading(true);
     setPage(1);

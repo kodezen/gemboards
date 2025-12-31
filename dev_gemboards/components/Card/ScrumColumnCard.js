@@ -49,8 +49,10 @@ const ScrumColumnCard = ({
     const [storyPoint, setStoryPoint] = useState(cardData?.story_point ?? '');
     useEffect(() => setStoryPoint(cardData?.story_point ?? ''), [cardData?.story_point]);
 
+    const scrumTabGridView = localStorage.getItem(`zb-board-scrum-${boardId}`) === "Backlog";
+
     const stageOptions = () => {
-        if (tabView === "Backlog") {
+        if (scrumTabGridView) {
             if (cardData.sprint_id) {
                 return [
                     { value: "backlog", label: "Backlog" },
@@ -75,16 +77,20 @@ const ScrumColumnCard = ({
         }));
     }
 
+    // console.log(stageOptions());
+
     const defaultStage = () => {
-        if (tabView === "Backlog") {
-            if (cardData.sprint_id) {
+        if (tabView === "Backlog" || scrumTabGridView) {
+            if (cardData.sprint_id && cardData.sprint_id !== 0 && cardData.sprint_id !== '0') {
                 const sprint = currentBoard?.sprints?.find(
                     (sp) => Number(sp.id) === Number(cardData.sprint_id)
                 );
-                return {
-                    value: sprint?.id,
-                    label: sprint?.title
-                };
+                if (sprint) {
+                    return {
+                        value: sprint.id,
+                        label: sprint.title
+                    };
+                }
             }
             return { value: "backlog", label: "Backlog" };
         }
@@ -92,15 +98,21 @@ const ScrumColumnCard = ({
         const col = currentBoard?.columns?.find(
             (c) => Number(c.id) === Number(cardData.column_id)
         );
-        return {
-            value: col?.id,
-            label: col?.title
-        };
+        if (col) {
+            return {
+                value: col.id,
+                label: col.title
+            };
+        }
+        return null;
     }
+
+
+    console.log({ cardData, currentBoard });
 
     return (
         <>
-            {isListTab ? (
+            {scrumTabGridView ? (
                 <>
                     <Table.Root size="sm" margin={0} className='gemboards-scrum-single-card-in-backlog-table'>
                         <Table.Body>
@@ -169,15 +181,9 @@ const ScrumColumnCard = ({
                                         className="gemboards-select gemboards-select--task-column-priority"
                                         options={stageOptions()}
                                         value={defaultStage()}
-                                        placeholder={
-                                            tabView === "Backlog"
-                                                ? cardData.sprint_id
-                                                    ? currentBoard?.sprints?.find((s) => Number(s.id) === Number(cardData.sprint_id))?.title
-                                                    : "Backlog"
-                                                : currentBoard?.columns?.find((c) => Number(c.id) === Number(cardData.column_id))?.title
-                                        }
+                                        // Remove the placeholder prop since we're using value
                                         onChange={(option) => {
-                                            const isBacklogTab = tabView === "Backlog";
+                                            const isBacklogTab = scrumTabGridView;
                                             const moveToBacklog = isBacklogTab && option.value === 'backlog';
                                             const newVal = option.value;
 
