@@ -29,7 +29,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading, setLoading }) 
         return saved ? JSON.parse(saved) : [];
     });
     const [openProjects, setOpenProjects] = useState(() => {
-        const saved = localStorage.getItem('gemboards_open_projects');
+        const saved = localStorage.getItem('gemboardsOpenedProject');
         return saved ? JSON.parse(saved) : [];
     });
     const [openFolderModal, setOpenFolderModal] = useState(false);
@@ -49,7 +49,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading, setLoading }) 
     const toggleProject = (projectId) => {
         setOpenProjects((prev) => {
             const newOpenProjects = { ...prev, [projectId]: !prev[projectId] };
-            localStorage.setItem('gemboards_open_projects', JSON.stringify(newOpenProjects));
+            localStorage.setItem('gemboardsOpenedProject', JSON.stringify(newOpenProjects));
             return newOpenProjects;
         });
     };

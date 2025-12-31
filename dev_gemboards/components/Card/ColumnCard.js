@@ -76,8 +76,8 @@ const ColumnCard = ({
     const isKanbanBoard = currentBoard?.board_type === 'kanban';
 
     const tabView = isScrumBoard
-        ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
-        : (localStorage.getItem("zb-board-kanban") || "List");
+        ? (localStorage.getItem("gemboardsScrumTab") || "ActiveSprint")
+        : (localStorage.getItem("gemboardsKanbanTab") || "List");
         
     const isListTab = tabView === "List" || tabView === "Backlog";
 
@@ -243,8 +243,8 @@ const ColumnCard = ({
         setColumns
     };
 
-    const scrumTabGridView = isScrumBoard && localStorage.getItem(`zb-board-scrum-${boardId}`) === "ActiveSprint";
-    const kanbanTabGridView = isScrumBoard && localStorage.getItem(`zb-board-kanban-${boardId}`);
+    const scrumTabGridView = isScrumBoard && localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
+    const kanbanTabGridView = isScrumBoard && localStorage.getItem(`gemboardsKanbanTab-${boardId}`);
     // console.log({ isKanbanBoard, isScrumBoard, kanbanTabGridView });
 
     return (

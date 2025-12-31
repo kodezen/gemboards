@@ -1853,7 +1853,6 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         }
         const foundScrum = state.scrumBoards.find(item => Number(item.id) === Number(action.payload.id));
         if (!foundScrum) {
-          // Add newly fetched scrum board when not present
           state.scrumBoards = [...state.scrumBoards, action.payload];
           return;
         }
@@ -1882,7 +1881,6 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
       }
       const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
       if (!foundData) {
-        // Add newly fetched kanban board when not present
         state.data = [...state.data, action.payload];
         return;
       }

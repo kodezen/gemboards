@@ -61,13 +61,13 @@ const SortableColumn = ({
   const isScrumBoard = currentBoard?.board_type === 'scrum';
 
   const tabView = isScrumBoard
-    ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
-    : (localStorage.getItem("zb-board-kanban") || "List");
+    ? (localStorage.getItem("gemboardsScrumTab") || "ActiveSprint")
+    : (localStorage.getItem("gemboardsKanbanTab") || "List");
   const isListTab = tabView === "List";
   const columnId = column?.id;
   
-  const scrumTabGridView = isScrumBoard && localStorage.getItem(`zb-board-scrum-${boardId}`) === "ActiveSprint";
-  const kanbanTabGridView = !isScrumBoard && localStorage.getItem(`zb-board-kanban-${boardId}`) === "Grid";
+  const scrumTabGridView = isScrumBoard && localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
+  const kanbanTabGridView = !isScrumBoard && localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "Grid";
 
   const handleDeleteColumn = (column_id) => {
     dispatch(deleteColumn({ column_id, board_id: currentBoard?.id }));

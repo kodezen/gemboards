@@ -44,7 +44,7 @@ const TaskView = () => {
     const allColumnsRef = useRef(matchedColumns);
     const isScrumBoard = matchedBoard?.board_type === 'scrum';
     const isBacklogTab = matchedBoard?.board_type === 'scrum'
-        ? localStorage.getItem(`zb-board-scrum-${boardId}`) === 'Backlog'
+        ? localStorage.getItem(`gemboardsScrumTab-${boardId}`) === 'Backlog'
         : false;
     const isLoadingMoreRef = useRef(false);
     
@@ -235,7 +235,6 @@ const TaskView = () => {
             ? filterValues.assignee_ids.map(String)
             : (filterValues?.assignee_ids ? [String(filterValues.assignee_ids)] : []);
 
-        // Reset pagination when applying filters
         setPage(1);
         setHasMore(true);
         isLoadingMoreRef.current = false;
@@ -356,8 +355,8 @@ const TaskView = () => {
                     <ZBTabs
                         tabs={scrumTabs}
                         defaultValue={"Backlog"}
-                        localStorageKey={`zb-board-scrum-${boardId}`}
-                        key={`zb-board-scrum-${boardId}`}
+                        localStorageKey={`gemboardsScrumTab-${boardId}`}
+                        key={`gemboardsScrumTab-${boardId}`}
                         padding="0"
                         externalItem={
                             <Flex alignItems="center" gap="8px">
@@ -386,8 +385,8 @@ const TaskView = () => {
                     <ZBTabs
                         tabs={kanbanTabs}
                         defaultValue={"List"}
-                        localStorageKey={`zb-board-kanban-${boardId}`}
-                        key={`zb-board-kanban-${boardId}`}
+                        localStorageKey={`gemboardsKanbanTab-${boardId}`}
+                        key={`gemboardsKanbanTab-${boardId}`}
                         padding="0"
                         externalItem={
                             <Flex alignItems="center" gap="8px">

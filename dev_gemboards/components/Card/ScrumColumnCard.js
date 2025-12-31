@@ -49,7 +49,7 @@ const ScrumColumnCard = ({
     const [storyPoint, setStoryPoint] = useState(cardData?.story_point ?? '');
     useEffect(() => setStoryPoint(cardData?.story_point ?? ''), [cardData?.story_point]);
 
-    const scrumTabGridView = localStorage.getItem(`zb-board-scrum-${boardId}`) === "Backlog";
+    const scrumTabGridView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "Backlog";
 
     const stageOptions = () => {
         if (scrumTabGridView) {

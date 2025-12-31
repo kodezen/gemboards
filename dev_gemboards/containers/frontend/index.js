@@ -11,7 +11,7 @@ import { useDispatch } from 'react-redux';
 
 const Frontend = () => {
     const [toggleOpen, setToggleOpen] = useState(() => {
-        const sideBarToggle = localStorage.getItem("ZBSBOpen");
+        const sideBarToggle = localStorage.getItem("gemboardsSbOpen");
         return sideBarToggle ? JSON.parse(sideBarToggle) : true;
     });
     // todo: if needed will use it.
@@ -21,7 +21,7 @@ const Frontend = () => {
     const hideProjectBreadcrumbs = location.pathname === "/settings/" || location.pathname === "/settings" || location.pathname === "/" || location.pathname === "/profile/" || location.pathname === "/profile";
 
     useEffect(() => (
-        localStorage.setItem("ZBSBOpen", JSON.stringify(toggleOpen))
+        localStorage.setItem("gemboardsSbOpen", JSON.stringify(toggleOpen))
     ), [toggleOpen]);
 
     useEffect(() => {

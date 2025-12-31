@@ -38,7 +38,7 @@ const KanbanColumnCard = ({
     setOpenAddDate,
 }) => {
     const boards = useSelector(state => state.boards.data);
-    const kanbanTabGridView = localStorage.getItem(`zb-board-kanban-${boardId}`) === "List";
+    const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
     return (
         <>
             {kanbanTabGridView ? (

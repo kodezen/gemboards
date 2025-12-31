@@ -9,10 +9,10 @@ import { useParams } from 'react-router-dom';
 
 const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, cardIndex, formCard, btnStyles }) => {
     const { boardId } = useParams();
-    const scrumTabGridView = localStorage.getItem(`zb-board-scrum-${boardId}`) === "ActiveSprint";
-    const kanbanTabGridView = localStorage.getItem(`zb-board-kanban-${boardId}`) === "Grid";
-    const scrumTabBacklogView = localStorage.getItem(`zb-board-scrum-${boardId}`) === "Backlog";
-    const kanbanTabListView = localStorage.getItem(`zb-board-kanban-${boardId}`) === "List";
+    const scrumTabGridView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
+    const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "Grid";
+    const scrumTabBacklogView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "Backlog";
+    const kanbanTabListView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
     const notShowView = !kanbanTabGridView || !scrumTabGridView;
     const showGridView = kanbanTabGridView || scrumTabGridView;
     const showListView = kanbanTabListView || scrumTabBacklogView;

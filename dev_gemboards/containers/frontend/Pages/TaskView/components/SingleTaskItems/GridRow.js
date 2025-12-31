@@ -35,7 +35,7 @@ const GridRow = ({
     const dispatch = useDispatch();
     const { boardId } = useParams();
     const currentBoard = [...kanbanBoards, ...scrumBoards].find((item) => Number(item?.id) === Number(boardId));
-    const isActiveSprint = localStorage.getItem("zb-board-scrum") === "ActiveSprint";
+    const isActiveSprint = localStorage.getItem("gemboardsScrumTab") === "ActiveSprint";
     const activeSprints = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
     const isSprintActive = isActiveSprint && !activeSprints?.length && currentBoard?.board_type === 'scrum';
 
