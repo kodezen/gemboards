@@ -1110,8 +1110,9 @@ const ColumnCard = ({
   const currentBoard = [...kanbanBoard, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
   const isScrumBoard = currentBoard?.board_type === 'scrum';
   const isKanbanBoard = currentBoard?.board_type === 'kanban';
-  const tabView = isScrumBoard ? localStorage.getItem("gemboardsScrumTab") || "ActiveSprint" : localStorage.getItem("gemboardsKanbanTab") || "List";
-  const isListTab = tabView === "List" || tabView === "Backlog";
+  const scrumTabGridView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
+  const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
+  const gridViewType = scrumTabGridView || kanbanTabGridView;
   const priorityOptions = [{
     value: 'high',
     label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
@@ -1165,7 +1166,7 @@ const ColumnCard = ({
     setIsEditingTitle(false);
   }
   const columnTile = isEditingTitle ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.Fragment, {
-    children: isListTab ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Input, {
+    children: !gridViewType ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Input, {
       name: "title",
       placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter task name', 'gemboards'),
       value: titleDraft,
@@ -1230,7 +1231,7 @@ const ColumnCard = ({
       _hover: {
         color: "var(--gemboards-primary-color)"
       },
-      children: (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_4__.sliceString)(titleDraft, isListTab ? 45 : 25, "...")
+      children: (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_4__.sliceString)(titleDraft, !gridViewType ? 45 : 25, "...")
     })
   }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
     fontSize: "14px",
@@ -1342,18 +1343,12 @@ const ColumnCard = ({
     titleDraft,
     handleDone,
     setIsEditingTitle,
-    isListTab,
     handleRemoveMember,
     formCard,
     setOpenAddDate,
-    tabView,
     currentBoard,
     setColumns
   };
-  const scrumTabGridView = isScrumBoard && localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
-  const kanbanTabGridView = isScrumBoard && localStorage.getItem(`gemboardsKanbanTab-${boardId}`);
-  // console.log({ isKanbanBoard, isScrumBoard, kanbanTabGridView });
-
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.Fragment, {
     children: [isKanbanBoard && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_KanbanColumnCard__WEBPACK_IMPORTED_MODULE_13__["default"], {
       ...updateProps
@@ -1407,12 +1402,10 @@ __webpack_require__.r(__webpack_exports__);
 const ColumnCardAddMember = ({
   hasAssignees,
   disableAssigneeEdit,
-  handleRemoveMember,
-  btnStyles,
-  height,
-  kanbanTabGridView,
   projectID,
-  boardType
+  boardType,
+  btnStyles,
+  height
 }) => {
   const {
     setFieldValue,
@@ -1541,15 +1534,9 @@ const ColumnCardDate = ({
   const {
     boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_8__.useParams)();
-  const scrumTabGridView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
-  const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "Grid";
   const scrumTabBacklogView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "Backlog";
   const kanbanTabListView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
-  const notShowView = !kanbanTabGridView || !scrumTabGridView;
-  const showGridView = kanbanTabGridView || scrumTabGridView;
   const showListView = kanbanTabListView || scrumTabBacklogView;
-
-  // If dueDate is null/0/invalid, treat it as no date to avoid showing Jan 1, 1970
   const dateIsValid = !!dueDate && (() => {
     const t = new Date(dueDate).getTime();
     return !isNaN(t) && t > 0;
@@ -1634,13 +1621,8 @@ const ColumnCardPriority = ({
   const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "Grid";
   const scrumTabBacklogView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "Backlog";
   const kanbanTabListView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
-  const notShowView = !kanbanTabGridView || !scrumTabGridView;
   const showGridView = kanbanTabGridView || scrumTabGridView;
   const showListView = kanbanTabListView || scrumTabBacklogView;
-  console.log({
-    notShowView,
-    showView: showGridView
-  });
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_2__["default"], {
     name: "priority",
     options: priorityOptions,
@@ -1717,24 +1699,26 @@ const ColumnCardTitle = ({
   columnMenu,
   columnTile,
   setIsEditingTitle,
-  kanbanTabGridView,
   setOpenCardId
 }) => {
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_6__.useNavigate)();
+  const scrumTabGridView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
+  const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "Grid";
+  const showGridView = kanbanTabGridView || scrumTabGridView;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
-    alignItems: !kanbanTabGridView && !isEditingTitle ? "center" : "flex-start",
+    alignItems: showGridView && !isEditingTitle ? "center" : "flex-start",
     justifyContent: "space-between",
-    direction: !kanbanTabGridView && isEditingTitle && "column",
+    direction: showGridView && isEditingTitle && "column",
     onClick: () => {
       if (isEditingTitle) return;
       setOpenCardId(null);
       navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
     },
-    padding: !kanbanTabGridView && "6px 12px",
+    padding: showGridView && "6px 12px",
     children: [columnTile, isEditingTitle ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
       alignItems: "center",
       gap: 1,
-      m: !kanbanTabGridView && isEditingTitle ? "8px 0 0 0" : "0 0 0 8px",
+      m: showGridView && isEditingTitle ? "8px 0 0 0" : "0 0 0 8px",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
         size: "xs",
         bg: "var(--gemboards-primary-color)",
@@ -1834,7 +1818,6 @@ const KanbanColumnCard = ({
   titleDraft,
   handleDone,
   setIsEditingTitle,
-  // kanbanTabGridView,
   handleRemoveMember,
   formCard,
   setOpenAddDate
@@ -2018,11 +2001,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_select__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-select */ "./node_modules/react-select/dist/react-select.esm.js");
 /* harmony import */ var _GemBoardsComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @GemBoardsComponents/ZenSelect */ "./dev_gemboards/components/ZenSelect/index.js");
 /* harmony import */ var _GemBoardsRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @GemBoardsRedux/slices/BoardSlice/cards/cards */ "./dev_gemboards/redux/slices/BoardSlice/cards/cards.js");
-/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../assets/scss/chakra */ "./assets/scss/chakra.js");
-/* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./styles.scss */ "./dev_gemboards/components/Card/styles.scss");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__);
-
+/* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./styles.scss */ "./dev_gemboards/components/Card/styles.scss");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__);
 
 
 
@@ -2059,11 +2040,9 @@ const ScrumColumnCard = ({
   titleDraft,
   handleDone,
   setIsEditingTitle,
-  isListTab,
   handleRemoveMember,
   formCard,
   setOpenAddDate,
-  tabView,
   currentBoard,
   setColumns,
   columnId
@@ -2075,6 +2054,7 @@ const ScrumColumnCard = ({
     var _cardData$story_point2;
     return setStoryPoint((_cardData$story_point2 = cardData?.story_point) !== null && _cardData$story_point2 !== void 0 ? _cardData$story_point2 : '');
   }, [cardData?.story_point]);
+  const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
   const scrumTabGridView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "Backlog";
   const stageOptions = () => {
     if (scrumTabGridView) {
@@ -2100,11 +2080,8 @@ const ScrumColumnCard = ({
       label: col.title
     }));
   };
-
-  // console.log(stageOptions());
-
   const defaultStage = () => {
-    if (tabView === "Backlog" || scrumTabGridView) {
+    if (scrumTabGridView) {
       if (cardData.sprint_id && cardData.sprint_id !== 0 && cardData.sprint_id !== '0') {
         const sprint = currentBoard?.sprints?.find(sp => Number(sp.id) === Number(cardData.sprint_id));
         if (sprint) {
@@ -2128,182 +2105,173 @@ const ScrumColumnCard = ({
     }
     return null;
   };
-  console.log({
-    cardData,
-    currentBoard
-  });
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
-    children: scrumTabGridView ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableRoot, {
-        size: "sm",
-        margin: 0,
-        className: "gemboards-scrum-single-card-in-backlog-table",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableBody, {
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableRow, {
-            ...listeners,
-            onMouseEnter: () => setIsRowHovered(true),
-            onMouseLeave: () => setIsRowHovered(false),
-            style: {
-              backgroundColor: isMenuOpen || isRowHovered ? 'var(--gemboards-secondary-color)' : undefined,
-              transition: "background-color 0.2s ease-in-out"
-            },
-            className: "gemboards-scrum-single-card-in-backlog",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
-              htmlWidth: "52%",
-              cursor: "pointer",
-              padding: "8px 12px",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Components_ColumnCardTitle__WEBPACK_IMPORTED_MODULE_7__["default"], {
-                isEditingTitle: isEditingTitle,
-                boardId: boardId,
-                taskId: taskId,
-                titleDraft: titleDraft,
-                handleDone: handleDone,
-                isMenuOpen: isMenuOpen,
-                isRowHovered: isRowHovered,
-                columnMenu: columnMenu,
-                columnTile: columnTile,
-                setIsEditingTitle: setIsEditingTitle,
-                isListTab: isListTab,
-                setOpenCardId: setOpenCardId
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
-              htmlWidth: "10%",
-              padding: "4px 12px",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Components_ColumnCardAddMember__WEBPACK_IMPORTED_MODULE_9__["default"], {
-                hasAssignees: hasAssignees,
-                disableAssigneeEdit: disableAssigneeEdit,
-                handleRemoveMember: handleRemoveMember,
-                cardData: cardData,
-                projectID: currentBoard.project_id,
-                boardType: currentBoard?.board_type,
-                btnStyles: {
-                  color: "var(--gemboards-font-black)",
-                  minWidth: "auto",
-                  width: "auto",
-                  borderRadius: "full"
-                }
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
-              htmlWidth: "10%",
-              padding: "8px 12px",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Components_ColumnCardDate__WEBPACK_IMPORTED_MODULE_10__["default"], {
-                dueDate: dueDate,
-                setOpenAddDate: setOpenAddDate,
-                isOpenAddDate: isOpenAddDate,
-                columnIndex: columnIndex,
-                cardIndex: cardIndex,
-                formCard: formCard,
-                isListTab: isListTab
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
-              htmlWidth: "10%",
-              padding: "8px 12px",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Components_ColumnCardPriority__WEBPACK_IMPORTED_MODULE_8__["default"], {
-                priorityOptions: priorityOptions,
-                priorityValue: priorityValue,
-                isListTab: isListTab,
-                scrumTabGridView: scrumTabGridView
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
-              htmlWidth: "10%",
-              padding: "4px 12px",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_11__["default"], {
-                classNamePrefix: "gemboards-select",
-                className: "gemboards-select gemboards-select--task-column-priority",
-                options: stageOptions(),
-                value: defaultStage()
-                // Remove the placeholder prop since we're using value
-                ,
-                onChange: option => {
-                  const isBacklogTab = scrumTabGridView;
-                  const moveToBacklog = isBacklogTab && option.value === 'backlog';
-                  const newVal = option.value;
-                  if (moveToBacklog ? cardData.sprint_id === 0 || cardData.sprint_id === '0' : Number(columnId) === Number(newVal)) return;
-                  setColumns(prev => prev.map(item => {
-                    if (!moveToBacklog && Number(item.id) === Number(newVal)) {
-                      const updatedCard = {
-                        ...cardData,
-                        ...(isBacklogTab ? {
-                          sprint_id: Number(newVal),
-                          column_id: 0
-                        } : {
-                          column_id: Number(newVal)
-                        })
-                      };
-                      return {
-                        ...item,
-                        cards: item?.cards?.length > 0 ? [...item?.cards, updatedCard] : [updatedCard]
-                      };
-                    }
-                    if (!moveToBacklog && Number(item.id) === Number(columnId)) {
-                      return {
-                        ...item,
-                        cards: item?.cards?.filter(cardItem => Number(cardItem.id) !== Number(cardData.id))
-                      };
-                    }
-                    return item;
-                  }));
-                  const movePayload = {
-                    card_id: cardData.id,
-                    board_id: Number(cardData.board_id)
-                  };
-                  if (isBacklogTab) {
-                    if (moveToBacklog) {
-                      movePayload.sprint_id = 0;
-                    } else {
-                      movePayload.sprint_id = Number(newVal);
-                    }
-                  } else {
-                    movePayload.column_id = Number(newVal);
-                  }
-                  dispatch((0,_GemBoardsRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_13__.moveCard)(movePayload));
-                },
-                components: {
-                  Option: _GemBoardsComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_12__.CustomOption,
-                  SingleValue: _GemBoardsComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_12__.CustomSingleValue,
-                  Placeholder: _GemBoardsComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_12__.PriorityPlaceholder
-                }
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
-              htmlWidth: "8%",
-              padding: "4px 12px",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Input, {
-                type: "number",
-                min: 0,
-                color: "var(--gemboards-font-black) !important",
-                borderColor: "transparent",
-                outline: "transparent",
-                _active: "transparent",
-                _focus: {
-                  borderColor: "transparent"
-                },
-                p: 0,
-                placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('0', 'gemboards'),
-                value: storyPoint,
-                onChange: e => setStoryPoint(e.target.value),
-                onBlur: () => {
-                  const val = storyPoint === '' ? 0 : Number(storyPoint);
-                  if (Number(cardData?.story_point || 0) === val) return;
-                  if (typeof setColumns === 'function') {
-                    setColumns(prev => prev.map(item => ({
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.Fragment, {
+    children: scrumTabGridView ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableRoot, {
+      size: "sm",
+      margin: 0,
+      className: "gemboards-scrum-single-card-in-backlog-table",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableBody, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableRow, {
+          ...listeners,
+          onMouseEnter: () => setIsRowHovered(true),
+          onMouseLeave: () => setIsRowHovered(false),
+          style: {
+            backgroundColor: isMenuOpen || isRowHovered ? 'var(--gemboards-secondary-color)' : undefined,
+            transition: "background-color 0.2s ease-in-out"
+          },
+          className: "gemboards-scrum-single-card-in-backlog",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
+            htmlWidth: "52%",
+            cursor: "pointer",
+            padding: "8px 12px",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Components_ColumnCardTitle__WEBPACK_IMPORTED_MODULE_7__["default"], {
+              isEditingTitle: isEditingTitle,
+              boardId: boardId,
+              taskId: taskId,
+              titleDraft: titleDraft,
+              handleDone: handleDone,
+              isMenuOpen: isMenuOpen,
+              isRowHovered: isRowHovered,
+              columnMenu: columnMenu,
+              columnTile: columnTile,
+              setIsEditingTitle: setIsEditingTitle,
+              setOpenCardId: setOpenCardId
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
+            htmlWidth: "10%",
+            padding: "4px 12px",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Components_ColumnCardAddMember__WEBPACK_IMPORTED_MODULE_9__["default"], {
+              hasAssignees: hasAssignees,
+              disableAssigneeEdit: disableAssigneeEdit,
+              handleRemoveMember: handleRemoveMember,
+              cardData: cardData,
+              projectID: currentBoard.project_id,
+              boardType: currentBoard?.board_type,
+              btnStyles: {
+                color: "var(--gemboards-font-black)",
+                minWidth: "auto",
+                width: "auto",
+                borderRadius: "full"
+              }
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
+            htmlWidth: "10%",
+            padding: "8px 12px",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Components_ColumnCardDate__WEBPACK_IMPORTED_MODULE_10__["default"], {
+              dueDate: dueDate,
+              setOpenAddDate: setOpenAddDate,
+              isOpenAddDate: isOpenAddDate,
+              columnIndex: columnIndex,
+              cardIndex: cardIndex,
+              formCard: formCard
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
+            htmlWidth: "10%",
+            padding: "8px 12px",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Components_ColumnCardPriority__WEBPACK_IMPORTED_MODULE_8__["default"], {
+              priorityOptions: priorityOptions,
+              priorityValue: priorityValue,
+              scrumTabGridView: scrumTabGridView
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
+            htmlWidth: "10%",
+            padding: "4px 12px",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_11__["default"], {
+              classNamePrefix: "gemboards-select",
+              className: "gemboards-select gemboards-select--task-column-priority",
+              options: stageOptions(),
+              value: defaultStage()
+              // Remove the placeholder prop since we're using value
+              ,
+              onChange: option => {
+                const isBacklogTab = scrumTabGridView;
+                const moveToBacklog = isBacklogTab && option.value === 'backlog';
+                const newVal = option.value;
+                if (moveToBacklog ? cardData.sprint_id === 0 || cardData.sprint_id === '0' : Number(columnId) === Number(newVal)) return;
+                setColumns(prev => prev.map(item => {
+                  if (!moveToBacklog && Number(item.id) === Number(newVal)) {
+                    const updatedCard = {
+                      ...cardData,
+                      ...(isBacklogTab ? {
+                        sprint_id: Number(newVal),
+                        column_id: 0
+                      } : {
+                        column_id: Number(newVal)
+                      })
+                    };
+                    return {
                       ...item,
-                      cards: (item.cards || []).map(c => Number(c.id) === Number(cardData.id) ? {
-                        ...c,
-                        story_point: val
-                      } : c)
-                    })));
+                      cards: item?.cards?.length > 0 ? [...item?.cards, updatedCard] : [updatedCard]
+                    };
                   }
-                  dispatch((0,_GemBoardsRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_13__.updateCard)({
-                    ...cardData,
-                    story_point: val
-                  }));
+                  if (!moveToBacklog && Number(item.id) === Number(columnId)) {
+                    return {
+                      ...item,
+                      cards: item?.cards?.filter(cardItem => Number(cardItem.id) !== Number(cardData.id))
+                    };
+                  }
+                  return item;
+                }));
+                const movePayload = {
+                  card_id: cardData.id,
+                  board_id: Number(cardData.board_id)
+                };
+                if (isBacklogTab) {
+                  if (moveToBacklog) {
+                    movePayload.sprint_id = 0;
+                  } else {
+                    movePayload.sprint_id = Number(newVal);
+                  }
+                } else {
+                  movePayload.column_id = Number(newVal);
                 }
-              })
-            })]
-          })
+                dispatch((0,_GemBoardsRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_13__.moveCard)(movePayload));
+              },
+              components: {
+                Option: _GemBoardsComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_12__.CustomOption,
+                SingleValue: _GemBoardsComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_12__.CustomSingleValue,
+                Placeholder: _GemBoardsComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_12__.PriorityPlaceholder
+              }
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
+            htmlWidth: "8%",
+            padding: "4px 12px",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Input, {
+              type: "number",
+              min: 0,
+              color: "var(--gemboards-font-black) !important",
+              borderColor: "transparent",
+              outline: "transparent",
+              _active: "transparent",
+              _focus: {
+                borderColor: "transparent"
+              },
+              p: 0,
+              placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('0', 'gemboards'),
+              value: storyPoint,
+              onChange: e => setStoryPoint(e.target.value),
+              onBlur: () => {
+                const val = storyPoint === '' ? 0 : Number(storyPoint);
+                if (Number(cardData?.story_point || 0) === val) return;
+                if (typeof setColumns === 'function') {
+                  setColumns(prev => prev.map(item => ({
+                    ...item,
+                    cards: (item.cards || []).map(c => Number(c.id) === Number(cardData.id) ? {
+                      ...c,
+                      story_point: val
+                    } : c)
+                  })));
+                }
+                dispatch((0,_GemBoardsRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_13__.updateCard)({
+                  ...cardData,
+                  story_point: val
+                }));
+              }
+            })
+          })]
         })
       })
-    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
       cursor: "pointer",
       direction: "column",
       gap: "6px",
@@ -2315,7 +2283,7 @@ const ScrumColumnCard = ({
       onMouseLeave: () => setIsRowHovered(false),
       ...listeners,
       className: "gemboards-scrum-single-card-in-active",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Components_ColumnCardTitle__WEBPACK_IMPORTED_MODULE_7__["default"], {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Components_ColumnCardTitle__WEBPACK_IMPORTED_MODULE_7__["default"], {
         isEditingTitle: isEditingTitle,
         boardId: boardId,
         taskId: taskId,
@@ -2326,45 +2294,41 @@ const ScrumColumnCard = ({
         columnMenu: columnMenu,
         columnTile: columnTile,
         setIsEditingTitle: setIsEditingTitle,
-        isListTab: isListTab,
         setOpenCardId: setOpenCardId
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
         borderTop: "1px solid var(--gemboards-border-color)",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
           alignItems: "center",
           flexWrap: "wrap",
           gap: 2,
           padding: "6px 12px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Components_ColumnCardAddMember__WEBPACK_IMPORTED_MODULE_9__["default"], {
-            isListTab: isListTab,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Components_ColumnCardAddMember__WEBPACK_IMPORTED_MODULE_9__["default"], {
             hasAssignees: hasAssignees,
             disableAssigneeEdit: disableAssigneeEdit,
             handleRemoveMember: handleRemoveMember,
             cardData: cardData,
             btnStyles: {
               mt: !hasAssignees ? "-4px" : "-2px",
-              padding: !hasAssignees && !isListTab ? "4px" : "0px",
+              padding: !hasAssignees && (!scrumTabGridView || kanbanTabGridView) ? "4px" : "0px",
               border: !hasAssignees ? "1px solid var(--gemboards-border-color)" : "none"
             },
             height: "20px",
             projectID: currentBoard.project_id,
             boardType: currentBoard?.board_type
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Components_ColumnCardDate__WEBPACK_IMPORTED_MODULE_10__["default"], {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Components_ColumnCardDate__WEBPACK_IMPORTED_MODULE_10__["default"], {
             dueDate: dueDate,
             setOpenAddDate: setOpenAddDate,
             isOpenAddDate: isOpenAddDate,
             columnIndex: columnIndex,
             cardIndex: cardIndex,
             formCard: formCard,
-            isListTab: isListTab,
             btnStyles: {
               padding: "4px",
               border: "1px solid var(--gemboards-border-color)"
             }
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Components_ColumnCardPriority__WEBPACK_IMPORTED_MODULE_8__["default"], {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Components_ColumnCardPriority__WEBPACK_IMPORTED_MODULE_8__["default"], {
             priorityOptions: priorityOptions,
             priorityValue: priorityValue,
-            isListTab: isListTab,
             btnStyles: {
               padding: "4px",
               border: "1px solid var(--gemboards-border-color)"
@@ -20074,9 +20038,6 @@ const CustomDateDropdown = ({
   } = (0,formik__WEBPACK_IMPORTED_MODULE_9__.useFormikContext)();
   const [date, setDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(values?.due_date ? new Date(values?.due_date) : new Date());
   const formatDateToYYYYMMDD = dateObj => {
-    console.log({
-      dateObj
-    });
     if (!dateObj) return '';
     const d = new Date(dateObj);
     const year = d.getFullYear();
@@ -20084,7 +20045,6 @@ const CustomDateDropdown = ({
     const day = String(d.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
   };
-  console.log(formatDateToYYYYMMDD(date));
   const handleSave = async () => {
     setFieldValue('due_date', formatDateToYYYYMMDD(date));
     if (dropDownType !== 'create-task') handleSubmit();
@@ -25081,8 +25041,8 @@ const SortableColumn = ({
     priority: "",
     dueDate: null
   });
-  const getListColumnToggleKey = id => `zenboard-column-toggle-${id}`;
-  const getGridColumnToggleKey = id => `zenboard-grid-column-toggle-${id}`;
+  const getListColumnToggleKey = id => `gemboardsListColumnToggle-${id}`;
+  const getGridColumnToggleKey = id => `gemboardsGridColumnToggle-${id}`;
   const [toggleOn, setToggleOn] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
     const toggleState = localStorage.getItem(getListColumnToggleKey(column.id));
     return toggleState === null ? true : toggleState === "true";
@@ -25093,8 +25053,6 @@ const SortableColumn = ({
   });
   const baseBg = column?.color;
   const isScrumBoard = currentBoard?.board_type === 'scrum';
-  const tabView = isScrumBoard ? localStorage.getItem("gemboardsScrumTab") || "ActiveSprint" : localStorage.getItem("gemboardsKanbanTab") || "List";
-  const isListTab = tabView === "List";
   const columnId = column?.id;
   const scrumTabGridView = isScrumBoard && localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
   const kanbanTabGridView = !isScrumBoard && localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "Grid";
@@ -25132,7 +25090,6 @@ const SortableColumn = ({
     getListColumnToggleKey,
     getGridColumnToggleKey,
     setNodeRef,
-    isListTab,
     column,
     listeners,
     attributes,
@@ -25146,7 +25103,6 @@ const SortableColumn = ({
     transform,
     transition,
     isDragging,
-    tabView,
     handleCardReorder,
     setOpenTaskInput,
     formatDate,
@@ -25699,7 +25655,7 @@ const SortableColumnList = ({
       transition,
       opacity: isDragging ? 0.5 : 1
     },
-    className: "gemboards-column",
+    className: "gemboards-column-list",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_25__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
       ...listeners,
       alignItems: "flex-start",
@@ -27126,8 +27082,6 @@ const TaskView = () => {
   const isScrumBoard = matchedBoard?.board_type === 'scrum';
   const isBacklogTab = matchedBoard?.board_type === 'scrum' ? localStorage.getItem(`gemboardsScrumTab-${boardId}`) === 'Backlog' : false;
   const isLoadingMoreRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
-
-  // console.log({isScrumBoard, isBacklogTab, matchedBoard, boardId});
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     // setIsLoading(true);
     setPage(1);
@@ -28516,7 +28470,7 @@ function BacklogSprint({
     scrumBoards
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_3__.useSelector)(state => state.boards);
   const currentBoard = [...kanbanBoards, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
-  const getColumnToggleKey = id => `zenboard-column-toggle-sprint-${id}`;
+  const getColumnToggleKey = id => `gemboardsListColumnToggle-sprint-${id}`;
   const [toggleOn, setToggleOn] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
     const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
     return toggleState === null ? true : toggleState === "true";

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Text, Input } from '@chakra-ui/react';
 import { copyToClipboard, site_url, sliceString } from '@GemBoardsUtils/helper';
-import ZBMenu from '@GemBoardsComponents/Chakra/GemBoardMenu';
+import GemBoardMenu from '@GemBoardsComponents/Chakra/GemBoardMenu';
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard, updateCard } from '@GemBoardsRedux/slices/BoardSlice/cards/cards';
 import { removeMemberFromCard } from '@GemBoardsRedux/slices/BoardSlice/cardMember/cardMember';
@@ -74,12 +74,9 @@ const ColumnCard = ({
     );
     const isScrumBoard = currentBoard?.board_type === 'scrum';
     const isKanbanBoard = currentBoard?.board_type === 'kanban';
-
-    const tabView = isScrumBoard
-        ? (localStorage.getItem("gemboardsScrumTab") || "ActiveSprint")
-        : (localStorage.getItem("gemboardsKanbanTab") || "List");
-        
-    const isListTab = tabView === "List" || tabView === "Backlog";
+    const scrumTabGridView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
+    const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
+    const gridViewType = scrumTabGridView || kanbanTabGridView;
 
     const priorityOptions = [
         { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="12px"><IoFlagSharp color="#C9372C" /> {__('High', 'gemboards')}</Text> },
@@ -105,7 +102,7 @@ const ColumnCard = ({
     const columnTile = (
         isEditingTitle ? (
             <>
-                {isListTab ? (
+                {!gridViewType ? (
                     <Input
                         name="title"
                         placeholder={__('Enter task name', 'gemboards')}
@@ -150,7 +147,7 @@ const ColumnCard = ({
             titleDraft && titleDraft.length > 30 ? (
                 <GemBoardsTooltip content={titleDraft} delay={100} suffix="board-title">
                     <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--gemboards-font-black)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{ color: "var(--gemboards-primary-color)" }}>
-                        {sliceString(titleDraft, isListTab ? 45 : 25, "...")}
+                        {sliceString(titleDraft, !gridViewType ? 45 : 25, "...")}
                     </Text>
                 </GemBoardsTooltip>
             ) : (
@@ -162,7 +159,7 @@ const ColumnCard = ({
     );
 
     const columnMenu = (
-        <ZBMenu
+        <GemBoardMenu
             onOpenChange={(e) => setIsMenuOpen(e.open)}
             btnStyles={{
                 color: "var(--gemboards-font-black)",
@@ -234,18 +231,12 @@ const ColumnCard = ({
         titleDraft,
         handleDone,
         setIsEditingTitle,
-        isListTab,
         handleRemoveMember,
         formCard,
         setOpenAddDate,
-        tabView,
         currentBoard,
         setColumns
     };
-
-    const scrumTabGridView = isScrumBoard && localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
-    const kanbanTabGridView = isScrumBoard && localStorage.getItem(`gemboardsKanbanTab-${boardId}`);
-    // console.log({ isKanbanBoard, isScrumBoard, kanbanTabGridView });
 
     return (
         <>

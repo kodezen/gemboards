@@ -13,7 +13,6 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
     const [date, setDate] = useState(values?.due_date ? new Date(values?.due_date) : new Date());
 
     const formatDateToYYYYMMDD = (dateObj) => {
-        console.log({dateObj});
         if (!dateObj) return '';
         const d = new Date(dateObj);
         const year = d.getFullYear();
@@ -21,8 +20,6 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
         const day = String(d.getDate()).padStart(2, '0');
         return `${year}-${month}-${day}`;
     };
-    
-    console.log(formatDateToYYYYMMDD(date));
 
     const handleSave = async () => {
         setFieldValue('due_date', formatDateToYYYYMMDD(date));

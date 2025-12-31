@@ -2627,7 +2627,7 @@ body {
   font-family: var(--gemboards-primary-font);
 }
 
-.gemboards-column {
+.gemboards-column-list {
   width: 100%;
 }
 

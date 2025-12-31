@@ -48,7 +48,6 @@ const TaskView = () => {
         : false;
     const isLoadingMoreRef = useRef(false);
     
-    // console.log({isScrumBoard, isBacklogTab, matchedBoard, boardId});
     useEffect(() => {
         // setIsLoading(true);
         setPage(1);

@@ -9,19 +9,15 @@ import { useParams } from 'react-router-dom';
 
 const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, cardIndex, formCard, btnStyles }) => {
     const { boardId } = useParams();
-    const scrumTabGridView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
-    const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "Grid";
     const scrumTabBacklogView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "Backlog";
     const kanbanTabListView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
-    const notShowView = !kanbanTabGridView || !scrumTabGridView;
-    const showGridView = kanbanTabGridView || scrumTabGridView;
     const showListView = kanbanTabListView || scrumTabBacklogView;
 
-    // If dueDate is null/0/invalid, treat it as no date to avoid showing Jan 1, 1970
     const dateIsValid = !!dueDate && (() => {
         const t = new Date(dueDate).getTime();
         return !isNaN(t) && t > 0;
     })();
+
     const formattedDate = dateIsValid ? moment(dueDate).format("MMM DD") : null;
 
     return (

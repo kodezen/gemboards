@@ -32,7 +32,7 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
                 transition,
                 opacity: isDragging ? 0.5 : 1,
             }}
-            className="gemboards-column"
+            className="gemboards-column-list"
         >
             <Flex
                 {...listeners}

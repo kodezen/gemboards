@@ -13,10 +13,9 @@ const ColumnCardPriority = ({ priorityOptions, priorityValue }) => {
     const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "Grid";
     const scrumTabBacklogView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "Backlog";
     const kanbanTabListView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
-    const notShowView = !kanbanTabGridView || !scrumTabGridView;
     const showGridView = kanbanTabGridView || scrumTabGridView;
     const showListView = kanbanTabListView || scrumTabBacklogView;
-    console.log({notShowView, showView: showGridView});
+
     return (
         <Select
             name="priority"

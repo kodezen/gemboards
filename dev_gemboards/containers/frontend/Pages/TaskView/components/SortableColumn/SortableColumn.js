@@ -45,8 +45,8 @@ const SortableColumn = ({
     priority: "",
     dueDate: null,
   });
-  const getListColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
-  const getGridColumnToggleKey = (id) => `zenboard-grid-column-toggle-${id}`;
+  const getListColumnToggleKey = (id) => `gemboardsListColumnToggle-${id}`;
+  const getGridColumnToggleKey = (id) => `gemboardsGridColumnToggle-${id}`;
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getListColumnToggleKey(column.id));
     return toggleState === null ? true : toggleState === "true";
@@ -59,13 +59,7 @@ const SortableColumn = ({
 
   const baseBg = column?.color;
   const isScrumBoard = currentBoard?.board_type === 'scrum';
-
-  const tabView = isScrumBoard
-    ? (localStorage.getItem("gemboardsScrumTab") || "ActiveSprint")
-    : (localStorage.getItem("gemboardsKanbanTab") || "List");
-  const isListTab = tabView === "List";
   const columnId = column?.id;
-  
   const scrumTabGridView = isScrumBoard && localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
   const kanbanTabGridView = !isScrumBoard && localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "Grid";
 
@@ -102,7 +96,6 @@ const SortableColumn = ({
     getListColumnToggleKey,
     getGridColumnToggleKey,
     setNodeRef,
-    isListTab,
     column,
     listeners,
     attributes,
@@ -116,7 +109,6 @@ const SortableColumn = ({
     transform,
     transition,
     isDragging,
-    tabView,
     handleCardReorder,
     setOpenTaskInput,
     formatDate,

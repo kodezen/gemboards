@@ -32,13 +32,13 @@ const KanbanColumnCard = ({
     titleDraft,
     handleDone,
     setIsEditingTitle,
-    // kanbanTabGridView,
     handleRemoveMember,
     formCard,
     setOpenAddDate,
 }) => {
     const boards = useSelector(state => state.boards.data);
     const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
+
     return (
         <>
             {kanbanTabGridView ? (

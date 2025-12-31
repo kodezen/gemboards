@@ -40,7 +40,7 @@ export default function BacklogSprint({
         (item) => Number(item?.id) === Number(boardId)
     );
 
-    const getColumnToggleKey = (id) => `zenboard-column-toggle-sprint-${id}`;
+    const getColumnToggleKey = (id) => `gemboardsListColumnToggle-sprint-${id}`;
     const [toggleOn, setToggleOn] = useState(() => {
         const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
         return toggleState === null ? true : toggleState === "true";

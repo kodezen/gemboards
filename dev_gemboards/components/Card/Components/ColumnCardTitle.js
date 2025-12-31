@@ -4,25 +4,28 @@ import { __ } from '@wordpress/i18n';
 import { IoCloseSharp } from 'react-icons/io5';
 import { useNavigate } from 'react-router-dom';
 
-const ColumnCardTitle = ({ isEditingTitle, boardId, taskId, titleDraft, handleDone, isMenuOpen, isRowHovered, columnMenu, columnTile, setIsEditingTitle, kanbanTabGridView, setOpenCardId, }) => {
+const ColumnCardTitle = ({ isEditingTitle, boardId, taskId, titleDraft, handleDone, isMenuOpen, isRowHovered, columnMenu, columnTile, setIsEditingTitle, setOpenCardId, }) => {
     const navigate = useNavigate();
-    
+    const scrumTabGridView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
+    const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "Grid";
+    const showGridView = kanbanTabGridView || scrumTabGridView;
+
     return (
         <Flex
-            alignItems={!kanbanTabGridView && !isEditingTitle ? "center" : "flex-start"}
+            alignItems={showGridView && !isEditingTitle ? "center" : "flex-start"}
             justifyContent="space-between"
-            direction={!kanbanTabGridView && isEditingTitle && "column"}
+            direction={showGridView && isEditingTitle && "column"}
             onClick={() => {
                 if (isEditingTitle) return;
                 setOpenCardId(null);
                 navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
             }}
-            padding={!kanbanTabGridView && "6px 12px"}
+            padding={showGridView && "6px 12px"}
         >
             {columnTile}
 
             {isEditingTitle ? (
-                <Flex alignItems="center" gap={1} m={!kanbanTabGridView && isEditingTitle ? "8px 0 0 0" : "0 0 0 8px"}>
+                <Flex alignItems="center" gap={1} m={showGridView && isEditingTitle ? "8px 0 0 0" : "0 0 0 8px"}>
                     <Button
                         size="xs"
                         bg="var(--gemboards-primary-color)"
