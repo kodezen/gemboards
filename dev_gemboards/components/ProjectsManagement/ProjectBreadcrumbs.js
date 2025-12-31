@@ -267,7 +267,7 @@ const ProjectBreadcrumbs = () => {
             {!currentProject && !currentBoard ? (
                 <ProjectBreadCrumbSkeleton />
             ) : (
-                <Flex justifyContent="space-between" borderBottom="1px solid var(--gemboards-border-color)" padding="8px 16px 8px 6px" mb="8px" width="100%">
+                <Flex justifyContent="space-between" borderBottom="1px solid var(--gemboards-border-color)" padding="8px 16px 8px 6px" width="100%">
                     <Flex alignItems="center" flexWrap="wrap">
                         <Button
                             variant="link"

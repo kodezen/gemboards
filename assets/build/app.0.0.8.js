@@ -11496,7 +11496,6 @@ const ProjectBreadcrumbs = () => {
       justifyContent: "space-between",
       borderBottom: "1px solid var(--gemboards-border-color)",
       padding: "8px 16px 8px 6px",
-      mb: "8px",
       width: "100%",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
         alignItems: "center",
@@ -12200,6 +12199,7 @@ const ProjectView = () => {
     bgSize: "cover",
     backgroundPosition: "center",
     bgRepeat: "no-repeat",
+    pt: project?.description && "16px",
     children: [project?.description ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
       fontSize: "14px",
       fontWeight: "400",
@@ -12213,7 +12213,7 @@ const ProjectView = () => {
     }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
       flexWrap: "wrap",
       gap: 4,
-      p: 4,
+      p: "16px",
       width: {
         base: "100%",
         sm: "100%",

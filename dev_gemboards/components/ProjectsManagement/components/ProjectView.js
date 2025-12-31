@@ -23,7 +23,7 @@ const ProjectView = () => {
     </HStack>;
 
     return (
-        <Box bg={project?.background_type === "gradient" ? project?.background : ""} bgImage={project?.background_type === "image" ? `url(${project?.background})`: undefined} height="calc(100vh - 112px)" bgSize="cover" backgroundPosition="center" bgRepeat="no-repeat">
+        <Box bg={project?.background_type === "gradient" ? project?.background : ""} bgImage={project?.background_type === "image" ? `url(${project?.background})`: undefined} height="calc(100vh - 112px)" bgSize="cover" backgroundPosition="center" bgRepeat="no-repeat" pt={project?.description && "16px"}>
             {project?.description ? (
                 <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--gemboards-gray-color)" p="0 16px">
                     {project?.description}
@@ -36,7 +36,7 @@ const ProjectView = () => {
                     subTitle={__('No folders or boards found for this project.', 'gemboards')}
                 />
             ) : (
-                <Flex flexWrap="wrap" gap={4} p={4} width={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} margin="0 auto">
+                <Flex flexWrap="wrap" gap={4} p="16px" width={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} margin="0 auto">
                     <BoxView title={__("Recently open", "gemboards")}>
                         <Flex
                             flexDirection='column'
