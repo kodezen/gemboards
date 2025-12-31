@@ -23646,13 +23646,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @GemBoardsUtils/helper */ "./dev_gemboards/utils/helper.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-4WY6JWTD.mjs");
-/* harmony import */ var react_icons_io5__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-icons/io5 */ "./node_modules/react-icons/io5/index.mjs");
-/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__);
-
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-4WY6JWTD.mjs");
+/* harmony import */ var react_icons_io5__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-icons/io5 */ "./node_modules/react-icons/io5/index.mjs");
+/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__);
 
 
 
@@ -23664,49 +23662,43 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const AddColumnListFormInner = ({
-  columns,
   setOpenColumnInput
 }) => {
   const {
     boardId
-  } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_10__.useParams)();
+  } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_9__.useParams)();
   const {
     setFieldValue,
     isSubmitting,
     handleSubmit
   } = (0,formik__WEBPACK_IMPORTED_MODULE_1__.useFormikContext)();
-  const {
-    data: kanbanBoards,
-    scrumBoards
-  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.boards);
-  const currentBoard = [...kanbanBoards, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
-  const isScrumBoard = currentBoard?.board_type === 'scrum';
-  const tabView = isScrumBoard ? localStorage.getItem("gemboardsScrumTab") || "ActiveSprint" : localStorage.getItem("gemboardsKanbanTab") || "List";
-  const isListTab = tabView === "List";
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.Fragment, {
-    children: isListTab ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+  const kanbanTabGridView = localStorage.getItem(`gemboardsKanbanTab-${boardId}`) === "List";
+  const scrumTabGridView = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "Backlog";
+  const listViewType = kanbanTabGridView || scrumTabGridView;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.Fragment, {
+    children: listViewType ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
       gap: "6px",
       alignItems: "center",
       bg: "#fff",
       border: "1px solid var(--gemboards-border-color)",
       p: "3",
       borderRadius: "4px",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
         border: "1px solid var(--gemboards-border-color)",
         borderRadius: "4px",
         padding: "0 5px 5px 5px",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_GemBoardsComponents_ItemBackground_ItemBackground__WEBPACK_IMPORTED_MODULE_6__["default"], {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_GemBoardsComponents_ItemBackground_ItemBackground__WEBPACK_IMPORTED_MODULE_6__["default"], {
           onColorChange: color => setFieldValue("column_color", color),
           showIcons: false
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
         placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Enter stage name", "gemboards"),
         name: "column_title",
         isRequired: true,
         height: "32px",
         padding: 2,
         width: "400px",
-        ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_12__.commonInput,
+        ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_11__.commonInput,
         onChange: e => {
           setFieldValue('column_title', e.target.value);
           setFieldValue('column_slug', (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_7__.generateSlug)(e.target.value));
@@ -23716,46 +23708,46 @@ const AddColumnListFormInner = ({
             handleSubmit();
           }
         }
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
-        ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_12__.cancelSm,
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
+        ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_11__.cancelSm,
         onClick: e => {
           e.stopPropagation();
           setOpenColumnInput(false);
         },
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Cancel", "gemboards")
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
-        ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_12__.saveSm,
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
+        ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_11__.saveSm,
         onClick: handleSubmit,
         loading: isSubmitting,
         disabled: isSubmitting,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Save", "gemboards")
       })]
-    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
       gap: "8px",
       direction: "column",
       bg: "#fff",
       border: "1px solid var(--gemboards-border-color)",
       p: "3",
       borderRadius: "4px",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         gap: "6px",
         alignItems: "center",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
           border: "1px solid var(--gemboards-border-color)",
           borderRadius: "4px",
           padding: "0 5px 5px 5px",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_GemBoardsComponents_ItemBackground_ItemBackground__WEBPACK_IMPORTED_MODULE_6__["default"], {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_GemBoardsComponents_ItemBackground_ItemBackground__WEBPACK_IMPORTED_MODULE_6__["default"], {
             onColorChange: color => setFieldValue("column_color", color),
             showIcons: false
           })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
           placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Enter stage name", "gemboards"),
           name: "column_title",
           isRequired: true,
           height: "32px",
           padding: 2,
           width: "300px",
-          ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_12__.commonInput,
+          ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_11__.commonInput,
           onChange: e => {
             setFieldValue('column_title', e.target.value);
             setFieldValue('column_slug', (0,_GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_7__.generateSlug)(e.target.value));
@@ -23766,17 +23758,17 @@ const AddColumnListFormInner = ({
             }
           }
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         gap: "6px",
         alignItems: "center",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
-          ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_12__.saveSm,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
+          ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_11__.saveSm,
           onClick: handleSubmit,
           loading: isSubmitting,
           disabled: isSubmitting,
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Save", "gemboards")
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
-          ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_12__.cancelSm,
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
+          ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_11__.cancelSm,
           onClick: e => {
             e.stopPropagation();
             setOpenColumnInput(false);
@@ -23786,7 +23778,7 @@ const AddColumnListFormInner = ({
             bg: "var(--gemboards-border-color)",
             border: "1px solid var(--gemboards-border-color)"
           },
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_11__.IoCloseSharp, {})
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_10__.IoCloseSharp, {})
         })]
       })]
     })
