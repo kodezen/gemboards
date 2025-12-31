@@ -451,11 +451,15 @@ abstract class AbstractEntity {
 		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$raw_meta_data = $this->wpdb->get_results(
 			$this->wpdb->prepare(
-				"SELECT {$db_info['meta_id_field']} as meta_id, meta_key, meta_value
-				FROM {$db_info['table']}
-				WHERE {$db_info['object_id_field']} = %d
-				ORDER BY {$db_info['meta_id_field']}",
-				$this->get_id()
+				"SELECT %i as meta_id, meta_key, meta_value
+				FROM %i
+				WHERE %i = %d
+				ORDER BY %i",
+				$db_info['meta_id_field'],
+				$db_info['table'],
+				$db_info['object_id_field'],
+				$this->get_id(),
+				$db_info['meta_id_field']
 			)
 		);
 
@@ -774,9 +778,12 @@ abstract class AbstractEntity {
 		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$object_meta_ids = $this->wpdb->get_col(
 			$this->wpdb->prepare(
-				"SELECT {$db_info['meta_id_field']} as meta_id
-			FROM {$db_info['table']}
-			WHERE {$db_info['object_id_field']} = %d;",
+				"SELECT %i as meta_id
+			FROM %i
+			WHERE %i = %d;",
+				$db_info['meta_id_field'],
+				$db_info['table'],
+				$db_info['object_id_field'],
 				$this->get_id()
 			)
 		);
@@ -1567,7 +1574,7 @@ abstract class AbstractEntity {
 	}
 
 	/**
-	 * Set all metadata from array.
+	 * Set all metadata from an array.
 	 *
 	 * @param array $data Key/Value pairs.
 	 */

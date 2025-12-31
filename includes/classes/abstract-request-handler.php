@@ -173,13 +173,6 @@ abstract class AbstractRequestHandler {
 			return $has_permission;
 		}
 
-		$permissionKey = ! empty( $details['permission'] ) ? $details['permission'] : ( $details['capability'] ?? '' );
-		if ( $permissionKey && ! PermissionResolver::can( $permissionKey, $_REQUEST ) ) {
-			wp_send_json_error( [
-				'message' => __( 'You do not have permission to perform this action.', 'gemboards' ),
-			] );
-		}
-
 		if ( empty( $details['callback'] ) || ! is_callable( $details['callback'] ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Requested method not implemented.', 'gemboards' ),
@@ -199,6 +192,9 @@ abstract class AbstractRequestHandler {
 
 							if ( str_starts_with( $decoded, '[' ) || str_starts_with( $decoded, '{' ) ) {
 								$decoded = json_decode( $decoded, true );
+								if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $decoded ) ) {
+									continue;
+								}
 							}
 
 							if ( ! empty( $decoded[ $type_key ] ) ) {
@@ -412,6 +408,13 @@ abstract class AbstractRequestHandler {
 				}//end if
 			}//end foreach
 		}//end if
+
+		$permissionKey = ! empty( $details['permission'] ) ? $details['permission'] : ( $details['capability'] ?? '' );
+		if ( $permissionKey && ! PermissionResolver::can( $permissionKey, $payload ) ) {
+			wp_send_json_error( [
+				'message' => __( 'You do not have permission to perform this action.', 'gemboards' ),
+			] );
+		}
 
 		return $this->respond( $details['callback'], $payload );
 	}
