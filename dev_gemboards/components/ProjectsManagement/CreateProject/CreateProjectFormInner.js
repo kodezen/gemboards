@@ -231,7 +231,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 					>
 						<ItemBackground
 							defaultIcon={reactRenderIcon(values?.icon)}
-							defaultColor={values?.color}
 							onColorChange={(color) => setFieldValue('color', color)}
 							onIconChange={(icon) => setFieldValue('icon', icon)}
 						/>

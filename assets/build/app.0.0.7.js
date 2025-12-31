@@ -5565,7 +5565,7 @@ const ItemBackground = ({
     const randomColor = _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_12__.kodeZenCustomColors[Math.floor(Math.random() * _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_12__.kodeZenCustomColors.length)];
     return randomColor || '#388BFF';
   });
-  const [selectedLetter, setSelectedLetter] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(defaultIcon !== null && defaultIcon !== void 0 ? defaultIcon : 'M');
+  const [selectedLetter, setSelectedLetter] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(defaultIcon);
   const [selectedIcon, setSelectedIcon] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const letters = Array.from({
     length: 26
@@ -5577,10 +5577,11 @@ const ItemBackground = ({
         size: 18
       });
     }
+    const displayLetter = selectedLetter || letters[Math.floor(Math.random() * letters.length)];
     return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Text, {
       as: 'span',
       fontWeight: "500",
-      children: selectedLetter
+      children: displayLetter
     });
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.PopoverRoot, {
@@ -8427,6 +8428,9 @@ const CreateBoardFormInner = () => {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_11__.__)('Scrum', 'gemboards'),
     value: 'scrum'
   }];
+  const getRandomColor = () => {
+    return _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_14__.kodeZenCustomColors[Math.floor(Math.random() * _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_14__.kodeZenCustomColors.length)];
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
     flexDirection: "column",
     gap: "24px",
@@ -8455,7 +8459,7 @@ const CreateBoardFormInner = () => {
             textColorSaveHandler: handleIconColorSaveHandler,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
               boxSize: "16px",
-              color: values.board_icon_color,
+              color: getRandomColor() || values?.board_icon_color,
               children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_15__.boardIcon
             })
           })
@@ -9461,7 +9465,6 @@ const CreateProjectFormInner = ({
           padding: "5px",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_GemBoardsComponents_ItemBackground_ItemBackground__WEBPACK_IMPORTED_MODULE_15__["default"], {
             defaultIcon: (0,_GemBoardsComponents_IconPicker_helper__WEBPACK_IMPORTED_MODULE_19__.reactRenderIcon)(values?.icon),
-            defaultColor: values?.color,
             onColorChange: color => setFieldValue('color', color),
             onIconChange: icon => setFieldValue('icon', icon)
           })
