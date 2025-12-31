@@ -1548,6 +1548,13 @@ const ColumnCardDate = ({
   const notShowView = !kanbanTabGridView || !scrumTabGridView;
   const showGridView = kanbanTabGridView || scrumTabGridView;
   const showListView = kanbanTabListView || scrumTabBacklogView;
+
+  // If dueDate is null/0/invalid, treat it as no date to avoid showing Jan 1, 1970
+  const dateIsValid = !!dueDate && (() => {
+    const t = new Date(dueDate).getTime();
+    return !isNaN(t) && t > 0;
+  })();
+  const formattedDate = dateIsValid ? moment__WEBPACK_IMPORTED_MODULE_6___default()(dueDate).format("MMM DD") : null;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
       variant: "outline",
@@ -1557,14 +1564,14 @@ const ColumnCardDate = ({
       border: "none",
       ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_7__.commonBtn,
       ...btnStyles,
-      justifyContent: dueDate ? 'center' : 'flex-start',
+      justifyContent: dateIsValid ? 'center' : 'flex-start',
       onClick: () => {
         setOpenAddDate(prev => !prev);
       },
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Icon, {
         as: react_icons_rx__WEBPACK_IMPORTED_MODULE_5__.RxCalendar,
         boxSize: "16px"
-      }), " ", dueDate ? moment__WEBPACK_IMPORTED_MODULE_6___default()(dueDate).format("MMM DD") : showListView ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set Dates", "gemboards") : null]
+      }), " ", dateIsValid ? formattedDate : showListView ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set Dates", "gemboards") : null]
     }), isOpenAddDate && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_GemBoardsContainers_frontend_Pages_TaskView_ViewTaskDrawer_CustomDateSelector__WEBPACK_IMPORTED_MODULE_4__["default"], {
       setIsOpen: setOpenAddDate,
       columnIndex: columnIndex,

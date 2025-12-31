@@ -16,6 +16,14 @@ const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, c
     const notShowView = !kanbanTabGridView || !scrumTabGridView;
     const showGridView = kanbanTabGridView || scrumTabGridView;
     const showListView = kanbanTabListView || scrumTabBacklogView;
+
+    // If dueDate is null/0/invalid, treat it as no date to avoid showing Jan 1, 1970
+    const dateIsValid = !!dueDate && (() => {
+        const t = new Date(dueDate).getTime();
+        return !isNaN(t) && t > 0;
+    })();
+    const formattedDate = dateIsValid ? moment(dueDate).format("MMM DD") : null;
+
     return (
         <>
             <Button
@@ -26,10 +34,10 @@ const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, c
                 border="none"
                 {...commonBtn}
                 {...btnStyles}
-                justifyContent={dueDate ? 'center' : 'flex-start'}
+                justifyContent={dateIsValid ? 'center' : 'flex-start'}
                 onClick={() => { setOpenAddDate(prev => !prev); }}
             >
-                <Icon as={RxCalendar} boxSize="16px" /> {dueDate ? moment(dueDate).format("MMM DD") : showListView ? __("Set Dates", "gemboards") : null}
+                <Icon as={RxCalendar} boxSize="16px" /> {dateIsValid ? formattedDate : showListView ? __("Set Dates", "gemboards") : null}
             </Button>
 
             {isOpenAddDate && (
