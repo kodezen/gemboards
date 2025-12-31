@@ -172,6 +172,7 @@ const ScrumColumnCard = ({
                                         priorityOptions={priorityOptions}
                                         priorityValue={priorityValue}
                                         isListTab={isListTab}
+                                        scrumTabGridView={scrumTabGridView}
                                     />
                                 </Table.Cell>
 

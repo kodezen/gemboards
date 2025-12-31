@@ -4,10 +4,19 @@ import Select from 'react-select';
 import { LuFlag } from 'react-icons/lu';
 import { useFormikContext } from 'formik';
 import { Flex, Icon, Text } from '@chakra-ui/react';
+import { useParams } from 'react-router-dom';
 
-const ColumnCardPriority = ({ priorityOptions, priorityValue, kanbanTabGridView }) => {
+const ColumnCardPriority = ({ priorityOptions, priorityValue }) => {
+    const { boardId } = useParams();
     const { values, setFieldValue } = useFormikContext();
-
+    const scrumTabGridView = localStorage.getItem(`zb-board-scrum-${boardId}`) === "ActiveSprint";
+    const kanbanTabGridView = localStorage.getItem(`zb-board-kanban-${boardId}`) === "Grid";
+    const scrumTabBacklogView = localStorage.getItem(`zb-board-scrum-${boardId}`) === "Backlog";
+    const kanbanTabListView = localStorage.getItem(`zb-board-kanban-${boardId}`) === "List";
+    const notShowView = !kanbanTabGridView || !scrumTabGridView;
+    const showGridView = kanbanTabGridView || scrumTabGridView;
+    const showListView = kanbanTabListView || scrumTabBacklogView;
+    console.log({notShowView, showView: showGridView});
     return (
         <Select
             name="priority"
@@ -15,9 +24,9 @@ const ColumnCardPriority = ({ priorityOptions, priorityValue, kanbanTabGridView 
             placeholder={
                 <>
                     {priorityOptions.find(opt => opt.value === priorityValue)?.label || (
-                        <Flex alignItems="center" gap={1} border={!kanbanTabGridView ? "1px solid var(--gemboards-border-color)" : ""} padding={!kanbanTabGridView ? "4px" : "0"}>
+                        <Flex alignItems="center" gap={1} border={!showListView ? "1px solid var(--gemboards-border-color)" : "1px solid transparent"} padding={showGridView ? "4px" : "0"}>
                             <Icon as={LuFlag} boxSize="16px" />
-                            {kanbanTabGridView &&
+                            {showListView &&
                                 <Text fontWeight="500" color="var(--gemboards-font-color)">
                                     {__('Select Priority', 'gemboards')}
                                 </Text>
@@ -27,7 +36,7 @@ const ColumnCardPriority = ({ priorityOptions, priorityValue, kanbanTabGridView 
                 </>
             }
             classNamePrefix="gemboards-select"
-            className={`gemboards-select gemboards-select--task-column-priority ${!kanbanTabGridView ? "gemboards-select--task-column-priority-grid" : null}`}
+            className={`gemboards-select gemboards-select--task-column-priority ${!showListView ? "gemboards-select--task-column-priority-grid" : null}`}
             value={
                 priorityOptions.find(
                     opt =>

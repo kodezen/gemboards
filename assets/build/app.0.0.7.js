@@ -1517,8 +1517,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! moment */ "moment");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_6__);
 /* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-4WY6JWTD.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__);
+
 
 
 
@@ -1534,11 +1536,20 @@ const ColumnCardDate = ({
   columnIndex,
   cardIndex,
   formCard,
-  kanbanTabGridView,
   btnStyles
 }) => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.Fragment, {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
+  const {
+    boardId
+  } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_8__.useParams)();
+  const scrumTabGridView = localStorage.getItem(`zb-board-scrum-${boardId}`) === "ActiveSprint";
+  const kanbanTabGridView = localStorage.getItem(`zb-board-kanban-${boardId}`) === "Grid";
+  const scrumTabBacklogView = localStorage.getItem(`zb-board-scrum-${boardId}`) === "Backlog";
+  const kanbanTabListView = localStorage.getItem(`zb-board-kanban-${boardId}`) === "List";
+  const notShowView = !kanbanTabGridView || !scrumTabGridView;
+  const showGridView = kanbanTabGridView || scrumTabGridView;
+  const showListView = kanbanTabListView || scrumTabBacklogView;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {
       variant: "outline",
       size: "xs",
       color: "var(--gemboards-font-color)",
@@ -1550,17 +1561,17 @@ const ColumnCardDate = ({
       onClick: () => {
         setOpenAddDate(prev => !prev);
       },
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Icon, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Icon, {
         as: react_icons_rx__WEBPACK_IMPORTED_MODULE_5__.RxCalendar,
         boxSize: "16px"
-      }), " ", dueDate ? moment__WEBPACK_IMPORTED_MODULE_6___default()(dueDate).format("MMM DD") : kanbanTabGridView ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set Dates", "gemboards") : null]
-    }), isOpenAddDate && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_GemBoardsContainers_frontend_Pages_TaskView_ViewTaskDrawer_CustomDateSelector__WEBPACK_IMPORTED_MODULE_4__["default"], {
+      }), " ", dueDate ? moment__WEBPACK_IMPORTED_MODULE_6___default()(dueDate).format("MMM DD") : showListView ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set Dates", "gemboards") : null]
+    }), isOpenAddDate && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_GemBoardsContainers_frontend_Pages_TaskView_ViewTaskDrawer_CustomDateSelector__WEBPACK_IMPORTED_MODULE_4__["default"], {
       setIsOpen: setOpenAddDate,
       columnIndex: columnIndex,
       cardIndex: cardIndex,
       cardData: formCard,
-      top: kanbanTabGridView ? "100%" : "45%",
-      left: kanbanTabGridView ? "60%" : "0",
+      top: showListView ? "100%" : "45%",
+      left: showListView ? "60%" : "0",
       dropDownType: 'listView'
     })]
   });
@@ -1590,8 +1601,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/text/index.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-4WY6JWTD.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__);
+
 
 
 
@@ -1601,26 +1614,39 @@ __webpack_require__.r(__webpack_exports__);
 
 const ColumnCardPriority = ({
   priorityOptions,
-  priorityValue,
-  kanbanTabGridView
+  priorityValue
 }) => {
+  const {
+    boardId
+  } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_8__.useParams)();
   const {
     values,
     setFieldValue
   } = (0,formik__WEBPACK_IMPORTED_MODULE_4__.useFormikContext)();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_2__["default"], {
+  const scrumTabGridView = localStorage.getItem(`zb-board-scrum-${boardId}`) === "ActiveSprint";
+  const kanbanTabGridView = localStorage.getItem(`zb-board-kanban-${boardId}`) === "Grid";
+  const scrumTabBacklogView = localStorage.getItem(`zb-board-scrum-${boardId}`) === "Backlog";
+  const kanbanTabListView = localStorage.getItem(`zb-board-kanban-${boardId}`) === "List";
+  const notShowView = !kanbanTabGridView || !scrumTabGridView;
+  const showGridView = kanbanTabGridView || scrumTabGridView;
+  const showListView = kanbanTabListView || scrumTabBacklogView;
+  console.log({
+    notShowView,
+    showView: showGridView
+  });
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_2__["default"], {
     name: "priority",
     options: priorityOptions,
-    placeholder: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.Fragment, {
-      children: priorityOptions.find(opt => opt.value === priorityValue)?.label || /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+    placeholder: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
+      children: priorityOptions.find(opt => opt.value === priorityValue)?.label || /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
         alignItems: "center",
         gap: 1,
-        border: !kanbanTabGridView ? "1px solid var(--gemboards-border-color)" : "",
-        padding: !kanbanTabGridView ? "4px" : "0",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Icon, {
+        border: !showListView ? "1px solid var(--gemboards-border-color)" : "1px solid transparent",
+        padding: showGridView ? "4px" : "0",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Icon, {
           as: react_icons_lu__WEBPACK_IMPORTED_MODULE_3__.LuFlag,
           boxSize: "16px"
-        }), kanbanTabGridView && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+        }), showListView && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
           fontWeight: "500",
           color: "var(--gemboards-font-color)",
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Priority', 'gemboards')
@@ -1628,7 +1654,7 @@ const ColumnCardPriority = ({
       })
     }),
     classNamePrefix: "gemboards-select",
-    className: `gemboards-select gemboards-select--task-column-priority ${!kanbanTabGridView ? "gemboards-select--task-column-priority-grid" : null}`,
+    className: `gemboards-select gemboards-select--task-column-priority ${!showListView ? "gemboards-select--task-column-priority-grid" : null}`,
     value: priorityOptions.find(opt => opt.value === values?.priority?.slug || opt.value === values?.priority) || null,
     onChange: selected => {
       const currentValue = values?.priority?.slug || values?.priority;
@@ -2168,7 +2194,8 @@ const ScrumColumnCard = ({
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Components_ColumnCardPriority__WEBPACK_IMPORTED_MODULE_8__["default"], {
                 priorityOptions: priorityOptions,
                 priorityValue: priorityValue,
-                isListTab: isListTab
+                isListTab: isListTab,
+                scrumTabGridView: scrumTabGridView
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
               htmlWidth: "10%",
@@ -20040,6 +20067,9 @@ const CustomDateDropdown = ({
   } = (0,formik__WEBPACK_IMPORTED_MODULE_9__.useFormikContext)();
   const [date, setDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(values?.due_date ? new Date(values?.due_date) : new Date());
   const formatDateToYYYYMMDD = dateObj => {
+    console.log({
+      dateObj
+    });
     if (!dateObj) return '';
     const d = new Date(dateObj);
     const year = d.getFullYear();
@@ -20047,6 +20077,7 @@ const CustomDateDropdown = ({
     const day = String(d.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
   };
+  console.log(formatDateToYYYYMMDD(date));
   const handleSave = async () => {
     setFieldValue('due_date', formatDateToYYYYMMDD(date));
     if (dropDownType !== 'create-task') handleSubmit();
