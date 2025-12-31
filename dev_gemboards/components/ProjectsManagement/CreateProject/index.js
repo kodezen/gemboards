@@ -13,7 +13,6 @@ import { current_user_id } from '@ZBUtils/helper';
 
 const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);
-	const menu = useSelector(state => state?.menu?.data);
 	const [openModal, setOpenModal] = useState(false);
 	const [drawerOpen, setDrawerOpen] = useState(false);
 	const [id, setId] = useState(null);

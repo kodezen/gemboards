@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Flex, Icon, Text } from '@chakra-ui/react';
+import { Flex, Icon, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { LuSquareKanban } from "react-icons/lu";
 import { LuFileX2 } from "react-icons/lu";
 import { API, namespace } from "@ZBUtils/helper";
 import BoxView from '@ZBComponents/BoxView/BoxView';
 import BoxViewSkeleton from '@ZBComponents/Skeletons/BoxViewSkeleton';
+import { useNavigate } from 'react-router-dom';
 
 const RecentlyOpened = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const recentlyOpened = async () => {
@@ -35,20 +37,25 @@ const RecentlyOpened = () => {
   return (
     <>
       {loading ? (
-        <BoxView title={__("Recently open", "gemboards")}>
+        <BoxView title={__("Recently open boards", "gemboards")}>
           <BoxViewSkeleton />
         </BoxView>
       ) : (
-        <BoxView title={__("Recently open", "gemboards")}>
+        <BoxView title={__("Recently open boards", "gemboards")}>
           {data.length > 0 ? (
             <Flex direction='column' gap={2}>
               {data.map((item, index) => {
                 return (
-                  <Flex alignItems='center' gap={2} key={index}>
+                  <Flex
+                    key={index}
+                    alignItems='center'
+                    gap={2}
+                    onClick={() =>
+                      navigate(`/boards/${item?.id}`)
+                    }
+                  >
                     <Icon as={LuSquareKanban} color={item?.icon_color ? item?.icon_color : "var(--gemboards-font-color)"} boxSize="16px" />
-                    <Text fontSize='14px' fontWeight='400' lineHeight='20px'>{__('Board', 'gemboards')}</Text>
-                    <Box color='var(--gemboards-gray-color)'>•</Box>
-                    <Text fontSize='12px' fontWeight='400' lineHeight='16px' color='var(--gemboards-gray-color)'>
+                    <Text fontSize='14px' fontWeight='400' lineHeight='20px' color='var(--gemboards-gray-color)'>
                       {item?.title}
                     </Text>
                   </Flex>

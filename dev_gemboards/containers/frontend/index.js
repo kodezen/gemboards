@@ -2,12 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Box, Flex } from '@chakra-ui/react';
-import Notification from '@ZBComponents/Notification';
 import ZBSidebar from '@ZBComponents/Sidebar';
 import TopBar from '@ZBComponents/TobBar';
 import ProjectBreadcrumbs from '@ZBComponents/ProjectsManagement/ProjectBreadcrumbs';
 import { current_user_id } from '@ZBUtils/helper';
-import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
+import { fetchMenusLoading } from '@ZBRedux/slices/menuSlice/menuSlice';
 import { useDispatch } from 'react-redux';
 
 const Frontend = () => {
@@ -27,7 +26,7 @@ const Frontend = () => {
 
     useEffect(() => {
         if (current_user_id !== "0" || current_user_id) {
-            dispatch(fetchMenus());
+            dispatch(fetchMenusLoading());
         }
     }, []);
 

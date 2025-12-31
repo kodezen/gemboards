@@ -34,48 +34,44 @@ class Boards extends WP_REST_Controller {
 			$this->namespace,
 			'/' . $this->rest_base,
 			[
-				[
-					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_items' ],
-					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
-					'args'                => [],
-				],
-			]
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_items' ],
+				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+				'args'                => [],
+			],
 		);
 
 		register_rest_route(
 			$this->namespace,
 			'/' . $this->rest_base . '/(?P<id>\d+)',
 			[
-				[
-					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_item' ],
-					'permission_callback' => [ $this, 'check_board_permissions' ],
-					'args'                => [
-						'id'           => [
-							'type'        => 'integer',
-							'required'    => true,
-							'description' => __( 'Board ID', 'gemboards' ),
-						],
-						'search'       => [
-							'type'        => 'string',
-							'required'    => false,
-							'default'     => '',
-							'description' => __( 'Search query.', 'gemboards' ),
-						],
-						'assignee_ids' => [
-							'type'        => 'string',
-							'required'    => false,
-							'description' => __( 'card assignee filter', 'gemboards' ),
-						],
-						'page'         => [
-							'type'        => 'integer',
-							'required'    => false,
-							'description' => __( 'Current page', 'gemboards' ),
-						],
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_item' ],
+				'permission_callback' => [ $this, 'check_board_permissions' ],
+				'args'                => [
+					'id'           => [
+						'type'        => 'integer',
+						'required'    => true,
+						'description' => __( 'Board ID', 'gemboards' ),
+					],
+					'search'       => [
+						'type'        => 'string',
+						'required'    => false,
+						'default'     => '',
+						'description' => __( 'Search query.', 'gemboards' ),
+					],
+					'assignee_ids' => [
+						'type'        => 'string',
+						'required'    => false,
+						'description' => __( 'card assignee filter', 'gemboards' ),
+					],
+					'page'         => [
+						'type'        => 'integer',
+						'required'    => false,
+						'description' => __( 'Current page', 'gemboards' ),
 					],
 				],
-			]
+			],
 		);
 	}
 
@@ -280,7 +276,7 @@ class Boards extends WP_REST_Controller {
 			wp_cache_set( $pagination_cache_key, $pagination, $cache_group );
 			$response['pagination'] = $pagination;
 
-			$columns_cards_count_list = $wpdb->get_results( str_replace( "card.*, post.post_title, post.post_content", "column_id, COUNT(*) AS cards", $card_query . ' GROUP BY column_id' ) );
+			$columns_cards_count_list = $wpdb->get_results( str_replace( "card.*, post.post_title, post.post_content", "column_id, COUNT(*) AS cards", $card_query . ( 'scrum' === $board->get_board_type() ? ' AND sprint_id != 0' : '' ) . ' GROUP BY column_id' ) );
 			wp_cache_set( $columns_cards_count_cache_key, $columns_cards_count_list, $cache_group );
 
 			$card_query   .= $wpdb->prepare( " ORDER BY sort_order LIMIT %d, %d", $offset, $per_page );
@@ -308,16 +304,16 @@ class Boards extends WP_REST_Controller {
 			$all_task_ids[]            = $task_id;
 			$task_card_map[ $task_id ] = $card_id;
 			$all_card_data[ $card_id ] = [
-				'id'           => $card_id,
-				'column_id'    => absint( $card_object->column_id ),
-				'board_id'     => absint( $card_object->board_id ),
-				'task_id'      => $task_id,
-				'sprint_id'    => absint( $card_object->sprint_id ),
-				'title'        => $card_object->post_title,
-				'sort_order'   => absint( $card_object->sort_order ),
-				'due_date'     => ! empty( $card_object->due_date ) ? get_date_from_gmt( $card_object->due_date, 'Y-m-d' ) : null,
-				'assignees'    => [],
-				'priority'     => null,
+				'id'          => $card_id,
+				'column_id'   => absint( $card_object->column_id ),
+				'board_id'    => absint( $card_object->board_id ),
+				'task_id'     => $task_id,
+				'sprint_id'   => absint( $card_object->sprint_id ),
+				'title'       => $card_object->post_title,
+				'sort_order'  => absint( $card_object->sort_order ),
+				'due_date'    => ! empty( $card_object->due_date ) ? get_date_from_gmt( $card_object->due_date, 'Y-m-d' ) : null,
+				'assignees'   => [],
+				'priority'    => null,
 				'story_point' => absint( $card_object->story_point ),
 			];
 		}

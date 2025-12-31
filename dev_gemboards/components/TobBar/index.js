@@ -50,7 +50,7 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
                         <Image src={plugin_root_url + "/assets/images/logo.svg"} width="24px" />
                         <GemBoardsTooltip content={__("Open sidebar", 'gemboards')} delay={0} showDelay={0} position="bottom-left" suffix="topbar">
                             <Button p={0} minW="auto" height="auto" variant="plain" onClick={() => setToggleOpen(!toggleOpen)}>
-                                {toggleOpen ? <TbLayoutSidebarLeftExpand /> : <TbLayoutSidebarRightExpand />}
+                                {toggleOpen ? <TbLayoutSidebarRightExpand /> : <TbLayoutSidebarLeftExpand />}
                             </Button>
                         </GemBoardsTooltip>
                     </Flex>

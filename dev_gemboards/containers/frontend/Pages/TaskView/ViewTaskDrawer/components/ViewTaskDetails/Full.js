@@ -23,7 +23,7 @@ import PostTextWithMention from '@ZBComponents/PostTextWithMention';
 import SprintPoint from '../SprintPoint';
 
 const Full = (props) => {
-    const { currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, setColumns, } = props;
+    const { currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, setColumns, handleResize } = props;
     const { values, setFieldValue } = useFormikContext();
     const dispatch = useDispatch();
 

@@ -191,6 +191,18 @@ const ProjectBreadcrumbs = () => {
         // },
     ], []);
 
+    const handleBoardCopyLink = () => {
+        copyToClipboard(site_url + `/workspace/boards/${boardId}`)
+
+        dispatch(
+            showNotification({
+                message: __("Link copied to clipboard", "gemboards"),
+                isShow: true,
+                type: "success",
+            })
+        );
+    };
+
     const boardMenus = useMemo(() => [
         {
             label: __('Update', 'gemboards'),
@@ -204,17 +216,7 @@ const ProjectBreadcrumbs = () => {
             label: __('Copy Link', 'gemboards'),
             value: 'copy-link',
             icon: GoLink,
-            onClick: () => {
-                copyToClipboard(site_url + `/workspace/boards/${boardId}`);
-            },
-        },
-        {
-            label: __('Color', 'gemboards'),
-            value: 'color',
-            icon: TbDroplet,
-            tag: __('Coming Soon', 'gemboards'),
-            disabled: true,
-            onClick: () => { },
+            onClick: handleBoardCopyLink,
         },
         {
             label: __('Favorite', 'gemboards'),

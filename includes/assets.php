@@ -3,6 +3,7 @@
 namespace GemBoards;
 
 use GemBoards\Utils\Helper;
+use StoreEngine\Frontend\FloatingCart;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -23,6 +24,9 @@ class Assets {
 		}
 
 		$this->remove_other_assets();
+		if ( class_exists( FloatingCart::class ) ) {
+			remove_action( 'wp_footer', [ FloatingCart::init(), 'display_cart_button' ] );
+		}
 
 		if ( ! did_action( 'wp_enqueue_media' ) ) {
 			wp_enqueue_media();

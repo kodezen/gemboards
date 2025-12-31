@@ -298,19 +298,24 @@ export default function Backlog() {
                                                     />
                                                 ))
                                             ) : backlogCards?.length === 0 ? (
-                                                <Button
-                                                    variant="plain"
-                                                    justifyContent="flex-start"
-                                                    gap="4px"
-                                                    minWidth="auto"
-                                                    height="auto"
-                                                    width="auto"
-                                                    padding="4px 8px"
-                                                    marginTop="0px"
-                                                    onClick={() => setOpenTaskInput(true)}
-                                                >
-                                                    <GoPlus /> {__("Add Task", "gemboards")}
-                                                </Button>
+                                                <>
+                                                    <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="#161A1D" textAlign="center" p="14px" width="100%" border="1px dashed var(--gemboards-border-color)" borderRadius="4px" mb="14px">
+                                                        {__("Your backlog is empty", "gemboards")}
+                                                    </Text>
+                                                    <Button
+                                                        variant="plain"
+                                                        justifyContent="flex-start"
+                                                        gap="4px"
+                                                        minWidth="auto"
+                                                        height="auto"
+                                                        width="auto"
+                                                        padding="4px 8px"
+                                                        marginTop="0px"
+                                                        onClick={() => setOpenTaskInput(true)}
+                                                    >
+                                                        <GoPlus /> {__("Add Task", "gemboards")}
+                                                    </Button>
+                                                </>
                                             ) : (
                                                 // This acts as a droppable area for empty columns
                                                 <Box

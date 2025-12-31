@@ -2,6 +2,7 @@
 
 namespace GemBoards\Utils\Traits;
 
+use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
 use GemBoards\Classes\Datetime;
@@ -63,25 +64,31 @@ trait DatetimeHelper {
 	 * @return int
 	 * @noinspection SpellCheckingInspection
 	 */
-	public static function string_to_timestamp( ?string $time_string = null, ?int $from_timestamp = null ): int {
-		$time_string = $time_string ?? '';
-
-		$original_timezone = date_default_timezone_get();
-
-		// @codingStandardsIgnoreStart
-		date_default_timezone_set( 'UTC' );
-
-		if ( null === $from_timestamp ) {
-			$next_timestamp = strtotime( $time_string );
-		} else {
-			$next_timestamp = strtotime( $time_string, $from_timestamp );
+	public static function string_to_timestamp(
+		?string $time_string = null,
+		?int $from_timestamp = null
+	): int {
+		if ( empty( $time_string ) ) {
+			return 0;
 		}
 
-		date_default_timezone_set( $original_timezone );
+		try {
+			$timezone = new DateTimeZone( 'UTC' );
 
-		// @codingStandardsIgnoreEnd
+			if ( null !== $from_timestamp ) {
+				$base = ( new DateTimeImmutable( '@' . $from_timestamp ) )
+					->setTimezone( $timezone );
 
-		return $next_timestamp;
+				$datetime = new DateTimeImmutable( $time_string, $timezone );
+				$datetime = $datetime->modify( $time_string )->setTimestamp( $base->getTimestamp() );
+			} else {
+				$datetime = new DateTimeImmutable( $time_string, $timezone );
+			}
+
+			return $datetime->getTimestamp();
+		} catch ( Exception $e ) {
+			return 0;
+		}
 	}
 
 	/**
