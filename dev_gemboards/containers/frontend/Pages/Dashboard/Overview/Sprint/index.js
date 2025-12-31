@@ -1,9 +1,8 @@
 import React from 'react';
-import { Badge, Box, Flex, Text } from '@chakra-ui/react';
+import { Flex } from '@chakra-ui/react';
 import SprintTasks from './SprintTasks';
 import SprintChart from './SprintChart';
 import { __ } from '@wordpress/i18n';
-import MarketingTag from '@GemBoardsComponents/MarketingTag';
 import BoxView from '@GemBoardsComponents/BoxView/BoxView';
 import ComingSoon from '@GemBoardsComponents/ComingSoon';
 
@@ -17,7 +16,9 @@ const Sprint = () => {
         padding='24px 16px'
         height='100%'
       >
-        <ComingSoon />
+        <ComingSoon
+          subtext={__("Currently you can check Sprint report tab for each sprint overview. We will notify you once this feature is ready", "gemboards")}
+        />
       </Flex>
       {/* <SprintTasks />
       <SprintChart /> */}

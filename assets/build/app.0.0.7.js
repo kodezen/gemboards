@@ -3748,6 +3748,7 @@ const ComingSoon = ({
       fontWeight: "400",
       lineHeight: "20px",
       color: "#738496",
+      textAlign: "center",
       children: subtext
     })]
   });
@@ -15611,12 +15612,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _SprintChart__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./SprintChart */ "./dev_gemboards/containers/frontend/Pages/Dashboard/Overview/Sprint/SprintChart/index.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var _GemBoardsComponents_MarketingTag__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @GemBoardsComponents/MarketingTag */ "./dev_gemboards/components/MarketingTag/index.js");
-/* harmony import */ var _GemBoardsComponents_BoxView_BoxView__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @GemBoardsComponents/BoxView/BoxView */ "./dev_gemboards/components/BoxView/BoxView.js");
-/* harmony import */ var _GemBoardsComponents_ComingSoon__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @GemBoardsComponents/ComingSoon */ "./dev_gemboards/components/ComingSoon/index.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
-
+/* harmony import */ var _GemBoardsComponents_BoxView_BoxView__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @GemBoardsComponents/BoxView/BoxView */ "./dev_gemboards/components/BoxView/BoxView.js");
+/* harmony import */ var _GemBoardsComponents_ComingSoon__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @GemBoardsComponents/ComingSoon */ "./dev_gemboards/components/ComingSoon/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
 
 
 
@@ -15626,16 +15625,18 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const Sprint = () => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_GemBoardsComponents_BoxView_BoxView__WEBPACK_IMPORTED_MODULE_6__["default"], {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_GemBoardsComponents_BoxView_BoxView__WEBPACK_IMPORTED_MODULE_5__["default"], {
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Sprint", "gemboards"),
     width: "calc(50% - 8px)",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Flex, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Flex, {
       flexDirection: "column",
       justifyContent: "center",
       alignItems: "center",
       padding: "24px 16px",
       height: "100%",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_GemBoardsComponents_ComingSoon__WEBPACK_IMPORTED_MODULE_7__["default"], {})
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_GemBoardsComponents_ComingSoon__WEBPACK_IMPORTED_MODULE_6__["default"], {
+        subtext: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Currently you can check Sprint report tab for each sprint overview. We will notify you once this feature is ready", "gemboards")
+      })
     })
   });
 };
