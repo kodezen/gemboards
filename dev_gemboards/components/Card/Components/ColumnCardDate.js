@@ -46,7 +46,7 @@ const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, c
                     columnIndex={columnIndex}
                     cardIndex={cardIndex}
                     cardData={formCard}
-                    top={showListView ? "100%" : "45%"}
+                    top="100%"
                     left={showListView ? "60%" : "0"}
                     dropDownType={'listView'}
                 />
