@@ -42,8 +42,7 @@ class Setting extends AbstractAjaxHandler {
 				],
 			],
 			'get_settings'            => [
-				'callback'   => [ $this, 'get_settings' ],
-				'permission' => 'manage_permissions',
+				'callback' => [ $this, 'get_settings' ],
 			],
 			'update_settings'         => [
 				'callback'   => [ $this, 'update_settings' ],
@@ -201,6 +200,11 @@ class Setting extends AbstractAjaxHandler {
 
 		if ( empty( $settings_data['logo'] ) ) {
 			$settings_data['logo'] = str_replace( rtrim( site_url(), '/' ), '', plugins_url( '/assets/images/logo.svg', GEMBOARDS_PLUGIN_FILE ) );
+		}
+
+		if ( ! current_user_can( 'manage_gemboards' ) ) {
+			unset( $settings_data['notifications'] );
+			unset( $settings_data['permissions'] );
 		}
 
 		wp_send_json_success( $settings_data );
