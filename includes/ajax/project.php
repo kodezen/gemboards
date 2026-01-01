@@ -51,7 +51,7 @@ class Project extends AbstractAjaxHandler {
 			],
 			'get_project_members'   => [
 				'callback'   => [ $this, 'get_project_members' ],
-				'permission' => 'update_projects',
+				'permission' => 'manage_tasks',
 				'fields'     => [ 'project_id' => 'integer' ],
 			],
 			'add_project_member'    => [

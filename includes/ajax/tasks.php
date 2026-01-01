@@ -17,7 +17,6 @@ class Tasks extends AbstractAjaxHandler {
 		$this->actions = [
 			'get_dashboard_tasks'    => [
 				'callback'   => [ $this, 'get_dashboard_tasks' ],
-				'permission' => 'manage_own_tasks',
 				'fields'     => [
 					'user_id' => 'integer',
 				],
