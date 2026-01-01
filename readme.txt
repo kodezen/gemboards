@@ -4,7 +4,7 @@ Tags: boards, project management, kanban board, sprint board
 Requires at least: 6.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.0.7
+Stable tag: 0.0.9
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -14,6 +14,18 @@ Project Management tools
 Project Management tools
 
 == Changelog ==
+0.0.9 - 01/01/2026 =
+* Fixed - User role permission for view board.
+* Fixed - Card update without viewing the board.
+* Fixed - Attachment upload show instantly.
+* Fixed - Show comment data instantly.
+* Fixed - Board create icon color select.
+* Fixed - Project, folder and board delete redirect issue.
+* Fixed - Medium and full screen view card page blank when attachment is uploaded.
+* Fixed - Settings all route show depending on the user permission.
+* Fixed - Settings default route url permission fixed.
+* Fixed - Priority null issue fixed.
+
 0.0.8 - _/12/2025 =
 * Added - Project background support.
 * Added - Project description show. 
