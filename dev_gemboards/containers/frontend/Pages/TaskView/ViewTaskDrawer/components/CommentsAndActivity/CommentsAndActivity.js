@@ -20,28 +20,51 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
 
     const handleSubmitComment = async () => {
         if (!inputValue.trim()) return;
+        const tempId = `temp-${Date.now()}`;
+        const tempComment = {
+            id: tempId,
+            content: inputValue,
+            date_time: __('Sending...', 'gemboards'),
+            author: __('You', 'gemboards'),
+            avatar: '',
+        };
+
+        setValues({
+            ...values,
+            comments: [tempComment, ...(values?.comments || [])],
+        });
+
+        setInputValue("");
+
         dispatch(addTaskComment({
             task_id: values.task_id,
             comment: inputValue,
             column_id: values?.column_id,
             board_id: values?.board_id
-        })).then((paylaod) => {
-            if(paylaod?.res) {
-                setValues({
-                    ...values, 
-                    comments: [
-                        {
-                            id: paylaod?.res?.id,
-                            content: paylaod?.res?.content,
-                            date_time: paylaod?.res?.date,
-                            author: paylaod?.res?.name,
-                            avatar: paylaod?.res?.avatar,
-                        },
-                        ...values.comments, 
-                    ]}
-                )
+        })).then((action) => {
+            const res = action?.payload?.res;
+            if (res) {
+                setValues(prev => ({
+                    ...prev,
+                    comments: prev.comments.map(c => c.id === tempId ? {
+                        id: res.id,
+                        content: res.content,
+                        date_time: res.date,
+                        author: res.name,
+                        avatar: res.avatar,
+                    } : c)
+                }));
+            } else {
+                setValues(prev => ({
+                    ...prev,
+                    comments: prev.comments.filter(c => c.id !== tempId)
+                }));
             }
-            setInputValue("");
+        }).catch(() => {
+            setValues(prev => ({
+                ...prev,
+                comments: prev.comments.filter(c => c.id !== tempId)
+            }));
         });
     };
 

@@ -3,18 +3,19 @@ import { Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup, Span, Bo
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import ItemBackground from '@GemBoardsComponents/ItemBackground/ItemBackground';
-import { generateSlug, plugin_root_url } from '@GemBoardsUtils/helper';
+import { generateSlug } from '@GemBoardsUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllUsers } from '@GemBoardsRedux/slices/settingSlice/settingSlice';
 import { reactRenderIcon } from '@GemBoardsComponents/IconPicker/helper';
-import { MdOutlineSettings, MdClose, MdImage, MdGradient } from 'react-icons/md';
+import { MdOutlineSettings, MdClose, MdGradient } from 'react-icons/md';
 import { FiUpload } from 'react-icons/fi';
 import GemBoardsTooltip from '@GemBoardsComponents/GemBoardsTooltip';
 import AddMemberToProjectDrawer from './AddMemberToProjectDrawer';
 import { getProjectMembers } from '@GemBoardsRedux/slices/projectSlice/projectSlice';
 import { commonInput } from '../../../../assets/scss/chakra';
 import EmptyState from './EmptyState';
-import GemBoardCustomTabs from '@GemBoardsComponents/GemBoardCustomTabs';
+import { BiSolidColorFill } from "react-icons/bi";
+import { IoMdImage } from 'react-icons/io';
 
 const gradients = [
 	'linear-gradient(180deg, #56CCF2 0%, #2F80ED 100%)',
@@ -28,19 +29,7 @@ const gradients = [
 	'linear-gradient(180deg, #26C5F3 0%, #B429F9 100%)',
 ];
 
-const solids = [ '#3D1D86', '#124B68', '#1A7569', '#8B1852', '#C0EAFF', '#CAC0FF', '#FFD9C0', '#C0D5FF', '#EAECF0', ];
-
-const images = [
-	plugin_root_url + "/assets/images/project/bg1.png",
-	plugin_root_url + "/assets/images/project/bg2.png",
-	plugin_root_url + "/assets/images/project/bg3.png",
-	plugin_root_url + "/assets/images/project/bg4.png",
-	plugin_root_url + "/assets/images/project/bg5.png",
-	plugin_root_url + "/assets/images/project/bg6.png",
-	plugin_root_url + "/assets/images/project/bg7.png",
-	plugin_root_url + "/assets/images/project/bg8.png",
-	plugin_root_url + "/assets/images/project/bg9.png",
-];
+const solids = ['#3D1D86', '#124B68', '#1A7569', '#8B1852', '#C0EAFF', '#CAC0FF', '#FFD9C0', '#C0D5FF', '#EAECF0',];
 
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
@@ -165,55 +154,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		setFieldValue('background', '');
 		setFieldValue('background_type', '');
 	};
-
-	const tabs = [
-		{
-			label: __('Gradient', 'zencommunity'),
-			value: 'gradient',
-			content: (
-
-				<Grid templateColumns="repeat(3, 1fr)" gap="8px">
-					{gradients.map((gradient, idx) => (
-						<Box
-							key={idx}
-							width="100%"
-							height="40px"
-							borderRadius="4px"
-							background={gradient}
-							cursor="pointer"
-							border={values.background === gradient ? '3px solid var(--gemboards-primary-color)' : '1px solid var(--gemboards-border-color)'}
-							_hover={{ transform: 'scale(1.05)' }}
-							transition="all 0.2s"
-							onClick={() => handleGradientSelect(gradient)}
-						/>
-					))}
-				</Grid>
-			),
-		},
-		{
-			label: __('Solid', 'zencommunity'),
-			value: 'solid',
-			content: (
-
-				<Grid templateColumns="repeat(3, 1fr)" gap="8px">
-					{solids.map((gradient, idx) => (
-						<Box
-							key={idx}
-							width="100%"
-							height="40px"
-							borderRadius="4px"
-							background={gradient}
-							cursor="pointer"
-							border={values.background === gradient ? '3px solid var(--gemboards-primary-color)' : '1px solid var(--gemboards-border-color)'}
-							_hover={{ transform: 'scale(1.05)' }}
-							transition="all 0.2s"
-							onClick={() => handleGradientSelect(gradient)}
-						/>
-					))}
-				</Grid>
-			),
-		},
-	];
 
 	return (
 		<Flex flexDirection="column" gap="24px">
@@ -357,9 +297,21 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 									color: "var(--gemboards-primary-color)",
 								}}
 							>
-								<MdGradient /> {__('Colors', 'gemboards')}
+								<MdGradient /> {__('Gradient', 'gemboards')}
 							</Tabs.Trigger>
+
 							<Tabs.Trigger
+								value="solid"
+								color="var(--gemboards-font-color)"
+								_selected={{
+									borderBottom: "2px solid var(--gemboards-primary-color)",
+									color: "var(--gemboards-primary-color)",
+								}}
+							>
+								<BiSolidColorFill /> {__('Solid Colors', 'gemboards')}
+							</Tabs.Trigger>
+
+							{/* <Tabs.Trigger
 								value="image"
 								color="var(--gemboards-font-color)"
 								_selected={{
@@ -368,7 +320,8 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 								}}
 							>
 								<MdImage /> {__('Images', 'gemboards')}
-							</Tabs.Trigger>
+							</Tabs.Trigger> */}
+
 							<Tabs.Trigger
 								value="upload"
 								color="var(--gemboards-font-color)"
@@ -377,19 +330,50 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 									color: "var(--gemboards-primary-color)",
 								}}
 							>
-								<FiUpload /> {__('Upload', 'gemboards')}
+								<IoMdImage /> {__('Upload Image', 'gemboards')}
 							</Tabs.Trigger>
 						</Tabs.List>
 
-						<Tabs.Content value="gradient" mt="0" p="0">
-							<GemBoardCustomTabs
-								tabs={tabs}
-								defaultTab="gradient"
-								contentPadding="0"
-							/>
+						<Tabs.Content value="gradient" mt="16px" p="0">
+							<Grid templateColumns="repeat(3, 1fr)" gap="8px">
+								{gradients.map((gradient, idx) => (
+									<Box
+										key={idx}
+										width="100%"
+										height="40px"
+										borderRadius="4px"
+										background={gradient}
+										cursor="pointer"
+										border={values.background === gradient ? '3px solid var(--gemboards-primary-color)' : '1px solid var(--gemboards-border-color)'}
+										_hover={{ transform: 'scale(1.05)' }}
+										transition="all 0.2s"
+										onClick={() => handleGradientSelect(gradient)}
+									/>
+								))}
+							</Grid>
 						</Tabs.Content>
 
-						<Tabs.Content value="image" mt="0">
+						<Tabs.Content value="solid" mt="16px" p="0">
+							<Grid templateColumns="repeat(3, 1fr)" gap="8px">
+								{solids.map((gradient, idx) => (
+									<Box
+										key={idx}
+										width="100%"
+										height="40px"
+										borderRadius="4px"
+										background={gradient}
+										cursor="pointer"
+										border={values.background === gradient ? '3px solid var(--gemboards-primary-color)' : '1px solid var(--gemboards-border-color)'}
+										_hover={{ transform: 'scale(1.05)' }}
+										transition="all 0.2s"
+										onClick={() => handleGradientSelect(gradient)}
+									/>
+								))}
+							</Grid>
+						</Tabs.Content>
+
+
+						{/* <Tabs.Content value="image" mt="0">
 							<Grid templateColumns="repeat(3, 1fr)" gap="8px">
 								{images.map((imgUrl, idx) => (
 									<Box
@@ -414,7 +398,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 									</Box>
 								))}
 							</Grid>
-						</Tabs.Content>
+						</Tabs.Content> */}
 
 						<Tabs.Content value="upload" mt="0">
 							<Flex direction="column" alignItems="center" gap="12px">

@@ -48,13 +48,15 @@ const FolderMap = ({
             );
         }
         dispatch(deleteFolder(folderId)).then(() => {
-            dispatch(fetchMenus())
+            dispatch(fetchMenus());
+            navigate(`/projects/${project?.id}`);
         });
     };
 
     const handleDeleteBoard = (id) => {
         dispatch(deleteBoard(id)).then(() => {
-            dispatch(fetchMenus())
+            dispatch(fetchMenus());
+            navigate(`/projects/${project?.id}`);
         });
     };
 

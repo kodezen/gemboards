@@ -19,10 +19,6 @@ const CreateBoardFormInner = () => {
 		{ label: 'Kanban', value: 'kanban' },
 		{ label:__('Scrum', 'gemboards'), value: 'scrum'},
 	]
-
-	const getRandomColor = () => {
-		return kodeZenCustomColors[Math.floor(Math.random() * kodeZenCustomColors.length)];
-	};
 	
 	return (
 		<Flex flexDirection="column" gap="24px">
@@ -44,7 +40,7 @@ const CreateBoardFormInner = () => {
 							defaultTextColor='var(--gemboards-primary-color)'
 							textColorSaveHandler={handleIconColorSaveHandler}
 						>
-							<Icon boxSize="16px" color={getRandomColor() || values?.board_icon_color}>{boardIcon}</Icon>
+							<Icon boxSize="16px" color={values?.board_icon_color}>{boardIcon}</Icon>
 						</IconColor>
 					</Box>
 
@@ -63,7 +59,7 @@ const CreateBoardFormInner = () => {
 				</Flex>
 			</Flex>
 
-			<Flex direction="column" gap="6px" width="100%">
+			{/* <Flex direction="column" gap="6px" width="100%">
 				<HStack gap="6px">
 					<Text fontSize="14px" fontWeight=" 600">
 						{__('Description', 'gemboards')}
@@ -83,7 +79,7 @@ const CreateBoardFormInner = () => {
 					{...commonInput}
 					name="description"
 				/>
-			</Flex>
+			</Flex> */}
 
 			<Flex direction="column" gap="6px" width="100%">
 				<Text fontSize="14px" fontWeight="500" as="label">

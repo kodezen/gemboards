@@ -1,5 +1,5 @@
-import { Button, Flex, Spinner, Table } from '@chakra-ui/react';
 import React from 'react';
+import { Button, Flex, Spinner, Table } from '@chakra-ui/react';
 import {
     primaryBtn,
     settingsContent,
@@ -20,13 +20,13 @@ const Permission = () => {
             label: __("Allow Comments", "gemboards"),
             desc: __("Permit replying to card", "gemboards"),
 
-            guest: (
-                <Checkbox
-                    name="permissions.allow_comments.guest"
-                    defaultValue={values?.permissions?.allow_comments?.guest}
-                    suffix="justify-center"
-                />
-            ),
+            // guest: (
+            //     <Checkbox
+            //         name="permissions.allow_comments.guest"
+            //         defaultValue={values?.permissions?.allow_comments?.guest}
+            //         suffix="justify-center"
+            //     />
+            // ),
             member: (
                 <Checkbox
                     name="permissions.allow_comments.member"
@@ -41,13 +41,13 @@ const Permission = () => {
                     suffix="justify-center"
                 />
             ),
-            admin: (
-                <Checkbox
-                    name="permissions.allow_comments.admin"
-                    defaultValue={values?.permissions?.allow_comments?.admin}
-                    suffix="justify-center"
-                />
-            ),
+            // admin: (
+            //     <Checkbox
+            //         name="permissions.allow_comments.admin"
+            //         defaultValue={values?.permissions?.allow_comments?.admin}
+            //         suffix="justify-center"
+            //     />
+            // ),
         },
 
         {
@@ -56,13 +56,13 @@ const Permission = () => {
             label: __("Update Projects", "gemboards"),
             desc: __("Allow to update and modify projects.", "gemboards"),
 
-            guest: (
-                <Checkbox
-                    name="permissions.update_projects.guest"
-                    defaultValue={values?.permissions?.update_projects?.guest}
-                    suffix="justify-center"
-                />
-            ),
+            // guest: (
+            //     <Checkbox
+            //         name="permissions.update_projects.guest"
+            //         defaultValue={values?.permissions?.update_projects?.guest}
+            //         suffix="justify-center"
+            //     />
+            // ),
             member: (
                 <Checkbox
                     name="permissions.update_projects.member"
@@ -77,13 +77,13 @@ const Permission = () => {
                     suffix="justify-center"
                 />
             ),
-            admin: (
-                <Checkbox
-                    name="permissions.update_projects.admin"
-                    defaultValue={values?.permissions?.update_projects?.admin}
-                    suffix="justify-center"
-                />
-            ),
+            // admin: (
+            //     <Checkbox
+            //         name="permissions.update_projects.admin"
+            //         defaultValue={values?.permissions?.update_projects?.admin}
+            //         suffix="justify-center"
+            //     />
+            // ),
         },
 
         {
@@ -92,13 +92,13 @@ const Permission = () => {
             label: __("View Projects", "gemboards"),
             desc: __("Allow viewing boards & tasks.", "gemboards"),
 
-            guest: (
-                <Checkbox
-                    name="permissions.view_projects.guest"
-                    defaultValue={values?.permissions?.view_projects?.guest}
-                    suffix="justify-center"
-                />
-            ),
+            // guest: (
+            //     <Checkbox
+            //         name="permissions.view_projects.guest"
+            //         defaultValue={values?.permissions?.view_projects?.guest}
+            //         suffix="justify-center"
+            //     />
+            // ),
             member: (
                 <Checkbox
                     name="permissions.view_projects.member"
@@ -113,13 +113,13 @@ const Permission = () => {
                     suffix="justify-center"
                 />
             ),
-            admin: (
-                <Checkbox
-                    name="permissions.view_projects.admin"
-                    defaultValue={values?.permissions?.view_projects?.admin}
-                    suffix="justify-center"
-                />
-            ),
+            // admin: (
+            //     <Checkbox
+            //         name="permissions.view_projects.admin"
+            //         defaultValue={values?.permissions?.view_projects?.admin}
+            //         suffix="justify-center"
+            //     />
+            // ),
         },
 
         {
@@ -128,13 +128,13 @@ const Permission = () => {
             label: __("Manage Tasks", "gemboards"),
             desc: __("Allow creating, updating and deleting tasks.", "gemboards"),
 
-            guest: (
-                <Checkbox
-                    name="permissions.manage_tasks.guest"
-                    defaultValue={values?.permissions?.manage_tasks?.guest}
-                    suffix="justify-center"
-                />
-            ),
+            // guest: (
+            //     <Checkbox
+            //         name="permissions.manage_tasks.guest"
+            //         defaultValue={values?.permissions?.manage_tasks?.guest}
+            //         suffix="justify-center"
+            //     />
+            // ),
             member: (
                 <Checkbox
                     name="permissions.manage_tasks.member"
@@ -149,13 +149,13 @@ const Permission = () => {
                     suffix="justify-center"
                 />
             ),
-            admin: (
-                <Checkbox
-                    name="permissions.manage_tasks.admin"
-                    defaultValue={values?.permissions?.manage_tasks?.admin}
-                    suffix="justify-center"
-                />
-            ),
+            // admin: (
+            //     <Checkbox
+            //         name="permissions.manage_tasks.admin"
+            //         defaultValue={values?.permissions?.manage_tasks?.admin}
+            //         suffix="justify-center"
+            //     />
+            // ),
         },
     ];
 
@@ -221,17 +221,6 @@ const Permission = () => {
                                 width="115px"
                                 textAlign="center"
                             >
-                                <ZBLabel type="basic" label={__("GUEST", "gemboards")} color="#586774" />
-                            </Table.ColumnHeader>
-
-                            <Table.ColumnHeader
-                                paddingBlock="12px"
-                                border="none"
-                                padding="none"
-                                margin="0"
-                                width="115px"
-                                textAlign="center"
-                            >
                                 <ZBLabel type="basic" label={__("MEMBER", "gemboards")} color="#586774" />
                             </Table.ColumnHeader>
 
@@ -244,17 +233,6 @@ const Permission = () => {
                                 textAlign="center"
                             >
                                 <ZBLabel type="basic" label={__("MANAGER", "gemboards")} color="#586774" />
-                            </Table.ColumnHeader>
-
-                            <Table.ColumnHeader
-                                paddingBlock="12px"
-                                border="none"
-                                padding="none"
-                                margin="0"
-                                width="115px"
-                                textAlign="center"
-                            >
-                                <ZBLabel type="basic" label={__("ADMIN", "gemboards")} color="#586774" />
                             </Table.ColumnHeader>
                         </Table.Row>
                     </Table.Header>
@@ -277,9 +255,9 @@ const Permission = () => {
                                     <ZBLabel type="miniTitle" label={item.desc} />
                                 </Table.Cell>
 
-                                <Table.Cell border="none" textAlign="center" margin="auto">
+                                {/* <Table.Cell border="none" textAlign="center" margin="auto">
                                     {item.guest}
-                                </Table.Cell>
+                                </Table.Cell> */}
 
                                 <Table.Cell border="none" textAlign="center" margin="auto">
                                     {item.member}
@@ -289,9 +267,9 @@ const Permission = () => {
                                     {item.manager}
                                 </Table.Cell>
 
-                                <Table.Cell border="none" textAlign="center" margin="auto">
+                                {/* <Table.Cell border="none" textAlign="center" margin="auto">
                                     {item.admin}
-                                </Table.Cell>
+                                </Table.Cell> */}
                             </Table.Row>
                         ))}
                     </Table.Body>

@@ -212,19 +212,6 @@
 .gemboards-tooltip--disable .gemboards-tooltip__arrow--top {
   border-color: var(--gemboards-font-black) transparent transparent transparent;
 }
-/*!****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/components/GemBoardCustomTabs/styles.scss ***!
-  \****************************************************************************************************************************************************************************************************************************************************************************************************************/
-.gemboards-custom-tabs--center {
-  justify-content: center;
-  width: -moz-fit-content;
-  width: fit-content;
-  margin: 0 auto;
-  border-radius: 4px;
-}
-.gemboards-custom-tabs--sprint-report {
-  margin-top: 12px;
-}
 /*!*******************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/components/Chakra/GemBoardDrawer/styles.scss ***!
   \*******************************************************************************************************************************************************************************************************************************************************************************************************************/
@@ -2601,6 +2588,19 @@ body.ReactModal__Body--open {
 }
 .gemboards-modal--create-board .gemboards-modal__content .gemboards-select--create-board, .gemboards-modal--create-projects .gemboards-modal__content .gemboards-select--create-board, .gemboards-modal--set-sprint .gemboards-modal__content .gemboards-select--create-board, .gemboards-modal--complete-sprint .gemboards-modal__content .gemboards-select--create-board, .gemboards-modal--create-sprint .gemboards-modal__content .gemboards-select--create-board, .gemboards-modal--start-sprint .gemboards-modal__content .gemboards-select--create-board {
   z-index: 9;
+}
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/components/GemBoardCustomTabs/styles.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************/
+.gemboards-custom-tabs--center {
+  justify-content: center;
+  width: -moz-fit-content;
+  width: fit-content;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+.gemboards-custom-tabs--sprint-report {
+  margin-top: 12px;
 }
 /*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/app.scss ***!

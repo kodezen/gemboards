@@ -113,7 +113,7 @@ const MediumSidebar = ({ props }) => {
 
                                         <Flex flexDirection="column" gap="4px" w='calc(100% - 39px)'>
                                             {isEditingThisItem ? (
-                                                <Flex alignItems="flex-start" direction="column" gap="16px">
+                                                <Flex alignItems="flex-start" direction="column" gap="12px">
                                                     <ResizeAbleTextArea
                                                         placeholder={__('Write a comment...', 'gemboards')}
                                                         size="xs"
@@ -165,7 +165,7 @@ const MediumSidebar = ({ props }) => {
                                                     </Flex>
                                                 </Flex>
                                             ) : (
-                                                <Flex direction="column" alignItems="flex-start" gap="16px" bg="var(--gemboards-secondary-color)">
+                                                <Flex direction="column" alignItems="flex-start" gap="12px" bg="var(--gemboards-secondary-color)">
                                                     <Text fontSize="14px" fontWeight="400" color="#161A1D" width="90%">
                                                         {__(item.content, "gemboards")}
                                                     </Text>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Flex, Text, Icon, Drawer, Portal, CloseButton, Skeleton, Editable, } from '@chakra-ui/react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Button, Flex, Icon, Drawer, Portal, CloseButton, Editable, } from '@chakra-ui/react';
+import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
 import axios from 'axios';
@@ -9,7 +9,6 @@ import AutoSave from '@GemBoardsComponents/Formik/AutoSave';
 import { fetchCard, updateCard } from '@GemBoardsRedux/slices/BoardSlice/cards/cards';
 import { ajax_url, gemboards_nonce, useQuery, } from '@GemBoardsUtils/helper';
 import { RiArrowRightSLine, } from 'react-icons/ri';
-import { LuFlag, } from 'react-icons/lu';
 import GemBoardsTooltip from '@GemBoardsComponents/GemBoardsTooltip';
 import { FiExternalLink } from 'react-icons/fi';
 import { commonBtn } from '../../../../../../assets/scss/chakra';
@@ -21,11 +20,27 @@ import Full from './components/ViewTaskDetails/Full';
 import { AiOutlineClose } from 'react-icons/ai';
 import { updateCardAttachment } from '@GemBoardsRedux/slices/BoardSlice/BoardSlice';
 import ViewCardSkeleton from '@GemBoardsComponents/Skeletons/ViewCardSkeleton';
+import { IoFlagSharp } from 'react-icons/io5';
 
 const priorityOptions = [
-    { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#C9372C" /> {__('High', 'gemboards')}</Text> },
-    { value: 'medium', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#E2B203" /> {__('Medium', 'gemboards')}</Text> },
-    { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#454F59" /> {__('Low', 'gemboards')}</Text> },
+    {
+        value: 'high',
+        label: __('High', 'gemboards'),
+        color: '#C9372C',
+        icon: IoFlagSharp,
+    },
+    {
+        value: 'medium',
+        label: __('Medium', 'gemboards'),
+        color: '#E2B203',
+        icon: IoFlagSharp,
+    },
+    {
+        value: 'low',
+        label: __('Low', 'gemboards'),
+        color: '#454F59',
+        icon: IoFlagSharp,
+    },
 ];
 
 const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = false, setColumns }) => {
@@ -58,23 +73,34 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
     }, [card.id])
 
     const uploadFile = async (file) => {
-        const formData = new FormData();
-        formData.append('action', `gemboards/upload_task_attachment`);
-        formData.append('task_id', cardData.task_id);
-        formData.append('file', file);
-        formData.append('security', gemboards_nonce);
+        try {
+            const formData = new FormData();
+            formData.append('action', `gemboards/upload_task_attachment`);
+            formData.append('task_id', cardData.task_id);
+            formData.append('file', file);
+            formData.append('security', gemboards_nonce);
 
-        const response = await axios.post(ajax_url, formData);
+            const response = await axios.post(ajax_url, formData);
 
-        if (response.data?.success && response.data?.data?.file_url) {
-            dispatch(updateCardAttachment({
-                ...cardData,
-                labels: cardData?.labels?.length > 0 ? cardData.labels : "",
-                due_date: cardData?.due_date ? cardData.due_date : "",
-                assignees: cardData?.assignees.length > 0 ? cardData?.assignees.map(item => item.id).join(',') : [],
-                attachments: cardData?.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data],
-            }))
+            if (response.data?.success && response.data?.data?.file_url) {
+                const uploaded = response.data.data;
+                dispatch(updateCardAttachment({
+                    ...cardData,
+                    labels: cardData?.labels?.length > 0 ? cardData.labels : "",
+                    due_date: cardData?.due_date ? cardData.due_date : "",
+                    assignees: cardData?.assignees.length > 0 ? cardData?.assignees.map(item => item.id).join(',') : [],
+                    attachments: cardData?.attachments.length > 0 ? [...cardData.attachments, uploaded] : [uploaded],
+                }));
+
+                setCardData(prev => prev ? { ...prev, attachments: prev.attachments ? [...prev.attachments, uploaded] : [uploaded] } : { attachments: [uploaded] });
+
+                return uploaded;
+            }
+        } catch (err) {
+            console.error('Upload failed', err);
         }
+
+        return null;
     };
 
     const onSubmitHandler = (values, actions) => {
