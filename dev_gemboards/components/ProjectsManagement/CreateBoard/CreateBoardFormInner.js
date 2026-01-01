@@ -59,7 +59,7 @@ const CreateBoardFormInner = () => {
 				</Flex>
 			</Flex>
 
-			<Flex direction="column" gap="6px" width="100%">
+			{/* <Flex direction="column" gap="6px" width="100%">
 				<HStack gap="6px">
 					<Text fontSize="14px" fontWeight=" 600">
 						{__('Description', 'gemboards')}
@@ -79,7 +79,7 @@ const CreateBoardFormInner = () => {
 					{...commonInput}
 					name="description"
 				/>
-			</Flex>
+			</Flex> */}
 
 			<Flex direction="column" gap="6px" width="100%">
 				<Text fontSize="14px" fontWeight="500" as="label">
