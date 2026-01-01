@@ -71,6 +71,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading, setLoading }) 
                 type: 'success',
             }));
             dispatch(fetchMenus())
+            navigate("/");
         });
         setLoading(false)
     };

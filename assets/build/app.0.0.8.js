@@ -10785,11 +10785,13 @@ const FolderMap = ({
     }
     dispatch((0,_GemBoardsRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_10__.deleteFolder)(folderId)).then(() => {
       dispatch((0,_GemBoardsRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_12__.fetchMenus)());
+      navigate(`/projects/${project?.id}`);
     });
   };
   const handleDeleteBoard = id => {
     dispatch((0,_GemBoardsRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_9__.deleteBoard)(id)).then(() => {
       dispatch((0,_GemBoardsRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_12__.fetchMenus)());
+      navigate(`/projects/${project?.id}`);
     });
   };
   const handleMoveToProject = (projectID, itemId, type) => {
@@ -11756,6 +11758,7 @@ const ProjectMenus = ({
         type: 'success'
       }));
       dispatch((0,_GemBoardsRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_23__.fetchMenus)());
+      navigate("/");
     });
     setLoading(false);
   };
