@@ -18906,15 +18906,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var _LeftBar__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./LeftBar */ "./dev_gemboards/containers/frontend/Pages/Settings/LeftBar.js");
-/* harmony import */ var _Tabs_Notifications_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Tabs/Notifications.js */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/Notifications.js");
-/* harmony import */ var _Tabs_MySettings__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Tabs/MySettings */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/MySettings.js");
-/* harmony import */ var _Tabs_Permission__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./Tabs/Permission */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/Permission.js");
-/* harmony import */ var _Tabs_UsersRole__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./Tabs/UsersRole */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/UsersRole/index.js");
-/* harmony import */ var _Tabs_GemBoardsSettings__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./Tabs/GemBoardsSettings */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/GemBoardsSettings.js");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-4WY6JWTD.mjs");
-/* harmony import */ var _GemBoardsRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @GemBoardsRedux/slices/settingSlice/settingSlice */ "./dev_gemboards/redux/slices/settingSlice/settingSlice.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-4WY6JWTD.mjs");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var _LeftBar__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./LeftBar */ "./dev_gemboards/containers/frontend/Pages/Settings/LeftBar.js");
+/* harmony import */ var _Tabs_Notifications_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./Tabs/Notifications.js */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/Notifications.js");
+/* harmony import */ var _Tabs_MySettings__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./Tabs/MySettings */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/MySettings.js");
+/* harmony import */ var _Tabs_Permission__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./Tabs/Permission */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/Permission.js");
+/* harmony import */ var _Tabs_UsersRole__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./Tabs/UsersRole */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/UsersRole/index.js");
+/* harmony import */ var _Tabs_GemBoardsSettings__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./Tabs/GemBoardsSettings */ "./dev_gemboards/containers/frontend/Pages/Settings/Tabs/GemBoardsSettings.js");
+/* harmony import */ var _GemBoardsRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @GemBoardsRedux/slices/settingSlice/settingSlice */ "./dev_gemboards/redux/slices/settingSlice/settingSlice.js");
 /* harmony import */ var _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @GemBoardsUtils/helper */ "./dev_gemboards/utils/helper.js");
 /* harmony import */ var _GemBoardsComponents_Skeletons_SettingsSkeleton__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @GemBoardsComponents/Skeletons/SettingsSkeleton */ "./dev_gemboards/components/Skeletons/SettingsSkeleton.js");
 /* harmony import */ var _GemBoardsComponents_ErrorPage__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @GemBoardsComponents/ErrorPage */ "./dev_gemboards/components/ErrorPage/index.js");
@@ -18941,33 +18941,54 @@ const Settings = () => {
   const {
     data: settings,
     isSettingsFetching
-  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useSelector)(state => state?.settings);
-  const locationQuery = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_10__.useLocation)();
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useDispatch)();
+  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_5__.useSelector)(state => state?.settings);
+  const locationQuery = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_4__.useLocation)();
+  const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_4__.useNavigate)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_5__.useDispatch)();
   const isUserManageEverything = _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__.current_user_can?.manage_options;
+  const userCanManageSettings = _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__.current_user_can?.manage_gemboards;
   const tabMatch = locationQuery.search.match(/[?&]tab=([^&]+)/);
-  const tab = tabMatch ? tabMatch[1] : 'boards-settings';
+  const tab = tabMatch ? tabMatch[1] : userCanManageSettings ? 'boards-settings' : 'my-settings';
+  const validTabs = ['my-settings', 'boards-settings', 'users-role', 'permission', 'notification'];
+  const restrictedTabs = ['boards-settings', 'users-role', 'permission', 'notification'];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (isUserManageEverything && (!settings || Object.keys(settings).length === 0)) {
-      dispatch((0,_GemBoardsRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_11__.getSettings)());
+      dispatch((0,_GemBoardsRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_12__.getSettings)());
     }
   }, [isUserManageEverything, settings]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!userCanManageSettings && restrictedTabs.includes(tab)) {
+      navigate('/settings?tab=my-settings', {
+        replace: true
+      });
+    }
+  }, [userCanManageSettings, tab, navigate]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!tabMatch) {
+      const defaultTab = userCanManageSettings ? 'boards-settings' : 'my-settings';
+      navigate(`/settings?tab=${defaultTab}`, {
+        replace: true
+      });
+    }
+  }, [tabMatch, userCanManageSettings, navigate]);
   const onSubmit = async (values, action) => {
     action.setSubmitting(true);
-    dispatch((0,_GemBoardsRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_11__.updateSettings)(values)).then(({
+    dispatch((0,_GemBoardsRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_12__.updateSettings)(values)).then(({
       payload
     }) => {
       action.setSubmitting(false);
       const newPath = payload?.settings?.path || values.path;
       const oldPath = settings?.path;
       if (newPath !== oldPath) {
-        window.location.href = _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__.site_url + "/" + newPath + "/settings";
+        window.location.href = _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__.site_url + "/" + newPath + "/settings?tab=" + tab;
       }
     });
   };
-  const userCanManageSettings = _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__.current_user_can?.manage_gemboards;
-  if (!userCanManageSettings) {
+  if (!validTabs.includes(tab)) {
     return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_GemBoardsComponents_ErrorPage__WEBPACK_IMPORTED_MODULE_15__["default"], {});
+  }
+  if (!userCanManageSettings && restrictedTabs.includes(tab)) {
+    return null;
   }
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Flex, {
     width: "100%",
@@ -18980,13 +19001,15 @@ const Settings = () => {
     alignItems: "start",
     justifyContent: "space-between",
     gap: "24px",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_LeftBar__WEBPACK_IMPORTED_MODULE_4__["default"], {}), isSettingsFetching ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_GemBoardsComponents_Skeletons_SettingsSkeleton__WEBPACK_IMPORTED_MODULE_14__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
-      children: [tab === 'my-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_MySettings__WEBPACK_IMPORTED_MODULE_6__["default"], {}), userCanManageSettings && tab === 'users-role' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_UsersRole__WEBPACK_IMPORTED_MODULE_8__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(formik__WEBPACK_IMPORTED_MODULE_3__.Formik, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_LeftBar__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      userCanManageSettings: userCanManageSettings
+    }), isSettingsFetching ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_GemBoardsComponents_Skeletons_SettingsSkeleton__WEBPACK_IMPORTED_MODULE_14__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
+      children: [tab === 'my-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_MySettings__WEBPACK_IMPORTED_MODULE_8__["default"], {}), userCanManageSettings && tab === 'users-role' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_UsersRole__WEBPACK_IMPORTED_MODULE_10__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(formik__WEBPACK_IMPORTED_MODULE_3__.Formik, {
         enableReinitialize: true,
         initialValues: settings,
         onSubmit: onSubmit,
         children: () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
-          children: [userCanManageSettings && tab === 'boards-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_GemBoardsSettings__WEBPACK_IMPORTED_MODULE_9__["default"], {}), userCanManageSettings && tab === 'permission' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_Permission__WEBPACK_IMPORTED_MODULE_7__["default"], {}), userCanManageSettings && tab === 'notification' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_Notifications_js__WEBPACK_IMPORTED_MODULE_5__["default"], {})]
+          children: [userCanManageSettings && tab === 'boards-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_GemBoardsSettings__WEBPACK_IMPORTED_MODULE_11__["default"], {}), userCanManageSettings && tab === 'permission' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_Permission__WEBPACK_IMPORTED_MODULE_9__["default"], {}), userCanManageSettings && tab === 'notification' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_Notifications_js__WEBPACK_IMPORTED_MODULE_7__["default"], {})]
         })
       })]
     })]
