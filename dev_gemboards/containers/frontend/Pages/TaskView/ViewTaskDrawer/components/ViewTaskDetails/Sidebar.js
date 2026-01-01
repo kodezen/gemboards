@@ -8,8 +8,6 @@ import { GoPlus } from 'react-icons/go';
 import { IoIosCheckboxOutline } from 'react-icons/io';
 import SelectAndAddMembers from '@GemBoardsComponents/SelectAndAddMembers';
 import { removeMemberFromCard } from '@GemBoardsRedux/slices/BoardSlice/cardMember/cardMember';
-import GemBoardsTooltip from '@GemBoardsComponents/GemBoardsTooltip';
-import AttachmentViewer from '@GemBoardsComponents/AttachmentViewer';
 import Checklist from '../../Checklist';
 import CardDate from '../cardDate';
 import { loadingIcon } from '../../../../../../../../assets/icons';
@@ -25,6 +23,7 @@ import { fontBold } from '../../../../../../../../assets/scss/chakra';
 import PostTextWithMention from '@GemBoardsComponents/PostTextWithMention';
 import SprintPoint from '../SprintPoint';
 import Priority from './Components/Priority';
+import Attachment from './Components/Attachment';
 
 const Sidebar = (props) => {
     const { currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, setColumns, } = props;
@@ -236,50 +235,7 @@ const Sidebar = (props) => {
                 </Flex>
 
                 {/* Attachments */}
-                {values?.attachments?.length > 0 && (
-                    <Flex padding="16px 0" direction="column">
-                        <Flex alignItems="center" justifyContent="space-between" mb={4}>
-                            <Text fontSize="16px" fontWeight="500" lineHeight="24px">
-                                {__("Attachments", "gemboards")}
-                            </Text>
-
-                            <GemBoardsTooltip content={__("Upload attachments", "gemboards")} position="left">
-                                <Button
-                                    onClick={() => document.getElementById('fileInput').click()}
-                                    size="xs"
-                                    bg="transparent"
-                                    color="var(--gemboards-font-black)"
-                                    height="auto"
-                                    minWidth="auto"
-                                    padding="8px"
-                                    border="1px solid var(--gemboards-border-color)"
-                                >
-                                    <GoPlus />
-                                </Button>
-                            </GemBoardsTooltip>
-                        </Flex>
-
-                        {values?.attachments.length > 0 && (
-                            <Flex wrap="wrap" gap="8px">
-                                {values?.attachments.map((item, i) => (
-                                    <AttachmentViewer
-                                        key={i}
-                                        attachment={item}
-                                        onRemove={(attachmentID) => {
-                                            const payload = {
-                                                ...cardData,
-                                                attachments: cardData.attachments.filter(item => Number(item.id) !== Number(attachmentID)),
-                                            }
-                                            // todo: need api for removing attachments
-                                            // dispatch(updateCard(payload))
-                                            // dispatch(updateCardAttachment(payload))
-                                        }}
-                                    />
-                                ))}
-                            </Flex>
-                        )}
-                    </Flex>
-                )}
+                <Attachment />
 
                 {/* Checklist */}
                 <Checklist
@@ -292,7 +248,12 @@ const Sidebar = (props) => {
                     type="file"
                     multiple
                     hidden
-                    onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
+                    onChange={(e) => Array.from(e.target.files).forEach((file) => {
+                        uploadFile(file).then((attachment) => {
+                            if (!attachment) return;
+                            setFieldValue('attachments', values?.attachments && values.attachments.length > 0 ? [...values.attachments, attachment] : [attachment]);
+                        }).catch(err => console.error('Upload failed', err));
+                    })}
                 />
             </Box>
 

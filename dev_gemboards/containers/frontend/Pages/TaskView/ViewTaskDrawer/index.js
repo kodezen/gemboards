@@ -73,23 +73,34 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
     }, [card.id])
 
     const uploadFile = async (file) => {
-        const formData = new FormData();
-        formData.append('action', `gemboards/upload_task_attachment`);
-        formData.append('task_id', cardData.task_id);
-        formData.append('file', file);
-        formData.append('security', gemboards_nonce);
+        try {
+            const formData = new FormData();
+            formData.append('action', `gemboards/upload_task_attachment`);
+            formData.append('task_id', cardData.task_id);
+            formData.append('file', file);
+            formData.append('security', gemboards_nonce);
 
-        const response = await axios.post(ajax_url, formData);
+            const response = await axios.post(ajax_url, formData);
 
-        if (response.data?.success && response.data?.data?.file_url) {
-            dispatch(updateCardAttachment({
-                ...cardData,
-                labels: cardData?.labels?.length > 0 ? cardData.labels : "",
-                due_date: cardData?.due_date ? cardData.due_date : "",
-                assignees: cardData?.assignees.length > 0 ? cardData?.assignees.map(item => item.id).join(',') : [],
-                attachments: cardData?.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data],
-            }))
+            if (response.data?.success && response.data?.data?.file_url) {
+                const uploaded = response.data.data;
+                dispatch(updateCardAttachment({
+                    ...cardData,
+                    labels: cardData?.labels?.length > 0 ? cardData.labels : "",
+                    due_date: cardData?.due_date ? cardData.due_date : "",
+                    assignees: cardData?.assignees.length > 0 ? cardData?.assignees.map(item => item.id).join(',') : [],
+                    attachments: cardData?.attachments.length > 0 ? [...cardData.attachments, uploaded] : [uploaded],
+                }));
+
+                setCardData(prev => prev ? { ...prev, attachments: prev.attachments ? [...prev.attachments, uploaded] : [uploaded] } : { attachments: [uploaded] });
+
+                return uploaded;
+            }
+        } catch (err) {
+            console.error('Upload failed', err);
         }
+
+        return null;
     };
 
     const onSubmitHandler = (values, actions) => {

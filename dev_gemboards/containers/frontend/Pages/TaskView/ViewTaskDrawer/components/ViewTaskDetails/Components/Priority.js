@@ -3,6 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Flex, Text, Icon, } from '@chakra-ui/react';
 import Select, { components } from 'react-select';
 import { useFormikContext } from 'formik';
+import { IoFlagSharp } from 'react-icons/io5';
 
 const Placeholder = (props) => (
     <components.Placeholder {...props}>
