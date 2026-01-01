@@ -1,7 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, } from '@chakra-ui/react';
-import Select from 'react-select';
 import MentionParser from '@GemBoardsComponents/Mention/MentionParser';
 import { plugin_root_url, is_pro } from '@GemBoardsUtils/helper';
 import { RiCloseLargeLine } from 'react-icons/ri';
@@ -21,10 +20,11 @@ import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
 import { upgradeProModal } from '@GemBoardsRedux/slices/upgradeToProSlice/upgradeToProSlice';
 import Pro2 from '@GemBoardsComponents/GemBoardProTags/Pro2';
-import { add, editPen, flag, label, user } from '../../../../../../../../assets/staticIcons';
+import { add, editPen, flag, user } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
 import PostTextWithMention from '@GemBoardsComponents/PostTextWithMention';
 import SprintPoint from '../SprintPoint';
+import Priority from './Components/Priority';
 
 const Sidebar = (props) => {
     const { currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, setColumns, } = props;
@@ -153,31 +153,7 @@ const Sidebar = (props) => {
                             </Text>
                         </Flex>
 
-                        <Select
-                            name="priority"
-                            options={priorityOptions}
-                            placeholder={
-                                <Text color="#586774" {...fontBold} cursor="pointer">{__('Select Priority', 'gemboards')}</Text>
-                            }
-                            classNamePrefix="gemboards-select"
-                            className="gemboards-select gemboards-select--task-view-priority"
-                            value={
-                                priorityOptions.find(
-                                    opt =>
-                                        opt.value === values?.priority?.slug ||
-                                        opt.value === values?.priority
-                                ) || null
-                            }
-                            onChange={(selected) => {
-                                const currentValue = values?.priority?.slug || values?.priority;
-                                if (selected?.value === currentValue) {
-                                    setFieldValue("priority", "");
-                                } else {
-                                    setFieldValue("priority", selected?.value || "");
-                                }
-                            }}
-                            isSearchable={false}
-                        />
+                        <Priority priorityOptions={priorityOptions} />
                     </Flex>
 
                     {/* LABELS */}

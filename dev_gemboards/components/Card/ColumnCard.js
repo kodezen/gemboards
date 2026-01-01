@@ -79,9 +79,24 @@ const ColumnCard = ({
     const gridViewType = scrumTabGridView || kanbanTabGridView;
 
     const priorityOptions = [
-        { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="12px"><IoFlagSharp color="#C9372C" /> {__('High', 'gemboards')}</Text> },
-        { value: 'medium', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="12px"><IoFlagSharp color="#E2B203" /> {__('Medium', 'gemboards')}</Text> },
-        { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="12px"><IoFlagSharp color="#454F59" /> {__('Low', 'gemboards')}</Text> },
+        {
+            value: 'high',
+            label: __('High', 'gemboards'),
+            color: '#C9372C',
+            icon: IoFlagSharp,
+        },
+        {
+            value: 'medium',
+            label: __('Medium', 'gemboards'),
+            color: '#E2B203',
+            icon: IoFlagSharp,
+        },
+        {
+            value: 'low',
+            label: __('Low', 'gemboards'),
+            color: '#454F59',
+            icon: IoFlagSharp,
+        },
     ];
 
     function handleDone() {
