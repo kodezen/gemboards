@@ -26,28 +26,20 @@ class Base {
 			'notification_position' => 'top-right',
 			'permissions'           => [
 				'update_projects' => [
-					'guest'   => false,
 					'member'  => false,
 					'manager' => true,
-					'admin'   => true,
 				],
 				'view_projects'   => [
-					'guest'   => false,
 					'member'  => true,
 					'manager' => true,
-					'admin'   => true,
 				],
 				'manage_tasks'    => [
-					'guest'   => false,
-					'member'  => false,
-					'manager' => true,
-					'admin'   => true,
-				],
-				'allow_comments'  => [
-					'guest'   => false,
 					'member'  => true,
 					'manager' => true,
-					'admin'   => true,
+				],
+				'allow_comments'  => [
+					'member'  => true,
+					'manager' => true,
 				],
 			],
 			'notifications'         => [
