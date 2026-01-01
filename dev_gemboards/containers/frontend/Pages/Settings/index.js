@@ -13,6 +13,7 @@ import { getSettings, updateSettings } from '@GemBoardsRedux/slices/settingSlice
 import { useDispatch, useSelector } from 'react-redux';
 import { current_user_can, site_url } from '@GemBoardsUtils/helper';
 import SettingsSkeleton from '@GemBoardsComponents/Skeletons/SettingsSkeleton';
+import ErrorPage from '@GemBoardsComponents/ErrorPage';
 
 const Settings = () => {
   const { data: settings, isSettingsFetching } = useSelector((state) => state?.settings);
@@ -41,6 +42,14 @@ const Settings = () => {
     });
   };
 
+  const userCanManageSettings = current_user_can?.manage_gemboards;
+
+  if (!userCanManageSettings) {
+    return (
+      <ErrorPage />
+    );
+  }
+
   return (
     <Flex
       width="100%"
@@ -57,7 +66,7 @@ const Settings = () => {
       ) : (
         <>
           {tab === 'my-settings' && <MySettings />}
-          {tab === 'users-role' && <UsersRole />}
+          {userCanManageSettings && tab === 'users-role' && <UsersRole />}
 
           <Formik
             enableReinitialize
@@ -66,9 +75,9 @@ const Settings = () => {
           >
             {() => (
               <>
-                {tab === 'boards-settings' && <GemBoardsSettings />}
-                {tab === 'permission' && <Permission />}
-                {tab === 'notification' && <Notifications />}
+                {userCanManageSettings && tab === 'boards-settings' && <GemBoardsSettings />}
+                {userCanManageSettings && tab === 'permission' && <Permission />}
+                {userCanManageSettings && tab === 'notification' && <Notifications />}
               </>
             )}
           </Formik>

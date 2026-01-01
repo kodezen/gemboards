@@ -17343,7 +17343,8 @@ const LeftBar = () => {
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.Fragment, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
-      w: "250px",
+      minW: "250px",
+      maxW: "250px",
       borderRight: "1px solid var(--gemboards-border-color)",
       height: "100vh",
       borderRadius: "4px",
@@ -18061,12 +18062,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/spinner/spinner.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/table/table.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/spinner/spinner.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/table/table.js");
 /* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
 /* harmony import */ var _GemBoardsComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @GemBoardsComponents/ZenTopBar */ "./dev_gemboards/components/ZenTopBar/index.js");
 /* harmony import */ var _GemBoardsComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @GemBoardsComponents/Chakra/Label/ZBLabel */ "./dev_gemboards/components/Chakra/Label/ZBLabel.js");
@@ -18097,11 +18098,13 @@ const Permission = () => {
     key: "allow_comments",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Allow Comments", "gemboards"),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Permit replying to card", "gemboards"),
-    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      name: "permissions.allow_comments.guest",
-      defaultValue: values?.permissions?.allow_comments?.guest,
-      suffix: "justify-center"
-    }),
+    // guest: (
+    //     <Checkbox
+    //         name="permissions.allow_comments.guest"
+    //         defaultValue={values?.permissions?.allow_comments?.guest}
+    //         suffix="justify-center"
+    //     />
+    // ),
     member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
       name: "permissions.allow_comments.member",
       defaultValue: values?.permissions?.allow_comments?.member,
@@ -18111,22 +18114,26 @@ const Permission = () => {
       name: "permissions.allow_comments.manager",
       defaultValue: values?.permissions?.allow_comments?.manager,
       suffix: "justify-center"
-    }),
-    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      name: "permissions.allow_comments.admin",
-      defaultValue: values?.permissions?.allow_comments?.admin,
-      suffix: "justify-center"
     })
+    // admin: (
+    //     <Checkbox
+    //         name="permissions.allow_comments.admin"
+    //         defaultValue={values?.permissions?.allow_comments?.admin}
+    //         suffix="justify-center"
+    //     />
+    // ),
   }, {
     id: 2,
     key: "update_projects",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Update Projects", "gemboards"),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Allow to update and modify projects.", "gemboards"),
-    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      name: "permissions.update_projects.guest",
-      defaultValue: values?.permissions?.update_projects?.guest,
-      suffix: "justify-center"
-    }),
+    // guest: (
+    //     <Checkbox
+    //         name="permissions.update_projects.guest"
+    //         defaultValue={values?.permissions?.update_projects?.guest}
+    //         suffix="justify-center"
+    //     />
+    // ),
     member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
       name: "permissions.update_projects.member",
       defaultValue: values?.permissions?.update_projects?.member,
@@ -18136,22 +18143,26 @@ const Permission = () => {
       name: "permissions.update_projects.manager",
       defaultValue: values?.permissions?.update_projects?.manager,
       suffix: "justify-center"
-    }),
-    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      name: "permissions.update_projects.admin",
-      defaultValue: values?.permissions?.update_projects?.admin,
-      suffix: "justify-center"
     })
+    // admin: (
+    //     <Checkbox
+    //         name="permissions.update_projects.admin"
+    //         defaultValue={values?.permissions?.update_projects?.admin}
+    //         suffix="justify-center"
+    //     />
+    // ),
   }, {
     id: 3,
     key: "view_projects",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("View Projects", "gemboards"),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Allow viewing boards & tasks.", "gemboards"),
-    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      name: "permissions.view_projects.guest",
-      defaultValue: values?.permissions?.view_projects?.guest,
-      suffix: "justify-center"
-    }),
+    // guest: (
+    //     <Checkbox
+    //         name="permissions.view_projects.guest"
+    //         defaultValue={values?.permissions?.view_projects?.guest}
+    //         suffix="justify-center"
+    //     />
+    // ),
     member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
       name: "permissions.view_projects.member",
       defaultValue: values?.permissions?.view_projects?.member,
@@ -18161,22 +18172,26 @@ const Permission = () => {
       name: "permissions.view_projects.manager",
       defaultValue: values?.permissions?.view_projects?.manager,
       suffix: "justify-center"
-    }),
-    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      name: "permissions.view_projects.admin",
-      defaultValue: values?.permissions?.view_projects?.admin,
-      suffix: "justify-center"
     })
+    // admin: (
+    //     <Checkbox
+    //         name="permissions.view_projects.admin"
+    //         defaultValue={values?.permissions?.view_projects?.admin}
+    //         suffix="justify-center"
+    //     />
+    // ),
   }, {
     id: 4,
     key: "manage_tasks",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Manage Tasks", "gemboards"),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Allow creating, updating and deleting tasks.", "gemboards"),
-    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      name: "permissions.manage_tasks.guest",
-      defaultValue: values?.permissions?.manage_tasks?.guest,
-      suffix: "justify-center"
-    }),
+    // guest: (
+    //     <Checkbox
+    //         name="permissions.manage_tasks.guest"
+    //         defaultValue={values?.permissions?.manage_tasks?.guest}
+    //         suffix="justify-center"
+    //     />
+    // ),
     member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
       name: "permissions.manage_tasks.member",
       defaultValue: values?.permissions?.manage_tasks?.member,
@@ -18186,26 +18201,28 @@ const Permission = () => {
       name: "permissions.manage_tasks.manager",
       defaultValue: values?.permissions?.manage_tasks?.manager,
       suffix: "justify-center"
-    }),
-    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      name: "permissions.manage_tasks.admin",
-      defaultValue: values?.permissions?.manage_tasks?.admin,
-      suffix: "justify-center"
     })
+    // admin: (
+    //     <Checkbox
+    //         name="permissions.manage_tasks.admin"
+    //         defaultValue={values?.permissions?.manage_tasks?.admin}
+    //         suffix="justify-center"
+    //     />
+    // ),
   }];
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Flex, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
     ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_5__.settingsContent,
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_6__["default"], {
       isStickyScroll: true,
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Permissions", "gemboards"),
       subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Manage Permissions", "gemboards"),
-      rightContent: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_0__.Button, {
+      rightContent: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Button, {
         ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_5__.primaryBtn,
         loading: isSubmitting,
         disabled: isSubmitting || !dirty,
         onClick: handleSubmit,
         children: isSubmitting ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Spinner, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Spinner, {
             color: "var(--gemboards-primary-color)",
             css: {
               "--spinner-track-color": "var(--gemboards-secondary-color)"
@@ -18222,14 +18239,14 @@ const Permission = () => {
       marginBottom: "16px",
       padding: "0",
       borderBottomWidth: "0"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableScrollArea, {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableRoot, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableScrollArea, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableRoot, {
         size: "lg",
         mb: 10,
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableHeader, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableHeader, {
           border: "1px solid #CBD1D7",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableRow, {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableColumnHeader, {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableRow, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableColumnHeader, {
               border: "none",
               padding: "none",
               margin: "0",
@@ -18240,19 +18257,7 @@ const Permission = () => {
                 label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("ACTION", "gemboards"),
                 color: "#586774"
               })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableColumnHeader, {
-              paddingBlock: "12px",
-              border: "none",
-              padding: "none",
-              margin: "0",
-              width: "115px",
-              textAlign: "center",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_7__["default"], {
-                type: "basic",
-                label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("GUEST", "gemboards"),
-                color: "#586774"
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableColumnHeader, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableColumnHeader, {
               paddingBlock: "12px",
               border: "none",
               padding: "none",
@@ -18264,7 +18269,7 @@ const Permission = () => {
                 label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("MEMBER", "gemboards"),
                 color: "#586774"
               })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableColumnHeader, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableColumnHeader, {
               paddingBlock: "12px",
               border: "none",
               padding: "none",
@@ -18276,25 +18281,13 @@ const Permission = () => {
                 label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("MANAGER", "gemboards"),
                 color: "#586774"
               })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableColumnHeader, {
-              paddingBlock: "12px",
-              border: "none",
-              padding: "none",
-              margin: "0",
-              width: "115px",
-              textAlign: "center",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_GemBoardsComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_7__["default"], {
-                type: "basic",
-                label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("ADMIN", "gemboards"),
-                color: "#586774"
-              })
             })]
           })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableBody, {
-          children: permissions.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableRow, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableBody, {
+          children: permissions.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableRow, {
             width: "100%",
             border: "1px solid #CBD1D7",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableCell, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableCell, {
               border: "none",
               display: "flex",
               flexDirection: "column",
@@ -18307,26 +18300,16 @@ const Permission = () => {
                 type: "miniTitle",
                 label: item.desc
               })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableCell, {
-              border: "none",
-              textAlign: "center",
-              margin: "auto",
-              children: item.guest
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableCell, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableCell, {
               border: "none",
               textAlign: "center",
               margin: "auto",
               children: item.member
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableCell, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableCell, {
               border: "none",
               textAlign: "center",
               margin: "auto",
               children: item.manager
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableCell, {
-              border: "none",
-              textAlign: "center",
-              margin: "auto",
-              children: item.admin
             })]
           }, item.id))
         })]
@@ -18944,8 +18927,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @GemBoardsUtils/helper */ "./dev_gemboards/utils/helper.js");
 /* harmony import */ var _GemBoardsComponents_Skeletons_SettingsSkeleton__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @GemBoardsComponents/Skeletons/SettingsSkeleton */ "./dev_gemboards/components/Skeletons/SettingsSkeleton.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__);
+/* harmony import */ var _GemBoardsComponents_ErrorPage__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @GemBoardsComponents/ErrorPage */ "./dev_gemboards/components/ErrorPage/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__);
+
 
 
 
@@ -18990,7 +18975,11 @@ const Settings = () => {
       }
     });
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Flex, {
+  const userCanManageSettings = _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_13__.current_user_can?.manage_gemboards;
+  if (!userCanManageSettings) {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_GemBoardsComponents_ErrorPage__WEBPACK_IMPORTED_MODULE_15__["default"], {});
+  }
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Flex, {
     width: "100%",
     bg: "#FFF",
     direction: {
@@ -19001,13 +18990,13 @@ const Settings = () => {
     alignItems: "start",
     justifyContent: "space-between",
     gap: "24px",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_LeftBar__WEBPACK_IMPORTED_MODULE_4__["default"], {}), isSettingsFetching ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_GemBoardsComponents_Skeletons_SettingsSkeleton__WEBPACK_IMPORTED_MODULE_14__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.Fragment, {
-      children: [tab === 'my-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Tabs_MySettings__WEBPACK_IMPORTED_MODULE_6__["default"], {}), tab === 'users-role' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Tabs_UsersRole__WEBPACK_IMPORTED_MODULE_8__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(formik__WEBPACK_IMPORTED_MODULE_3__.Formik, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_LeftBar__WEBPACK_IMPORTED_MODULE_4__["default"], {}), isSettingsFetching ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_GemBoardsComponents_Skeletons_SettingsSkeleton__WEBPACK_IMPORTED_MODULE_14__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
+      children: [tab === 'my-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_MySettings__WEBPACK_IMPORTED_MODULE_6__["default"], {}), userCanManageSettings && tab === 'users-role' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_UsersRole__WEBPACK_IMPORTED_MODULE_8__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(formik__WEBPACK_IMPORTED_MODULE_3__.Formik, {
         enableReinitialize: true,
         initialValues: settings,
         onSubmit: onSubmit,
-        children: () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.Fragment, {
-          children: [tab === 'boards-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Tabs_GemBoardsSettings__WEBPACK_IMPORTED_MODULE_9__["default"], {}), tab === 'permission' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Tabs_Permission__WEBPACK_IMPORTED_MODULE_7__["default"], {}), tab === 'notification' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Tabs_Notifications_js__WEBPACK_IMPORTED_MODULE_5__["default"], {})]
+        children: () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
+          children: [userCanManageSettings && tab === 'boards-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_GemBoardsSettings__WEBPACK_IMPORTED_MODULE_9__["default"], {}), userCanManageSettings && tab === 'permission' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_Permission__WEBPACK_IMPORTED_MODULE_7__["default"], {}), userCanManageSettings && tab === 'notification' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_Tabs_Notifications_js__WEBPACK_IMPORTED_MODULE_5__["default"], {})]
         })
       })]
     })]
@@ -23945,7 +23934,7 @@ const GridRow = ({
     boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_13__.useParams)();
   const currentBoard = [...kanbanBoards, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
-  const isActiveSprint = localStorage.getItem("gemboardsScrumTab") === "ActiveSprint";
+  const isActiveSprint = localStorage.getItem(`gemboardsScrumTab-${boardId}`) === "ActiveSprint";
   const activeSprints = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
   const isSprintActive = isActiveSprint && !activeSprints?.length && currentBoard?.board_type === 'scrum';
   const onSubmitHandler = async (values, actions) => {

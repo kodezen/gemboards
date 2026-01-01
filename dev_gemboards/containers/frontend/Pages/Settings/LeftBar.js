@@ -66,7 +66,8 @@ const LeftBar = () => {
     return (
         <>
             <Box
-                w="250px"
+                minW="250px"
+                maxW="250px"
                 borderRight="1px solid var(--gemboards-border-color)"
                 height="100vh"
                 borderRadius="4px"
