@@ -21,6 +21,8 @@ import { fontBold } from '../../../../../../../../assets/scss/chakra';
 import PostTextWithMention from '@GemBoardsComponents/PostTextWithMention';
 import SprintPoint from '../SprintPoint';
 import Priority from './Components/Priority';
+import GemBoardsTooltip from '@GemBoardsComponents/GemBoardsTooltip';
+import AttachmentViewer from '@GemBoardsComponents/AttachmentViewer';
 
 const Medium = (props) => {
     const { currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, setColumns, } = props;
