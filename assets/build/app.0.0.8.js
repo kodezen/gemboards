@@ -8453,9 +8453,6 @@ const CreateBoardFormInner = () => {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_11__.__)('Scrum', 'gemboards'),
     value: 'scrum'
   }];
-  const getRandomColor = () => {
-    return _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_14__.kodeZenCustomColors[Math.floor(Math.random() * _GemBoardsUtils_helper__WEBPACK_IMPORTED_MODULE_14__.kodeZenCustomColors.length)];
-  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
     flexDirection: "column",
     gap: "24px",
@@ -8484,7 +8481,7 @@ const CreateBoardFormInner = () => {
             textColorSaveHandler: handleIconColorSaveHandler,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
               boxSize: "16px",
-              color: getRandomColor() || values?.board_icon_color,
+              color: values?.board_icon_color,
               children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_15__.boardIcon
             })
           })
