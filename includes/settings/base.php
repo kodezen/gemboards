@@ -34,7 +34,7 @@ class Base {
 					'manager' => true,
 				],
 				'manage_tasks'    => [
-					'member'  => false,
+					'member'  => true,
 					'manager' => true,
 				],
 				'allow_comments'  => [
