@@ -67,7 +67,7 @@ const SortableCard = ({
                     const payload = {
                         ...values,
                         due_date: values?.due_date ? values?.due_date : "",
-                        labels: values?.labels.length === 0 ? "" : values?.labels,
+                        // labels: values?.labels.length === 0 ? "" : values?.labels,
                         priority: values?.priority,
                         assignees: values?.assignees.map(item => item.id).join(','), //'1,2'
                     };
