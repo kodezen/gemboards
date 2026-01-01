@@ -20708,25 +20708,48 @@ const CommentsAndActivity = ({
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_3__.useDispatch)();
   const handleSubmitComment = async () => {
     if (!inputValue.trim()) return;
+    const tempId = `temp-${Date.now()}`;
+    const tempComment = {
+      id: tempId,
+      content: inputValue,
+      date_time: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sending...', 'gemboards'),
+      author: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('You', 'gemboards'),
+      avatar: ''
+    };
+    setValues({
+      ...values,
+      comments: [tempComment, ...(values?.comments || [])]
+    });
+    setInputValue("");
     dispatch((0,_GemBoardsRedux_slices_BoardSlice_comments_comments__WEBPACK_IMPORTED_MODULE_4__.addTaskComment)({
       task_id: values.task_id,
       comment: inputValue,
       column_id: values?.column_id,
       board_id: values?.board_id
-    })).then(paylaod => {
-      if (paylaod?.res) {
-        setValues({
-          ...values,
-          comments: [{
-            id: paylaod?.res?.id,
-            content: paylaod?.res?.content,
-            date_time: paylaod?.res?.date,
-            author: paylaod?.res?.name,
-            avatar: paylaod?.res?.avatar
-          }, ...values.comments]
-        });
+    })).then(action => {
+      const res = action?.payload?.res;
+      if (res) {
+        setValues(prev => ({
+          ...prev,
+          comments: prev.comments.map(c => c.id === tempId ? {
+            id: res.id,
+            content: res.content,
+            date_time: res.date,
+            author: res.name,
+            avatar: res.avatar
+          } : c)
+        }));
+      } else {
+        setValues(prev => ({
+          ...prev,
+          comments: prev.comments.filter(c => c.id !== tempId)
+        }));
       }
-      setInputValue("");
+    }).catch(() => {
+      setValues(prev => ({
+        ...prev,
+        comments: prev.comments.filter(c => c.id !== tempId)
+      }));
     });
   };
   const handleCancel = () => {
@@ -21309,7 +21332,7 @@ const MediumSidebar = ({
                 children: isEditingThisItem ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
                   alignItems: "flex-start",
                   direction: "column",
-                  gap: "16px",
+                  gap: "12px",
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_GemBoardsComponents_ResizeAbleTextArea__WEBPACK_IMPORTED_MODULE_10__["default"], {
                     placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Write a comment...', 'gemboards'),
                     size: "xs",
@@ -21362,7 +21385,7 @@ const MediumSidebar = ({
                 }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
                   direction: "column",
                   alignItems: "flex-start",
-                  gap: "16px",
+                  gap: "12px",
                   bg: "var(--gemboards-secondary-color)",
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
                     fontSize: "14px",
