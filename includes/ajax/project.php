@@ -15,6 +15,7 @@ use GemBoards\Entities\Column;
 use GemBoards\Entities\Notification;
 use GemBoards\Entities\Role;
 use GemBoards\Entities\TaskAttachment;
+use GemBoards\Entities\UserInvitation;
 use GemBoards\Utils\Helper;
 use GemBoardsPro\Entities\TaskChecklist;
 use GemBoardsPro\Entities\TaskChecklistGroup;
@@ -27,7 +28,7 @@ class Project extends AbstractAjaxHandler {
 
 	public function __construct() {
 		$this->actions = [
-			'create_project'        => [
+			'create_project'           => [
 				'callback' => [ $this, 'create_project' ],
 				'fields'   => [
 					'id'              => 'integer',
@@ -41,20 +42,20 @@ class Project extends AbstractAjaxHandler {
 					'background'      => 'string',
 				],
 			],
-			'get_project'           => [
+			'get_project'              => [
 				'callback'   => [ $this, 'get_project' ],
 				'capability' => 'manage_gemboards',
 				'fields'     => [ 'id' => 'integer' ],
 			],
-			'get_projects'          => [
+			'get_projects'             => [
 				'callback' => [ $this, 'get_projects' ],
 			],
-			'get_project_members'   => [
+			'get_project_members'      => [
 				'callback'   => [ $this, 'get_project_members' ],
 				'permission' => 'manage_tasks',
 				'fields'     => [ 'project_id' => 'integer' ],
 			],
-			'add_project_member'    => [
+			'add_project_member'       => [
 				'callback'   => [ $this, 'add_member' ],
 				'permission' => 'update_projects',
 				'fields'     => [
@@ -63,14 +64,22 @@ class Project extends AbstractAjaxHandler {
 					'role'    => 'string',
 				],
 			],
-			'remove_project_member' => [
+			'remove_project_member'    => [
 				'callback'   => [ $this, 'remove_member' ],
 				'permission' => 'update_projects',
 				'fields'     => [
 					'id' => 'integer',
 				],
 			],
-			'delete_project'        => [
+			'send_new_user_invitation' => [
+				'callback'   => [ $this, 'send_new_user_invitation' ],
+				'capability' => 'manage_gemboards',
+				'fields'     => [
+					'project_id' => 'integer',
+					'email'      => 'email',
+				],
+			],
+			'delete_project'           => [
 				'callback'   => [ $this, 'delete_project' ],
 				'capability' => 'manage_gemboards',
 				'fields'     => [ 'id' => 'integer' ],
@@ -338,6 +347,100 @@ class Project extends AbstractAjaxHandler {
 				'message' => $e->get_wp_error()->get_error_message(),
 			] );
 		}
+	}
+
+	public function send_new_user_invitation( array $payload ) {
+		if ( ! isset( $payload['project_id'] ) ) {
+			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'gemboards' ) ] );
+		}
+		if ( ! isset( $payload['email'] ) ) {
+			wp_send_json_error( [ 'message' => __( 'Email is required.', 'gemboards' ) ] );
+		}
+
+		$project_id = absint( $payload['project_id'] );
+		$project    = Helper::get_project( $project_id );
+		if ( ! $project ) {
+			wp_send_json_error( [ 'message' => __( 'Invalid Project ID.', 'gemboards' ) ] );
+		}
+
+		$email = $payload['email'];
+		$user  = get_user_by( 'email', $email );
+		if ( $user ) {
+			wp_send_json_error( [ 'message' => __( 'User already found.', 'gemboards' ) ] );
+		}
+
+		$cache_group  = 'gemboards_user_invitations';
+		$last_changed = wp_cache_get_last_changed( $cache_group );
+		$cache_key    = "user_invitation_{$project_id}_{$email}:$last_changed";
+		$invitation   = wp_cache_get( $cache_key, $cache_group );
+		if ( false === $invitation ) {
+			global $wpdb;
+			$invitation = $wpdb->get_row(
+				$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}gemboards_user_invitations WHERE object_id = %d AND email = %s", $project_id, $email )
+			);
+			wp_cache_set( $cache_key, $invitation, $cache_group );
+		}
+
+		$headers      = [ 'Content-Type: text/html; charset=UTF-8' ];
+		$subject      = __( 'Invitation for joining project', 'gemboards' );
+		$current_user = wp_get_current_user();
+		$avatar_url   = get_avatar_url( get_current_user_id() );
+
+		if ( $invitation ) {
+			$invitation_link = add_query_arg( [
+				'gemboards_invitation' => true,
+				'hash'                 => $invitation->hash,
+			], home_url( '/' ) );
+
+			$is_send = wp_mail( $email, wp_specialchars_decode( $subject ), $this->get_email_body( [
+				'avatar_url'        => $avatar_url,
+				'user_display_name' => $current_user->display_name,
+				'project_title'     => $project->get_title(),
+				'invitation_link'   => $invitation_link,
+			] ), $headers );
+
+			if ( $is_send ) {
+				wp_send_json_success( [ 'message' => __( 'Invitation sent successfully.', 'gemboards' ) ] );
+			}
+
+			wp_send_json_error( [ 'message' => __( 'Failed to send invitation.', 'gemboards' ) ] );
+		}
+
+		$invitation = new UserInvitation();
+		$invitation->set_object_id( $project_id );
+		$invitation->set_email( $email );
+		$invitation->set_hash( Helper::generate_hash( 32 ) );
+		$result = $invitation->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message(),
+			] );
+		}
+
+		$invitation_link = add_query_arg( [
+			'gemboards_invitation' => true,
+			'hash'                 => $invitation->get_hash(),
+		], home_url( '/' ) );
+
+		$is_send = wp_mail( $email, wp_specialchars_decode( $subject ), $this->get_email_body( [
+			'avatar_url'        => $avatar_url,
+			'user_display_name' => $current_user->display_name,
+			'project_title'     => $project->get_title(),
+			'invitation_link'   => $invitation_link,
+		] ), $headers );
+
+		if ( $is_send ) {
+			wp_send_json_success( [ 'message' => __( 'Invitation sent successfully.', 'gemboards' ) ] );
+		}
+
+		wp_send_json_error( [ 'message' => __( 'Failed to send invitation.', 'gemboards' ) ] );
+	}
+
+	private function get_email_body( array $args ) {
+		ob_start();
+		Helper::get_template( 'emails/new-user-invitation.php', $args );
+
+		return ob_get_clean();
 	}
 
 	public function delete_project( $request ) {
