@@ -119,6 +119,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             cursor: pointer;
         }
     </style>
+    <title><?php echo esc_html( get_bloginfo() ); ?></title>
 </head>
 <body>
 <div class="gemboards_invite_board_form_wrap">
