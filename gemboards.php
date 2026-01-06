@@ -17,6 +17,7 @@ use GemBoards\hooks\Activity;
 use GemBoards\hooks\Board;
 use GemBoards\hooks\Dashboard;
 use GemBoards\hooks\Menu;
+use GemBoards\hooks\UserInvitation;
 use GemBoards\Installer;
 use GemBoards\Utils\Helper;
 use GemBoards\GemboardsCLI;
@@ -116,6 +117,7 @@ final class GemBoards {
 		Menu::init();
 		Dashboard::init();
 		Board::init();
+		UserInvitation::init();
 	}
 
 	public function set_global_settings() {

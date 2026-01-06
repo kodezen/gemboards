@@ -14,6 +14,7 @@ class Frontend {
 		add_filter( 'show_admin_bar', array( $self, 'hide_admin_bar_for_workspace' ) );
 
 		Frontend\Template::init();
+		Frontend\Invitation::init();
 	}
 
 	public function hide_admin_bar_for_workspace( $show ) {

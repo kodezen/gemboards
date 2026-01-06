@@ -3,6 +3,7 @@
 namespace GemBoards\Entities;
 
 use GemBoards\Classes\AbstractEntity;
+use GemBoards\Classes\Datetime;
 use GemBoards\Utils\Helper;
 
 
@@ -17,6 +18,8 @@ class UserInvitation extends AbstractEntity {
 		'email'            => '',
 		'hash'             => '',
 		'email_sent_count' => 0,
+		'created_at'       => '',
+		'expired_at'       => '',
 	];
 
 	public function get_object_id( string $context = 'view' ): int {
@@ -39,6 +42,18 @@ class UserInvitation extends AbstractEntity {
 		return (int) $this->get_prop( 'email_sent_count', $context );
 	}
 
+	public function get_date_created( string $context = 'view' ): ?Datetime {
+		return $this->get_prop( 'created_at', $context );
+	}
+
+	public function get_date_expired( string $context = 'view' ): ?Datetime {
+		return $this->get_expired_at( $context );
+	}
+
+	protected function get_expired_at( string $context = 'view' ): ?Datetime {
+		return $this->get_prop( 'expired_at', $context );
+	}
+
 	public function set_object_id( int $value ): void {
 		$this->set_prop( 'object_id', $value );
 	}
@@ -53,6 +68,10 @@ class UserInvitation extends AbstractEntity {
 
 	public function set_email_sent_count( int $value ): void {
 		$this->set_prop( 'email_sent_count', $value );
+	}
+
+	public function set_expired_at( ?string $value ) {
+		$this->set_date_prop( 'expired_at', $value );
 	}
 
 	protected function prepare_for_db( string $context = 'create' ): array {

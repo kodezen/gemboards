@@ -16,7 +16,9 @@ class CreateUserInvitationTable {
             object_type VARCHAR(20) DEFAULT NULL,
             email VARCHAR(255) NOT NULL,
             hash VARCHAR(200) NOT NULL,
-            email_sent_count BIGINT(20) UNSIGNED DEFAULT 0
+            email_sent_count BIGINT(20) UNSIGNED DEFAULT 0,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            expired_at DATETIME DEFAULT NULL
         ) $charset_collate;";
 		dbDelta( $sql );
 	}
