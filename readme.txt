@@ -37,8 +37,10 @@ Source files:
   and can be found in the dev_gemboards/ directory
 
 == Changelog ==
-0.1.0 - _/01/2026 =
+0.1.0 - 06/01/2026 =
 * Added - New user invitation added.
+* Fixed - Display admins on project member list.
+
 
 0.0.9 - 01/01/2026 =
 * Fixed - User role permission for view board.
