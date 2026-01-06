@@ -16,8 +16,8 @@ class Tasks extends AbstractAjaxHandler {
 	public function __construct() {
 		$this->actions = [
 			'get_dashboard_tasks'    => [
-				'callback'   => [ $this, 'get_dashboard_tasks' ],
-				'fields'     => [
+				'callback' => [ $this, 'get_dashboard_tasks' ],
+				'fields'   => [
 					'user_id' => 'integer',
 				],
 			],
@@ -230,6 +230,11 @@ class Tasks extends AbstractAjaxHandler {
 	}
 
 	public function upload_task_attachment( $request ) {
+		$security = isset( $_POST['security'] ) ? sanitize_text_field( wp_unslash( $_POST['security'] ) ) : '';
+		if ( empty( $security ) || ! wp_verify_nonce( $security, 'gemboards_nonce' ) ) {
+			wp_send_json_error( [ 'message' => __( 'Invalid nonce.', 'gemboards' ) ], 400 );
+		}
+
 		$user_id = get_current_user_id();
 		$task_id = intval( $request['task_id'] );
 
@@ -244,7 +249,9 @@ class Tasks extends AbstractAjaxHandler {
 			);
 		}
 
-		require_once ABSPATH . 'wp-admin/includes/file.php';
+		if ( ! function_exists( 'wp_handle_upload' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
 
 		$file     = $_FILES['file'];
 		$uploaded = wp_handle_upload( $file, [ 'test_form' => false ] );

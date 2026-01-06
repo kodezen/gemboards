@@ -44,7 +44,17 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_stats' ],
-				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+				'permission_callback' => function () {
+					if ( ! current_user_can( 'read' ) ) {
+						return new \WP_Error(
+							'rest_forbidden_context',
+							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+							array( 'status' => rest_authorization_required_code() )
+						);
+					}
+
+					return true;
+				},
 				'args'                => [],
 			],
 		);
@@ -54,7 +64,17 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_overview' ],
-				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+				'permission_callback' => function () {
+					if ( ! current_user_can( 'read' ) ) {
+						return new \WP_Error(
+							'rest_forbidden_context',
+							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+							array( 'status' => rest_authorization_required_code() )
+						);
+					}
+
+					return true;
+				},
 				'args'                => [],
 			],
 		);
@@ -64,7 +84,17 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_status_overview' ],
-				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+				'permission_callback' => function () {
+					if ( ! current_user_can( 'read' ) ) {
+						return new \WP_Error(
+							'rest_forbidden_context',
+							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+							array( 'status' => rest_authorization_required_code() )
+						);
+					}
+
+					return true;
+				},
 				'args'                => [],
 				'schema'              => [
 					'$schema' => 'http://json-schema.org/draft-04/schema#',
@@ -87,7 +117,17 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_current_week_tasks' ],
-				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+				'permission_callback' => function () {
+					if ( ! current_user_can( 'read' ) ) {
+						return new \WP_Error(
+							'rest_forbidden_context',
+							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+							array( 'status' => rest_authorization_required_code() )
+						);
+					}
+
+					return true;
+				},
 				'args'                => [],
 			],
 		);
@@ -97,7 +137,17 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_assigned_tasks' ],
-				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+				'permission_callback' => function () {
+					if ( ! current_user_can( 'read' ) ) {
+						return new \WP_Error(
+							'rest_forbidden_context',
+							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+							array( 'status' => rest_authorization_required_code() )
+						);
+					}
+
+					return true;
+				},
 				'args'                => [],
 			],
 		);
@@ -107,7 +157,17 @@ class Dashboard {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_recently_open' ],
-				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+				'permission_callback' => function () {
+					if ( ! current_user_can( 'read' ) ) {
+						return new \WP_Error(
+							'rest_forbidden_context',
+							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+							array( 'status' => rest_authorization_required_code() )
+						);
+					}
+
+					return true;
+				},
 				'args'                => [],
 				'schema'              => [
 					'$schema' => 'http://json-schema.org/draft-04/schema#',

@@ -29,7 +29,17 @@ class Search extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_items' ],
-					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+					'permission_callback' => function () {
+						if ( ! current_user_can( 'read' ) ) {
+							return new \WP_Error(
+								'rest_forbidden_context',
+								esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+								array( 'status' => rest_authorization_required_code() )
+							);
+						}
+
+						return true;
+					},
 					'args'                => [
 						'q' => [
 							'type'        => 'string',

@@ -19,8 +19,6 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 
 	protected string $meta_type = '';
 
-	protected string $hook_prefix = '';
-
 	protected string $primary_key = 'ID';
 
 	protected string $order_by = ''; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
@@ -156,7 +154,6 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 		$this->return_type   = ! $this->return_native ? $this->return_type : strtoupper( $this->return_type ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
 		$table               = str_replace( $wpdb->prefix, '', $this->table );
 		$this->object_type   = $this->object_type ?: trim( str_replace( 'gemboards_', '', $table ) );
-		$this->hook_prefix   = 'gemboards/collection/' . str_replace( '_', '/', $table );
 		$this->table         = $wpdb->prefix . $table;
 
 		if ( ! $this->cache_group ) {
@@ -250,7 +247,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			$this->query = $this->query_vars;
 		}
 
-		$this->query = wp_parse_args( $this->query, [
+		$this->query      = wp_parse_args( $this->query, [
 			$this->primary_key => '',
 			'fields'           => '',
 			'count'            => '',
@@ -406,8 +403,8 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 		if ( $this->meta_type && ! empty( $this->meta_query->queries ) ) {
 			$groupby = "{$this->table}.{$this->primary_key}";
 			$clauses = $this->meta_query->get_sql( $this->meta_type, $this->table, $this->primary_key, $this );
-			$join   .= $clauses['join'];
-			$where  .= $clauses['where'];
+			$join    .= $clauses['join'];
+			$where   .= $clauses['where'];
 		}
 
 		$pieces = [ 'where', 'groupby', 'join', 'orderby', 'distinct', 'fields', 'limits' ];
@@ -425,7 +422,10 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 * @param string $where The WHERE clause of the query.
 			 * @param self $query The self instance (passed by reference).
 			 */
-			$where = apply_filters_ref_array( "{$this->hook_prefix}/where_paged", [ $where, &$this ] );
+			$where = apply_filters_ref_array( "gemboards/collection/$this->object_type/where_paged", [
+				$where,
+				&$this
+			] );
 
 			/**
 			 * Filters the GROUP BY clause of the query.
@@ -433,7 +433,10 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 * @param string $groupby The GROUP BY clause of the query.
 			 * @param self $query The self instance (passed by reference).
 			 */
-			$groupby = apply_filters_ref_array( "{$this->hook_prefix}/groupby", [ $groupby, &$this ] );
+			$groupby = apply_filters_ref_array( "gemboards/collection/$this->object_type/groupby", [
+				$groupby,
+				&$this
+			] );
 
 			/**
 			 * Filters the JOIN clause of the query.
@@ -443,7 +446,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 * @param string $join The JOIN clause of the query.
 			 * @param self $query The self instance (passed by reference).
 			 */
-			$join = apply_filters_ref_array( "{$this->hook_prefix}/join_paged", [ $join, &$this ] );
+			$join = apply_filters_ref_array( "gemboards/collection/$this->object_type/join_paged", [ $join, &$this ] );
 
 			/**
 			 * Filters the ORDER BY clause of the query.
@@ -451,7 +454,10 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 * @param string $orderby The ORDER BY clause of the query.
 			 * @param self $query The self instance (passed by reference).
 			 */
-			$orderby = apply_filters_ref_array( "{$this->hook_prefix}/orderby", [ $orderby, &$this ] );
+			$orderby = apply_filters_ref_array( "gemboards/collection/$this->object_type/orderby", [
+				$orderby,
+				&$this
+			] );
 
 			/**
 			 * Filters the DISTINCT clause of the query.
@@ -459,7 +465,10 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 * @param string $distinct The DISTINCT clause of the query.
 			 * @param self $query The self instance (passed by reference).
 			 */
-			$distinct = apply_filters_ref_array( "{$this->hook_prefix}/distinct", [ $distinct, &$this ] );
+			$distinct = apply_filters_ref_array( "gemboards/collection/$this->object_type/distinct", [
+				$distinct,
+				&$this
+			] );
 
 			/**
 			 * Filters the LIMIT clause of the query.
@@ -467,7 +476,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 * @param string $limits The LIMIT clause of the query.
 			 * @param self $query The self instance (passed by reference).
 			 */
-			$limits = apply_filters_ref_array( "{$this->hook_prefix}/limits", [ $limits, &$this ] );
+			$limits = apply_filters_ref_array( "gemboards/collection/$this->object_type/limits", [ $limits, &$this ] );
 
 			/**
 			 * Filters the SELECT clause of the query.
@@ -475,7 +484,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 * @param string $fields The SELECT clause of the query.
 			 * @param self $query The self instance (passed by reference).
 			 */
-			$fields = apply_filters_ref_array( "{$this->hook_prefix}/fields", [ $fields, &$this ] );
+			$fields = apply_filters_ref_array( "gemboards/collection/$this->object_type/fields", [ $fields, &$this ] );
 
 			/**
 			 * Filters all query clauses at once, for convenience.
@@ -497,7 +506,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 *
 			 * @param self $query The self instance (passed by reference).
 			 */
-			$clauses = (array) apply_filters_ref_array( "{$this->hook_prefix}/clauses", [
+			$clauses = (array) apply_filters_ref_array( "gemboards/collection/$this->object_type/clauses", [
 				compact( $pieces ),
 				&$this,
 			] );
@@ -566,7 +575,10 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 * @param string $request The complete SQL query.
 			 * @param self $query The WP_Query instance (passed by reference).
 			 */
-			$this->request = apply_filters_ref_array( "{$this->hook_prefix}/request", [ $this->request, &$this ] );
+			$this->request = apply_filters_ref_array( "gemboards/collection/$this->object_type/request", [
+				$this->request,
+				&$this
+			] );
 		}
 
 		/**
@@ -583,7 +595,10 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 		 *                                    or null to allow WP to run its normal queries.
 		 * @param self $query The WP_Query instance (passed by reference).
 		 */
-		$this->results = apply_filters_ref_array( "{$this->hook_prefix}/pre_query", [ null, &$this ] );
+		$this->results = apply_filters_ref_array( "gemboards/collection/$this->object_type/pre_query", [
+			null,
+			&$this
+		] );
 
 		/*
 		 * Ensure the ID database query is able to be-cached.
@@ -778,7 +793,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 * @type string $limits The LIMIT clause of the query.
 			 * }
 			 */
-			$split_the_query = apply_filters( "{$this->hook_prefix}/split_query", $split_the_query, $this, $old_request, compact( $pieces ) );
+			$split_the_query = apply_filters( "gemboards/collection/$this->object_type/split_query", $split_the_query, $this, $old_request, compact( $pieces ) );
 
 			if ( $split_the_query ) {
 				// First get the IDs and then fill in the objects.
@@ -804,7 +819,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 				 * @param string $request The post ID request.
 				 * @param self $query The WP_Query instance.
 				 */
-				$this->request = apply_filters( "{$this->hook_prefix}/request_ids", $this->request, $this );
+				$this->request = apply_filters( "gemboards/collection/$this->object_type/request_ids", $this->request, $this );
 
 				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared -- query prepared above.
 				$result_ids = $wpdb->get_col( $this->request );
@@ -883,6 +898,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 
 		return false;
 	}
+
 	// phpcs:enable
 
 	protected function map_result( $result ) {
@@ -919,7 +935,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 * @param self $query The self instance (passed by reference).
 			 */
 			$found_results_query = apply_filters_ref_array(
-				"{$this->hook_prefix}/found_results_query",
+				"gemboards/collection/$this->object_type/found_results_query",
 				[ 'SELECT FOUND_ROWS()', &$this ]
 			);
 
@@ -944,7 +960,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 		 * @param int $found_posts The number of posts found.
 		 * @param self $query The self instance (passed by reference).
 		 */
-		$this->found_results = (int) apply_filters_ref_array( "{$this->hook_prefix}/found_results", [
+		$this->found_results = (int) apply_filters_ref_array( "gemboards/collection/$this->object_type/found_results", [
 			$this->found_results,
 			&$this,
 		] );
@@ -1415,8 +1431,9 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 		$non_cached_ids = _get_non_cached_ids( $ids, $this->cache_group );
 
 		if ( ! empty( $non_cached_ids ) ) {
+			$placeholders = implode( ',', array_fill( 0, count( $non_cached_ids ), '%d' ) );
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- query prepared and cached.
-			$fresh_items = $wpdb->get_results( sprintf( "SELECT $this->table.* FROM $this->table WHERE $this->primary_key IN (%s)", implode( ',', $non_cached_ids ) ) );
+			$fresh_items = $wpdb->get_results( $wpdb->prepare( "SELECT $this->table.* FROM $this->table WHERE $this->primary_key IN ($placeholders)", ...$non_cached_ids ) );
 			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- query prepared and cached.
 
 			if ( $fresh_items ) {
@@ -1594,7 +1611,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 * @type string $class Custom class for the nav element. Default 'pagination'.
 			 * }
 			 */
-			$args = apply_filters( "{$this->hook_prefix}/the_pagination_args", $args );
+			$args = apply_filters( "gemboards/collection/$this->object_type/the_pagination_args", $args );
 
 			// Make sure we get a string back. Plain is the next best thing.
 			if ( isset( $args['type'] ) && 'array' === $args['type'] ) {
@@ -1627,18 +1644,18 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 				 * @param string $template The default template.
 				 * @param string $css_class The class passed by the calling function.
 				 */
-				$template   = apply_filters( "{$this->hook_prefix}/navigation_markup_template", $template, $args['class'] );
+				$template   = apply_filters( "gemboards/collection/$this->object_type/navigation_markup_template", $template, $args['class'] );
 				$classes    = trim( 'navigation gemboards-pagination ' . sanitize_html_class( $args['class'] ) );
 				$navigation = sprintf( $template, $classes, esc_html( $args['screen_reader_text'] ), $links, esc_attr( $args['aria_label'] ) );
 			}
 
 			if ( $args['show_total'] ) {
 				$navigation = sprintf(
-					/* translators: 1: Starting number of items on the current page, 2: Ending number of items, 3: Total number of items. */
-					'<div class="displaying-num">' . esc_html_x( 'Displaying %1$s&#8211;%2$s of %3$s', 'Displaying total item before pagination. E.g. Displaying 10 of 30', 'gemboards' ) . '</div>',
-					number_format_i18n( ( $this->page - 1 ) * $this->per_page + 1 ),
-					number_format_i18n( min( $this->page * $this->per_page, $this->get_found_results() ) ),
-					number_format_i18n( $this->get_found_results() ) ) . PHP_EOL . $navigation;
+				              /* translators: 1: Starting number of items on the current page, 2: Ending number of items, 3: Total number of items. */
+					              '<div class="displaying-num">' . esc_html_x( 'Displaying %1$s&#8211;%2$s of %3$s', 'Displaying total item before pagination. E.g. Displaying 10 of 30', 'gemboards' ) . '</div>',
+					              number_format_i18n( ( $this->page - 1 ) * $this->per_page + 1 ),
+					              number_format_i18n( min( $this->page * $this->per_page, $this->get_found_results() ) ),
+					              number_format_i18n( $this->get_found_results() ) ) . PHP_EOL . $navigation;
 
 				$navigation = '<div class="gemboards-width-full gemboards-flex gemboards-flex-align-center gemboards-flex-justify-between">' . $navigation . '</div>';
 			}

@@ -33,7 +33,17 @@ class Users extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_items' ],
-					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+					'permission_callback' => function () {
+						if ( ! current_user_can( 'read' ) ) {
+							return new \WP_Error(
+								'rest_forbidden_context',
+								esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+								array( 'status' => rest_authorization_required_code() )
+							);
+						}
+
+						return true;
+					},
 					'args'                => [
 						'paged'    => [
 							'type'    => 'integer',
@@ -60,7 +70,17 @@ class Users extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_item' ],
-					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+					'permission_callback' => function () {
+						if ( ! current_user_can( 'read' ) ) {
+							return new \WP_Error(
+								'rest_forbidden_context',
+								esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+								array( 'status' => rest_authorization_required_code() )
+							);
+						}
+
+						return true;
+					},
 					'args'                => [
 						'id' => [
 							'type'        => 'integer',
@@ -80,7 +100,17 @@ class Users extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_current_user' ],
-					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+					'permission_callback' => function () {
+						if ( ! current_user_can( 'read' ) ) {
+							return new \WP_Error(
+								'rest_forbidden_context',
+								esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+								array( 'status' => rest_authorization_required_code() )
+							);
+						}
+
+						return true;
+					},
 					'args'                => [],
 					'schema'              => [ $this, 'get_item_schema' ],
 				],
@@ -95,7 +125,9 @@ class Users extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::EDITABLE,
 					'callback'            => [ $this, 'update_role' ],
-					'permission_callback' => [ $this, 'can_access_users' ],
+					'permission_callback' => function () {
+						return current_user_can( 'genboards_admin' );
+					},
 					'args'                => [
 						'id' => [
 							'type'        => 'integer',
@@ -107,10 +139,6 @@ class Users extends WP_REST_Controller {
 				],
 			]
 		);
-	}
-
-	public function can_access_users(): bool {
-		return current_user_can( 'genboards_admin' );
 	}
 
 	public function get_collection_schema(): array {
