@@ -2,7 +2,7 @@
 Contributors: kodezen, tusharimran
 Tags: boards, project management, kanban board, sprint board
 Requires at least: 6.8
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
 Stable tag: 0.0.9
 License: GPLv3
@@ -12,6 +12,29 @@ Project Management tools
 
 == Description ==
 Project Management tools
+
+== Generated / Compiled Assets ==
+
+This plugin includes pre-built JavaScript assets located in:
+
+- assets/build/admin.*.js
+- assets/build/app.*.js
+
+These files are compiled build outputs generated from the plugin’s source JavaScript using standard build tools (e.g. webpack / Vite).
+
+Purpose:
+- admin.*.js is used for the WordPress admin interface(settings page)
+- app.*.js is used for the frontend SPA.
+
+Notes:
+- These assets are bundled locally with the plugin
+- They are not loaded from external servers
+- No tracking, analytics, or remote code execution is included
+- No user data is transmitted outside the WordPress site
+
+Source files:
+- The original source code is included in the plugin repository
+  and can be found in the dev_gemboards/ directory
 
 == Changelog ==
 0.0.9 - 01/01/2026 =
@@ -28,7 +51,7 @@ Project Management tools
 
 0.0.8 - _/12/2025 =
 * Added - Project background support.
-* Added - Project description show. 
+* Added - Project description show.
 * Added - Sprint Report.
 * Fixed - Checklist edit.
 * Fixed - Checklist delete.
@@ -45,10 +68,10 @@ Project Management tools
 
 0.0.7 - 28/12/2025 =
 * Fixed - Dashboard projects tab recently opened data show fixed.
-* Added - Backlog tab default content update. 
-* Fixed - Settings Notification content update. 
-* Fixed - Sidebar folder select ui update. 
-* Fixed - Sprint report ui fixed. 
+* Added - Backlog tab default content update.
+* Fixed - Settings Notification content update.
+* Fixed - Sidebar folder select ui update.
+* Fixed - Sprint report ui fixed.
 
 0.0.6 - 25/12/2025 =
 * Added - Sprint point system.

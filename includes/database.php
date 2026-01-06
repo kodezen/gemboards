@@ -21,7 +21,10 @@ class Database {
 	}
 
 	public static function create_initial_custom_table() {
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		if ( ! function_exists( 'dbDelta' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		}
+
 		global $wpdb;
 		$prefix          = $wpdb->prefix;
 		$charset_collate = $wpdb->get_charset_collate();
@@ -38,7 +41,7 @@ class Database {
 	}
 
 	public static function add_role() {
-			add_role(
+		add_role(
 			'gemboards_admin',
 			__( 'GemBoards Admin', 'gemboards' ),
 			array(

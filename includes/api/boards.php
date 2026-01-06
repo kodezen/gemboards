@@ -36,7 +36,17 @@ class Boards extends WP_REST_Controller {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_items' ],
-				'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+				'permission_callback' => function () {
+					if ( ! current_user_can( 'read' ) ) {
+						return new \WP_Error(
+							'rest_forbidden_context',
+							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+							array( 'status' => rest_authorization_required_code() )
+						);
+					}
+
+					return true;
+				},
 				'args'                => [],
 			],
 		);
@@ -47,7 +57,11 @@ class Boards extends WP_REST_Controller {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_item' ],
-				'permission_callback' => [ $this, 'check_board_permissions' ],
+				'permission_callback' => function ( WP_REST_Request $request ): bool {
+					return current_user_can( 'read' ) && PermissionResolver::can( 'view_projects', [
+							'board_id' => $request->get_param( 'id' ),
+						] );
+				},
 				'args'                => [
 					'id'           => [
 						'type'        => 'integer',
@@ -87,12 +101,6 @@ class Boards extends WP_REST_Controller {
 
 		return rest_ensure_response( $items );
 	} //phpcs:enable
-
-	public function check_board_permissions( WP_REST_Request $request ): bool {
-		return current_user_can( 'read' ) && PermissionResolver::can( 'view_projects', [
-				'board_id' => $request->get_param( 'id' ),
-			] );
-	}
 
 	public function get_item( $request ) {
 		$board_id = (int) $request->get_param( 'id' );

@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Notification extends WP_REST_Controller {
+
 	public static function init() {
 		$self            = new self();
 		$self->namespace = 'gemboards/v1';
@@ -29,7 +30,17 @@ class Notification extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_items' ],
-					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+					'permission_callback' => function () {
+						if ( ! current_user_can( 'read' ) ) {
+							return new \WP_Error(
+								'rest_forbidden_context',
+								esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+								array( 'status' => rest_authorization_required_code() )
+							);
+						}
+
+						return true;
+					},
 					'args'                => [
 						'page'     => [
 							'type'        => 'integer',
@@ -55,7 +66,17 @@ class Notification extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::EDITABLE,
 					'callback'            => [ $this, 'mark_all_as_read' ],
-					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+					'permission_callback' => function () {
+						if ( ! current_user_can( 'read' ) ) {
+							return new \WP_Error(
+								'rest_forbidden_context',
+								esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+								array( 'status' => rest_authorization_required_code() )
+							);
+						}
+
+						return true;
+					},
 					'args'                => [],
 				],
 			]
@@ -68,7 +89,17 @@ class Notification extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::CREATABLE,
 					'callback'            => [ $this, 'mark_as_read' ],
-					'permission_callback' => [ PermissionResolver::class, 'basic_api_permission_check' ],
+					'permission_callback' => function () {
+						if ( ! current_user_can( 'read' ) ) {
+							return new \WP_Error(
+								'rest_forbidden_context',
+								esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+								array( 'status' => rest_authorization_required_code() )
+							);
+						}
+
+						return true;
+					},
 					'args'                => [
 						'id' => [
 							'type'        => 'integer',

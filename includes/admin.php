@@ -12,7 +12,7 @@ class Admin {
 		$self = new self();
 		add_action( 'admin_menu', [ $self, 'register_menu' ] );
 		add_action( 'admin_notices', [ $self, 'configuration_check' ] );
-		add_action( 'admin_head', array( $self, 'add_admin_menu_css' ) );
+		add_action( 'admin_enqueue_scripts', array( $self, 'enqueue_assets' ) );
 	}
 
 	public function register_menu() {
@@ -36,9 +36,9 @@ class Admin {
 		echo '<div id="gemboards-admin-settings"></div>';
 	}
 
-	public function configuration_check() : void {
+	public function configuration_check(): void {
 		if ( empty( get_option( 'permalink_structure' ) ) ) {
-			echo '<div class="notice notice-error"><p><strong>GemBoards: Please select a permalink structure other than "Plain" in <a href="' . esc_url(  admin_url( 'options-permalink.php' ) ) . '">Permalink Settings</a>.</strong></p></div>';
+			echo '<div class="notice notice-error"><p><strong>GemBoards: Please select a permalink structure other than "Plain" in <a href="' . esc_url( admin_url( 'options-permalink.php' ) ) . '">Permalink Settings</a>.</strong></p></div>';
 		}
 
 		if ( empty( get_option( GEMBOARDS_SETTINGS_NAME ) ) ) {
@@ -50,25 +50,7 @@ class Admin {
 		}
 	}
 
-	function add_admin_menu_css() {
-		echo '<style>
-			#adminmenu li.toplevel_page_gemboards-settings a.toplevel_page_gemboards-settings > .wp-menu-image { 
-				display: flex;
-				justify-content: center;
-				align-items: center;
-			}
-			#adminmenu li.toplevel_page_gemboards-settings a.toplevel_page_gemboards-settings > .wp-menu-image img {
-				max-width: 20px;
-				height: auto;
-				padding: 0 !important;
-			}
-			#adminmenu li.toplevel_page_gemboards-settings ul li a, #adminmenu li.toplevel_page_gemboards-settings .wp-submenu > li > a {
-				padding: 7px 12px;
-			}
-
-			#adminmenu li.toplevel_page_gemboards-settings ul.wp-submenu li {
-				clear: both;
-			}
-		</style>';
-	}	
+	public function enqueue_assets() {
+		wp_enqueue_style( 'gemboards-admin-menu', GEMBOARDS_ASSETS_URI . 'css/admin-menu.css', [], GEMBOARDS_VERSION );
+	}
 }

@@ -630,10 +630,8 @@ abstract class AbstractEntity {
 	 * @throws GemboardsException
 	 */
 	protected function read_data(): array {
-		$columns = $this->readable_fields ? implode( ',', $this->readable_fields ) : '*';
-
 		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$data = $this->wpdb->get_row( $this->wpdb->prepare( "SELECT $columns FROM $this->table WHERE $this->primary_key = %d LIMIT 1;", $this->get_id() ), ARRAY_A );
+		$data = $this->wpdb->get_row( $this->wpdb->prepare( "SELECT * FROM $this->table WHERE $this->primary_key = %d LIMIT 1;", $this->get_id() ), ARRAY_A );
 		// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
 		if ( ! $data ) {
