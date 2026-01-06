@@ -38,6 +38,7 @@ class Database {
 		Database\CreateFoldersTable::up( $prefix, $charset_collate );
 		Database\CreateProjectsTable::up( $prefix, $charset_collate );
 		Database\CreatePermissionsTable::up( $prefix, $charset_collate );
+		Database\CreateUserInvitationTable::up( $prefix, $charset_collate );
 	}
 
 	public static function add_role() {

@@ -11,6 +11,7 @@ use GemBoards\utils\traits\Card;
 use GemBoards\Utils\Traits\DatetimeHelper;
 use GemBoards\utils\traits\Notification;
 use GemBoards\utils\traits\Project;
+use GemBoards\utils\traits\Template;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -18,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Helper {
 
-	use DatetimeHelper, Card, Board, Project, Notification;
+	use DatetimeHelper, Card, Board, Project, Notification, Template;
 
 	const BOARDS_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_boards';
 	const BOARD_CARD_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_cards';
@@ -58,8 +59,7 @@ class Helper {
 		return apply_filters( 'gemboards/get_settings', $value, $key );
 	}
 
-	public static function has_pro(): bool
-    {
+	public static function has_pro(): bool {
 		return class_exists( 'GemBoardsPro' );
 	}
 
@@ -190,4 +190,17 @@ class Helper {
 		}
 	}
 
+	public static function generate_hash( $chars ) {
+		$length = max( 16, (int) $chars );
+		try {
+			// Generate enough bytes to cover the requested length when hex-encoded
+			$bytes = random_bytes( (int) ceil( $length / 2 ) );
+			$token = bin2hex( $bytes ); // hex uses [0-9a-f], safe for URLs
+		} catch ( \Exception $e ) {
+			$token = wp_generate_password( $length, false, false );
+			$token = strtolower( preg_replace( '/[^a-zA-Z0-9]/', '', $token ) );
+		}
+
+		return substr( $token, 0, $length );
+	}
 }

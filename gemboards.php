@@ -3,7 +3,7 @@
  * Plugin Name:		GemBoards
  * Plugin URI:		https://gemboards.com
  * Description:		Project management software
- * Version:			0.0.9
+ * Version:			0.1.0
  * Author:			Kodezen Limited
  * Author URI:		https://kodezen.com
  * License:			GPL-3.0+
@@ -17,6 +17,7 @@ use GemBoards\hooks\Activity;
 use GemBoards\hooks\Board;
 use GemBoards\hooks\Dashboard;
 use GemBoards\hooks\Menu;
+use GemBoards\hooks\UserInvitation;
 use GemBoards\Installer;
 use GemBoards\Utils\Helper;
 use GemBoards\GemboardsCLI;
@@ -52,7 +53,7 @@ final class GemBoards {
 		/**
 		 * Defines CONSTANTS for Whole plugins.
 		 */
-		define( 'GEMBOARDS_VERSION', '0.0.9' );
+		define( 'GEMBOARDS_VERSION', '0.1.0' );
 		define( 'GEMBOARDS_DB_VERSION', '0.0.1' );
 		define( 'GEMBOARDS_SETTINGS_NAME', 'gemboards_settings' );
 		define( 'GEMBOARDS_PLUGIN_FILE', __FILE__ );
@@ -116,6 +117,7 @@ final class GemBoards {
 		Menu::init();
 		Dashboard::init();
 		Board::init();
+		UserInvitation::init();
 	}
 
 	public function set_global_settings() {

@@ -4,7 +4,7 @@ Tags: boards, project management, kanban board, sprint board
 Requires at least: 6.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.0.9
+Stable tag: 0.1.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -37,6 +37,9 @@ Source files:
   and can be found in the dev_gemboards/ directory
 
 == Changelog ==
+0.1.0 - _/01/2026 =
+* Added - New user invitation added.
+
 0.0.9 - 01/01/2026 =
 * Fixed - User role permission for view board.
 * Fixed - Card update without viewing the board.
