@@ -1,0 +1,27 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.gemboards-date-picker > div:last-child {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 314px !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+    z-index: 1 !important;
+}
+
+.gemboards-date-picker input, 
+.gemboards-date-picker .absolute.bg-white.w-4.h-4 { 
+    display: none !important; 
+}
+
+.gemboards-date-picker {
+    overflow: visible !important;
+}

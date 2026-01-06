@@ -1,0 +1,43 @@
+.gemboards-notification {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px 16px;
+    box-shadow: 0px 12px 72px -8px rgba(16, 24, 40, 0.25);
+    border-radius: 4px;
+    background: #FFF;
+    min-width: 300px;
+    z-index: 99999999;
+
+    &--success {
+        background: #00AD6B;
+        color: #fff;
+    }
+
+    &--info {
+        background: #7B68EE;
+        color: #fff;
+    }
+
+    &--warning {
+        background: #FDB022;
+        color: #fff;
+    }
+
+    &--error {
+        background: #FF4D4D;
+        color: #fff;
+    }
+
+    &__message {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 5px 24px 5px 0;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 21px;
+        margin: 0;
+    }
+}

@@ -1,0 +1,17 @@
+#adminmenu li.toplevel_page_gemboards-settings a.toplevel_page_gemboards-settings > .wp-menu-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#adminmenu li.toplevel_page_gemboards-settings a.toplevel_page_gemboards-settings > .wp-menu-image img {
+    max-width: 20px;
+    height: auto;
+    padding: 0 !important;
+}
+#adminmenu li.toplevel_page_gemboards-settings ul li a, #adminmenu li.toplevel_page_gemboards-settings .wp-submenu > li > a {
+    padding: 7px 12px;
+}
+
+#adminmenu li.toplevel_page_gemboards-settings ul.wp-submenu li {
+    clear: both;
+}

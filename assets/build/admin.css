@@ -1,0 +1,245 @@
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/components/Formik/styles/switchfield.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************/
+.gemboard-cb-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 16px;
+}
+.gemboard-cb-switch input[type=checkbox] {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+.gemboard-cb-switch .gemboard-cb-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #CBD1D7;
+  transition: 0.4s;
+  border-radius: 12.5px;
+  height: 16px;
+  width: 32px;
+}
+.gemboard-cb-switch .gemboard-cb-slider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  background: #fff;
+  left: 0px;
+  bottom: -1px;
+  border-radius: 50%;
+  transition: 0.2s;
+  border: 1px solid #CBD1D7;
+  box-shadow: 0px 2px 4px rgba(20, 26, 36, 0.1), 0px 0px 1px rgba(20, 26, 36, 0.3);
+}
+.gemboard-cb-switch input:checked + .gemboard-cb-slider {
+  background: var(--gemboards-primary-color);
+}
+.gemboard-cb-switch input:checked + .gemboard-cb-slider:before {
+  transform: translateX(16px);
+}
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/components/Formik/styles/styles.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
+.gemboard-cb-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.gemboard-cb {
+  height: 16px;
+}
+
+.gemboard-cb--reverse {
+  flex-direction: row-reverse;
+}
+
+.gemboard-cb--center {
+  align-items: center;
+}
+
+.gemboard-cb--mt6 {
+  margin-top: 24px;
+}
+
+.gemboard-cb--mb6 {
+  margin-bottom: 24px;
+}
+
+.gemboard-cb--mtb6 {
+  margin: 24px 0;
+}
+
+.gemboard-cb--justify-center {
+  justify-content: center;
+}
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/components/Formik/styles/suffix.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
+
+/*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/admin.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************/
+#gemboards-admin-settings {
+  margin: 0;
+  padding: 0;
+}
+
+.gemboards-select {
+  font-size: 14px;
+}
+
+.gemboards-select--full-width {
+  width: 100%;
+}
+
+.gemboards-select--300 {
+  width: 300px;
+}
+
+.gemboards-select .gemboards-select {
+  font-size: 14px;
+}
+
+.gemboards-select .gemboards-select__control {
+  border: 1px solid #E0E4E8;
+  background: #FFF;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.gemboards-select .gemboards-select__control .gemboards-select__input-container .gemboards-select__input {
+  box-shadow: none;
+  height: 100%;
+  min-height: unset;
+}
+
+.gemboards-select .gemboards-select__menu {
+  background: #fff;
+  min-width: 100%;
+  box-shadow: 0 0 1px 0 rgba(20, 26, 36, 0.3), 0 8px 16px 0 rgba(20, 26, 36, 0.1);
+  padding: 4px;
+}
+
+.gemboards-select .gemboards-select__option {
+  color: var(--gemboards-font-color);
+  cursor: pointer;
+  white-space: nowrap;
+  width: calc(100% - 16px);
+  margin: 8px auto;
+  border-radius: 4px;
+}
+
+.gemboards-select .gemboards-select__option:hover {
+  background: #F6F7F8 !important;
+  color: #141A24;
+  -webkit-tap-highlight-color: none !important;
+}
+
+.gemboards-select .gemboards-select__option:active {
+  background: #388BFF !important;
+  -webkit-tap-highlight-color: none !important;
+}
+
+.gemboards-select .gemboards-select__option--is-focused {
+  background: #F6F7F8 !important;
+  color: #141A24;
+}
+
+.gemboards-select .gemboards-select__option--is-focused span {
+  color: #141A24 !important;
+}
+
+.gemboards-select .gemboards-select__option--is-selected {
+  background: #388BFF !important;
+  color: #fff !important;
+}
+
+.gemboards-select .gemboards-select__option--is-selected span {
+  color: #fff !important;
+}
+
+.gemboards-select .gemboards-select__option--is-selected:hover {
+  background: #388BFF !important;
+  -webkit-tap-highlight-color: none !important;
+}
+
+.gemboards-select .gemboards-select__option--is-selected:hover span {
+  color: #fff !important;
+}
+
+.gemboards-select .gemboards-select__multi-value {
+  background: #388BFF !important;
+}
+
+.gemboards-select .gemboards-select__multi-value__label {
+  color: #fff !important;
+}
+
+.gemboards-select .gemboards-select__multi-value__remove {
+  color: #E2483D;
+}
+
+.gemboards-select .gemboards-select__single-value {
+  color: #141A24;
+}
+
+.gemboard-cb-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 16px;
+}
+
+.gemboard-cb-switch input[type=checkbox] {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.gemboard-cb-switch .gemboard-cb-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #E0E4E8;
+  transition: 0.4s;
+  border-radius: 12.5px;
+  height: 16px;
+  width: 32px;
+}
+
+.gemboard-cb-switch .gemboard-cb-slider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  background: #fff;
+  left: 0px;
+  bottom: -1px;
+  border-radius: 50%;
+  transition: 0.2s;
+  border: 1px solid #E0E4E8;
+  box-shadow: 0px 2px 4px rgba(20, 26, 36, 0.1), 0px 0px 1px rgba(20, 26, 36, 0.3);
+}
+
+.gemboard-cb-switch input:checked + .gemboard-cb-slider {
+  background: #388BFF;
+}
+
+.gemboard-cb-switch input:checked + .gemboard-cb-slider:before {
+  transform: translateX(16px);
+}
+
+/*# sourceMappingURL=admin.css.map*/
