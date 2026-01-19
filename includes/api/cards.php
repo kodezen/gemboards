@@ -2,12 +2,12 @@
 
 namespace GemBoards\API;
 
+use GemBoards\Utils\Helper;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
@@ -97,7 +97,10 @@ class Cards extends WP_REST_Controller {
 			return new WP_Error(
 				'rest_invalid_param',
 				__( 'Invalid Card ID.', 'gemboards' ),
-				[ 'status' => 400, 'params' => [ 'id' ] ]
+				[
+					'status' => 400,
+					'params' => [ 'id' ],
+				]
 			);
 		}
 
@@ -106,7 +109,10 @@ class Cards extends WP_REST_Controller {
 			return new WP_Error(
 				'rest_invalid_param',
 				__( 'Invalid Card ID.', 'gemboards' ),
-				[ 'status' => 400, 'params' => [ 'id' ] ]
+				[
+					'status' => 400,
+					'params' => [ 'id' ],
+				]
 			);
 		}
 
@@ -115,7 +121,7 @@ class Cards extends WP_REST_Controller {
 		if ( ! $task ) {
 			return new WP_Error( 'gemboards_task_deleted', __( 'Task not found.', 'gemboards' ), [
 				'status' => 400,
-				'params' => [ 'id' ]
+				'params' => [ 'id' ],
 			] );
 		}
 
@@ -210,7 +216,7 @@ class Cards extends WP_REST_Controller {
 			'task_id'     => $card->get_task_id(),
 			'sprint_id'   => $card->get_sprint_id(),
 			'title'       => $task->post_title,
-			'description' => apply_filters( 'the_content', $task->post_content ),
+			'description' => wp_kses_post( $task->post_content ),
 			'sort_order'  => $card->get_sort_order(),
 			'story_point' => $card->get_story_point(),
 			'due_date'    => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : null,

@@ -50,7 +50,9 @@ trait DatetimeHelper {
 
 			return $datetime;
 		} catch ( Exception $e ) {
-			throw new GemboardsException( $e->getMessage(), 'failed-to-convert-string-into-datetime', [ 'datetime_string' => $time_string ], $e->getCode(), $e );
+			// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped
+			throw new GemboardsException( esc_html($e->getMessage()), 'failed-to-convert-string-into-datetime', [ 'datetime_string' => esc_html($time_string) ], esc_html($e->getCode()), $e );
+			// phpcs:enable
 		}
 	}
 

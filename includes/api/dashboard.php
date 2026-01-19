@@ -2,17 +2,15 @@
 
 namespace GemBoards\API;
 
-use GemBoards\Classes\PermissionResolver;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
+use GemBoards\Collections\BoardCollection;
+use GemBoards\Utils\Helper;
 use stdClass;
+use WP_REST_Server;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
-use WP_REST_Server;
-use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
-use GemBoards\Collections\BoardCollection;
-use GemBoards\Utils\Helper;
 
 class Dashboard {
 
@@ -353,7 +351,7 @@ class Dashboard {
 				continue;
 			}
 
-			$task_description = apply_filters( 'the_content', $task->post_content );
+			$task_description = wp_kses_post($task->post_content);
 			$priority         = get_the_terms( $task_id, GEMBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
 			$labels           = get_the_terms( $task_id, GEMBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
 
@@ -501,7 +499,7 @@ class Dashboard {
 				continue;
 			}
 
-			$task_description = apply_filters( 'the_content', $task->post_content );
+			$task_description = wp_kses_post( $task->post_content );
 			$priority         = get_the_terms( $task_id, GEMBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
 			$labels           = get_the_terms( $task_id, GEMBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
 
@@ -596,16 +594,49 @@ class Dashboard {
 		}
 
 		try {
-			$boards = new BoardCollection( [
-				'per_page' => - 1,
-				'where'    => [
-					[
-						'key'     => 'id',
-						'value'   => array_column( $recently_open, 'board_id' ),
-						'compare' => 'IN',
+			global $wpdb;
+			$board_ids           = array_column( $recently_open, 'board_id' );
+			$board_ids_formatter = implode( ',', array_fill( 0, count( $board_ids ), '%d' ) );
+
+			$last_changed_boards = wp_cache_get_last_changed('gemboards_boards');
+			$last_changed_roles  = wp_cache_get_last_changed('gemboards_roles');
+			$cache_key           = "recently_opened_boards_{$last_changed_boards}_$last_changed_roles";
+			$has_board_ids       = wp_cache_get( $cache_key, 'gemboards_boards' );
+
+			if ( false === $has_board_ids ) {
+				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$board_ids = $wpdb->get_col( $wpdb->prepare("
+				SELECT
+					board.id
+				FROM
+					{$wpdb->prefix}gemboards_boards board
+					INNER JOIN {$wpdb->prefix}gemboards_roles r ON r.user_id = %d
+					AND r.object_id = board.project_id
+					AND r.object_type = 'project'
+				WHERE
+					board.id IN ($board_ids_formatter)", get_current_user_id(), ...$board_ids) );
+				// phpcs:enable
+				$board_ids = array_map('intval', $board_ids);
+				$board_ids = array_unique($board_ids);
+				wp_cache_set( $cache_key, $board_ids, 'gemboards_boards' );
+			} else {
+				$board_ids = $has_board_ids;
+			}
+
+			if ( empty( $board_ids ) ) {
+				$boards = [];
+			} else {
+				$boards = new BoardCollection( [
+					'per_page' => - 1,
+					'where'    => [
+						[
+							'key'     => 'id',
+							'value'   => $board_ids,
+							'compare' => 'IN',
+						],
 					],
-				],
-			] );
+				] );
+			}
 		} catch ( GemboardsInvalidArgumentException $e ) {
 			$boards = [];
 			Helper::error_log( $e->getMessage() );

@@ -159,7 +159,7 @@ class Notification extends WP_REST_Controller {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Doing cache delete under entity's clear_cache method.
 		$wpdb->query(
 			$wpdb->prepare(
-				"UPDATE {$wpdb->prefix}gemboards_boards_notified_user SET is_read = 1 WHERE notification_id = %d", $request->get_param( 'id' )
+				"UPDATE {$wpdb->prefix}gemboards_boards_notified_user SET is_read = 1 WHERE notification_id = %d AND to_user_id = %d", $request->get_param( 'id' ), get_current_user_id()
 			)
 		);
 		// phpcs:enable

@@ -4,11 +4,11 @@ namespace GemBoards\Classes;
 
 use ArrayIterator;
 use Countable;
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use IteratorAggregate;
 use stdClass;
 use WP_Meta_Query;
 use wpdb;
-use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 
 #[\AllowDynamicProperties]
 abstract class AbstractCollection implements IteratorAggregate, Countable {
@@ -247,7 +247,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			$this->query = $this->query_vars;
 		}
 
-		$this->query      = wp_parse_args( $this->query, [
+		$this->query = wp_parse_args( $this->query, [
 			$this->primary_key => '',
 			'fields'           => '',
 			'count'            => '',
@@ -397,14 +397,14 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			$where = trim( $this->generate_conditions( $args['where'], $params ) );
 			// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared -- query prepared above.
 			$where = $wpdb->prepare( $where, $params );
-			// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared -- query prepared above.
+			// phpcs:enable
 		}
 
 		if ( $this->meta_type && ! empty( $this->meta_query->queries ) ) {
 			$groupby = "{$this->table}.{$this->primary_key}";
 			$clauses = $this->meta_query->get_sql( $this->meta_type, $this->table, $this->primary_key, $this );
-			$join    .= $clauses['join'];
-			$where   .= $clauses['where'];
+			$join   .= $clauses['join'];
+			$where  .= $clauses['where'];
 		}
 
 		$pieces = [ 'where', 'groupby', 'join', 'orderby', 'distinct', 'fields', 'limits' ];
@@ -424,7 +424,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 */
 			$where = apply_filters_ref_array( "gemboards/collection/$this->object_type/where_paged", [
 				$where,
-				&$this
+				&$this,
 			] );
 
 			/**
@@ -435,7 +435,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 */
 			$groupby = apply_filters_ref_array( "gemboards/collection/$this->object_type/groupby", [
 				$groupby,
-				&$this
+				&$this,
 			] );
 
 			/**
@@ -456,7 +456,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 */
 			$orderby = apply_filters_ref_array( "gemboards/collection/$this->object_type/orderby", [
 				$orderby,
-				&$this
+				&$this,
 			] );
 
 			/**
@@ -467,7 +467,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 */
 			$distinct = apply_filters_ref_array( "gemboards/collection/$this->object_type/distinct", [
 				$distinct,
-				&$this
+				&$this,
 			] );
 
 			/**
@@ -577,7 +577,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			 */
 			$this->request = apply_filters_ref_array( "gemboards/collection/$this->object_type/request", [
 				$this->request,
-				&$this
+				&$this,
 			] );
 		}
 
@@ -597,7 +597,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 		 */
 		$this->results = apply_filters_ref_array( "gemboards/collection/$this->object_type/pre_query", [
 			null,
-			&$this
+			&$this,
 		] );
 
 		/*
@@ -666,8 +666,6 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 
 						return $result_parents;
 					} else {
-						$this->_prime_item_caches( $result_ids );
-
 						$this->results = [];
 						foreach ( $result_ids as $result ) {
 							$this->results[] = $this->map_result( $result );
@@ -828,7 +826,6 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 				if ( $result_ids ) {
 					$this->results = $result_ids;
 					$this->set_found_results( $args, $limits );
-					$this->_prime_item_caches( $result_ids );
 				} else {
 					$this->results = [];
 				}
@@ -999,16 +996,6 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			unset( $GLOBALS[ $this->global_variable_name ] );
 		}
 
-		if ( ! $this->in_the_loop ) {
-			// Only prime the post cache for queries limited to the ID field.
-			$item_ids = array_filter( $this->results, 'is_numeric' );
-			// Exclude any falsey values, such as 0.
-			$item_ids = array_filter( $item_ids );
-			if ( $item_ids ) {
-				$this->_prime_item_caches( $item_ids );
-			}
-		}
-
 		$this->in_the_loop = true;
 		$this->before_loop = false;
 
@@ -1154,11 +1141,11 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 
 		if ( ! is_array( $conditions ) ) {
 			throw new GemboardsInvalidArgumentException(
-				sprintf( 'Where args (conditions) must be an array %s given.', gettype( $conditions ) ),
+				esc_html(sprintf( 'Where args (conditions) must be an array %s given.', gettype( $conditions ) )),
 				'invalid-where-args',
 				[
-					'conditions' => $conditions,
-					'collection' => get_class( $this ),
+					'conditions' => esc_html($conditions),
+					'collection' => esc_html(get_class( $this )),
 				]
 			);
 		}
@@ -1207,11 +1194,11 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 
 					if ( ! in_array( $type, $allowedTypes, true ) ) {
 						throw new GemboardsInvalidArgumentException(
-							"Unsupported cast type ($type) in condition.",
+							esc_html("Unsupported cast type ($type) in condition."),
 							'unsupported-cast-type',
 							[
-								'condition'  => $condition,
-								'collection' => get_class( $this ),
+								'condition'  => esc_html($condition),
+								'collection' => esc_html(get_class( $this )),
 							]
 						);
 					}
@@ -1224,11 +1211,11 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 					case 'NOT IN':
 						if ( ! is_array( $value ) || empty( $value ) ) {
 							throw new GemboardsInvalidArgumentException(
-								"Comparing with `$compare` needs a non-empty array as value, " . gettype( $value ) . ' given.',
+								esc_html("Comparing with `$compare` needs a non-empty array as value, " . gettype( $value ) . ' given.'),
 								'unsupported-value',
 								[
-									'condition'  => $condition,
-									'collection' => get_class( $this ),
+									'condition'  => esc_html($condition),
+									'collection' => esc_html(get_class( $this )),
 								]
 							);
 						}
@@ -1252,11 +1239,11 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 							}
 
 							throw new GemboardsInvalidArgumentException(
-								"Comparing with `$compare` requires an array of exactly two values, $type given.",
+								esc_html("Comparing with `$compare` requires an array of exactly two values, $type given."),
 								'unsupported-value',
 								[
-									'condition'  => $condition,
-									'collection' => get_class( $this ),
+									'condition'  => esc_html($condition),
+									'collection' => esc_html(get_class( $this )),
 								]
 							);
 						}
@@ -1288,11 +1275,11 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 					default:
 						if ( ! in_array( $compare, [ '=', '!=', '<>', '<', '>', '<=', '>=', '<=>' ], true ) ) {
 							throw new GemboardsInvalidArgumentException(
-								"Invalid compare ($compare) in where args (condition) format.",
+								esc_html("Invalid compare ($compare) in where args (condition) format."),
 								'invalid-where-args-format',
 								[
-									'condition'  => $condition,
-									'collection' => get_class( $this ),
+									'condition'  => esc_html($condition),
+									'collection' => esc_html(get_class( $this )),
 								]
 							);
 						}
@@ -1310,8 +1297,8 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 					'Invalid where (condition) args format',
 					'invalid-where-args-format',
 					[
-						'condition'  => $condition,
-						'collection' => get_class( $this ),
+						'condition'  => esc_html($condition),
+						'collection' => esc_html(get_class( $this )),
 					]
 				);
 			}
@@ -1404,46 +1391,6 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 	}
 
 	/**
-	 * Adds any items from the given IDs to the cache that do not already exist in cache.
-	 *
-	 * Objects like Order that have multiple joins should redeclare this method, so complex like order (that includes multiple tables)
-	 * gets cached properly.
-	 *
-	 * @param int[] $ids ID list.
-	 *
-	 * @see update_post_cache()
-	 * @see update_postmeta_cache()
-	 * @see update_object_term_cache()
-	 *
-	 * @global wpdb $wpdb WordPress database abstraction object.
-	 *
-	 * @see _prime_post_caches()
-	 */
-	protected function _prime_item_caches( array $ids ) {
-		// @TODO Prime cache bug that can cache broken data
-		//       As entity cache data after reading which might includes metadata or data from
-		//       other table.
-		return;
-
-		// phpcs:disable Squiz.PHP.NonExecutableCode.Unreachable
-		global $wpdb;
-
-		$non_cached_ids = _get_non_cached_ids( $ids, $this->cache_group );
-
-		if ( ! empty( $non_cached_ids ) ) {
-			$placeholders = implode( ',', array_fill( 0, count( $non_cached_ids ), '%d' ) );
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- query prepared and cached.
-			$fresh_items = $wpdb->get_results( $wpdb->prepare( "SELECT $this->table.* FROM $this->table WHERE $this->primary_key IN ($placeholders)", ...$non_cached_ids ) );
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- query prepared and cached.
-
-			if ( $fresh_items ) {
-				$this->update_items_cache( $fresh_items );
-			}
-		}
-		// phpcs:enable
-	}
-
-	/**
 	 * Updates posts in cache.
 	 *
 	 * @param object[] $items Array of item objects (passed by reference).
@@ -1502,9 +1449,10 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 		}
 
 		if ( ! empty( $non_cached_ids ) ) {
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- query prepared and cached.
-			$fresh_items = $wpdb->get_results( sprintf( "SELECT $this->table.$this->primary_key, $this->table.$this->parent_key FROM $this->table WHERE $this->primary_key IN (%s)", implode( ',', $non_cached_ids ) ) );
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- query prepared and cached.
+			$non_cached_ids_formatter = implode(',', array_fill(0, count($non_cached_ids), '%d'));
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- query prepared and cached.
+			$fresh_items = $wpdb->get_results( $wpdb->prepare( "SELECT $this->table.$this->primary_key, $this->table.$this->parent_key FROM $this->table WHERE $this->primary_key IN ($non_cached_ids_formatter)", ...$non_cached_ids ) );
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- query prepared and cached.
 
 			if ( $fresh_items ) {
 				$item_parent_data = [];
@@ -1651,11 +1599,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 
 			if ( $args['show_total'] ) {
 				$navigation = sprintf(
-				              /* translators: 1: Starting number of items on the current page, 2: Ending number of items, 3: Total number of items. */
-					              '<div class="displaying-num">' . esc_html_x( 'Displaying %1$s&#8211;%2$s of %3$s', 'Displaying total item before pagination. E.g. Displaying 10 of 30', 'gemboards' ) . '</div>',
-					              number_format_i18n( ( $this->page - 1 ) * $this->per_page + 1 ),
-					              number_format_i18n( min( $this->page * $this->per_page, $this->get_found_results() ) ),
-					              number_format_i18n( $this->get_found_results() ) ) . PHP_EOL . $navigation;
+					/* translators: 1: Starting number of items on the current page, 2: Ending number of items, 3: Total number of items. */ '<div class="displaying-num">' . esc_html_x( 'Displaying %1$s&#8211;%2$s of %3$s', 'Displaying total item before pagination. E.g. Displaying 10 of 30', 'gemboards' ) . '</div>', number_format_i18n( ( $this->page - 1 ) * $this->per_page + 1 ), number_format_i18n( min( $this->page * $this->per_page, $this->get_found_results() ) ), number_format_i18n( $this->get_found_results() ) ) . PHP_EOL . $navigation;
 
 				$navigation = '<div class="gemboards-width-full gemboards-flex gemboards-flex-align-center gemboards-flex-justify-between">' . $navigation . '</div>';
 			}

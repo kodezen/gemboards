@@ -11,8 +11,8 @@ class BoardFactory extends GemboardsFactory {
 	use HasCliProgressbar;
 
 	protected array $project_ids = [];
-	protected array $folder_ids = [];
-	protected bool $new_folder = false;
+	protected array $folder_ids  = [];
+	protected bool $new_folder   = false;
 
 	public function random_projects( array $project_ids ): BoardFactory {
 		$this->project_ids = $project_ids;
@@ -37,7 +37,7 @@ class BoardFactory extends GemboardsFactory {
 		$board->set_title( $this->faker->sentence( 1 ) );
 		if ( isset( $data['project_id'] ) ) {
 			$board->set_project_id( $data['project_id'] );
-		} else if ( empty( $this->project_ids ) ) {
+		} elseif ( empty( $this->project_ids ) ) {
 			$project = Project::factory()->create();
 			if ( ! $project ) {
 				// incomplete board!
@@ -59,11 +59,11 @@ class BoardFactory extends GemboardsFactory {
 
 		if ( isset( $data['folder_id'] ) ) {
 			$board->set_folder_id( $data['folder_id'] );
-		} else if ( $this->new_folder ) {
+		} elseif ( $this->new_folder ) {
 			$folder = FolderFactory::init()->create();
 			$folder = reset( $folder );
 			$board->set_folder_id( $folder->get_id() );
-		} else if ( ! empty( $this->folder_ids ) ) {
+		} elseif ( ! empty( $this->folder_ids ) ) {
 			$board->set_folder_id( $this->folder_ids[ array_rand( $this->folder_ids ) ] );
 		} else {
 			$board->set_folder_id( 0 );
@@ -85,7 +85,7 @@ class BoardFactory extends GemboardsFactory {
 				'title'      => 'Done',
 				'color'      => '#22A06B',
 				'sort_order' => 3,
-			]
+			],
 		];
 		foreach ( $columns as $column_data ) {
 			$column = new Column();

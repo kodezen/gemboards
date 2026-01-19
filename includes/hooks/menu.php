@@ -11,6 +11,12 @@ use GemBoards\Entities\Project;
 use GemBoards\Entities\Role;
 use GemBoards\Utils\Helper;
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+} // if accessed directly, exit
+
+
 class Menu {
 
 	public static function init() {

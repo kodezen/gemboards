@@ -11,7 +11,7 @@ use GemBoards\Utils\Helper;
 
 class Board extends AbstractEntity {
 
-	protected string $table = 'gemboards_boards';
+	protected string $table       = 'gemboards_boards';
 	protected string $object_type = 'board';
 
 	protected array $data = [
@@ -30,7 +30,7 @@ class Board extends AbstractEntity {
 		],
 	];
 
-	protected array $columns = [];
+	protected array $columns     = [];
 	protected bool $read_columns = false;
 
 	public static function factory(): BoardFactory {

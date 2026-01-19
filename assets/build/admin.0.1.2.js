@@ -5614,6 +5614,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   app_route: () => (/* binding */ app_route),
 /* harmony export */   areColumnsEqual: () => (/* binding */ areColumnsEqual),
 /* harmony export */   baseURL: () => (/* binding */ baseURL),
+/* harmony export */   canUpdateComment: () => (/* binding */ canUpdateComment),
+/* harmony export */   canUpdateProject: () => (/* binding */ canUpdateProject),
+/* harmony export */   canUpdateStage: () => (/* binding */ canUpdateStage),
+/* harmony export */   canUpdateTask: () => (/* binding */ canUpdateTask),
 /* harmony export */   capitalizeFirstLetter: () => (/* binding */ capitalizeFirstLetter),
 /* harmony export */   copyToClipboard: () => (/* binding */ copyToClipboard),
 /* harmony export */   current_user_can: () => (/* binding */ current_user_can),
@@ -5628,9 +5632,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getColumnData: () => (/* binding */ getColumnData),
 /* harmony export */   getCurrentDateTime: () => (/* binding */ getCurrentDateTime),
 /* harmony export */   getInitialCardData: () => (/* binding */ getInitialCardData),
+/* harmony export */   getObjectId: () => (/* binding */ getObjectId),
 /* harmony export */   handleSliceError: () => (/* binding */ handleSliceError),
 /* harmony export */   handleSliceSuccess: () => (/* binding */ handleSliceSuccess),
 /* harmony export */   initialColumnData: () => (/* binding */ initialColumnData),
+/* harmony export */   isReadOnlyTask: () => (/* binding */ isReadOnlyTask),
 /* harmony export */   is_admin: () => (/* binding */ is_admin),
 /* harmony export */   is_pro: () => (/* binding */ is_pro),
 /* harmony export */   is_rtl: () => (/* binding */ is_rtl),
@@ -6192,6 +6198,83 @@ const notificationPositions = [{
   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Bottom Right", "gemboards"),
   value: "bottom-right"
 }];
+
+//  Get the current project ID that the logged-in user has permission for.
+//  Looks for an object permission of type "project" associated with the current user.
+
+const getObjectId = () => {
+  // Find a permission object of type "project" for the current user
+  const projectPermission = window?.GemBoardsGlobal?.object_permissions?.find(perm => perm.user_id === Number(window?.GemBoardsGlobal?.current_user_id) && perm.object_type === "project");
+  // Return the object ID if found, else return null
+  return projectPermission?.object_id || null;
+};
+
+// Check if the current user has permission to update a project.
+// Users with global "manage_gemboards" permission can always update.
+// Otherwise, check if the user has an "update_projects" permission for this project.
+const canUpdateProject = () => {
+  // Get the current project ID
+  const objectId = Number(getObjectId());
+  // If user has global manage permission, allow update
+  if (window?.GemBoardsGlobal?.current_user_can?.manage_gemboards) {
+    return true;
+  }
+  // Check if the user has "update_projects" permission for this project
+  const userPermissionObj = window?.GemBoardsGlobal?.object_permissions?.find(perm => perm.user_id === Number(window?.GemBoardsGlobal?.current_user_id) && perm.object_id === objectId && perm.permissions?.includes("update_projects"));
+  // Return true if permission exists, otherwise false
+  return Boolean(userPermissionObj);
+};
+
+// Check if the current user has permission to manage tasks.
+// Users with global "manage_gemboards" permission can always manage tasks.
+// Otherwise, check if the user has "manage_tasks" permission for this project.
+const canUpdateTask = () => {
+  // Get the current project ID
+  const objectId = Number(getObjectId());
+  if (!objectId) return false;
+  // If user has global manage permission, allow update
+  if (window?.GemBoardsGlobal?.current_user_can?.manage_gemboards) {
+    return true;
+  }
+  // Check if the user has "manage_task" permission for this project
+  const userPermissionObj = window?.GemBoardsGlobal?.object_permissions?.find(perm => perm.user_id === Number(window?.GemBoardsGlobal?.current_user_id) && perm.object_id === objectId && perm.permissions?.includes("manage_tasks"));
+  // Return true if permission exists, otherwise false
+  return Boolean(userPermissionObj);
+};
+const canUpdateComment = () => {
+  // Get the current project ID
+  const objectId = Number(getObjectId());
+  // If user has global manage permission, allow update
+  if (window?.GemBoardsGlobal?.current_user_can?.manage_gemboards) {
+    return true;
+  }
+  // Check if the user has "allow_comments" permission for this project
+  const userPermissionObj = window?.GemBoardsGlobal?.object_permissions?.find(perm => perm.user_id === Number(window?.GemBoardsGlobal?.current_user_id) && perm.object_id === objectId && perm.permissions?.includes("allow_comments"));
+  // Return true if permission exists, otherwise false
+  return Boolean(userPermissionObj);
+};
+const isReadOnlyTask = () => {
+  const canUpdate = canUpdateTask();
+  // If user can update, not read-only (false); otherwise, read-only (true)
+  return canUpdate === true ? false : true;
+};
+
+// Check if the current user has permission to manage stage.
+// Users with global "manage_gemboards" permission can always manage stage.
+// Otherwise, check if the user has "manage_stage" permission for this project.
+const canUpdateStage = () => {
+  // Get the current project ID
+  const objectId = Number(getObjectId());
+  if (!objectId) return false;
+  // If user has global manage permission, allow update
+  if (window?.GemBoardsGlobal?.current_user_can?.manage_gemboards) {
+    return true;
+  }
+  // Check if the user has "manage_stage" permission for this project
+  const userPermissionObj = window?.GemBoardsGlobal?.object_permissions?.find(perm => perm.user_id === Number(window?.GemBoardsGlobal?.current_user_id) && perm.object_id === objectId && perm.permissions?.includes("manage_stages"));
+  // Return true if permission exists, otherwise false
+  return Boolean(userPermissionObj);
+};
 
 /***/ }),
 
@@ -136280,4 +136363,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /******/ })()
 ;
-//# sourceMappingURL=admin.0.1.0.js.map
+//# sourceMappingURL=admin.0.1.2.js.map

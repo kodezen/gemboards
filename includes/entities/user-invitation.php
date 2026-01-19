@@ -9,7 +9,7 @@ use GemBoards\Utils\Helper;
 
 class UserInvitation extends AbstractEntity {
 
-	protected string $table = 'gemboards_user_invitations';
+	protected string $table       = 'gemboards_user_invitations';
 	protected string $object_type = 'user_invitation';
 
 	protected array $data = [

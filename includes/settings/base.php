@@ -37,6 +37,10 @@ class Base {
 					'member'  => true,
 					'manager' => true,
 				],
+				'manage_stages'   => [
+					'member'  => false,
+					'manager' => true,
+				],
 				'allow_comments'  => [
 					'member'  => true,
 					'manager' => true,
@@ -66,7 +70,7 @@ class Base {
 	public static function save_settings( array $form_data = [] ): bool {
 		$default_data  = self::get_settings_default_data();
 		$saved_data    = self::get_settings_saved_data();
-		$settings_data = wp_parse_args( $saved_data, $default_data );
+		$settings_data = array_replace_recursive( $default_data, $saved_data );
 		if ( $form_data ) {
 			$settings_data = wp_parse_args( $form_data, $settings_data );
 		}

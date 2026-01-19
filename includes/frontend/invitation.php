@@ -14,18 +14,20 @@ class Invitation {
 
 	public static function init() {
 		$self = new self();
-		add_filter( 'init', [ $self, 'render_invitation_form' ] );
-		add_action( 'admin_post_gemboards_invite_registration', [ $self, 'new_user_registration' ] );
-		add_action( 'admin_post_nopriv_gemboards_invite_registration', [ $self, 'new_user_registration' ] );
+		add_filter( 'init', array( $self, 'render_invitation_form' ) );
+		add_action( 'admin_post_gemboards_invite_registration', array( $self, 'new_user_registration' ) );
+		add_action( 'admin_post_nopriv_gemboards_invite_registration', array( $self, 'new_user_registration' ) );
 	}
 
 	public function render_invitation_form() {
-		$is_invitation = isset( $_GET['gemboards_invitation'] ) && Helper::string_to_bool( sanitize_text_field( $_GET['gemboards_invitation'] ) );
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- We're just rendering a form.
+		$is_invitation = isset( $_GET['gemboards_invitation'] ) && Helper::string_to_bool( sanitize_text_field( wp_unslash( $_GET['gemboards_invitation'] ) ) );
 		if ( ! $is_invitation ) {
 			return;
 		}
 
-		$hash = isset( $_GET['hash'] ) ? sanitize_text_field( $_GET['hash'] ) : '';
+		$hash = isset( $_GET['hash'] ) ? sanitize_text_field( wp_unslash($_GET['hash']) ) : '';
+		// phpcs:enable
 		if ( empty( $hash ) ) {
 			return;
 		}
@@ -35,64 +37,112 @@ class Invitation {
 			wp_die( esc_html__( 'Invalid invitation link.', 'gemboards' ) );
 		}
 
+		wp_enqueue_style( 'gemboards-app-style', GEMBOARDS_ASSETS_URI . 'css/new-user-registration.css', array(), filemtime( GEMBOARDS_ASSETS_DIR_PATH . 'css/new-user-registration.css' ) );
+
 		$invitation = Helper::get_user_invitation( $invitation_id );
 
-		Helper::get_template( 'new-user-registration.php', [
-			'invitation' => $invitation
-		] );
+		Helper::get_template(
+			'new-user-registration.php',
+			array(
+				'invitation' => $invitation,
+			)
+		);
 		exit;
 	}
 
 	public function new_user_registration() {
-		$hash             = sanitize_text_field( $_POST['hash'] );
-		$firstname        = sanitize_text_field( $_POST['firstname'] );
-		$lastname         = sanitize_text_field( $_POST['lastname'] );
-		$password         = sanitize_text_field( $_POST['password'] );
-		$confirm_password = sanitize_text_field( $_POST['confirm_password'] );
+		$hash             = sanitize_text_field( wp_unslash( $_POST['hash'] ?? '' ) );
+		$nonce            = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
+		$firstname        = sanitize_text_field( wp_unslash( $_POST['firstname'] ?? '' ) );
+		$lastname         = sanitize_text_field( wp_unslash( $_POST['lastname'] ?? '' ) );
+		$password         = sanitize_text_field( wp_unslash( $_POST['password'] ?? '' ) );
+		$confirm_password = sanitize_text_field( wp_unslash( $_POST['confirm_password'] ?? '' ) );
+
+		if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'gemboards_invite_registration_nonce' ) ) {
+			wp_die(
+				esc_html__( 'Invalid nonce.', 'gemboards' ),
+				esc_html__( 'Form nonce error', 'gemboards' ),
+				array(
+					'back_link' => true,
+				)
+			);
+		}
 
 		if ( empty( $hash ) ) {
-			wp_die( esc_html__( 'Invalid invitation link.', 'gemboards' ), esc_html__( 'Field error', 'gemboards' ), [
-				'back_link' => true
-			] );
+			wp_die(
+				esc_html__( 'Invalid invitation link.', 'gemboards' ),
+				esc_html__( 'Field error', 'gemboards' ),
+				array(
+					'back_link' => true,
+				)
+			);
 		}
 		if ( empty( $firstname ) ) {
-			wp_die( esc_html__( 'First name is required.', 'gemboards' ), esc_html__( 'Field error', 'gemboards' ), [
-				'back_link' => true
-			] );
+			wp_die(
+				esc_html__( 'First name is required.', 'gemboards' ),
+				esc_html__( 'Field error', 'gemboards' ),
+				array(
+					'back_link' => true,
+				)
+			);
 		}
 		if ( empty( $lastname ) ) {
-			wp_die( esc_html__( 'Last name is required.', 'gemboards' ), esc_html__( 'Field error', 'gemboards' ), [
-				'back_link' => true
-			] );
+			wp_die(
+				esc_html__( 'Last name is required.', 'gemboards' ),
+				esc_html__( 'Field error', 'gemboards' ),
+				array(
+					'back_link' => true,
+				)
+			);
 		}
 		if ( empty( $password ) ) {
-			wp_die( esc_html__( 'Password is required.', 'gemboards' ), esc_html__( 'Field error', 'gemboards' ), [
-				'back_link' => true
-			] );
+			wp_die(
+				esc_html__( 'Password is required.', 'gemboards' ),
+				esc_html__( 'Field error', 'gemboards' ),
+				array(
+					'back_link' => true,
+				)
+			);
 		}
 		if ( empty( $confirm_password ) ) {
-			wp_die( esc_html__( 'Confirm password is required.', 'gemboards' ), esc_html__( 'Field error', 'gemboards' ), [
-				'back_link' => true
-			] );
+			wp_die(
+				esc_html__( 'Confirm password is required.', 'gemboards' ),
+				esc_html__( 'Field error', 'gemboards' ),
+				array(
+					'back_link' => true,
+				)
+			);
 		}
 		if ( $password !== $confirm_password ) {
-			wp_die( esc_html__( 'Password & Confirmation password did not match.', 'gemboards' ), esc_html__( 'Field error', 'gemboards' ), [
-				'back_link' => true
-			] );
+			wp_die(
+				esc_html__( 'Password & Confirmation password did not match.', 'gemboards' ),
+				esc_html__( 'Field error', 'gemboards' ),
+				array(
+					'back_link' => true,
+				)
+			);
 		}
 
 		$invitation_id = Helper::get_invitation_id_from_hash( $hash );
 		if ( ! $invitation_id ) {
-			wp_die( esc_html__( 'Invalid invitation link.', 'gemboards' ), esc_html__( 'Session error', 'gemboards' ), [
-				'back_link' => true
-			] );
+			wp_die(
+				esc_html__( 'Invalid invitation link.', 'gemboards' ),
+				esc_html__( 'Session error', 'gemboards' ),
+				array(
+					'back_link' => true,
+				)
+			);
 		}
 
 		$invitation = Helper::get_user_invitation( $invitation_id );
 		if ( ! $invitation ) {
-			wp_die( esc_html__( 'Invalid invitation link.', 'gemboards' ), esc_html__( 'Session error', 'gemboards' ), [
-				'back_link' => true
-			] );
+			wp_die(
+				esc_html__( 'Invalid invitation link.', 'gemboards' ),
+				esc_html__( 'Session error', 'gemboards' ),
+				array(
+					'back_link' => true,
+				)
+			);
 		}
 
 		$email         = $invitation->get_email();
@@ -104,21 +154,31 @@ class Invitation {
 			$counter ++;
 		}
 
-		$user_id = wp_insert_user( [
-			'user_login'   => $username,
-			'user_email'   => $email,
-			'user_pass'    => $password,
-			'role'         => 'subscriber',
-			'display_name' => $firstname . ' ' . $lastname,
-			'first_name'   => $firstname,
-			'last_name'    => $lastname,
-		] );
+		$user_id = wp_insert_user(
+			array(
+				'user_login'   => $username,
+				'user_email'   => $email,
+				'user_pass'    => $password,
+				'role'         => 'subscriber',
+				'display_name' => $firstname . ' ' . $lastname,
+				'first_name'   => $firstname,
+				'last_name'    => $lastname,
+			)
+		);
 		if ( is_wp_error( $user_id ) ) {
-			wp_die( esc_html( sprintf(
-			// translators: %s: error message
-				__( 'Registration failed: %s', 'gemboards' ), $user_id->get_error_message() ) ), esc_html__( 'Registration error', 'gemboards' ), [
-				'back_link' => true
-			] );
+			wp_die(
+				esc_html(
+					sprintf(
+					// translators: %s: error message
+						__( 'Registration failed: %s', 'gemboards' ),
+						$user_id->get_error_message()
+					)
+				),
+				esc_html__( 'Registration error', 'gemboards' ),
+				array(
+					'back_link' => true,
+				)
+			);
 		}
 
 		$role = new Role();
@@ -137,5 +197,4 @@ class Invitation {
 		wp_set_auth_cookie( $user_id, true );
 		wp_safe_redirect( home_url( Helper::get_settings( 'path', '' ) ) );
 	}
-
 }

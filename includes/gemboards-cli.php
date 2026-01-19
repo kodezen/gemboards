@@ -109,7 +109,7 @@ class GemboardsCLI {
 				$sprints = [];
 				if ( 'scrum' === $board->get_board_type() && Helper::has_pro() ) {
 					$sprints = Sprint::factory()->with( [
-						'board_id' => $board->get_id()
+						'board_id' => $board->get_id(),
 					] )->create( max( absint( $cards_count / 4 ), 1 ) );
 					$sprints = array_map( fn( $sprint ) => $sprint->get_id(), $sprints );
 					$sprints = [ 0, ... $sprints ];
@@ -117,13 +117,13 @@ class GemboardsCLI {
 				$column_ids = array_map( fn( $column ) => $column->get_id(), $board->get_columns() );
 
 				Card::factory()
-				    ->with( [
-					    'board_id'  => $board->get_id(),
-					    'assignees' => $assignees,
-					    'sprint_id' => 'scrum' === $board->get_board_type() ? $sprints[ array_rand( $sprints ) ] : 0,
-					    'column_id' => $column_ids[ array_rand( $column_ids ) ],
-				    ] )
-				    ->create( $cards_count );
+					->with( [
+						'board_id'  => $board->get_id(),
+						'assignees' => $assignees,
+						'sprint_id' => 'scrum' === $board->get_board_type() ? $sprints[ array_rand( $sprints ) ] : 0,
+						'column_id' => $column_ids[ array_rand( $column_ids ) ],
+					] )
+					->create( $cards_count );
 			}
 		}
 

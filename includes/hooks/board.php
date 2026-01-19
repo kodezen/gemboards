@@ -2,6 +2,11 @@
 
 namespace GemBoards\hooks;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+} // if accessed directly, exit
+
+
 class Board {
 
 	public static function init() {
@@ -15,14 +20,14 @@ class Board {
 			add_action( "gemboards/$object_type/deleted", [ $self, 'clear_cache' ] );
 		}
 
-		add_action( "gemboards/sprint/after/object_save", [ $self, 'clear_cache_sprints' ] );
-		add_action( "gemboards/sprint/deleted", [ $self, 'clear_cache_sprints' ] );
+		add_action( 'gemboards/sprint/after/object_save', [ $self, 'clear_cache_sprints' ] );
+		add_action( 'gemboards/sprint/deleted', [ $self, 'clear_cache_sprints' ] );
 
-		add_action( "gemboards/task_checklist_group/after/object_save", [ $self, 'clear_cache_checklist_group' ] );
-		add_action( "gemboards/task_checklist_group/deleted", [ $self, 'clear_cache_checklist_group' ] );
+		add_action( 'gemboards/task_checklist_group/after/object_save', [ $self, 'clear_cache_checklist_group' ] );
+		add_action( 'gemboards/task_checklist_group/deleted', [ $self, 'clear_cache_checklist_group' ] );
 
-		add_action( "gemboards/task_checklist/after/object_save", [ $self, 'clear_cache_checklist' ] );
-		add_action( "gemboards/task_checklist/deleted", [ $self, 'clear_cache_checklist' ] );
+		add_action( 'gemboards/task_checklist/after/object_save', [ $self, 'clear_cache_checklist' ] );
+		add_action( 'gemboards/task_checklist/deleted', [ $self, 'clear_cache_checklist' ] );
 	}
 
 	public function clear_cache() {

@@ -86,6 +86,7 @@ class Tasks extends AbstractAjaxHandler {
 		}
 
 		global $wpdb;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 		$cards = $wpdb->get_results(
 			$wpdb->prepare( "
 				SELECT
@@ -111,6 +112,7 @@ class Tasks extends AbstractAjaxHandler {
 				WHERE
 				  a.user_id = %d", $user_id )
 		);
+		// phpcs:enable
 
 		$upcoming    = [];
 		$overdue     = [];
@@ -253,8 +255,7 @@ class Tasks extends AbstractAjaxHandler {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 
-		$file     = $_FILES['file'];
-		$uploaded = wp_handle_upload( $file, [ 'test_form' => false ] );
+		$uploaded = wp_handle_upload( $_FILES['file'], [ 'test_form' => false ] );
 
 		if ( isset( $uploaded['error'] ) ) {
 			wp_send_json_error( [ 'message' => $uploaded['error'] ], 500 );
@@ -289,7 +290,7 @@ class Tasks extends AbstractAjaxHandler {
 				'message' => sprintf(
 				// translators: %s is the actual error message.
 					__( 'Failed to upload: %s', 'gemboards' ), $e->getMessage()
-				)
+				),
 			] );
 		}
 	}

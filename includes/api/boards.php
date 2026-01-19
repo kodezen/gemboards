@@ -2,23 +2,21 @@
 
 namespace GemBoards\API;
 
-use WP_REST_Request;
 use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Classes\PermissionResolver;
 use GemBoards\Collections\BoardCollection;
-use GemBoards\Collections\RoleCollection;
 use GemBoards\Entities\Board;
 use GemBoards\Entities\Column;
+use GemBoards\Utils\Helper;
+use GemBoardsPro\Collections\SprintCollection;
+use WP_Error;
+use WP_REST_Controller;
+use WP_REST_Request;
+use WP_REST_Server;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
-use WP_REST_Controller;
-use WP_REST_Server;
-use WP_Error;
-use GemBoards\Utils\Helper;
-use GemBoardsPro\Collections\SprintCollection;
 
 class Boards extends WP_REST_Controller {
 
@@ -38,7 +36,28 @@ class Boards extends WP_REST_Controller {
 				'callback'            => [ $this, 'get_items' ],
 				'permission_callback' => function () {
 					if ( ! current_user_can( 'read' ) ) {
-						return new \WP_Error(
+						return new WP_Error(
+							'rest_forbidden_context',
+							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
+							array( 'status' => rest_authorization_required_code() )
+						);
+					}
+
+					return true;
+				},
+				'args'                => [],
+			],
+		);
+
+		register_rest_route(
+			$this->namespace,
+			'/favourite-boards',
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_favourite_boards' ],
+				'permission_callback' => function () {
+					if ( ! current_user_can( 'read' ) ) {
+						return new WP_Error(
 							'rest_forbidden_context',
 							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
 							array( 'status' => rest_authorization_required_code() )
@@ -59,8 +78,8 @@ class Boards extends WP_REST_Controller {
 				'callback'            => [ $this, 'get_item' ],
 				'permission_callback' => function ( WP_REST_Request $request ): bool {
 					return current_user_can( 'read' ) && PermissionResolver::can( 'view_projects', [
-							'board_id' => $request->get_param( 'id' ),
-						] );
+						'board_id' => $request->get_param( 'id' ),
+					] );
 				},
 				'args'                => [
 					'id'           => [
@@ -89,7 +108,6 @@ class Boards extends WP_REST_Controller {
 		);
 	}
 
-
 	// phpcs:disable Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClass
 	public function get_items( $request ) {
 		$boards = BoardCollection::get_boards_for_user();
@@ -101,6 +119,45 @@ class Boards extends WP_REST_Controller {
 
 		return rest_ensure_response( $items );
 	} //phpcs:enable
+
+	public function get_favourite_boards() {
+		$user_id      = get_current_user_id();
+		$cache_group  = 'gemboards_favourite_boards';
+		$last_changed = wp_cache_get_last_changed( $cache_group );
+		$cache_key    = "get_favourite_boards_$last_changed:$user_id";
+		$has_cache    = wp_cache_get( $cache_key, $cache_group );
+		if ( false !== $has_cache ) {
+			return rest_ensure_response( $has_cache );
+		}
+
+		global $wpdb;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+		$favourite_boards = $wpdb->get_results(
+			$wpdb->prepare("SELECT
+					fb.id AS favourite_id,
+					b.id AS board_id,
+					b.project_id,
+					b.folder_id,
+					b.board_type AS board_type,
+					b.title,
+					b.icon_color AS color,
+					b.created_at
+				FROM
+					{$wpdb->prefix}gemboards_favourite_boards fb
+					INNER JOIN {$wpdb->prefix}gemboards_boards b ON b.id = fb.board_id
+				WHERE
+					fb.user_id = %d", get_current_user_id()), ARRAY_A
+		); // phpcs:enable
+		$favourite_boards = array_map( fn ( $item ) => array_merge($item, [
+			'favourite_id' => (int) $item['favourite_id'],
+			'board_id'     => (int) $item['board_id'],
+			'project_id'   => (int) $item['project_id'],
+			'folder_id'    => (int) $item['folder_id'],
+		]), $favourite_boards);
+		wp_cache_set($cache_key, $favourite_boards, $cache_group);
+
+		return rest_ensure_response($favourite_boards);
+	}
 
 	public function get_item( $request ) {
 		$board_id = (int) $request->get_param( 'id' );
@@ -147,7 +204,7 @@ class Boards extends WP_REST_Controller {
 			'assignee_ids' => $request->get_param( 'assignee_ids' ),
 			'page'         => $current_page,
 		] ) );
-		$cache_group  = "gemboards_single_board_api";
+		$cache_group  = 'gemboards_single_board_api';
 
 		/** @var Column[] $columns */
 		$columns = $board->get_columns();
@@ -219,7 +276,7 @@ class Boards extends WP_REST_Controller {
 
 			$search = $request->get_param( 'search' );
 			if ( ! empty( $search ) ) {
-				$card_query .= $wpdb->prepare( " AND (post.post_title LIKE %s AND post.post_content LIKE %s)", "%$search%", "%$search%" );
+				$card_query .= $wpdb->prepare( ' AND (post.post_title LIKE %s AND post.post_content LIKE %s)', "%$search%", "%$search%" );
 			}
 
 			$assignee_ids     = [];
@@ -233,6 +290,7 @@ class Boards extends WP_REST_Controller {
 			if ( ! empty( $assignee_ids ) ) {
 				$assignee_ids_formatter = implode( ',', array_fill( 0, count( $assignee_ids ), '%d' ) );
 				if ( $has_not_assigned ) {
+					// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- We're using dynamic numbers of format specifiers here.
 					$card_query .= $wpdb->prepare( " AND (
 					EXISTS (
 						SELECT
@@ -254,7 +312,9 @@ class Boards extends WP_REST_Controller {
 						LIMIT 1
 					)
 				)", ...$assignee_ids );
+					// phpcs:enable
 				} else {
+					// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- We're using dynamic numbers of format specifiers here.
 					$card_query .= $wpdb->prepare( " AND (
 					EXISTS (
 						SELECT
@@ -267,28 +327,38 @@ class Boards extends WP_REST_Controller {
 						LIMIT 1
 					)
 				)", ...$assignee_ids );
+					// phpcs:enable
 				}
 			}
 
-			$per_page    = 15 * count( $columns );
-			$offset      = $per_page * ( $current_page - 1 );
-			$total_cards = $wpdb->get_var( str_replace( "card.*, post.post_title, post.post_content", "COUNT(card.id)", $card_query ) );
+			$per_page = 15 * count( $columns );
+			$offset   = $per_page * ( $current_page - 1 );
+			// phpcs:disable PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.PreparedSQL.NotPrepared -- We're using prepared statements here, `$card_query` is already prepared above.
+			$total_cards = $wpdb->get_var( str_replace( 'card.*, post.post_title, post.post_content', 'COUNT(card.id)', $card_query ) );
+			// phpcs:enable
 			$total_cards = absint( $total_cards );
 			$total_pages = ceil( $total_cards / $per_page );
 			$pagination  = [
 				'per_page'     => $per_page,
 				'total'        => $total_cards,
 				'current_page' => $current_page,
-				'total_pages'  => $total_pages
+				'total_pages'  => $total_pages,
 			];
 			wp_cache_set( $pagination_cache_key, $pagination, $cache_group );
 			$response['pagination'] = $pagination;
 
-			$columns_cards_count_list = $wpdb->get_results( str_replace( "card.*, post.post_title, post.post_content", "column_id, COUNT(*) AS cards", $card_query . ( 'scrum' === $board->get_board_type() ? ' AND sprint_id != 0' : '' ) . ' GROUP BY column_id' ) );
+			$board_type = $board->get_board_type();
+
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.PreparedSQL.NotPrepared -- We're preparing the query above, and here we're just replacing parts of the SQL query with some static values.
+			$columns_cards_count_list = $wpdb->get_results( str_replace( 'card.*, post.post_title, post.post_content', 'column_id, COUNT(*) AS cards', $card_query . ( 'scrum' === $board_type ? ' AND sprint_id != 0' : '' ) . ' GROUP BY column_id' ) );
+			// phpcs:enable
 			wp_cache_set( $columns_cards_count_cache_key, $columns_cards_count_list, $cache_group );
 
-			$card_query   .= $wpdb->prepare( " ORDER BY sort_order LIMIT %d, %d", $offset, $per_page );
+			$card_query .= $wpdb->prepare( ' ORDER BY sort_order LIMIT %d, %d', $offset, $per_page );
+
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared -- we've prepared the $card_query above, and here we're just executing the query.
 			$card_objects = $wpdb->get_results( $card_query );
+			// phpcs:enable
 			wp_cache_set( $cards_cache_key, $card_objects, $cache_group );
 		}
 
@@ -343,6 +413,7 @@ class Boards extends WP_REST_Controller {
 			$assignees_cache_key    = "card_assignees_$card_ids_cache_key";
 			$assignees              = wp_cache_get( $assignees_cache_key, $cache_group );
 			if ( false === $assignees ) {
+				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- There is no unfinished prepared here.
 				$assignees = $wpdb->get_results(
 					$wpdb->prepare( "
 						SELECT
@@ -356,6 +427,7 @@ class Boards extends WP_REST_Controller {
 							assignee.card_id IN ($all_card_ids_formatter)
 					", ...$all_card_ids )
 				);
+				// phpcs:enable
 				wp_cache_set( $assignees_cache_key, $assignees, $cache_group );
 			}
 
@@ -407,14 +479,16 @@ class Boards extends WP_REST_Controller {
 
 			$response['backlog_cards'] = $backlog_cards;
 			$sprint_cache_key          = "board_sprints_$board_id";
-			$sprint_cache_group        = "gemboards_pro_sprints";
+			$sprint_cache_group        = 'gemboards_pro_sprints';
 			$sprints                   = wp_cache_get( $sprint_cache_key, $sprint_cache_group );
 			if ( false === $sprints ) {
+				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 				$sprints = $wpdb->get_results(
 					$wpdb->prepare( "
 					SELECT * FROM {$wpdb->prefix}gemboards_pro_sprints WHERE is_completed = 0 AND board_id = %d
 				", $board_id )
 				);
+				// phpcs:enable
 				wp_cache_set( $sprint_cache_key, $sprints, $sprint_cache_group );
 			}
 
@@ -429,7 +503,7 @@ class Boards extends WP_REST_Controller {
 					'end_date'     => ! empty( $sprint->end_date ) ? get_date_from_gmt( $sprint->end_date ) : null,
 					'is_active'    => (bool) $sprint->is_active,
 					'is_completed' => (bool) $sprint->is_completed,
-					'cards'        => []
+					'cards'        => [],
 				];
 			}
 			foreach ( $all_card_data as $all_card_datum ) {

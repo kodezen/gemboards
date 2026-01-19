@@ -15,15 +15,15 @@ use GemBoards\Utils\Helper;
 
 class Notification {
 	private ?int $notification_id = null;
-	private ?int $board_id = null;
-	private ?int $task_id = null;
-	private ?int $object_id = null;
+	private ?int $board_id        = null;
+	private ?int $task_id         = null;
+	private ?int $object_id       = null;
 	private string $object_type;
 	private string $event_type;
 	private ?string $message = null;
-	private array $payload = [];
-	private array $to_users = [];
-	private ?int $from_user = null;
+	private array $payload   = [];
+	private array $to_users  = [];
+	private ?int $from_user  = null;
 
 	public function __construct(
 		string $event_type,
@@ -163,14 +163,14 @@ class Notification {
 			'where'    => [
 				[
 					'key'   => 'notification_id',
-					'value' => $this->notification_id
+					'value' => $this->notification_id,
 				],
 				[
 					'key'     => 'to_user_id',
 					'value'   => $ids,
-					'compare' => 'IN'
-				]
-			]
+					'compare' => 'IN',
+				],
+			],
 		] );
 		foreach ( $notified_users->get_results() as $notified_user ) {
 			$notified_user->delete();
@@ -199,9 +199,9 @@ class Notification {
 			'where'    => [
 				[
 					'key'   => 'notification_id',
-					'value' => $this->notification_id
-				]
-			]
+					'value' => $this->notification_id,
+				],
+			],
 		] );
 		foreach ( $notified_users->get_results() as $notified_user ) {
 			$notified_user->delete();

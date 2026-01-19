@@ -26,4 +26,33 @@ class Caching {
 		return 'gemboards_cache_' . $prefix . '_';
 	}
 
+	/**
+	 * Set constants to prevent caching by some plugins.
+	 *
+	 * @param mixed $return Value to return. Previously hooked into a filter.
+	 *
+	 * @return mixed
+	 */
+	public static function set_nocache_constants( $return = true ) {
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true ); // Play nice with WP-Super-Cache.
+		}
+		if ( ! defined( 'DONOTCACHEOBJECT' ) ) {
+			define( 'DONOTCACHEOBJECT', true );
+		}
+		if ( ! defined( 'DONOTCACHEDB' ) ) {
+			define( 'DONOTCACHEDB', true );
+		}
+
+		return $return;
+	}
+
+	/**
+	 * Wrapper for nocache_headers which also disables page caching.
+	 */
+	public static function nocache_headers() {
+		self::set_nocache_constants();
+		nocache_headers();
+	}
+
 }

@@ -11,7 +11,7 @@ use GemBoards\Utils\Helper;
 
 class Project extends AbstractEntity {
 
-	protected string $table = 'gemboards_projects';
+	protected string $table       = 'gemboards_projects';
 	protected string $object_type = 'project';
 
 	protected array $data = [
@@ -26,11 +26,11 @@ class Project extends AbstractEntity {
 		'updated_at'     => '',
 		'settings'       => [
 			'background_type' => 'none',
-			'background'      => ''
-		]
+			'background'      => '',
+		],
 	];
 
-	protected array $folders = [];
+	protected array $folders     = [];
 	protected bool $read_folders = false;
 
 	public static function factory(): ProjectFactory {

@@ -223,6 +223,38 @@ class PermissionResolver {
 			}
 		}
 
+		if ( ! empty( $request['checklist_group_id'] ) ) {
+			$cache_group  = 'gemboards_pro_task_checklist_groups';
+			$last_changed = wp_cache_get_last_changed( $cache_group );
+			$cache_key    = "project_id_from_checklist_group_$request[checklist_group_id]:$last_changed";
+			$project_id   = wp_cache_get( $cache_key, $cache_group );
+
+			if ( false === $project_id ) {
+				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+				$project_id = $wpdb->get_var(
+					$wpdb->prepare( "
+                    SELECT
+						b.project_id
+					FROM
+						{$wpdb->prefix}gemboards_pro_task_checklist_groups cg
+						INNER JOIN {$wpdb->prefix}gemboards_cards c ON c.id = cg.card_id
+						INNER JOIN {$wpdb->prefix}gemboards_boards b ON b.id = c.board_id
+					WHERE
+						cg.id = %d
+                ", (int) $request['checklist_group_id'] )
+				);
+				// phpcs:enable
+
+				if ( $project_id ) {
+					wp_cache_set( $cache_key, $project_id, $cache_group );
+				}
+			}
+
+			if ( $project_id ) {
+				return (int) $project_id;
+			}
+		}
+
 		if ( ! empty( $request['id'] ) ) {
 			$possible_tables = [
 				Helper::BOARDS_TABLE_NAME,

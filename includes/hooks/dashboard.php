@@ -2,6 +2,11 @@
 
 namespace GemBoards\hooks;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+} // if accessed directly, exit
+
+
 class Dashboard {
 
 	public static function init() {

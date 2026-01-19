@@ -8,7 +8,7 @@ use GemBoards\factories\FolderFactory;
 
 class Folder extends AbstractEntity {
 
-	protected string $table = 'gemboards_folders';
+	protected string $table       = 'gemboards_folders';
 	protected string $object_type = 'folder';
 
 	protected array $data = [

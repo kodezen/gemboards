@@ -17,7 +17,7 @@ class CardCollection extends AbstractCollection {
 
 	protected string $order_by = 'id'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
-	protected string $order = 'ASC';
+	protected string $order       = 'ASC';
 	protected string $return_type = Card::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
 	/**
@@ -57,7 +57,7 @@ class CardCollection extends AbstractCollection {
 				[
 					'key'   => 'archived',
 					'value' => 0,
-				]
+				],
 			], $conditions ),
 		] ) )->get_results() ?? [] );
 	}

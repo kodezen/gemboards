@@ -5,7 +5,6 @@ namespace GemBoards\Ajax;
 use GemBoards\Classes\AbstractAjaxHandler;
 use GemBoards\RewriteRules;
 use GemBoards\Settings\Base;
-use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -67,6 +66,12 @@ class Setting extends AbstractAjaxHandler {
 							'admin'   => 'boolean',
 						],
 						'manage_tasks'    => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+						'manage_stages'   => [
 							'guest'   => 'boolean',
 							'member'  => 'boolean',
 							'manager' => 'boolean',

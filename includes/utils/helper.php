@@ -21,18 +21,18 @@ class Helper {
 
 	use DatetimeHelper, Card, Board, Project, Notification, Template;
 
-	const BOARDS_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_boards';
-	const BOARD_CARD_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_cards';
-	const CARD_ASSIGNEES_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_card_assignees';
-	const BOARD_COLUMN_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_columns';
+	const BOARDS_TABLE_NAME            = GEMBOARDS_PLUGIN_SLUG . '_boards';
+	const BOARD_CARD_TABLE_NAME        = GEMBOARDS_PLUGIN_SLUG . '_cards';
+	const CARD_ASSIGNEES_TABLE_NAME    = GEMBOARDS_PLUGIN_SLUG . '_card_assignees';
+	const BOARD_COLUMN_TABLE_NAME      = GEMBOARDS_PLUGIN_SLUG . '_columns';
 	const BOARD_ATTACHMENTS_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_task_attachments';
-	const BOARD_CHECKLISTS_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_task_checklists';
-	const BOARDS_NOTIFICATION_TABLE = GEMBOARDS_PLUGIN_SLUG . '_notifications';
-	const BOARDS_NOTIFIED_USER_TABLE = GEMBOARDS_PLUGIN_SLUG . '_notified_users';
-	const USER_BOARD_IDS_META_KEY = 'gemboards_user_board_ids';
-	const BOARD_TASK_POST_TYPE = 'gemboards_task';
-	const PROJECTS_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_projects';
-	const FOLDERS_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_folders';
+	const BOARD_CHECKLISTS_TABLE_NAME  = GEMBOARDS_PLUGIN_SLUG . '_task_checklists';
+	const BOARDS_NOTIFICATION_TABLE    = GEMBOARDS_PLUGIN_SLUG . '_notifications';
+	const BOARDS_NOTIFIED_USER_TABLE   = GEMBOARDS_PLUGIN_SLUG . '_notified_users';
+	const USER_BOARD_IDS_META_KEY      = 'gemboards_user_board_ids';
+	const BOARD_TASK_POST_TYPE         = 'gemboards_task';
+	const PROJECTS_TABLE_NAME          = GEMBOARDS_PLUGIN_SLUG . '_projects';
+	const FOLDERS_TABLE_NAME           = GEMBOARDS_PLUGIN_SLUG . '_folders';
 
 	const ROLES_TABLE_NAME = GEMBOARDS_PLUGIN_SLUG . '_roles';
 
@@ -202,5 +202,41 @@ class Helper {
 		}
 
 		return substr( $token, 0, $length );
+	}
+
+	/**
+	 * Simple check for validating a URL, it must start with http:// or https://.
+	 * and pass FILTER_VALIDATE_URL validation.
+	 *
+	 * @param string $url to check.
+	 *
+	 * @return bool
+	 */
+	public static function is_valid_url( string $url ): bool {
+
+		// Must start with http:// or https://.
+		/** @noinspection HttpUrlsUsage */
+		if ( 0 !== strpos( $url, 'http://' ) && 0 !== strpos( $url, 'https://' ) ) {
+			return false;
+		}
+
+		// Must pass validation.
+		if ( ! filter_var( $url, FILTER_VALIDATE_URL ) ) {
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Alias for is_valid_url()
+	 *
+	 * @param string $url
+	 *
+	 * @return bool
+	 * @see is_valid_url()
+	 */
+	public static function is_url( string $url ): bool {
+		return self::is_valid_url( $url );
 	}
 }

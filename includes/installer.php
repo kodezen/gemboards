@@ -23,10 +23,12 @@ class Installer {
 	 * @since 0.0.4
 	 */
 	public static function check_version() {
-		$requires_update = version_compare( get_option( 'gemboards_version' ), GEMBOARDS_VERSION, '<' );
+		$gemboards_version = get_option( 'gemboards_version' );
+		$requires_update   = version_compare( $gemboards_version, GEMBOARDS_VERSION, '<' );
 		if ( ! defined( 'IFRAME_REQUEST' ) && $requires_update ) {
 			define( 'GEMBOARDS_UPDATING', true );
 			// Run the installer.
+			Migration::run_migration($gemboards_version);
 			self::install();
 
 			/**

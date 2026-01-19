@@ -53,7 +53,7 @@ class Project extends AbstractAjaxHandler {
 			],
 			'get_project_members'        => [
 				'callback'   => [ $this, 'get_project_members' ],
-				'permission' => 'manage_tasks',
+				'permission' => 'view_projects',
 				'fields'     => [ 'project_id' => 'integer' ],
 			],
 			'add_project_member'         => [
@@ -96,7 +96,7 @@ class Project extends AbstractAjaxHandler {
 	}
 
 	public function create_project( $request ) {
-		if ( ! isset( $request['title'] ) ) {
+		if ( empty( $request['title'] ) ) {
 			wp_send_json_error( [ 'message' => __( 'Project title is required.', 'gemboards' ) ] );
 		}
 
@@ -151,11 +151,11 @@ class Project extends AbstractAjaxHandler {
 			] );
 		}
 
-		if ( ! current_user_can( 'manage_gemboards' ) ) {
+		if ( ! $id ) {
 			$role = new Role();
 			$role->set_object_id( $project->get_id() );
 			$role->set_user_id( $owner );
-			$role->set_role( 'admin' );
+			$role->set_role( 'manager' );
 			$role->save();
 		}
 
@@ -265,13 +265,13 @@ class Project extends AbstractAjaxHandler {
 				'where'    => [
 					[
 						'key'   => 'object_id',
-						'value' => $project_id
+						'value' => $project_id,
 					],
 					[
 						'key'   => 'object_type',
-						'value' => 'project'
-					]
-				]
+						'value' => 'project',
+					],
+				],
 			] ) )->get_results();
 			$invitations = array_map( fn( $invitation ) => [
 				'id'               => $invitation->get_id(),
@@ -281,7 +281,7 @@ class Project extends AbstractAjaxHandler {
 
 			wp_send_json_success( [
 				'roles'       => $roles,
-				'invitations' => $invitations
+				'invitations' => $invitations,
 			] );
 		} catch ( GemboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );
@@ -292,11 +292,11 @@ class Project extends AbstractAjaxHandler {
 	}
 
 	public function add_member( array $payload ) {
-		if ( ! isset( $payload['id'] ) ) {
+		if ( empty( $payload['id'] ) ) {
 			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'gemboards' ) ] );
 		}
 
-		if ( ! isset( $payload['user_id'] ) ) {
+		if ( empty( $payload['user_id'] ) ) {
 			wp_send_json_error( [ 'message' => __( 'User ID is required.', 'gemboards' ) ] );
 		}
 
@@ -327,7 +327,7 @@ class Project extends AbstractAjaxHandler {
 	}
 
 	public function remove_member( array $payload ) {
-		if ( ! isset( $payload['id'] ) ) {
+		if ( empty( $payload['id'] ) ) {
 			wp_send_json_error( [ 'message' => __( 'Role ID is required.', 'gemboards' ) ] );
 		}
 
@@ -350,10 +350,10 @@ class Project extends AbstractAjaxHandler {
 	}
 
 	public function send_new_user_invitation( array $payload ) {
-		if ( ! isset( $payload['project_id'] ) ) {
+		if ( empty( $payload['project_id'] ) ) {
 			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'gemboards' ) ] );
 		}
-		if ( ! isset( $payload['email'] ) ) {
+		if ( empty( $payload['email'] ) ) {
 			wp_send_json_error( [ 'message' => __( 'Email is required.', 'gemboards' ) ] );
 		}
 
@@ -375,9 +375,11 @@ class Project extends AbstractAjaxHandler {
 		$invitation_id = wp_cache_get( $cache_key, $cache_group );
 		if ( false === $invitation_id ) {
 			global $wpdb;
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 			$invitation_id = $wpdb->get_var(
 				$wpdb->prepare( "SELECT id FROM {$wpdb->prefix}gemboards_user_invitations WHERE object_id = %d AND email = %s", $project_id, $email )
 			);
+			// phpcs:enable
 			$invitation_id = absint( $invitation_id );
 			wp_cache_set( $cache_key, $invitation_id, $cache_group );
 		}
@@ -437,7 +439,7 @@ class Project extends AbstractAjaxHandler {
 	}
 
 	public function remove_new_user_invitation( array $payload ) {
-		if ( ! isset( $payload['id'] ) ) {
+		if ( empty( $payload['id'] ) ) {
 			wp_send_json_error( [ 'message' => __( 'Invitation ID is required.', 'gemboards' ) ] );
 		}
 		$invitation = Helper::get_user_invitation( $payload['id'] );
@@ -458,6 +460,12 @@ class Project extends AbstractAjaxHandler {
 	private function get_email_body( array $args ) {
 		ob_start();
 		Helper::get_template( 'emails/new-user-invitation.php', $args );
+		$invitation_content = ob_get_clean();
+
+		ob_start();
+		Helper::get_template( 'emails/template.php', [
+			'content' => $invitation_content,
+		] );
 
 		return ob_get_clean();
 	}
@@ -479,7 +487,7 @@ class Project extends AbstractAjaxHandler {
 			$project->delete();
 
 			global $wpdb;
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clearing cach through entity class's `clear_cache` method.
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clearing cach through entity class's `clear_cache` method and there is no unfinished prepare.
 			$wpdb->query(
 				$wpdb->prepare(
 					"DELETE FROM {$wpdb->prefix}gemboards_roles WHERE object_id = %d AND object_type = 'project'", $id
@@ -493,9 +501,9 @@ class Project extends AbstractAjaxHandler {
 				'where'    => [
 					[
 						'key'   => 'project_id',
-						'value' => $id
-					]
-				]
+						'value' => $id,
+					],
+				],
 			] ) )->get_results();
 			$cards     = ( new CardCollection( [
 				'per_page' => - 1,
@@ -503,9 +511,9 @@ class Project extends AbstractAjaxHandler {
 					[
 						'key'     => 'board_id',
 						'value'   => $board_ids,
-						'compare' => 'IN'
-					]
-				]
+						'compare' => 'IN',
+					],
+				],
 			] ) )->get_results();
 
 			$task_ids            = array_map( fn( $card ) => $card->get_task_id(), $cards );

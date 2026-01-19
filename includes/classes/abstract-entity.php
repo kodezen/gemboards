@@ -3,13 +3,13 @@
 namespace GemBoards\Classes;
 
 use Exception;
-use stdClass;
-use Throwable;
-use WP_Error;
 use GemBoards\Classes\Exception\GemboardsException;
 use GemBoards\classes\exception\GemboardsNotFoundException;
 use GemBoards\Utils\Caching;
 use GemBoards\Utils\Helper;
+use stdClass;
+use Throwable;
+use WP_Error;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -339,7 +339,7 @@ abstract class AbstractEntity {
 		}
 
 		if ( $this->wpdb->last_error ) {
-			throw new GemboardsException( $this->wpdb->last_error, 'db-error-insert-record' );
+			throw new GemboardsException( esc_html($this->wpdb->last_error), 'db-error-insert-record' );
 		}
 	}
 
@@ -451,10 +451,10 @@ abstract class AbstractEntity {
 		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$raw_meta_data = $this->wpdb->get_results(
 			$this->wpdb->prepare(
-				"SELECT %i as meta_id, meta_key, meta_value
+				'SELECT %i as meta_id, meta_key, meta_value
 				FROM %i
 				WHERE %i = %d
-				ORDER BY %i",
+				ORDER BY %i',
 				$db_info['meta_id_field'],
 				$db_info['table'],
 				$db_info['object_id_field'],
@@ -580,11 +580,11 @@ abstract class AbstractEntity {
 
 		if ( ! $this->get_id() ) {
 			throw new GemboardsException(
-				sprintf(
+				esc_html(sprintf(
 				/* translators: %s: Data object type. */
 					__( 'ID is not set for %s.', 'gemboards' ),
 					$this->object_type
-				),
+				)),
 				'read-error-no-id',
 				null,
 				400
@@ -601,7 +601,6 @@ abstract class AbstractEntity {
 			 *       As complex object like order returns metadata props from
 			 *       read_data, and metadata caching handled by WP core.
 			 *       This will resolve the issue with AbstractCollection::_prime_item_caches method.
-			 * @see AbstractCollection::_prime_item_caches
 			 */
 			$data = $this->read_data();
 			wp_cache_set( $this->get_id(), $data, $this->cache_group );
@@ -630,18 +629,18 @@ abstract class AbstractEntity {
 	 * @throws GemboardsException
 	 */
 	protected function read_data(): array {
-		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter - That's already well-prepared.
 		$data = $this->wpdb->get_row( $this->wpdb->prepare( "SELECT * FROM $this->table WHERE $this->primary_key = %d LIMIT 1;", $this->get_id() ), ARRAY_A );
-		// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:enable
 
 		if ( ! $data ) {
 			if ( $this->wpdb->last_error ) {
 				/* translators: %s: Error message. */
-				throw new GemboardsException( sprintf( __( 'Error reading data from database. Error: %s', 'gemboards' ), $this->wpdb->last_error ), 'db-read-error', [ 'id' => $this->get_id() ], 500 );
+				throw new GemboardsException( esc_html(sprintf( __( 'Error reading data from database. Error: %s', 'gemboards' ), $this->wpdb->last_error )), 'db-read-error', [ 'id' => esc_html($this->get_id()) ], 500 );
 			}
 
 			/* translators: %s: Data object type. */
-			throw new GemboardsNotFoundException( sprintf( __( 'Data (%s) not found.', 'gemboards' ), $this->object_type ), [ 'id' => $this->get_id() ] );
+			throw new GemboardsNotFoundException( esc_html(sprintf( __( 'Data (%s) not found.', 'gemboards' ), $this->object_type )), [ 'id' => esc_html($this->get_id()) ] );
 		}
 
 		return $data;
@@ -667,7 +666,7 @@ abstract class AbstractEntity {
 		$this->wpdb->update( $this->table, $data, [ $this->primary_key => $this->get_id() ], $format, [ '%d' ] );
 
 		if ( $this->wpdb->last_error ) {
-			throw new GemboardsException( $this->wpdb->last_error, 'db-error-update-record' );
+			throw new GemboardsException( esc_html($this->wpdb->last_error), 'db-error-update-record' );
 		}
 
 		$this->apply_changes();
@@ -711,7 +710,7 @@ abstract class AbstractEntity {
 			$this->set_id( 0 );
 
 			if ( $this->wpdb->last_error ) {
-				throw new GemboardsException( $this->wpdb->last_error, 'db-error-delete-record' );
+				throw new GemboardsException( esc_html($this->wpdb->last_error), 'db-error-delete-record' );
 			}
 
 			/**
@@ -776,9 +775,9 @@ abstract class AbstractEntity {
 		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$object_meta_ids = $this->wpdb->get_col(
 			$this->wpdb->prepare(
-				"SELECT %i as meta_id
+				'SELECT %i as meta_id
 			FROM %i
-			WHERE %i = %d;",
+			WHERE %i = %d;',
 				$db_info['meta_id_field'],
 				$db_info['table'],
 				$db_info['object_id_field'],
@@ -1465,9 +1464,9 @@ abstract class AbstractEntity {
 		}
 
 		$has_setter_or_getter = is_callable( [ $this, 'set_' . ltrim( $key, '_' ) ] ) || is_callable( [
-				$this,
-				'get_' . ltrim( $key, '_' ),
-			] );
+			$this,
+			'get_' . ltrim( $key, '_' ),
+		] );
 
 		if ( ! $has_setter_or_getter ) {
 			return false;
@@ -1513,10 +1512,12 @@ abstract class AbstractEntity {
 		}
 
 		if ( 'view' === $context ) {
+			// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Here we're using dynamic hook name and the prefix starts with the plugin slug "gemboards/"
 			/**
 			 * @ignore Ignore from Hook parser.
 			 */
 			$value = apply_filters( $this->get_hook_prefix( $key ), $value, $this );
+			// phpcs:enable
 		}
 
 		return $value;
@@ -1532,10 +1533,12 @@ abstract class AbstractEntity {
 		$values = array_values( wp_list_pluck( $data, 'value' ) );
 
 		if ( 'view' === $context ) {
+			// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Here we're using dynamic hook name and the prefix starts with the plugin slug "gemboards/"
 			/**
 			 * @ignore Ignore from Hook parser.
 			 */
 			$values = apply_filters( $this->get_hook_prefix( $key ), $values, $this );
+			// phpcs:enable
 		}
 
 		return $values;
@@ -1772,10 +1775,12 @@ abstract class AbstractEntity {
 			$value = array_key_exists( $prop, $this->changes ) ? $this->changes[ $prop ] : $this->data[ $prop ];
 
 			if ( 'view' === $context ) {
+				// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Here we're using dynamic hook prefix and the prefix starts with the plugin slug "gemboards/"
 				/**
 				 * @ignore Ignore from Hook parser.
 				 */
 				$value = apply_filters( $this->get_hook_prefix( $prop ), $value, $this );
+				// phpcs:enable
 			}
 		}
 
@@ -1876,7 +1881,9 @@ abstract class AbstractEntity {
 	 * @throws GemboardsException Data Exception.
 	 */
 	protected function error( string $code, string $message, int $http_status_code = 400, ?array $data = null, ?Throwable $previous = null ) {
-		throw new GemboardsException( $message, $code, $data, $http_status_code, $previous );
+		// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped
+		throw new GemboardsException( esc_html($message), esc_html($code), $data, esc_html($http_status_code), $previous );
+		// phpcs:enable
 	}
 }
 

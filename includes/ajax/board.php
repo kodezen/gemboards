@@ -8,6 +8,7 @@ use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\BoardCollection;
 use GemBoards\Entities\Card;
 use GemBoards\Entities\Column;
+use GemBoards\Entities\FavouriteBoard;
 use GemBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,9 +16,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Board extends AbstractAjaxHandler {
+
 	public function __construct() {
 		$this->actions = [
-			'create_board' => [
+			'create_board'                    => [
 				'callback'   => [ $this, 'create_board' ],
 				'permission' => 'manage_boards',
 				'fields'     => [
@@ -30,7 +32,7 @@ class Board extends AbstractAjaxHandler {
 					'is_private'       => 'boolean',
 				],
 			],
-			'update_board' => [
+			'update_board'                    => [
 				'callback'   => [ $this, 'update_board' ],
 				'permission' => 'manage_boards',
 				'fields'     => [
@@ -45,42 +47,66 @@ class Board extends AbstractAjaxHandler {
 					'is_private'          => 'boolean',
 				],
 			],
-			'get_board'    => [
+			'get_board'                       => [
 				'callback'   => [ $this, 'get_board' ],
 				'permission' => 'manage_boards',
 				'fields'     => [
 					'id' => 'integer',
 				],
 			],
-			'get_boards'   => [
+			'get_boards'                      => [
 				'callback'   => [ $this, 'get_boards' ],
 				'permission' => 'manage_boards',
 			],
-			'close_board'  => [
+			'close_board'                     => [
 				'callback'   => [ $this, 'close_board' ],
 				'permission' => 'manage_boards',
 				'fields'     => [
 					'id' => 'integer',
 				],
 			],
-			'delete_board' => [
+			'delete_board'                    => [
 				'callback'   => [ $this, 'delete_board' ],
 				'permission' => 'manage_boards',
 				'fields'     => [
 					'id' => 'integer',
 				],
 			],
+			'add_board_to_favourite'          => [
+				'callback' => [ $this, 'add_board_to_favourite' ],
+				'fields'   => [
+					'board_id'   => 'integer',
+					'sort_order' => 'integer',
+				],
+			],
+			'update_favourite_boards_sorting' => [
+				'callback' => [ $this, 'update_favourite_boards_sorting' ],
+				'fields'   => [
+					'favourites' => [
+						[
+							'favourite_id' => 'integer',
+							'sort_order'   => 'integer',
+						],
+					],
+				],
+			],
+			'remove_board_from_favourite'     => [
+				'callback' => [ $this, 'remove_board_from_favourite' ],
+				'fields'   => [
+					'favourite_id' => 'integer',
+				],
+			],
 		];
 	}
 
 	public function create_board( array $payload ) {
-		if ( ! isset( $payload['board_title'] ) ) {
+		if ( empty( $payload['board_title'] ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Board title is required', 'gemboards' ),
 			] );
 		}
 
-		if ( ! isset( $payload['project_id'] ) ) {
+		if ( empty( $payload['project_id'] ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Project id is required', 'gemboards' ),
 			] );
@@ -141,7 +167,7 @@ class Board extends AbstractAjaxHandler {
 				'title'      => 'Done',
 				'color'      => '#22A06B',
 				'sort_order' => 3,
-			]
+			],
 		];
 		foreach ( $columns as $column_data ) {
 			$column = new Column();
@@ -170,13 +196,13 @@ class Board extends AbstractAjaxHandler {
 	}
 
 	public function update_board( array $payload ) {
-		if ( ! isset( $payload['id'] ) ) {
+		if ( empty( $payload['id'] ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Board ID is required.', 'gemboards' ),
 			] );
 		}
 
-		if ( ! isset( $payload['board_title'] ) ) {
+		if ( empty( $payload['board_title'] ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Board Title is required.', 'gemboards' ),
 			] );
@@ -190,7 +216,7 @@ class Board extends AbstractAjaxHandler {
 		$folder_id      = $payload['folder_id'] ?? null;
 		$icon_color     = $payload['board_icon_color'] ?? '';
 		$is_private     = $payload['is_private'] ?? false;
-		$done_column_id = isset( $payload['completed_column_id'] ) ? absint( $payload['completed_column_id'] ) : 0;
+		$done_column_id = ! empty( $payload['completed_column_id'] ) ? absint( $payload['completed_column_id'] ) : 0;
 
 		if ( $project_id ) {
 			$project = Helper::get_project( $project_id );
@@ -265,7 +291,7 @@ class Board extends AbstractAjaxHandler {
 
 		if ( $board->get_completed_column_id() ) {
 			global $wpdb;
-			// update completed cards
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clearing cach via entity class's `clear_cache` method.
 			$wpdb->query(
 				$wpdb->prepare(
 					"UPDATE {$wpdb->prefix}gemboards_cards
@@ -275,7 +301,7 @@ class Board extends AbstractAjaxHandler {
 						column_id = %d
 						AND is_completed = 1 AND archived = 0", $board->get_completed_column_id()
 				)
-			);
+			); // phpcs:enable
 			( new Card() )->clear_cache();
 		}
 
@@ -362,6 +388,97 @@ class Board extends AbstractAjaxHandler {
 			wp_send_json_success( [ 'message' => 'Board deleted successfully.' ] );
 		} catch ( GemboardsException $e ) {
 			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
+		}
+	}
+
+	public function add_board_to_favourite( array $payload ) {
+		if ( empty( $payload['board_id'] ) ) {
+			wp_send_json_error( [
+				'message' => __( 'Board ID is required.', 'gemboards' ),
+			] );
+		}
+		$board_id = $payload['board_id'];
+		$board    = Helper::get_board($board_id);
+		if ( ! $board ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid board id', 'gemboards' ),
+			] );
+		}
+		$sort_order = $payload['sort_order'] ?? 1;
+
+		$favourite_board = new FavouriteBoard();
+		$favourite_board->set_board_id($board_id);
+		$favourite_board->set_user_id(get_current_user_id());
+		$favourite_board->set_sort_order($sort_order);
+		$favourite_board->save();
+
+		wp_send_json_success([
+			'favourite_id' => $favourite_board->get_id(),
+		]);
+	}
+
+	public function update_favourite_boards_sorting( array $payload ) {
+		$favourites = $payload['favourites'] ?? [];
+		if ( empty( $favourites ) ) {
+			wp_send_json_error([
+				'message' => __('Favourite items are required.', 'gemboards'),
+			]);
+		}
+
+		$favourite_objects = [];
+		foreach ( $favourites as $favourite ) {
+			if ( empty($favourite['favourite_id']) ) {
+				wp_send_json_error([
+					'message' => __('Favourite ID is required.', 'gemboards'),
+				]);
+			}
+
+			if ( empty($favourite['sort_order']) ) {
+				wp_send_json_error([
+					'message' => __('Sort order is required.', 'gemboards'),
+				]);
+			}
+
+			$favourite_obj = Helper::get_favourite_board($favourite['favourite_id']);
+			if ( ! $favourite_obj ) {
+				wp_send_json_error([
+					'message' => __('Invalid favourite id', 'gemboards'),
+				]);
+			}
+			$favourite_obj->set_sort_order($favourite['sort_order']);
+			$favourite_objects[] = $favourite_obj;
+		}
+
+		foreach ( $favourite_objects as $favourite ) {
+			$favourite->save();
+		}
+
+		wp_send_json_success();
+	}
+
+	public function remove_board_from_favourite( array $payload ) {
+		if ( empty($payload['favourite_id']) ) {
+			wp_send_json_error([
+				'message' => __('Favourite ID is required.', 'gemboards'),
+			]);
+		}
+
+		$favourite_id    = $payload['favourite_id'];
+		$favourite_board = Helper::get_favourite_board($favourite_id);
+		if ( ! $favourite_board ) {
+			wp_send_json_error([
+				'message' => __('Invalid favourite id', 'gemboards'),
+			]);
+		}
+
+		try {
+			$favourite_board->delete();
+			wp_send_json_success();
+		} catch ( GemboardsException $e ) {
+			Helper::error_log($e->getMessage());
+			wp_send_json_error([
+				'message' => __('Error removing favourite board', 'gemboards'),
+			]);
 		}
 	}
 

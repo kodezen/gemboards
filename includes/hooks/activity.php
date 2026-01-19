@@ -8,6 +8,11 @@ use GemBoards\Entities\Notification;
 use GemBoards\Entities\NotifiedUser;
 use GemBoards\Utils\Helper;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+} // if accessed directly, exit
+
+
 class Activity {
 
 	public static function init() {

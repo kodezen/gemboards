@@ -8,7 +8,7 @@ use GemBoards\factories\ColumnFactory;
 
 class Column extends AbstractEntity {
 
-	protected string $table = 'gemboards_columns';
+	protected string $table       = 'gemboards_columns';
 	protected string $object_type = 'column';
 
 	protected array $data = [

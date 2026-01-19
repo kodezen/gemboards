@@ -13,7 +13,7 @@ trait Project {
 	public static function get_project( int $id ) {
 		try {
 			return new \GemBoards\Entities\Project( $id );
-		} catch ( GemBoardsException|Exception $e ) {
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}
@@ -21,7 +21,7 @@ trait Project {
 	public static function get_folder( int $id ) {
 		try {
 			return new Folder( $id );
-		} catch ( GemBoardsException|Exception $e ) {
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}
@@ -29,7 +29,7 @@ trait Project {
 	public static function get_role( int $id ) {
 		try {
 			return new Role( $id );
-		} catch ( GemBoardsException|Exception $e ) {
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}
@@ -60,7 +60,7 @@ trait Project {
 
 		try {
 			return new Role( $id );
-		} catch ( GemBoardsException|Exception $e ) {
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}
@@ -68,7 +68,7 @@ trait Project {
 	public static function get_user_invitation( int $id ) {
 		try {
 			return new UserInvitation( $id );
-		} catch ( GemBoardsException|Exception $e ) {
+		} catch ( GemBoardsException | Exception $e ) {
 			return false;
 		}
 	}
@@ -81,7 +81,9 @@ trait Project {
 
 		if ( false === $invitation_id ) {
 			global $wpdb;
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 			$invitation_id = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}gemboards_user_invitations WHERE hash = %s", $hash ) );
+			// phpcs:enable
 			$invitation_id = absint( $invitation_id );
 			wp_cache_set( $cache_key, $invitation_id, $cache_group );
 		}

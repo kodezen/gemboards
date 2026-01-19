@@ -2,19 +2,17 @@
 
 namespace GemBoards\API;
 
-use GemBoards\Classes\PermissionResolver;
+use GemBoards\Entities\Role;
+use WP_Error;
+use WP_REST_Controller;
+use WP_REST_Request;
 use WP_REST_Response;
+use WP_REST_Server;
 use WP_User_Query;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
-use WP_REST_Controller;
-use WP_REST_Server;
-use WP_REST_Request;
-use WP_Error;
-use GemBoards\Entities\Role;
 
 class Users extends WP_REST_Controller {
 
@@ -34,12 +32,9 @@ class Users extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_items' ],
 					'permission_callback' => function () {
-						if ( ! current_user_can( 'read' ) ) {
-							return new \WP_Error(
-								'rest_forbidden_context',
-								esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
-								array( 'status' => rest_authorization_required_code() )
-							);
+					// manage_gemboards capability means the user has everything about to access the whole workspace.
+						if ( ! current_user_can('manage_gemboards') ) {
+							return new WP_Error('rest_forbidden_context', esc_html__('Sorry, you are not allowed to access this API.', 'gemboards'), array( 'status' => rest_authorization_required_code() ));
 						}
 
 						return true;
@@ -71,12 +66,9 @@ class Users extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_item' ],
 					'permission_callback' => function () {
-						if ( ! current_user_can( 'read' ) ) {
-							return new \WP_Error(
-								'rest_forbidden_context',
-								esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
-								array( 'status' => rest_authorization_required_code() )
-							);
+						// manage_gemboards capability means the user has everything about to access the whole workspace.
+						if ( ! current_user_can('manage_gemboards') ) {
+							return new WP_Error('rest_forbidden_context', esc_html__('Sorry, you are not allowed to access this API.', 'gemboards'), array( 'status' => rest_authorization_required_code() ));
 						}
 
 						return true;
@@ -101,12 +93,9 @@ class Users extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_current_user' ],
 					'permission_callback' => function () {
-						if ( ! current_user_can( 'read' ) ) {
-							return new \WP_Error(
-								'rest_forbidden_context',
-								esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
-								array( 'status' => rest_authorization_required_code() )
-							);
+						// manage_gemboards capability means the user has everything about to access the whole workspace.
+						if ( ! current_user_can('manage_gemboards') ) {
+							return new WP_Error('rest_forbidden_context', esc_html__('Sorry, you are not allowed to access this API.', 'gemboards'), array( 'status' => rest_authorization_required_code() ));
 						}
 
 						return true;
@@ -126,7 +115,12 @@ class Users extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::EDITABLE,
 					'callback'            => [ $this, 'update_role' ],
 					'permission_callback' => function () {
-						return current_user_can( 'genboards_admin' );
+						// manage_gemboards capability means the user has everything about to access the whole workspace.
+						if ( ! current_user_can('manage_gemboards') ) {
+							return new WP_Error('rest_forbidden_context', esc_html__('Sorry, you are not allowed to access this API.', 'gemboards'), array( 'status' => rest_authorization_required_code() ));
+						}
+
+						return true;
 					},
 					'args'                => [
 						'id' => [
@@ -519,7 +513,7 @@ class Users extends WP_REST_Controller {
 			        {$case_sql}
 			    END
 			    WHERE id IN ($ids_formatter)";
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clearing cach with using `clear_cache` method of entity class.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clearing cach with using `clear_cache` method of entity class.
 		$wpdb->query( $wpdb->prepare( $sql, ...$ids ) );
 		// phpcs:enable
 

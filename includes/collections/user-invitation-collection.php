@@ -15,6 +15,6 @@ class UserInvitationCollection extends AbstractCollection {
 
 	protected string $order_by = 'id';
 
-	protected string $order = 'ASC';
+	protected string $order       = 'ASC';
 	protected string $return_type = UserInvitation::class;
 }

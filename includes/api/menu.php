@@ -2,10 +2,16 @@
 
 namespace GemBoards\api;
 
+use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
+use GemBoards\Utils\Helper;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Server;
-use GemBoards\Utils\Helper;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+} // if accessed directly, exit
+
 
 class Menu {
 	/**
@@ -104,7 +110,7 @@ class Menu {
 		}
 
 		global $wpdb;
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- There is no unfinished prepare here.
 		if ( current_user_can( 'manage_gemboards' ) ) {
 			$projects = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}gemboards_projects" );
 			$folders  = $wpdb->get_results( "
@@ -200,7 +206,7 @@ class Menu {
 
 		foreach ( $results as $item ) {
 			if ( 'folder' === $item->type ) {
-				$dt                                               = [
+				$dt = [
 					'type'   => $item->type,
 					'id'     => absint( $item->item_id ),
 					'name'   => $item->item_title,
@@ -223,7 +229,7 @@ class Menu {
 			}
 
 			if ( 'board' === $item->type && 0 === absint( $item->folder_id ) ) {
-				$dt                                              = [
+				$dt = [
 					'id'    => absint( $item->item_id ),
 					'name'  => $item->item_title,
 					'type'  => $item->board_type,
@@ -244,7 +250,7 @@ class Menu {
 		if ( ! $board ) {
 			return new WP_Error( 'rest_invalid_param', __( 'Invalid object id.', 'gemboards' ), [
 				'status' => 400,
-				'params' => [ 'object_id' ]
+				'params' => [ 'object_id' ],
 			] );
 		}
 
@@ -255,7 +261,7 @@ class Menu {
 			if ( ! $folder ) {
 				return new WP_Error( 'rest_invalid_param', __( 'Invalid target object id.', 'gemboards' ), [
 					'status' => 400,
-					'params' => [ 'target_object_id' ]
+					'params' => [ 'target_object_id' ],
 				] );
 			}
 			$board->set_folder_id( $folder->get_id() );
@@ -264,7 +270,7 @@ class Menu {
 			if ( ! $project ) {
 				return new WP_Error( 'rest_invalid_param', __( 'Invalid target object id.', 'gemboards' ), [
 					'status' => 400,
-					'params' => [ 'target_object_id' ]
+					'params' => [ 'target_object_id' ],
 				] );
 			}
 			$board->set_folder_id( 0 );
@@ -275,7 +281,7 @@ class Menu {
 
 		return rest_ensure_response( [
 			'success' => true,
-			'menu'    => $this->get_menu_data()
+			'menu'    => $this->get_menu_data(),
 		] );
 	}
 }

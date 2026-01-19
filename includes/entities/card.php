@@ -17,7 +17,7 @@ use GemBoardsPro\Entities\TaskChecklistGroup;
 
 class Card extends AbstractEntity {
 
-	protected string $table = 'gemboards_cards';
+	protected string $table       = 'gemboards_cards';
 	protected string $object_type = 'card';
 
 	protected array $data = [
@@ -34,16 +34,16 @@ class Card extends AbstractEntity {
 		'completed_at' => '',
 	];
 
-	protected array $assignees = [];
+	protected array $assignees     = [];
 	protected bool $read_assignees = false;
 
-	protected array $attachments = [];
+	protected array $attachments     = [];
 	protected bool $read_attachments = false;
 
-	protected array $checklists = [];
+	protected array $checklists     = [];
 	protected bool $read_checklists = false;
 
-	protected array $checklist_groups = [];
+	protected array $checklist_groups     = [];
 	protected bool $read_checklist_groups = false;
 
 	public static function factory(): CardFactory {
@@ -202,9 +202,9 @@ class Card extends AbstractEntity {
 	 * @return TaskChecklist[]
 	 */
 	public function get_checklists( bool $force_read = false ): array {
-        if ( ! Helper::has_pro() ) {
-            return [];
-        }
+		if ( ! Helper::has_pro() ) {
+			return [];
+		}
 		if ( ! $this->read_checklists || $force_read ) {
 			$this->read_checklists();
 		}
@@ -238,9 +238,9 @@ class Card extends AbstractEntity {
 	 * @return TaskChecklistGroup[]
 	 */
 	public function get_checklist_groups( bool $force_read = false ): array {
-        if ( ! Helper::has_pro() ) {
-            return [];
-        }
+		if ( ! Helper::has_pro() ) {
+			return [];
+		}
 
 		if ( ! $this->read_checklist_groups || $force_read ) {
 			$this->read_checklist_groups();

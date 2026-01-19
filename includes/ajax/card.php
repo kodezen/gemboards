@@ -255,7 +255,7 @@ class Card extends AbstractAjaxHandler {
 		}, Helper::get_card_activities( $card->get_task_id() ) );
 		wp_send_json_success( array_merge( $this->get_card_data( $card ), [
 			'assignees' => $assignee_list,
-			'activity'  => $activity
+			'activity'  => $activity,
 		] ) );
 	}
 
@@ -320,12 +320,12 @@ class Card extends AbstractAjaxHandler {
 				continue;
 			}
 
-			$card_id    = absint( $card['card_id'] );
-			$sort_order = absint( $card['sort_order'] );
+			$card_id     = absint( $card['card_id'] );
+			$sort_order  = absint( $card['sort_order'] );
 			$conditions .= $wpdb->prepare(
 				"WHEN %d THEN %d \n", $card_id, $sort_order
 			);
-			$card_ids[] = $card_id;
+			$card_ids[]  = $card_id;
 		}
 
 		$card_ids_formatter = implode( ',', array_fill( 0, count( $card_ids ), '%d' ) );

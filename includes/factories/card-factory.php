@@ -54,7 +54,7 @@ class CardFactory extends GemboardsFactory {
 		$labels = array_map( fn( $label ) => $label->slug, $labels );
 		if ( 1 === count( $labels ) ) {
 			wp_set_object_terms( $card->get_task_id(), $labels[0], 'gemboards_label' );
-		} else if ( 1 < count( $labels ) ) {
+		} elseif ( 1 < count( $labels ) ) {
 			$random_slugs = array_rand( $labels, 2 );
 			$selected     = [ $labels[ $random_slugs[0] ], $labels[ $random_slugs[1] ] ];
 			wp_set_object_terms( $card->get_task_id(), $selected, 'gemboards_label' );

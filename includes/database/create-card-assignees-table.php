@@ -11,7 +11,7 @@ class CreateCardAssigneesTable {
 
 	public static function up( $prefix, $charset_collate ) {
 		$table_name = $prefix . Helper::CARD_ASSIGNEES_TABLE_NAME;
-		$sql = "CREATE TABLE $table_name (
+		$sql        = "CREATE TABLE $table_name (
 		    id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 		    card_id bigint(20) unsigned NOT NULL,
 		    user_id bigint(20) unsigned NOT NULL,

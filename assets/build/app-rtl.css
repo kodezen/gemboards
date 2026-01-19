@@ -5,7 +5,6 @@
   display: inline-flex;
   align-items: center;
   position: relative;
-  z-index: 1;
 }
 .gemboards-tooltip__box {
   position: absolute;
@@ -123,9 +122,9 @@
   border-color: transparent transparent var(--gemboards-font-black) transparent;
 }
 .gemboards-tooltip__arrow--top-left {
-  bottom: 100%;
-  right: 0;
-  border-width: 0 5px 5px 5px;
+  top: 100%;
+  right: 10px;
+  border-width: 5px 5px 0 5px;
   border-color: var(--gemboards-font-black) transparent transparent transparent;
 }
 .gemboards-tooltip__variant--light-blue {
@@ -725,6 +724,9 @@ body.gemboards-drawer-open--start-md {
 }
 .flex-none {
   flex: none;
+}
+.border-collapse {
+  border-collapse: collapse;
 }
 .translate-y-0 {
   --tw-translate-y: 0px;
@@ -2266,131 +2268,395 @@ body.gemboards-drawer-open--start-md {
   transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 0ms;
   pointer-events: auto;
 }
-/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/components/PostTextWithMention/styles.scss ***!
-  \*****************************************************************************************************************************************************************************************************************************************************************************************************************/
-.gemboards-mentions {
-  background: var(--gemboards-background);
-  margin-top: 5px;
-  margin-right: 14px;
-  z-index: 999;
-  border-radius: 6px;
-  box-shadow: var(--gemboards-shadow);
-  max-height: 240px;
-  width: 240px;
-  overflow-y: scroll;
-  padding: 4px 0;
-  scrollbar-width: thin;
-  /* Firefox */
-  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
-  /* Firefox */
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/components/Editor/ColorPicker/styles.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************/
+.kodezen-color-control {
+  position: relative;
+  display: inline-block;
 }
-.gemboards-mentions::-webkit-scrollbar {
-  width: 6px;
-  /* Chrome, Safari, Edge */
-}
-.gemboards-mentions::-webkit-scrollbar-track {
-  background: transparent;
-}
-.gemboards-mentions::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.2);
-  border-radius: 4px;
-}
-.gemboards-mentions .highlight {
-  background: rgba(42, 59, 238, 0.1);
-  color: #fff;
-  cursor: pointer;
-}
-.gemboards-mentions .gemboards-mention-item {
-  width: 240px;
-}
-.gemboards-mentions .gemboards-mention-item--user-name {
-  color: #1f2937;
-  font-weight: 600;
-  font-size: 16px;
-}
-.gemboards-mentions .gemboards-mention-item--username {
-  color: #6b7280;
-  font-size: 14px;
-  font-weight: 400;
-}
-.gemboards-mentions .gemboards-mention-item {
+.kodezen-color-control__button {
   display: flex;
   align-items: center;
-  padding: 8px;
-  width: 240px;
+  gap: 4px;
 }
-.gemboards-mentions .gemboards-mention-item img {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  margin-left: 8px;
-}
-.gemboards-mentions .gemboards-mention-item--user-name {
-  color: #2f371f;
-  font-weight: 500;
+.kodezen-color-control__label {
+  color: #586774;
   font-size: 14px;
+  font-weight: 500;
   white-space: nowrap;
 }
-.gemboards-mentions .gemboards-mention-item--username {
+.kodezen-color-control__preview {
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 2px;
+  min-width: 16px;
+  text-align: center;
+  display: flex;
+}
+.kodezen-color-control__icons svg {
+  width: 16px;
+  height: 16px;
+}
+.kodezen-color-control__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  border-radius: 4px;
+  padding: 12px;
+  z-index: 1000;
+  box-shadow: 0 0 1px 0 rgba(20, 26, 36, 0.3), 0 4px 8px 0 rgba(20, 26, 36, 0.1);
+}
+.kodezen-color-control__title {
+  margin-bottom: 8px;
+  font-weight: bold;
   font-size: 12px;
-  font-weight: 400;
-  color: #6b7280;
-  white-space: nowrap;
 }
-.gemboards-mentions ul, .gemboards-mentions ol {
-  list-style: none !important;
-  margin-right: 0 !important;
-  padding-right: 0 !important;
+.kodezen-color-control__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 24px 0;
 }
-ul,
-ol {
+.kodezen-color-control__swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.kodezen-color-control__swatch:hover {
+  transform: scale(1.1);
+  border-color: var(--gemboards-border-color);
+}
+.kodezen-color-control__custom {
+  border-top: 1px solid var(--gemboards-border-color);
+  padding-top: 8px;
+}
+.kodezen-color-control__input {
+  width: 100%;
+  padding: 4px;
+  border: 1px solid #E0E4E8;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+.kodezen-color-control__input:focus {
+  outline: none;
+  border-color: var(--gemboards-primary-color);
+}
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/components/Editor/KodeZenEditor/kodezen-editor.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.kodezen-editor {
+  position: relative;
+  width: 100%;
+  border: 1px solid #DEDEDE;
+  border-radius: 4px;
+}
+.kodezen-editor button {
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.kodezen-editor button svg {
+  display: block;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+}
+.kodezen-editor__heading {
+  font-size: 14px;
+  border-bottom: 1px solid #DEDEDE;
+  border-radius: 4px;
+  padding: 4px;
+}
+.kodezen-editor__area {
+  min-height: 36px;
+  max-height: 200px;
+  padding: 8px;
+  border-top: none;
+  outline: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  word-wrap: break-word;
+}
+.kodezen-editor__area > *:first-child {
+  margin-top: 0;
+}
+.kodezen-editor__area > *:last-child {
+  margin-bottom: 0;
+}
+.kodezen-editor__area span[style*=color],
+.kodezen-editor__area span[style*=background-color] {
+  display: inline;
+}
+.kodezen-editor__area img.emoji {
+  display: inline !important;
+  width: 1em !important;
+  height: 1em !important;
+  vertical-align: -0.1em !important;
+  margin: 0 0.1em 0 0.05em !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: none !important;
+  padding: 0 !important;
+}
+.kodezen-editor__area a {
+  color: #0066cc;
+  text-decoration: underline;
+  cursor: pointer;
+  word-break: break-word;
+}
+.kodezen-editor__area a:hover {
+  color: #0052a3;
+  text-decoration: underline;
+}
+.kodezen-editor__area ul,
+.kodezen-editor__area ol {
   margin-right: 1.5rem;
   padding-right: 1.5rem;
   list-style-position: outside;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
 }
-blockquote {
+.kodezen-editor__area blockquote {
   margin: 1em 0;
   padding: 0.75em 1em;
-  border-right: 4px solid #999;
-  background: #f9f9f9;
+  border-right: 4px solid #CBD1D7;
+  background: #E8E8E8;
   color: #444;
-  font-style: italic;
 }
-pre {
-  background: #272822;
-  color: #f8f8f2;
-  padding: 0.75em 1em;
+.kodezen-editor__area pre {
+  background: #fff;
+  color: #d60047;
+  border: 1px solid #E8E8E8;
+  font-size: 12px;
+  padding: 4px;
   border-radius: 4px;
   font-family: "Courier New", monospace;
   overflow-x: auto;
   margin: 1em 0;
   white-space: pre-wrap;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
 }
-.output {
+.kodezen-editor__area .output {
   margin-top: 1rem;
 }
-.output pre {
+.kodezen-editor__area .output pre {
   background: #f5f5f5;
   padding: 8px;
   border-radius: 4px;
   overflow-x: auto;
   font-size: 13px;
 }
-ol {
+.kodezen-editor__area ol {
   list-style-type: decimal;
 }
-ul {
+.kodezen-editor__area ul {
   list-style-type: disc;
 }
-em {
-  font-style: italic;
+.kodezen-editor__area p {
+  margin: 0;
 }
-strong {
-  font-weight: bold;
+.kodezen-editor__area p:not(:last-child) {
+  margin-bottom: 0.5em;
 }
-.gemboards-post-editor img {
-  padding: 10px 0;
+.kodezen-editor__area * {
+  max-width: 100%;
+}
+.kodezen-editor__area img:not(.emoji),
+.kodezen-editor__area video {
+  max-width: 100%;
+  height: auto;
+}
+.kodezen-editor__area table {
+  max-width: 100%;
+  overflow-x: auto;
+  display: block;
+}
+.kodezen-editor__area:empty::before {
+  content: attr(data-placeholder);
+  font-size: 14px;
+  pointer-events: none;
+  display: block;
+}
+.kodezen-editor__area:focus::before {
+  content: "";
+}
+.kodezen-editor__area::-webkit-scrollbar {
+  width: 8px;
+}
+.kodezen-editor__area::-webkit-scrollbar-track {
+  width: 6px;
+}
+.kodezen-editor__area::-webkit-scrollbar-thumb {
+  background: #CBD1D7;
+  border-radius: 9999px;
+}
+.kodezen-editor__toolbar {
+  border-bottom: 1px solid #DEDEDE;
+  border-radius: 4px 4px 0 0;
+}
+.kodezen-editor__toolbar-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.kodezen-editor__toolbar-top-right {
+  display: flex;
+  background: #F6F7F8;
+  border-radius: 4px;
+  padding: 2px;
+  gap: 4px;
+}
+.kodezen-editor__toolbar-top-header-btns {
+  background: #fff;
+  border: 1px solid #DEDEDE;
+  padding: 6px 16px !important;
+  font-size: 14px;
+  border-radius: 4px;
+  line-height: 20px;
+}
+.kodezen-editor__toolbar-top-header-right-btns {
+  background: transparent;
+  padding: 6px 16px !important;
+  font-size: 14px;
+  border-radius: 4px;
+  line-height: 20px;
+  border: none;
+}
+.kodezen-editor__toolbar-top-header-right-btns-active {
+  background: #fff;
+  box-shadow: 0 2px 2px 0 rgba(15, 14, 22, 0.02), 0 10px 6px 0 rgba(15, 14, 22, 0.02);
+}
+.kodezen-editor__toolbar-main-btns, .kodezen-editor__toolbar-adv-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kodezen-editor__toolbar-main-btns-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px 8px 0;
+  height: -webkit-fill-available;
+}
+.kodezen-editor__toolbar-main-btns {
+  border: none;
+  background: transparent;
+}
+.kodezen-editor__toolbar-main-btns:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+.kodezen-editor__media-control {
+  border: 1px solid #DEDEDE;
+  background: transparent;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.kodezen-editor__toolbar-list-btns {
+  border-right: 1px solid #DEDEDE;
+  border-left: 1px solid #DEDEDE;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: -webkit-fill-available;
+  padding: 0 8px;
+}
+.kodezen-editor__toolbar-adv-toggle-btn {
+  background: #F6F7F8;
+  border: 1px solid #388BFF;
+  border-radius: 4px;
+  padding: 4px 4px 1px 4px !important;
+}
+.kodezen-editor__toolbar-adv-btns-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 0;
+  height: -webkit-fill-available;
+}
+.kodezen-editor__toolbar-adv-btns {
+  border-top: 1px solid #DEDEDE;
+  background: #F6F7F8;
+}
+.kodezen-editor__toolbar-adv-btns-center {
+  border-right: 1px solid #DEDEDE;
+  border-left: 1px solid #DEDEDE;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: -webkit-fill-available;
+  padding: 0 8px;
+}
+.kodezen-editor .kodezen-editor-text-color,
+.kodezen-editor .kodezen-editor-bg-color {
+  background: transparent;
+  border: none;
+}
+.kodezen-editor__dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+}
+.kodezen-editor__dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  min-width: 100%;
+  text-align: center;
+}
+.kodezen-editor__media-tooltip {
+  position: fixed;
+  transform: translate(50%, -100%);
+  background: #fff;
+  padding: 8px;
+  z-index: 2147483647;
+  border-radius: 4px;
+  box-shadow: 0 0 1px 0 rgba(20, 26, 36, 0.3), 0 4px 8px 0 rgba(20, 26, 36, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kodezen-editor__border {
+  border-right: 1px solid #DEDEDE;
+  height: 30px;
+}
+.kodezen-editor--card-comments .kodezen-editor__toolbar {
+  border-top: none;
+  border-right: none;
+  border-left: none;
+  border-bottom: 1px solid var(--gemboards-border-color);
+}
+.kodezen-editor--card-comments .kodezen-editor__area {
+  border: none;
+  height: 100px;
+}
+.kodezen-editor--view-card-full .kodezen-editor__area {
+  max-height: -moz-fit-content;
+  max-height: fit-content;
+  min-height: 36px;
+  width: calc(65vw - 48px);
+}
+.kodezen-editor--view-card-sidebar .kodezen-editor__area {
+  max-height: 200px;
+  min-height: 36px;
+  width: 512px;
+}
+.kodezen-editor--view-card-medium .kodezen-editor__area {
+  min-height: 36px;
+  max-height: 200px;
+  width: 812px;
 }
 /*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_gemboards/components/GemBoardsMenu/styles.scss ***!
