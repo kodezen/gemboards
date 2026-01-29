@@ -90,6 +90,11 @@ class Board extends AbstractEntity {
 		return (int) $this->get_prop( 'owner_id', $context );
 	}
 
+	/**
+	 * @param bool $force_read
+	 *
+	 * @return Column[]
+	 */
 	public function get_columns( bool $force_read = false ): array {
 		if ( ! $this->read_columns || $force_read ) {
 			$this->read_columns();

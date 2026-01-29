@@ -3,7 +3,7 @@
  * Plugin Name:		GemBoards
  * Plugin URI:		https://gemboards.com
  * Description:		Project management software
- * Version:			0.1.2
+ * Version:			0.1.4
  * Author:			Kodezen Limited
  * Author URI:		https://kodezen.com
  * License:			GPL-3.0+
@@ -13,6 +13,7 @@
  */
 
 use GemBoards\API;
+use GemBoards\GemboardsCLI;
 use GemBoards\hooks\Activity;
 use GemBoards\hooks\Board;
 use GemBoards\hooks\Dashboard;
@@ -20,7 +21,6 @@ use GemBoards\hooks\Menu;
 use GemBoards\hooks\UserInvitation;
 use GemBoards\Installer;
 use GemBoards\Utils\Helper;
-use GemBoards\GemboardsCLI;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -53,7 +53,7 @@ final class GemBoards {
 		/**
 		 * Defines CONSTANTS for Whole plugins.
 		 */
-		define( 'GEMBOARDS_VERSION', '0.1.2' );
+		define( 'GEMBOARDS_VERSION', '0.1.4' );
 		define( 'GEMBOARDS_DB_VERSION', '0.0.1' );
 		define( 'GEMBOARDS_SETTINGS_NAME', 'gemboards_settings' );
 		define( 'GEMBOARDS_PLUGIN_FILE', __FILE__ );
@@ -90,9 +90,20 @@ final class GemBoards {
 		// Init action.
 		do_action( 'gemboards_before_init' );
 
-		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+		/**
+		 * Gemboards CLI - Only for development / testing purpose.
+		 *
+		 * You've to run `composer install` for Gemboards generation CLI.
+		 * To download composer, visit https://getcomposer.org/download/
+		 * For composer.json, visit https://github.com/kodezen/gemboards/blob/main/composer.json
+		 *
+		 * @see https://github.com/kodezen/gemboards
+		 */
+		if ( defined( 'WP_CLI' ) && WP_CLI && file_exists( GEMBOARDS_ROOT_DIR_PATH . '/vendor/autoload.php' ) ) {
 			try {
-				WP_CLI::add_command( 'gemboards', GemboardsCLI::class );
+				WP_CLI::add_command( 'gemboards', GemboardsCLI::class, [
+					'shortdesc' => __( 'Generate cards, boards and projects for development or testing purpose.', 'gemboards' ),
+				] );
 			} catch ( Exception $e ) {
 				Helper::error_log( $e->getMessage() );
 			}

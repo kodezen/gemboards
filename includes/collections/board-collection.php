@@ -23,10 +23,11 @@ class BoardCollection extends AbstractCollection {
 
 	/**
 	 * @param int $user_id
+	 * @param string $status
 	 *
 	 * @return Board[]
 	 */
-	public static function get_boards_for_user( int $user_id = 0 ): array {
+	public static function get_boards_for_user( int $user_id = 0, string $status = 'active' ): array {
 		if ( ! $user_id ) {
 			$user_id = get_current_user_id();
 		}
@@ -38,6 +39,12 @@ class BoardCollection extends AbstractCollection {
 			try {
 				return ( new self( [
 					'per_page' => - 1,
+					'where'    => [
+						[
+							'key'   => 'board_status',
+							'value' => $status,
+						],
+					],
 				] ) )->get_results();
 			} catch ( GemboardsInvalidArgumentException $e ) {
 				Helper::error_log( $e->getMessage() );
@@ -45,7 +52,7 @@ class BoardCollection extends AbstractCollection {
 			}
 		}
 
-		$cache_key   = "gemboards_boards_for_user_{$user_id}";
+		$cache_key   = "gemboards_boards_for_user_$user_id";
 		$cache_group = 'gemboards_boards';
 		$has_cache   = wp_cache_get( $cache_key, $cache_group );
 		if ( $has_cache ) {
@@ -54,7 +61,7 @@ class BoardCollection extends AbstractCollection {
 			global $wpdb;
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 			$results = $wpdb->get_results(
-				$wpdb->prepare( "SELECT board.id from {$wpdb->prefix}gemboards_boards board INNER JOIN {$wpdb->prefix}gemboards_roles role ON role.object_id = board.project_id AND role.object_type = 'project' AND role.user_id = %d GROUP BY board.id", $user_id )
+				$wpdb->prepare( "SELECT board.id from {$wpdb->prefix}gemboards_boards board INNER JOIN {$wpdb->prefix}gemboards_roles role ON role.object_id = board.project_id AND role.object_type = 'project' AND role.user_id = %d WHERE board.board_status = %s GROUP BY board.id", $user_id, $status )
 			);
 			// phpcs:enable
 		}

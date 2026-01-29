@@ -2,11 +2,12 @@
 
 namespace GemBoards\hooks;
 
-use Throwable;
 use GemBoards\Classes\Mention\Comment;
+use GemBoards\Classes\Traits\Singleton;
 use GemBoards\Entities\Notification;
 use GemBoards\Entities\NotifiedUser;
 use GemBoards\Utils\Helper;
+use Throwable;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -15,28 +16,50 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Activity {
 
-	public static function init() {
-		$self = new self();
+	use Singleton;
 
+	private function __construct() {
 		// Card activity
-		add_action( 'gemboards/card/created', [ $self, 'create_card_created_activity' ] );
-		add_action( 'gemboards/card/title_updated', [ $self, 'create_card_title_activity' ] );
-		add_action( 'gemboards/card/description_updated', [ $self, 'create_card_description_activity' ] );
-		add_action( 'gemboards/card/column_id_updated', [ $self, 'create_card_move_column_activity' ], 10, 3 );
-		add_action( 'gemboards/card/due_date_updated', [ $self, 'create_card_due_date_activity' ], 10, 3 );
+		add_action( 'gemboards/card/created', [ $this, 'create_card_created_activity' ] );
+		add_action( 'gemboards/card/title_updated', [ $this, 'create_card_title_activity' ] );
+		add_action( 'gemboards/card/description_updated', [ $this, 'create_card_description_activity' ] );
+		add_action( 'gemboards/card/column_id_updated', [ $this, 'create_card_move_column_activity' ], 10, 3 );
+		add_action( 'gemboards/card/due_date_updated', [ $this, 'create_card_due_date_activity' ], 10, 3 );
 
 		// card label and priority activity
-		add_action( 'set_object_terms', [ $self, 'create_card_priority_activity' ], 10, 6 );
-		add_action( 'added_term_relationship', [ $self, 'create_card_label_added_activity' ], 10, 3 );
-		add_action( 'deleted_term_relationships', [ $self, 'create_card_label_removed_activity' ], 10, 3 );
+		add_action( 'set_object_terms', [ $this, 'create_card_priority_activity' ], 10, 6 );
+		add_action( 'added_term_relationship', [ $this, 'create_card_label_added_activity' ], 10, 3 );
+		add_action( 'deleted_term_relationships', [ $this, 'create_card_label_removed_activity' ], 10, 3 );
 
 		// Card user assignment activity
-		add_action( 'gemboards/card/user_assigned', [ $self, 'add_card_users_activity' ], 10, 2 );
-		add_action( 'gemboards/card/user_removed', [ $self, 'remove_card_users_activity' ], 10, 2 );
+		add_action( 'gemboards/card/user_assigned', [ $this, 'add_card_users_activity' ], 10, 2 );
+		add_action( 'gemboards/card/user_removed', [ $this, 'remove_card_users_activity' ], 10, 2 );
 
 		// Card attachment activity
-		add_action( 'gemboards/task/attachment/created', [ $self, 'create_card_attachment_added_activity' ], 10, 2 );
-		add_action( 'gemboards/task/attachment/deleted', [ $self, 'create_card_attachment_deleted_activity' ], 10, 3 );
+		add_action( 'gemboards/task/attachment/created', [ $this, 'create_card_attachment_added_activity' ], 10, 2 );
+		add_action( 'gemboards/task/attachment/deleted', [ $this, 'create_card_attachment_deleted_activity' ], 10, 3 );
+	}
+
+	public function remove_actions() {
+		// Card activity
+		remove_action( 'gemboards/card/created', [ $this, 'create_card_created_activity' ] );
+		remove_action( 'gemboards/card/title_updated', [ $this, 'create_card_title_activity' ] );
+		remove_action( 'gemboards/card/description_updated', [ $this, 'create_card_description_activity' ] );
+		remove_action( 'gemboards/card/column_id_updated', [ $this, 'create_card_move_column_activity' ] );
+		remove_action( 'gemboards/card/due_date_updated', [ $this, 'create_card_due_date_activity' ] );
+
+		// card label and priority activity
+		remove_action( 'set_object_terms', [ $this, 'create_card_priority_activity' ] );
+		remove_action( 'added_term_relationship', [ $this, 'create_card_label_added_activity' ] );
+		remove_action( 'deleted_term_relationships', [ $this, 'create_card_label_removed_activity' ]);
+
+		// Card user assignment activity
+		remove_action( 'gemboards/card/user_assigned', [ $this, 'add_card_users_activity' ] );
+		remove_action( 'gemboards/card/user_removed', [ $this, 'remove_card_users_activity' ] );
+
+		// Card attachment activity
+		remove_action( 'gemboards/task/attachment/created', [ $this, 'create_card_attachment_added_activity' ] );
+		remove_action( 'gemboards/task/attachment/deleted', [ $this, 'create_card_attachment_deleted_activity' ]);
 	}
 
 	public function add_card_users_activity( int $card_id, int $user_id ) {
@@ -79,12 +102,10 @@ class Activity {
 			$notification->set_message( $comment );
 			$notification->save();
 
-			if ( ! $user_id ) {
-				$notified_user = new NotifiedUser();
-				$notified_user->set_notification_id( $notification->get_id() );
-				$notified_user->set_to_user_id( $user_id );
-				$notified_user->save();
-			}
+			$notified_user = new NotifiedUser();
+			$notified_user->set_notification_id( $notification->get_id() );
+			$notified_user->set_to_user_id( $user_id );
+			$notified_user->save();
 		} catch ( Throwable $e ) {
 			Helper::error_log( $e->getMessage() );
 		}

@@ -21,10 +21,10 @@ class Ajax {
 
 	public static function init(): void {
 		$self = new self();
-		$self->dispatch_hooks();
+		add_action( 'init', [ $self, 'dispatch_hooks' ]);
 	}
 
-	private function dispatch_hooks(): void {
+	public function dispatch_hooks(): void {
 		( new Board() )->dispatch_actions();
 		( new Card() )->dispatch_actions();
 		( new Columns() )->dispatch_actions();

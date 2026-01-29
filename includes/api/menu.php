@@ -2,7 +2,6 @@
 
 namespace GemBoards\api;
 
-use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Utils\Helper;
 use WP_Error;
 use WP_REST_Request;
@@ -44,7 +43,7 @@ class Menu {
 				'callback'            => [ $this, 'get_menu' ],
 				'permission_callback' => function () {
 					if ( ! current_user_can( 'read' ) ) {
-						return new \WP_Error(
+						return new WP_Error(
 							'rest_forbidden_context',
 							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
 							array( 'status' => rest_authorization_required_code() )
@@ -62,16 +61,10 @@ class Menu {
 			[
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => [ $this, 'move_menu_item' ],
-				'permission_callback' => function () {
-					if ( ! current_user_can( 'read' ) ) {
-						return new \WP_Error(
-							'rest_forbidden_context',
-							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
-							array( 'status' => rest_authorization_required_code() )
-						);
-					}
-
-					return true;
+				'permission_callback' => function ( WP_REST_Request $request ) {
+					return current_user_can( 'update_projects', [
+						'board_id' => $request->get_param( 'object_id' ),
+					] );
 				},
 				'args'                => [
 					'object_id'          => [
@@ -110,7 +103,7 @@ class Menu {
 		}
 
 		global $wpdb;
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- There is no unfinished prepare here.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- There is no unfinished prepared here.
 		if ( current_user_can( 'manage_gemboards' ) ) {
 			$projects = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}gemboards_projects" );
 			$folders  = $wpdb->get_results( "
@@ -137,7 +130,7 @@ class Menu {
 					b.icon_color AS color,
 					b.created_at
 				FROM
-					{$wpdb->prefix}gemboards_boards b"
+					{$wpdb->prefix}gemboards_boards b WHERE b.board_status = 'active'"
 			);
 		} else {
 			$projects              = $wpdb->get_results(
@@ -180,7 +173,7 @@ class Menu {
 					b.created_at
 				FROM
 					{$wpdb->prefix}gemboards_boards b
-					WHERE b.project_id IN ($project_ids_formatter)", ...$project_ids )
+					WHERE b.board_status = 'active' AND b.project_id IN ($project_ids_formatter)", ...$project_ids )
 				);
 			}
 		}
@@ -257,6 +250,11 @@ class Menu {
 		$target_object_id   = $request->get_param( 'target_object_id' );
 		$target_object_type = $request->get_param( 'target_object_type' );
 		if ( 'folder' === $target_object_type ) {
+			if ( ! current_user_can('update_projects', [
+				'folder_id' => $target_object_id,
+			]) ) {
+				return new WP_Error( 'rest_forbidden_context', esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ), [ 'status' => rest_authorization_required_code() ]);
+			}
 			$folder = Helper::get_folder( $target_object_id );
 			if ( ! $folder ) {
 				return new WP_Error( 'rest_invalid_param', __( 'Invalid target object id.', 'gemboards' ), [
@@ -266,6 +264,11 @@ class Menu {
 			}
 			$board->set_folder_id( $folder->get_id() );
 		} else {
+			if ( ! current_user_can('update_projects', [
+				'project_id' => $target_object_id,
+			]) ) {
+				return new WP_Error( 'rest_forbidden_context', esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ), [ 'status' => rest_authorization_required_code() ]);
+			}
 			$project = Helper::get_project( $target_object_id );
 			if ( ! $project ) {
 				return new WP_Error( 'rest_invalid_param', __( 'Invalid target object id.', 'gemboards' ), [

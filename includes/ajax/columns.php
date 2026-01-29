@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Columns extends AbstractAjaxHandler {
+
 	public function __construct() {
 		$this->actions = [
 			'create_column'     => [
@@ -41,13 +42,6 @@ class Columns extends AbstractAjaxHandler {
 				'permission' => 'manage_stages',
 				'fields'     => [
 					'column_id' => 'integer',
-				],
-			],
-			'get_columns'       => [
-				'callback'   => [ $this, 'get_columns' ],
-				'permission' => 'manage_stages',
-				'fields'     => [
-					'board_id' => 'integer', // Optional, can be used to filter columns by board
 				],
 			],
 			'delete_column'     => [
@@ -145,34 +139,6 @@ class Columns extends AbstractAjaxHandler {
 		}
 
 		wp_send_json_success( $this->get_column_data( $column ) );
-	}
-
-	public function get_columns( $request ) {
-		$board_id = $request['board_id'] ?? 0;
-
-		$args = [
-			'per_page' => - 1,
-		];
-
-		if ( $board_id ) {
-			$args['where'] = [
-				[
-					'key'   => 'board_id',
-					'value' => $board_id,
-				],
-			];
-		}
-
-
-		try {
-			$columns = new ColumnCollection( $args );
-			$columns = array_map( fn( $column ) => $this->get_column_data( $column ), $columns->get_results() );
-			wp_send_json_success( $columns );
-		} catch ( GemboardsInvalidArgumentException $e ) {
-			wp_send_json_error( [
-				'message' => $e->getMessage(),
-			] );
-		}
 	}
 
 	public function delete_column( $request ) {

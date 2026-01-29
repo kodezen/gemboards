@@ -269,20 +269,9 @@
     }
 
     &--task-column-priority-grid {
-        .gemboards-select {
-            &__single-value {
-                margin: 0;
-                span {
-                    font-size: 12px;
-                    font-weight: 500;
-                    line-height: 16px;
-                    padding: 4px;
-                    border: 1px solid var(--gemboards-border-color);
-                    border-radius: 4px;
-                    color: var(--gemboards-font-black);
-                }
-            }
-        }
+        padding: 4px;
+        border: 1px solid var(--gemboards-border-color) !important;
+        border-radius: 4px;
     }
 
     &--stage {

@@ -72,13 +72,14 @@ class PermissionResolver {
 		}
 
 		if ( ! empty( $request['board_id'] ) ) {
-			$cache_key   = "project_id_from_board_$request[board_id]";
+			$board_id    = absint($request['board_id']);
+			$cache_key   = "project_id_from_board_$board_id";
 			$cache_group = Helper::BOARDS_TABLE_NAME;
 			$project_id  = wp_cache_get( $cache_key, $cache_group );
 			if ( false === $project_id ) {
 				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 				$project_id = $wpdb->get_var(
-					$wpdb->prepare( "SELECT project_id FROM {$wpdb->prefix}gemboards_boards WHERE id = %d LIMIT 1", (int) $request['board_id'] )
+					$wpdb->prepare( "SELECT project_id FROM {$wpdb->prefix}gemboards_boards WHERE id = %d LIMIT 1", $board_id )
 				);
 				// phpcs:enable
 				if ( $project_id ) {
@@ -92,7 +93,8 @@ class PermissionResolver {
 		}
 
 		if ( ! empty( $request['column_id'] ) ) {
-			$cache_key   = "project_id_from_column_$request[column_id]";
+			$column_id   = absint($request['column_id']);
+			$cache_key   = "project_id_from_column_$column_id";
 			$cache_group = Helper::BOARD_COLUMN_TABLE_NAME;
 			$project_id  = wp_cache_get( $cache_key, $cache_group );
 
@@ -105,7 +107,7 @@ class PermissionResolver {
                     INNER JOIN {$wpdb->prefix}gemboards_boards b ON b.id = c.board_id
                     WHERE c.id = %d
                     LIMIT 1
-                ", (int) $request['column_id'] )
+                ", $column_id )
 				);
 				// phpcs:enable
 				if ( $project_id ) {
@@ -175,7 +177,7 @@ class PermissionResolver {
 		}
 
 		if ( ! empty( $request['folder_id'] ) ) {
-			$cache_key   = "project_id_from_folder_$request[folder_id]";
+			$cache_key   = "project_id_from_folder_{$request['folder_id']}";
 			$cache_group = Helper::FOLDERS_TABLE_NAME;
 			$project_id  = wp_cache_get( $cache_key, $cache_group );
 
@@ -196,7 +198,8 @@ class PermissionResolver {
 		}
 
 		if ( ! empty( $request['task_id'] ) ) {
-			$cache_key   = "project_id_from_task_$request[task_id]";
+			$task_id     = absint($request['task_id']);
+			$cache_key   = "project_id_from_task_$task_id";
 			$cache_group = Helper::BOARD_CARD_TABLE_NAME;
 			$project_id  = wp_cache_get( $cache_key, $cache_group );
 
@@ -209,7 +212,7 @@ class PermissionResolver {
                     INNER JOIN {$wpdb->prefix}gemboards_boards b ON b.id = c.board_id
                     WHERE c.task_id = %d
                     LIMIT 1
-                ", (int) $request['task_id'] )
+                ", $task_id )
 				);
 				// phpcs:enable
 
@@ -223,25 +226,20 @@ class PermissionResolver {
 			}
 		}
 
-		if ( ! empty( $request['checklist_group_id'] ) ) {
-			$cache_group  = 'gemboards_pro_task_checklist_groups';
-			$last_changed = wp_cache_get_last_changed( $cache_group );
-			$cache_key    = "project_id_from_checklist_group_$request[checklist_group_id]:$last_changed";
-			$project_id   = wp_cache_get( $cache_key, $cache_group );
+		if ( ! empty( $request['role_id'] ) ) {
+			$cache_key   = "project_id_from_role_{$request['role_id']}";
+			$cache_group = 'gemboards_roles';
+			$project_id  = wp_cache_get( $cache_key, $cache_group );
 
 			if ( false === $project_id ) {
 				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 				$project_id = $wpdb->get_var(
 					$wpdb->prepare( "
-                    SELECT
-						b.project_id
-					FROM
-						{$wpdb->prefix}gemboards_pro_task_checklist_groups cg
-						INNER JOIN {$wpdb->prefix}gemboards_cards c ON c.id = cg.card_id
-						INNER JOIN {$wpdb->prefix}gemboards_boards b ON b.id = c.board_id
-					WHERE
-						cg.id = %d
-                ", (int) $request['checklist_group_id'] )
+                    SELECT r.object_id
+                    FROM {$wpdb->prefix}gemboards_roles r
+                    WHERE r.id = %d AND r.object_type = 'project'
+                    LIMIT 1
+                ", (int) $request['role_id'] )
 				);
 				// phpcs:enable
 
@@ -255,29 +253,33 @@ class PermissionResolver {
 			}
 		}
 
-		if ( ! empty( $request['id'] ) ) {
-			$possible_tables = [
-				Helper::BOARDS_TABLE_NAME,
-				Helper::FOLDERS_TABLE_NAME,
-				Helper::PROJECTS_TABLE_NAME,
-			];
+		if ( ! empty( $request['invitation_id'] ) ) {
+			$cache_key   = "project_id_from_invitation_{$request['invitation_id']}";
+			$cache_group = 'gemboards_user_invitations';
+			$project_id  = wp_cache_get( $cache_key, $cache_group );
 
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			foreach ( $possible_tables as $table_name ) {
-				$table         = $wpdb->prefix . $table_name;
-				$column_exists = $wpdb->get_var( "SHOW COLUMNS FROM $table LIKE 'project_id'" );
-				if ( $column_exists ) {
-					$project_id = $wpdb->get_var(
-						$wpdb->prepare( "SELECT project_id FROM $table WHERE id = %d LIMIT 1", (int) $request['id'] )
-					);
-					if ( $project_id ) {
-						return (int) $project_id;
-					}
+			if ( false === $project_id ) {
+				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+				$project_id = $wpdb->get_var(
+					$wpdb->prepare( "
+                    SELECT ui.object_id
+                    FROM {$wpdb->prefix}gemboards_user_invitations ui
+                    WHERE ui.id = %d AND ui.object_type = 'project'
+                    LIMIT 1
+                ", (int) $request['invitation_id'] )
+				);
+				// phpcs:enable
+
+				if ( $project_id ) {
+					wp_cache_set( $cache_key, $project_id, $cache_group );
 				}
 			}
-			// phpcs:enable
+
+			if ( $project_id ) {
+				return (int) $project_id;
+			}
 		}
 
-		return null;
+		return apply_filters( 'gemboards/resolve_project_context', null, $request );
 	}
 }

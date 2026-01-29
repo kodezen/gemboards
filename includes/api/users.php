@@ -28,109 +28,84 @@ class Users extends WP_REST_Controller {
 			$this->namespace,
 			'/' . $this->rest_base,
 			[
-				[
-					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_items' ],
-					'permission_callback' => function () {
-					// manage_gemboards capability means the user has everything about to access the whole workspace.
-						if ( ! current_user_can('manage_gemboards') ) {
-							return new WP_Error('rest_forbidden_context', esc_html__('Sorry, you are not allowed to access this API.', 'gemboards'), array( 'status' => rest_authorization_required_code() ));
-						}
-
-						return true;
-					},
-					'args'                => [
-						'paged'    => [
-							'type'    => 'integer',
-							'default' => 1,
-						],
-						'per_page' => [
-							'type'    => 'integer',
-							'default' => 10,
-						],
-						'search'   => [
-							'type'     => 'string',
-							'required' => false,
-						],
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_items' ],
+				'permission_callback' => function () {
+					return current_user_can( 'list_users' );
+				},
+				'args'                => [
+					'paged'    => [
+						'type'    => 'integer',
+						'default' => 1,
 					],
-					'schema'              => [ $this, 'get_collection_schema' ],
+					'per_page' => [
+						'type'    => 'integer',
+						'default' => 10,
+					],
+					'search'   => [
+						'type'     => 'string',
+						'required' => false,
+					],
 				],
-			]
+				'schema'              => [ $this, 'get_collection_schema' ],
+			],
 		);
 
 		register_rest_route(
 			$this->namespace,
 			'/' . $this->rest_base . '/(?P<id>\d+)',
 			[
-				[
-					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_item' ],
-					'permission_callback' => function () {
-						// manage_gemboards capability means the user has everything about to access the whole workspace.
-						if ( ! current_user_can('manage_gemboards') ) {
-							return new WP_Error('rest_forbidden_context', esc_html__('Sorry, you are not allowed to access this API.', 'gemboards'), array( 'status' => rest_authorization_required_code() ));
-						}
-
-						return true;
-					},
-					'args'                => [
-						'id' => [
-							'type'        => 'integer',
-							'required'    => true,
-							'description' => __( 'User ID', 'gemboards' ),
-						],
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_item' ],
+				'permission_callback' => function () {
+					return current_user_can( 'list_users' );
+				},
+				'args'                => [
+					'id' => [
+						'type'        => 'integer',
+						'required'    => true,
+						'description' => __( 'User ID', 'gemboards' ),
 					],
-					'schema'              => [ $this, 'get_item_schema' ],
 				],
-			]
+				'schema'              => [ $this, 'get_item_schema' ],
+			],
 		);
 
 		register_rest_route(
 			$this->namespace,
 			'/' . $this->rest_base . '/me',
 			[
-				[
-					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_current_user' ],
-					'permission_callback' => function () {
-						// manage_gemboards capability means the user has everything about to access the whole workspace.
-						if ( ! current_user_can('manage_gemboards') ) {
-							return new WP_Error('rest_forbidden_context', esc_html__('Sorry, you are not allowed to access this API.', 'gemboards'), array( 'status' => rest_authorization_required_code() ));
-						}
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_current_user' ],
+				'permission_callback' => function () {
+					if ( ! current_user_can( 'read' ) ) {
+						return new WP_Error( 'rest_forbidden_context', esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ), array( 'status' => rest_authorization_required_code() ) );
+					}
 
-						return true;
-					},
-					'args'                => [],
-					'schema'              => [ $this, 'get_item_schema' ],
-				],
+					return true;
+				},
+				'args'                => [],
+				'schema'              => [ $this, 'get_item_schema' ],
 			]
 		);
-
 
 		register_rest_route(
 			$this->namespace,
 			'/' . $this->rest_base . '/(?P<id>\d+)/update-role',
 			[
-				[
-					'methods'             => WP_REST_Server::EDITABLE,
-					'callback'            => [ $this, 'update_role' ],
-					'permission_callback' => function () {
-						// manage_gemboards capability means the user has everything about to access the whole workspace.
-						if ( ! current_user_can('manage_gemboards') ) {
-							return new WP_Error('rest_forbidden_context', esc_html__('Sorry, you are not allowed to access this API.', 'gemboards'), array( 'status' => rest_authorization_required_code() ));
-						}
-
-						return true;
-					},
-					'args'                => [
-						'id' => [
-							'type'        => 'integer',
-							'required'    => true,
-							'description' => __( 'User ID', 'gemboards' ),
-						],
+				'methods'             => WP_REST_Server::EDITABLE,
+				'callback'            => [ $this, 'update_role' ],
+				'permission_callback' => function () {
+					return current_user_can( 'promote_users' );
+				},
+				'args'                => [
+					'id' => [
+						'type'        => 'integer',
+						'required'    => true,
+						'description' => __( 'User ID', 'gemboards' ),
 					],
-					'schema'              => [ $this, 'get_item_schema' ],
 				],
+				'schema'              => [ $this, 'get_item_schema' ],
 			]
 		);
 	}

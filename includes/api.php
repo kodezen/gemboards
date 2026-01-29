@@ -22,6 +22,5 @@ class API {
 		Notification::init();
 		Dashboard::init();
 		Users::init();
-		Search::init();
 	}
 }

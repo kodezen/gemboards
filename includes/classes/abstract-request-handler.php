@@ -351,6 +351,7 @@ abstract class AbstractRequestHandler {
 		if ( is_array( $schema ) && array_is_list( $schema ) ) {
 			$item_schema = $schema[0] ?? null;
 
+			$value = $this->maybe_decode($value, 'array');
 			if ( ! is_array( $value ) ) {
 				return [];
 			}

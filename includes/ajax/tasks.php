@@ -17,9 +17,6 @@ class Tasks extends AbstractAjaxHandler {
 		$this->actions = [
 			'get_dashboard_tasks'    => [
 				'callback' => [ $this, 'get_dashboard_tasks' ],
-				'fields'   => [
-					'user_id' => 'integer',
-				],
 			],
 			'add_task_comment'       => [
 				'callback'   => [ $this, 'add_task_comment' ],
@@ -30,17 +27,15 @@ class Tasks extends AbstractAjaxHandler {
 				],
 			],
 			'edit_task_comment'      => [
-				'callback'   => [ $this, 'edit_task_comment' ],
-				'permission' => 'allow_comments',
-				'fields'     => [
+				'callback' => [ $this, 'edit_task_comment' ],
+				'fields'   => [
 					'comment_id' => 'integer',
 					'comment'    => 'string',
 				],
 			],
 			'delete_task_comment'    => [
-				'callback'   => [ $this, 'delete_task_comment' ],
-				'permission' => 'allow_comments',
-				'fields'     => [
+				'callback' => [ $this, 'delete_task_comment' ],
+				'fields'   => [
 					'comment_id' => 'integer',
 				],
 			],
@@ -70,8 +65,8 @@ class Tasks extends AbstractAjaxHandler {
 		];
 	}
 
-	public function get_dashboard_tasks( $request ) {
-		$user_id = $request['user_id'];
+	public function get_dashboard_tasks() {
+		$user_id = get_current_user_id();
 		$now     = current_time( 'Y-m-d' );
 
 		$cards_last_changed     = wp_cache_get_last_changed( Helper::BOARD_CARD_TABLE_NAME );
@@ -210,7 +205,14 @@ class Tasks extends AbstractAjaxHandler {
 		}
 
 		$existing = get_comment( $comment_id );
-		if ( ! $existing || absint( $existing->user_id ) !== $user_id ) {
+		if ( ! $existing ) {
+			wp_send_json_error( [ 'message' => __( 'Invalid Comment ID.', 'gemboards' ) ], 404 );
+		}
+		$task_id = absint( $existing->comment_post_ID );
+		if ( ! current_user_can( 'allow_comments', [ 'task_id' => $task_id ] ) ) {
+			wp_send_json_error( [ 'message' => __( "You don't have permission to edit comments.", 'gemboards' ) ], 403 );
+		}
+		if ( absint( $existing->user_id ) !== $user_id ) {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized to edit this comment.', 'gemboards' ) ], 403 );
 		}
 
@@ -218,9 +220,8 @@ class Tasks extends AbstractAjaxHandler {
 			'comment_ID'      => $comment_id,
 			'comment_content' => $comment,
 		] );
-		if ( ! $updated ) {
-			wp_send_json_error( [ 'message' => __( 'Failed to update comment.', 'gemboards' ) ], 500 );
-		} elseif ( is_wp_error( $updated ) ) {
+
+		if ( is_wp_error( $updated ) ) {
 			wp_send_json_error( [ 'message' => $updated->get_error_message() ], 500 );
 		}
 
@@ -334,7 +335,14 @@ class Tasks extends AbstractAjaxHandler {
 		}
 
 		$existing = get_comment( $comment_id );
-		if ( ! $existing || absint( $existing->user_id ) !== $user_id ) {
+		if ( ! $existing ) {
+			wp_send_json_error( [ 'message' => __( 'Invalid Comment ID.', 'gemboards' ) ], 404 );
+		}
+		$task_id = absint( $existing->comment_post_ID );
+		if ( ! current_user_can( 'allow_comments', [ 'task_id' => $task_id ] ) ) {
+			wp_send_json_error( [ 'message' => __( "You don't have permission to delete comments.", 'gemboards' ) ], 403 );
+		}
+		if ( absint( $existing->user_id ) !== $user_id ) {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized to delete this comment.', 'gemboards' ) ], 403 );
 		}
 

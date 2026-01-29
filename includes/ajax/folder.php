@@ -13,11 +13,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Folder extends AbstractAjaxHandler {
+
 	public function __construct() {
 		$this->actions = [
 			'create_folder' => [
 				'callback'   => [ $this, 'create_folder' ],
-				'capability' => 'manage_gemboards',
+				'capability' => 'update_projects',
 				'fields'     => [
 					'id'           => 'integer',
 					'project_id'   => 'integer',
@@ -27,17 +28,15 @@ class Folder extends AbstractAjaxHandler {
 				],
 			],
 			'get_folder'    => [
-				'callback'   => [ $this, 'get_folder' ],
-				'capability' => 'manage_gemboards',
-				'fields'     => [ 'id' => 'integer' ],
+				'callback' => [ $this, 'get_folder' ],
+				'fields'   => [ 'id' => 'integer' ],
 			],
 			'get_folders'   => [
 				'callback' => [ $this, 'get_folders' ],
 			],
 			'delete_folder' => [
-				'callback'   => [ $this, 'delete_folder' ],
-				'capability' => 'manage_gemboards',
-				'fields'     => [ 'id' => 'integer' ],
+				'callback' => [ $this, 'delete_folder' ],
+				'fields'   => [ 'id' => 'integer' ],
 			],
 		];
 	}
@@ -85,6 +84,12 @@ class Folder extends AbstractAjaxHandler {
 		$id = $request['id'] ?? 0;
 		if ( empty( $id ) ) {
 			wp_send_json_error( [ 'message' => __( 'Folder ID is required.', 'gemboards' ) ] );
+		}
+
+		if ( ! current_user_can( 'view_projects', [
+			'project_id' => $id,
+		] ) ) {
+			wp_send_json_error( [ 'message' => __( 'You do not have permission to view this folder.', 'gemboards' ) ] );
 		}
 
 		$folder = Helper::get_folder( $id );
@@ -139,6 +144,10 @@ class Folder extends AbstractAjaxHandler {
 		$id = $request['id'] ?? 0;
 		if ( empty( $id ) ) {
 			wp_send_json_error( [ 'message' => __( 'Folder ID is required.', 'gemboards' ) ] );
+		}
+
+		if ( ! current_user_can('update_projects', [ 'folder_id' => $id ]) ) {
+			wp_send_json_error( [ 'message' => __( 'You do not have permission to delete this folder.', 'gemboards' ) ] );
 		}
 
 		$folder = Helper::get_folder( $id );

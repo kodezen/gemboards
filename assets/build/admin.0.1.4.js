@@ -234,8 +234,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   activeIcon: () => (/* binding */ activeIcon),
 /* harmony export */   add: () => (/* binding */ add),
+/* harmony export */   attachIcon: () => (/* binding */ attachIcon),
 /* harmony export */   boardIcon: () => (/* binding */ boardIcon),
 /* harmony export */   calendar: () => (/* binding */ calendar),
+/* harmony export */   commentsIcon: () => (/* binding */ commentsIcon),
 /* harmony export */   editPen: () => (/* binding */ editPen),
 /* harmony export */   flag: () => (/* binding */ flag),
 /* harmony export */   folderIcon: () => (/* binding */ folderIcon),
@@ -386,7 +388,7 @@ const plusIcon = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.
   fill: "none",
   children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
     d: "M7.33317 12.6666V8.66663H3.33317C2.96498 8.66663 2.6665 8.36815 2.6665 7.99996C2.6665 7.63177 2.96498 7.33329 3.33317 7.33329H7.33317V3.33329C7.33317 2.9651 7.63165 2.66663 7.99984 2.66663C8.36803 2.66663 8.6665 2.9651 8.6665 3.33329V7.33329H12.6665C13.0347 7.33329 13.3332 7.63177 13.3332 7.99996C13.3332 8.36815 13.0347 8.66663 12.6665 8.66663H8.6665V12.6666C8.6665 13.0348 8.36803 13.3333 7.99984 13.3333C7.63165 13.3333 7.33317 13.0348 7.33317 12.6666Z",
-    fill: "#738496"
+    fill: "currentColor"
   })
 });
 const mediumIcon = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
@@ -453,6 +455,40 @@ const reportIcon = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0_
   children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
     d: "M0 11.3333V0.666667C0 0.298477 0.298477 0 0.666667 0C1.03486 0 1.33333 0.298477 1.33333 0.666667V11.3333C1.33333 11.5101 1.40362 11.6797 1.52865 11.8047C1.65367 11.9297 1.82319 12 2 12H12.6667C13.0349 12 13.3333 12.2985 13.3333 12.6667C13.3333 13.0349 13.0349 13.3333 12.6667 13.3333H2C1.46957 13.3333 0.96101 13.1225 0.585937 12.7474C0.210865 12.3723 0 11.8638 0 11.3333ZM10.862 4.19531C11.1223 3.93496 11.5443 3.93496 11.8047 4.19531C12.065 4.45566 12.065 4.87767 11.8047 5.13802L8.47135 8.47135C8.211 8.7317 7.78899 8.7317 7.52865 8.47135L5.33333 6.27604L3.80469 7.80469C3.54434 8.06504 3.12233 8.06504 2.86198 7.80469C2.60163 7.54434 2.60163 7.12233 2.86198 6.86198L4.86198 4.86198L4.91276 4.81641C5.17461 4.60284 5.56061 4.6179 5.80469 4.86198L8 7.05729L10.862 4.19531Z",
     fill: "currentColor"
+  })
+});
+const attachIcon = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: "12",
+  height: "12",
+  viewBox: "0 0 12 12",
+  fill: "none",
+  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("g", {
+    "clip-path": "url(#clip0_5231_12319)",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M10.3657 5.17163C10.561 4.97637 10.8775 4.97637 11.0728 5.17163C11.2679 5.3669 11.268 5.68342 11.0728 5.87866L6.47754 10.4734C5.82085 11.1301 4.93017 11.4993 4.00146 11.4993C3.07284 11.4992 2.18203 11.13 1.52539 10.4734C0.8689 9.81677 0.500059 8.92631 0.5 7.9978C0.5 7.0692 0.868834 6.1784 1.52539 5.52173L5.81055 1.23657C6.27949 0.766937 6.9159 0.502784 7.57959 0.502198C8.24335 0.501647 8.88033 0.764707 9.3501 1.23364C9.81981 1.70256 10.0838 2.33898 10.0845 3.00269C10.0851 3.66646 9.82196 4.3034 9.35303 4.77319L8.86768 4.28833L8.99902 4.42017L9.35303 4.77319L9.35254 4.77417L5.05713 9.05835L5.05762 9.05884C4.77622 9.34015 4.39448 9.49829 3.99658 9.49829C3.59867 9.49827 3.21693 9.34018 2.93555 9.05884C2.65419 8.77748 2.49615 8.39569 2.49609 7.9978C2.49609 7.5999 2.65424 7.21816 2.93555 6.93677L2.93604 6.93628L3.28906 7.29028L3.64258 7.6438C3.5488 7.73766 3.49609 7.86512 3.49609 7.9978C3.49615 8.1304 3.54887 8.25752 3.64258 8.35132C3.73643 8.44517 3.86386 8.49827 3.99658 8.49829C4.12934 8.49829 4.25671 8.44519 4.35059 8.35132L8.646 4.06616C8.92716 3.78414 9.08482 3.40193 9.08447 3.00366C9.0841 2.60518 8.92552 2.22321 8.64355 1.94165C8.36151 1.66011 7.97907 1.50191 7.58057 1.5022C7.18203 1.50255 6.79965 1.6611 6.51807 1.94312L5.99121 1.41724L6.16406 1.59009L6.51807 1.94312L2.23291 6.22876C1.76376 6.69791 1.5 7.33432 1.5 7.9978C1.50006 8.66121 1.76381 9.29726 2.23291 9.76636C2.70202 10.2355 3.33806 10.4992 4.00146 10.4993C4.66495 10.4993 5.30135 10.2355 5.77051 9.76636L10.3657 5.17163ZM7.18066 2.69653C7.37597 2.50146 7.69253 2.50137 7.8877 2.69653C8.08284 2.89191 8.08307 3.20891 7.8877 3.40405L3.64258 7.6438L2.93604 6.93628L7.18066 2.69653Z",
+      fill: "#738496"
+    })
+  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("defs", {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("clipPath", {
+      id: "clip0_5231_12319",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("rect", {
+        width: "12",
+        height: "12",
+        fill: "white"
+      })
+    })
+  })]
+});
+const commentsIcon = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: "11",
+  height: "11",
+  viewBox: "0 0 11 11",
+  fill: "none",
+  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+    d: "M10 5C10 4.86739 9.94728 4.74025 9.85352 4.64648C9.75975 4.55272 9.63261 4.5 9.5 4.5H8.5C8.22386 4.5 8 4.27614 8 4C8 3.72386 8.22386 3.5 8.5 3.5H9.5C9.89783 3.5 10.2792 3.65815 10.5605 3.93945C10.8419 4.22076 11 4.60217 11 5V10.5C11 10.7022 10.8782 10.8845 10.6914 10.9619C10.5046 11.0393 10.2895 10.9965 10.1465 10.8535L8.29297 9H5.5C5.10217 9 4.72076 8.84185 4.43945 8.56055C4.15815 8.27924 4 7.89783 4 7.5V7C4 6.72386 4.22386 6.5 4.5 6.5C4.77614 6.5 5 6.72386 5 7V7.5C5 7.63261 5.05272 7.75975 5.14648 7.85352C5.24025 7.94728 5.36739 8 5.5 8H8.5C8.63261 8 8.75975 8.05272 8.85352 8.14648L10 9.29297V5ZM6 1.5C6 1.36739 5.94728 1.24025 5.85352 1.14648C5.75975 1.05272 5.63261 1 5.5 1H1.5C1.22614 1 1 1.22614 1 1.5V5.79297L2.14648 4.64648L2.18311 4.61328C2.27208 4.54036 2.38395 4.5 2.5 4.5H5.5C5.63261 4.5 5.75975 4.44728 5.85352 4.35352C5.94728 4.25975 6 4.13261 6 4V1.5ZM7 4C7 4.39783 6.84185 4.77924 6.56055 5.06055C6.27924 5.34185 5.89783 5.5 5.5 5.5H2.70703L0.853516 7.35352C0.710517 7.49651 0.495431 7.5393 0.308594 7.46191C0.121793 7.38451 0 7.20221 0 7V1.5C0 0.673858 0.673858 0 1.5 0H5.5C5.89782 0 6.27924 0.158149 6.56055 0.439453C6.84185 0.720758 7 1.10218 7 1.5V4Z",
+    fill: "#738496"
   })
 });
 
@@ -4220,13 +4256,6 @@ const addTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAs
       task_id,
       comment
     }).then(res => {
-      // thunkAPI.dispatch(
-      //     showNotification({
-      //         message: __('Comment added successfully', 'gemboards'),
-      //         isShow: true,
-      //         type: 'success',
-      //     })
-      // );
       return {
         res,
         column_id,
@@ -4685,7 +4714,9 @@ const menuSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)(
             id: payload.id,
             name: payload.title,
             slug: payload.slug,
-            color: payload.color
+            color: payload.color,
+            background: payload.background,
+            background_type: payload.background_type
           };
         }
         return item;
@@ -5620,8 +5651,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   canUpdateTask: () => (/* binding */ canUpdateTask),
 /* harmony export */   capitalizeFirstLetter: () => (/* binding */ capitalizeFirstLetter),
 /* harmony export */   copyToClipboard: () => (/* binding */ copyToClipboard),
+/* harmony export */   createPasteHandler: () => (/* binding */ createPasteHandler),
+/* harmony export */   createStatePasteHandler: () => (/* binding */ createStatePasteHandler),
 /* harmony export */   current_user_can: () => (/* binding */ current_user_can),
 /* harmony export */   current_user_id: () => (/* binding */ current_user_id),
+/* harmony export */   decodeHTMLEntities: () => (/* binding */ decodeHTMLEntities),
 /* harmony export */   formatCardDate: () => (/* binding */ formatCardDate),
 /* harmony export */   formatDateForTaskDetails: () => (/* binding */ formatDateForTaskDetails),
 /* harmony export */   formatDateTimeRange: () => (/* binding */ formatDateTimeRange),
@@ -5633,6 +5667,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getCurrentDateTime: () => (/* binding */ getCurrentDateTime),
 /* harmony export */   getInitialCardData: () => (/* binding */ getInitialCardData),
 /* harmony export */   getObjectId: () => (/* binding */ getObjectId),
+/* harmony export */   handlePasteWithDecode: () => (/* binding */ handlePasteWithDecode),
 /* harmony export */   handleSliceError: () => (/* binding */ handleSliceError),
 /* harmony export */   handleSliceSuccess: () => (/* binding */ handleSliceSuccess),
 /* harmony export */   initialColumnData: () => (/* binding */ initialColumnData),
@@ -6274,6 +6309,38 @@ const canUpdateStage = () => {
   const userPermissionObj = window?.GemBoardsGlobal?.object_permissions?.find(perm => perm.user_id === Number(window?.GemBoardsGlobal?.current_user_id) && perm.object_id === objectId && perm.permissions?.includes("manage_stages"));
   // Return true if permission exists, otherwise false
   return Boolean(userPermissionObj);
+};
+const decodeHTMLEntities = text => {
+  if (!text) return text;
+  const textarea = document.createElement('textarea');
+  textarea.innerHTML = text;
+  return textarea.value;
+};
+const handlePasteWithDecode = (e, currentValue, setValue, onValueChange) => {
+  e.preventDefault();
+  const pastedText = e.clipboardData.getData('text/plain');
+  const decodedText = decodeHTMLEntities(pastedText);
+  const input = e.target;
+  const start = input.selectionStart;
+  const end = input.selectionEnd;
+  const newValue = currentValue.substring(0, start) + decodedText + currentValue.substring(end);
+  setValue(newValue);
+  if (onValueChange) {
+    onValueChange(decodedText, newValue);
+  }
+  setTimeout(() => {
+    input.selectionStart = input.selectionEnd = start + decodedText.length;
+  }, 0);
+};
+const createPasteHandler = (setFieldValue, fieldName, currentValue, onValueChange) => {
+  return e => {
+    handlePasteWithDecode(e, currentValue, newValue => setFieldValue(fieldName, newValue), onValueChange);
+  };
+};
+const createStatePasteHandler = (currentValue, setValue, onValueChange) => {
+  return e => {
+    handlePasteWithDecode(e, currentValue, setValue, onValueChange);
+  };
 };
 
 /***/ }),
@@ -136363,4 +136430,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /******/ })()
 ;
-//# sourceMappingURL=admin.0.1.2.js.map
+//# sourceMappingURL=admin.0.1.4.js.map

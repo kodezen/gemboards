@@ -128,6 +128,8 @@ class Installer {
 			'upload_files',
 			'edit_posts',
 			'manage_gemboards',
+			'list_users',
+			'promote_users',
 		] );
 	}
 

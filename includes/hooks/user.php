@@ -2,8 +2,9 @@
 
 namespace GemBoards\Hooks;
 
-use WP_User;
+use GemBoards\Classes\PermissionResolver;
 use GemBoards\Utils\Helper;
+use WP_User;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -18,6 +19,7 @@ class User {
 
 		add_filter( 'get_avatar_url', [ $self, 'replace_avatar_url' ], 10, 2 );
 		add_filter( 'user_profile_picture_description', [ $self, 'replace_profile_picture_description' ], 10, 2 );
+		add_filter( 'user_has_cap', [ $self, 'extend_user_capabilities' ], 10, 4);
 	}
 
 	/**
@@ -61,4 +63,20 @@ class User {
 		return $description;
 	}
 
+	public function extend_user_capabilities( $all_caps, $caps, $args, $user ) {
+		global $gemboards_settings;
+		$permissions = array_keys( (array) $gemboards_settings->permissions);
+
+		foreach ( $caps as $cap ) {
+			if ( in_array($cap, $permissions, true) && isset( $args[2]) ) {
+				if ( true === ( $all_caps['manage_gemboards'] ?? false ) ) {
+					$all_caps[ $cap ] = true;
+				} elseif ( PermissionResolver::can( $cap, $args[2] ) ) {
+					$all_caps[ $cap ] = true;
+				}
+			}
+		}
+
+		return $all_caps;
+	}
 }

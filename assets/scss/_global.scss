@@ -1,3 +1,21 @@
 .gemboards-column-list {
     width: 100%;
 }
+
+.gemboards-scroll-container {
+    scrollbar-width: thin;
+    scrollbar-color: #CBD1D7 transparent;
+}
+
+.gemboards-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.gemboards-scroll::-webkit-scrollbar-track {
+    width: 6px;
+}
+
+.gemboards-scroll::-webkit-scrollbar-thumb {
+    background: #CBD1D7;
+    border-radius: 9999px;
+}

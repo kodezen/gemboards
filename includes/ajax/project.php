@@ -44,9 +44,8 @@ class Project extends AbstractAjaxHandler {
 				],
 			],
 			'get_project'                => [
-				'callback'   => [ $this, 'get_project' ],
-				'capability' => 'manage_gemboards',
-				'fields'     => [ 'id' => 'integer' ],
+				'callback' => [ $this, 'get_project' ],
+				'fields'   => [ 'id' => 'integer' ],
 			],
 			'get_projects'               => [
 				'callback' => [ $this, 'get_projects' ],
@@ -57,33 +56,30 @@ class Project extends AbstractAjaxHandler {
 				'fields'     => [ 'project_id' => 'integer' ],
 			],
 			'add_project_member'         => [
-				'callback'   => [ $this, 'add_member' ],
-				'permission' => 'update_projects',
-				'fields'     => [
+				'callback' => [ $this, 'add_member' ],
+				'fields'   => [
 					'id'      => 'integer',
 					'user_id' => 'integer',
 					'role'    => 'string',
 				],
 			],
 			'remove_project_member'      => [
-				'callback'   => [ $this, 'remove_member' ],
-				'permission' => 'update_projects',
-				'fields'     => [
+				'callback' => [ $this, 'remove_member' ],
+				'fields'   => [
 					'id' => 'integer',
 				],
 			],
 			'send_new_user_invitation'   => [
 				'callback'   => [ $this, 'send_new_user_invitation' ],
-				'capability' => 'manage_gemboards',
+				'capability' => 'update_projects',
 				'fields'     => [
 					'project_id' => 'integer',
 					'email'      => 'email',
 				],
 			],
 			'remove_new_user_invitation' => [
-				'callback'   => [ $this, 'remove_new_user_invitation' ],
-				'permission' => 'update_projects',
-				'fields'     => [
+				'callback' => [ $this, 'remove_new_user_invitation' ],
+				'fields'   => [
 					'id' => 'integer',
 				],
 			],
@@ -112,7 +108,7 @@ class Project extends AbstractAjaxHandler {
 
 		if ( $id ) {
 			if ( ! PermissionResolver::can( 'update_projects', [
-				'id' => $id,
+				'project_id' => $id,
 			] ) ) {
 				wp_send_json_error( [
 					'message' => __( 'You do not have permission to update projects.', 'gemboards' ),
@@ -166,6 +162,14 @@ class Project extends AbstractAjaxHandler {
 		$id = $request['id'] ?? 0;
 		if ( empty( $id ) ) {
 			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'gemboards' ) ] );
+		}
+
+		if ( ! current_user_can( 'view_projects', [
+			'project_id' => $id,
+		] ) ) {
+			wp_send_json_error( [
+				'message' => __( 'You do not have permission to view projects.', 'gemboards' ),
+			] );
 		}
 
 		$project = Helper::get_project( $id );
@@ -248,6 +252,7 @@ class Project extends AbstractAjaxHandler {
 				}
 
 				return array_merge( $role->get_data(), [
+					'id'   => $role->get_id(),
 					'user' => [
 						'first_name'   => $user->first_name,
 						'last_name'    => $user->last_name,
@@ -301,7 +306,13 @@ class Project extends AbstractAjaxHandler {
 		}
 
 		$project_id = absint( $payload['id'] );
-		$user       = get_user( $payload['user_id'] );
+		if ( ! current_user_can( 'update_projects', [
+			'project_id' => $project_id,
+		] ) ) {
+			wp_send_json_error( [ 'message' => __( 'You do not have permission to add member in this project.', 'gemboards' ) ] );
+		}
+
+		$user = get_user( $payload['user_id'] );
 		if ( ! $user ) {
 			wp_send_json_error( [ 'message' => __( 'User not found.', 'gemboards' ) ] );
 		}
@@ -329,6 +340,12 @@ class Project extends AbstractAjaxHandler {
 	public function remove_member( array $payload ) {
 		if ( empty( $payload['id'] ) ) {
 			wp_send_json_error( [ 'message' => __( 'Role ID is required.', 'gemboards' ) ] );
+		}
+
+		if ( ! current_user_can( 'update_projects', [
+			'role_id' => $payload['id'],
+		] ) ) {
+			wp_send_json_error( [ 'message' => __( 'You do not have permission to remove member from this project.', 'gemboards' ) ] );
 		}
 
 		$role = Helper::get_role( $payload['id'] );
@@ -442,6 +459,13 @@ class Project extends AbstractAjaxHandler {
 		if ( empty( $payload['id'] ) ) {
 			wp_send_json_error( [ 'message' => __( 'Invitation ID is required.', 'gemboards' ) ] );
 		}
+
+		if ( ! current_user_can( 'update_projects', [
+			'invitation_id' => $payload['id'],
+		] ) ) {
+			wp_send_json_error( [ 'message' => __( 'You do not have permission to remove this user invitation.', 'gemboards' ) ] );
+		}
+
 		$invitation = Helper::get_user_invitation( $payload['id'] );
 		if ( ! $invitation ) {
 			wp_send_json_error( [ 'message' => __( 'Invalid invitation id.', 'gemboards' ) ] );

@@ -28,14 +28,14 @@ class Setting extends AbstractAjaxHandler {
 			],
 			'promote_to_admin'        => [
 				'callback'   => [ $this, 'promote_to_admin' ],
-				'permission' => 'manage_roles',
+				'capability' => 'manage_gemboards',
 				'fields'     => [
 					'user_id' => 'int',
 				],
 			],
 			'revoke_admin_access'     => [
 				'callback'   => [ $this, 'revoke_admin_access' ],
-				'permission' => 'manage_roles',
+				'capability' => 'manage_gemboards',
 				'fields'     => [
 					'user_id' => 'int',
 				],
@@ -45,7 +45,7 @@ class Setting extends AbstractAjaxHandler {
 			],
 			'update_settings'         => [
 				'callback'   => [ $this, 'update_settings' ],
-				'permission' => 'manage_permissions',
+				'capability' => 'manage_gemboards',
 				'fields'     => [
 					'title'                 => 'string',
 					'path'                  => 'string',

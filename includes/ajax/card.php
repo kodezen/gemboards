@@ -2,13 +2,13 @@
 
 namespace GemBoards\Ajax;
 
-use WP_Error;
 use GemBoards\Classes\AbstractAjaxHandler;
 use GemBoards\Classes\Exception\GemboardsException;
 use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\CardAssigneeCollection;
 use GemBoards\entities\CardAssignee;
 use GemBoards\Utils\Helper;
+use WP_Error;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -47,15 +47,18 @@ class Card extends AbstractAjaxHandler {
 			],
 			'sort_cards'         => [
 				'callback' => [ $this, 'sort_cards' ],
-				'methods'  => 'POST',
 				'fields'   => [
-					'cards' => 'array|string', // Each item: ['card_id' => int, 'sort_order' => int]
+					'cards' => [
+						[
+							'card_id'    => 'integer',
+							'sort_order' => 'integer',
+						],
+					],
 				],
 			],
 			'get_card'           => [
-				'callback'   => [ $this, 'get_card' ],
-				'permission' => 'manage_tasks',
-				'fields'     => [
+				'callback' => [ $this, 'get_card' ],
+				'fields'   => [
 					'id' => 'integer',
 				],
 			],
@@ -274,6 +277,21 @@ class Card extends AbstractAjaxHandler {
 		}
 
 		$column_id = $payload['column_id'] ?? 0;
+		if ( 0 !== $column_id ) {
+			$column = Helper::get_column( $column_id );
+			if ( ! $column ) {
+				wp_send_json_error( [
+					'message' => __( 'Invalid column id.', 'gemboards' ),
+				] );
+			}
+
+			if ( $card->get_board_id() !== $column->get_board_id() ) {
+				wp_send_json_error( [
+					'message' => __( 'Invalid column id.', 'gemboards' ),
+				]);
+			}
+		}
+
 		$sprint_id = $payload['sprint_id'] ?? 0;
 
 		$board = $card->get_board();
@@ -308,7 +326,19 @@ class Card extends AbstractAjaxHandler {
 		$cards = $request['cards'] ?? [];
 
 		if ( empty( $cards ) || ! is_array( $cards ) ) {
-			wp_send_json_error( [ 'message' => 'Invalid card data.' ] );
+			wp_send_json_error( [ 'message' => __('Invalid card data.', 'gemboards') ] );
+		}
+
+		foreach ( $cards as $card ) {
+			if ( ! isset( $card['card_id'], $card['sort_order'] ) ) {
+				wp_send_json_error( [ 'message' => __('Invalid card data.', 'gemboards') ] );
+			}
+
+			if ( ! current_user_can( 'manage_tasks', [
+				'card_id' => $card['card_id'],
+			] ) ) {
+				wp_send_json_error( [ 'message' => __( 'You do not have permission to sort cards.', 'gemboards' ) ] );
+			}
 		}
 
 		$card_ids   = [];
@@ -316,10 +346,6 @@ class Card extends AbstractAjaxHandler {
 
 		global $wpdb;
 		foreach ( $cards as $card ) {
-			if ( ! isset( $card['card_id'], $card['sort_order'] ) ) {
-				continue;
-			}
-
 			$card_id     = absint( $card['card_id'] );
 			$sort_order  = absint( $card['sort_order'] );
 			$conditions .= $wpdb->prepare(
@@ -349,11 +375,15 @@ class Card extends AbstractAjaxHandler {
 
 	public function get_card( $request ) {
 		$card_id = $request['id'] ?? 0;
-
 		if ( empty( $card_id ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Card ID is required.', 'gemboards' ),
 			] );
+		}
+		if ( ! current_user_can( 'manage_tasks', [ 'card_id' => $card_id ] ) ) {
+			wp_send_json_error( [
+				'message' => __( 'You do not have permission to view this card.', 'gemboards' ),
+			]);
 		}
 
 		$card = Helper::get_card( $card_id );

@@ -6,6 +6,7 @@ use GemBoards\Classes\Exception\GemboardsInvalidArgumentException;
 use GemBoards\Collections\BoardCollection;
 use GemBoards\Utils\Helper;
 use stdClass;
+use WP_Error;
 use WP_REST_Server;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -44,10 +45,10 @@ class Dashboard {
 				'callback'            => [ $this, 'get_stats' ],
 				'permission_callback' => function () {
 					if ( ! current_user_can( 'read' ) ) {
-						return new \WP_Error(
+						return new WP_Error(
 							'rest_forbidden_context',
 							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
-							array( 'status' => rest_authorization_required_code() )
+							[ 'status' => rest_authorization_required_code() ]
 						);
 					}
 
@@ -64,7 +65,7 @@ class Dashboard {
 				'callback'            => [ $this, 'get_overview' ],
 				'permission_callback' => function () {
 					if ( ! current_user_can( 'read' ) ) {
-						return new \WP_Error(
+						return new WP_Error(
 							'rest_forbidden_context',
 							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
 							array( 'status' => rest_authorization_required_code() )
@@ -84,7 +85,7 @@ class Dashboard {
 				'callback'            => [ $this, 'get_status_overview' ],
 				'permission_callback' => function () {
 					if ( ! current_user_can( 'read' ) ) {
-						return new \WP_Error(
+						return new WP_Error(
 							'rest_forbidden_context',
 							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
 							array( 'status' => rest_authorization_required_code() )
@@ -117,7 +118,7 @@ class Dashboard {
 				'callback'            => [ $this, 'get_current_week_tasks' ],
 				'permission_callback' => function () {
 					if ( ! current_user_can( 'read' ) ) {
-						return new \WP_Error(
+						return new WP_Error(
 							'rest_forbidden_context',
 							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
 							array( 'status' => rest_authorization_required_code() )
@@ -137,7 +138,7 @@ class Dashboard {
 				'callback'            => [ $this, 'get_assigned_tasks' ],
 				'permission_callback' => function () {
 					if ( ! current_user_can( 'read' ) ) {
-						return new \WP_Error(
+						return new WP_Error(
 							'rest_forbidden_context',
 							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
 							array( 'status' => rest_authorization_required_code() )
@@ -157,7 +158,7 @@ class Dashboard {
 				'callback'            => [ $this, 'get_recently_open' ],
 				'permission_callback' => function () {
 					if ( ! current_user_can( 'read' ) ) {
-						return new \WP_Error(
+						return new WP_Error(
 							'rest_forbidden_context',
 							esc_html__( 'Sorry, you are not allowed to access this API.', 'gemboards' ),
 							array( 'status' => rest_authorization_required_code() )
@@ -306,9 +307,6 @@ class Dashboard {
 		// phpcs:enable
 	}
 
-	/**
-	 * @TODO: Need to remove this after frontend implementation of `dashboard/stats` API.
-	 */
 	public function get_overview() {
 		wp_send_json( $this->get_overview_data() );
 	}
@@ -335,9 +333,13 @@ class Dashboard {
 						FROM
 							$wpdb->posts p
 							INNER JOIN {$wpdb->prefix}gemboards_cards c ON c.task_id = p.ID
+							INNER JOIN {$wpdb->prefix}gemboards_boards b ON c.board_id = b.id
+							INNER JOIN {$wpdb->prefix}gemboards_roles r ON r.user_id = %d
+								AND r.object_id = b.project_id
+								AND r.object_type = 'project'
 						WHERE
 							p.post_type = 'gemboards_task'
-							AND p.post_date >= %s ORDER BY p.ID DESC LIMIT 5", gmdate( 'Y-m-d H:i:s', $weekend['start'] )
+							AND p.post_date >= %s ORDER BY p.ID DESC LIMIT 5", get_current_user_id(), gmdate( 'Y-m-d H:i:s', $weekend['start'] )
 			)
 		);
 		// phpcs:enable
